@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.2 (2026-12-25)
+
+**Live matches that connect**
+
+- Playing with a friend now works when a mobile network blocks direct links. The match goes through free public relays, encrypted between the two phones.
+- You can leave the game to send the invitation. When you come back it reconnects, and your friend is kept waiting until then.
+- A short gap in signal or a quick look at another app no longer ends the match.
+- Uploaded faces arrive after you are connected, so joining is quicker.
+
 ## 0.7.1 (2026-12-25)
 
 **Recording Hindi again, more like people**

@@ -31,6 +31,7 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `game.js` | The match: bowling, batting, running, umpires |
 | `match.js` | Toss, innings, bowling, the computer's batting, scorecards |
 | `mp.js` | Live matches between two phones |
+| `relay.js` | The encrypted relay for live matches |
 | `coop.js` | Two friends on the same team |
 | `team.js`, `look.js` | The team editor, face photos, hair and beards |
 | `share.js` | Clips and challenges |
@@ -46,6 +47,6 @@ Every push has a version number, 0.x.y. A major update raises x and sets y back 
 
 ## Live matches
 
-Two phones find each other through the free public PeerJS service, then talk directly. If you expect many players, run your own PeerServer and change the settings in `mp.js`.
+Two phones meet through free public MQTT relays (EMQX, HiveMQ, Eclipse), and switch to a direct link through PeerJS when their networks allow one. Relay messages are encrypted with keys made for each match. If you expect many players, run your own relay and change the addresses in `relay.js`.
 
 The default batter appears with her permission. Every other player and bowler is invented.
