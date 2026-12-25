@@ -1,0 +1,118 @@
+'use strict';
+// Two commentators who never stop talking. Spoken only, nothing on screen. Claude's voices first, the device's own voices as the backup.
+const CM=(()=>{
+  const el=i=>document.getElementById(i),WHO=['Kiran','Robin'],VO=['buttery','rounded'];
+  const st={on:true,style:'funny',lang:'both',fresh:false};
+  let noTag=false,T=null,sample=null,be='off',Q=[],fly=0,ep=0,live=false,paused=false,drawn=false,sndOn=false,denied=false,bags={},own={},hiMode='tag',lastHi=false,needTap=false,quiet=false,fails=0,heard=0,stopping=null,retry=0,lastCut=0,synth=window.speechSynthesis||null,last=0;
+  const pick=(key,a)=>{let b=bags[key];if(!b||!b.length){b=bags[key]=a.map((_,i)=>i).sort(()=>Math.random()-.5);if(b.length>1&&b[b.length-1]===bags[key+'!'])b.reverse()}const i=b.pop();bags[key+'!']=i;return a[i]};
+  const isHi=s=>/[\u0900-\u097f]/.test(s);
+  const BW=()=>typeof BOWL!='undefined'?BOWL[Math.max(0,G.bw)]:{n:'Kabir Rao',h:'कबीर'};
+  const fill=(s,h)=>{const c=typeof G!='undefined'?G:{},left=c.max-c.balls,need=Math.max(0,c.target-c.runs),rr=left>0?need/left:0,first=(c.name||'Meera Rawat').split(' ')[0],nm=first[0]+first.slice(1).toLowerCase(),kmh=D?D.kmh:120;
+    const pace=h?(rr<1?'आराम से हो सकता है, बस विकेट बचाकर रखें।':rr<2?'बराबरी का मामला है। एक बाउंड्री और बात बन जाएगी।':'अब बड़े शॉट चाहिए, और जल्दी चाहिए।'):(rr<1?'Comfortable from here, as long as nobody panics.':rr<2?'Nicely balanced. One boundary changes everything.':'That needs a boundary, and it needs it soon.');
+    const speed=h?(kmh<95?'धीमी गेंद, बल्लेबाज़ को ख़ुद ताक़त लगानी पड़ेगी।':kmh<130?'अच्छी रफ़्तार है, बल्ले पर ठीक से आ रही है।':'बहुत तेज़! पलक झपकी और गेंद निकल गई।'):(kmh<95?'Slow enough to make her do all the work.':kmh<130?'Good pace. It is coming on to the bat nicely.':'That is seriously quick. Blink and you miss it.');
+    const full=(c.name||'MEERA RAWAT').toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase()),hn=full=='Meera Rawat'?'मीरा रावत':full;
+    const cap=x=>(x||'').toLowerCase().replace(/(^|\s)\S/g,y=>y.toUpperCase()),hiN=x=>cap(x)=='Meera Rawat'?'मीरा रावत':cap(x);
+    return him(s,h,c.sex).replace(/\{x\}/g,h?hiN(c.oname):cap(c.oname)).replace(/\{p\}/g,h?hiN(c.oname):cap(c.oname)).replace(/\{q\}/g,h?hiN(c.nb&&c.nb.name):cap(c.nb&&c.nb.name)).replace(/\{c\}/g,c.chal?c.chal.name:'').replace(/\{cr\}/g,c.chal?c.chal.runs:'').replace(/\{no\}/g,c.nb?c.nb.num:'').replace(/\{pace\}/g,pace).replace(/\{f\}/g,h?hn:full).replace(/\{speed\}/g,speed).replace(/\{n\}/g,h?(nm=='Meera'?'मीरा':nm):nm).replace(/\{k\}/g,h?BW().h:BW().n.split(' ')[0]).replace(/\{o\}/g,Math.floor(c.balls/6)).replace(/\{w\}/g,c.wk).replace(/\{t\}/g,c.target).replace(/\{b\}/g,Math.min(c.wk+1,c.wmax||11)).replace(/\{br\}/g,c.br||0).replace(/\{bb\}/g,c.bb||0).replace(/\{rr\}/g,(left>0?need/left*6:0).toFixed(1)).replace(/\{need\}/g,need).replace(/\{balls\}/g,left).replace(/\{runs\}/g,c.runs).replace(/\{kmh\}/g,kmh).replace(/\{m\}/g,c.m||70)};
+  // the lines are written for a woman; for a man they are turned round before they are spoken
+  const HE=[['दौड़ पड़ीं','दौड़ पड़े'],['पाईं','पाए'],['पहुँचीं','पहुँचे'],['गईं','गए'],['रही हैं','रहे हैं'],['करती हैं','करते हैं'],['सकती थीं','सकते थे'],['करेंगी','करेंगे'],['जीतेंगी','जीतेंगे'],['अंदर थीं','अंदर थे']];
+  const him=(s,h,x)=>{if(x!='he'||/grandmother|And she would have/.test(s))return s;if(h){for(const[a,b]of HE)s=s.split(a).join(b);return s}return s.replace(/\b(struck|gave|give|asked|made|to|at|of|make|hold) her\b/gi,'$1 him').replace(/\bher(?=[.,!?]|$)/g,'him').replace(/\bHer\b/g,'His').replace(/\bher\b/g,'his').replace(/\bShe\b/g,'He').replace(/\bshe\b/g,'he')};
+  // ---------- how a line is delivered. 0 is flat, 1 is shouting; the match itself sets the level
+  const HEAT={six:.95,four:.75,runs:.5,dot:.22,out:.9,bowled:.97,appeal:1,notout:.6,review:.55,drop:.92,close:.95,win:1,lose:0,fifty:.88,ton:1,over:.32,newbat:.45,start:.62,roast:.78,roast2:1,live:.28,chat:.2};
+  const SAD={lose:1},HUSH={close:1,review:1,appeal:1}; // after the shout, the box holds its breath
+  function moodOf(k,i){const s=st.style,ten=typeof tension=='function'?tension():0;let e=HEAT[k]??.3;
+    if(k=='chat'||k=='live'||k=='over'||k=='dot')e+=ten*.42;else if(!SAD[k])e+=ten*.12;
+    if((k=='out'||k=='bowled')&&s!='boring')e-=ten*.05;e*=Math.pow(.88,i);if(s=='serious')e*=.68;if(s=='argue')e+=.2;if(s=='cuss')e+=.14;e=Math.max(0,Math.min(1,e));
+    if(SAD[k])return{e:.1,rate:.86,pitch:.84,vol:.68,gap:380};
+    if(HUSH[k]&&i>0&&s!='argue'&&s!='boring')return{e:.35,rate:.90,pitch:.90,vol:.66,gap:320};
+    if((k=='chat'||k=='live')&&ten>.72&&s!='boring'&&s!='argue')return{e:.4,rate:.94,pitch:.95,vol:.78,gap:240}; // tense finish: quieter, not louder
+    if(s=='romance'){const q=e*.62;return{e:q,rate:.88+.24*q,pitch:.94+.24*q,vol:.62+.32*q,gap:e>.8&&i==0?60:280}}
+    if(s=='boring')return{e:0,rate:1+e*.03,pitch:.92,vol:.72,gap:700};
+    return{e,rate:.92+.30*e,pitch:.90+.42*e,vol:.62+.38*e,gap:e>.7?0:e>.4?110:200}}
+  // the words carry the tone as well: flat lines lose their shouting, big ones gain it
+  const voiced=(t,m)=>m.e>=.8?t.replace(/[.।](?=\s*$)/,'!'):m.e<.22?t.replace(/!+/g,isHi(t)?'।':'.'):t;
+  const deliver=(a,k)=>a.map((t,i)=>{const m=moodOf(k,i);return{...t,m,text:voiced(t.text,m)}});
+  const turns=(s,who)=>s.split('|').map((x,i)=>{const h=isHi(s);return{who:(who+i)%2,text:fill(x.trim(),h),hi:h}});
+  const langs=()=>hiMode=='en'||be=='syn'&&noHi?['en']:st.lang=='both'?['en','hi']:[st.lang];
+  // in "both", each exchange stays in one language so the reply makes sense, and the next one switches
+  let turnL=0;const nextL=()=>{const ls=langs();return ls[turnL++%ls.length]};
+  // every exchange says the batter's name, in every style: added in front when the line does not have it
+  const named=x=>/\{[nfq]\}/.test(x),lead=(l,k,x)=>named(x)?x:pick(l+'lead'+k+(G.team?'t':''),(G.team&&TEAM_IN[l][k])||LEAD_IN[l][k]||LEAD_IN[l].live)+' '+x;
+  // one word on a fixed ration: a quarter of exchanges in Hindi, a fifth in both, spread out rather than bunched
+  const ration={n:0,used:0,since:9};
+  function salty(l,k){const share=st.style!='cuss'||st.lang=='en'?0:st.lang=='hi'?.25:.20;if(!share)return null;ration.n++;ration.since++;
+    if(ration.n>120){ration.n/=2;ration.used/=2}
+    if(l!='hi'||!BC[k]||ration.since<2)return null;const due=share*ration.n-ration.used;if(due<=0||Math.random()>(due>1?.9:st.lang=='hi'?.45:.7))return null;ration.used++;ration.since=0;return pick('bc'+k,BC[k])}
+  function exchange(k,who=Math.random()<.5?0:1){const l=nextL(),z=k=='out'&&G.pout?null:salty(l,k);let a=LINES[l][st.style][k]||EVERY[l][k],key=l+st.style+k;if(G.chal&&k=='start'){a=DUEL_IN[l].start;key=l+'duel'}else if(G.mode!='chase'){const b=a.filter(x=>!TGT.test(x));if(b.length<a.length){a=b.length?b:FREE_OVER[l];key+='free'+(b.length?'':'over')}}return deliver(turns(z||lead(l,k=='out'&&G.pout?'pout':k,pick(key,a)),who),k)}
+  const TGT=/\{(need|t|rr|pace|balls)\}|\bchas(e|ing)\b|\btarget\b|लक्ष्य/i;
+  // small talk ends by coming back to her
+  const back=(l,x,who)=>deliver(turns(x+'|'+pick(l+'back',LEAD_IN[l].back),who),'chat');
+  // cussing gets personal with the batting, never with the person, and harder the longer it goes on
+  const poor=()=>st.style=='cuss'&&(G.bad||0)>=2,rst=()=>(G.bad>=4.5&&Math.random()<.6)?'roast2':'roast';
+  function chatter(){if(poor()&&Math.random()<(G.bad>=4.5?.7:.5))return exchange(rst());const l=nextL(),who=Math.random()<.5?0:1,z=salty(l,'chat');if(z)return back(l,z,who);if(G.chal&&Math.random()<.28)return deliver(turns(lead(l,'live',pick(l+'duellive',DUEL_IN[l].live)),who),'live');if(G.mode=='chase'&&G.balls<G.max&&G.balls>0&&Math.random()<(G.ov>2||G.team?.45:.34))return deliver(turns(lead(l,'live',pick(l+'live'+(G.team?'t':''),G.ov>2?[...LIVE[l],...(G.team?TEAM_IN[l].long:LIVE_LONG[l])]:LIVE[l])),who),'live');
+    const o=own[st.style+st.lang];if(o&&o.length){const x=o.shift();return back(isHi(x)?'hi':'en',x,who)}return back(l,pick(l+st.style+'chat',LINES[l][st.style].chat),who)}
+  // ---------- the three ways to be heard
+  const time=t=>Math.max(1500,t.text.length*(st.style=='boring'?82:66));let noHi=false;
+  function synSay(t){const vs=synth.getVoices(),m=vs.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(t.hi?'hi':'en')),best=t.hi?m:[...m.filter(v=>/-in/i.test(v.lang.replace('_','-'))),...m.filter(v=>/-gb/i.test(v.lang.replace('_','-'))),...m];if(vs.length&&!m.length){if(t.hi){noHi=true;Q=[];note('This device has no Hindi voice, so the backup voice is English.')}return Promise.resolve()}
+    return new Promise(r=>{const u=new SpeechSynthesisUtterance(t.text),v=best[Math.min(t.who,best.length-1)];if(v)u.voice=v;u.lang=t.hi?'hi-IN':'en-IN';const same=best.length<2||best[0]==best[1];const m=t.m||{rate:1,pitch:1,vol:.9};u.pitch=Math.max(.4,Math.min(1.8,(same?(t.who?.80:1.10):1)*m.pitch));u.rate=Math.max(.6,Math.min(1.5,(st.style=='boring'?.82:st.style=='argue'?1.10:1.02)*m.rate));u.volume=m.vol;let done=0;const f=()=>{if(!done){done=1;clearTimeout(w);r()}};
+      const guard=()=>{if(paused){w=setTimeout(guard,1500);return}f()};let w=setTimeout(guard,time(t)*2.2+3000);u.onend=f;u.onerror=f;synSay.u=u;synth.speak(u)})}
+  const wire=t=>{return{text:t.text,voice:VO[t.who],...(t.hi?hiMode=='tag'?{language:'hi'}:{}:{language:'en'}),rate:+Math.max(.72,Math.min(1.42,(st.style=='boring'?.84:st.style=='argue'?1.10:st.style=='serious'?1:1.03)*(t.m?t.m.rate:1))).toFixed(2),gapBeforeMs:st.style=='argue'?0:t.m?t.m.gap:140}};
+  // whatever goes wrong with one line, the talk picks itself up again; only the player can silence it
+  // Hindi can fail on its own while English is fine: try it untagged, then with the device's Hindi voice, and only then speak English
+  const devHi=()=>!!synth&&synth.getVoices().some(v=>/^hi/i.test(v.lang));
+  function hindiFailed(){if(hiMode=='tag')hiMode='guess';else if(hiMode=='guess'&&devHi()){hiMode='dev';be='syn';noHi=false;note('Hindi is using your phone\'s own voice.')}else{hiMode='en';note('This device cannot speak Hindi right now, so they have switched to English.')}Q=[]}
+  const again=ms=>{const m=ep;setTimeout(()=>{if(m==ep&&live&&!paused&&!quiet)pump()},ms)};
+  function fail(e,mine){if(mine!=ep)return;const code=e&&e.code,r=e&&e.reason;fly=0;ep++;fails++;if(lastHi&&!['stopped','no_gesture','busy','rate_limited','not_granted'].includes(code)){hindiFailed();again(200);return}const wait=Math.min(20000,700*1.7**fails);
+    if(code=='not_granted'){denied=true;be='off';note('Voices are turned off for this game. You can allow them in its Permissions menu.');return}
+    if(code=='stopped'&&r=='viewer_stopped'){if(!drawn)quiet=true;sync();return} // for this match only, or until the phone's sound button comes back on
+    if(code=='no_gesture'){needTap=true;be='off';return}
+    if(code=='rate_limited'){const ms=Math.max(20000,Math.min(e.retryAfterMs||60000,3600000));retry=performance.now()+ms;if(synth){be='syn';note('Claude voices have hit their hourly limit, so your device voices have taken over for now.')}else note('Claude voices have hit their hourly limit. They will be back shortly.')}
+    else if(code=='unavailable'&&synth&&fails>2){be='syn';retry=performance.now()+60000;note('Using your device voices for now.')}
+    again(be=='syn'?300:code=='rate_limited'?retry-performance.now():wait)}
+  // a silent box is checked on every two seconds
+  setInterval(()=>{if(!live||!st.on||paused||quiet||denied||document.hidden||(drawn&&!sndOn)||G.hold||G.pause)return;const n=performance.now();
+    if(be=='syn'&&T&&retry&&n>retry&&!synth.speaking&&hiMode!='dev'){retry=0;be='tts';fails=0;ep++;fly=0;note('');pump();return}
+    if(be=='off'&&!needTap&&(T||synth)){chooseBackend();if(be!='off'){ep++;fly=0;pump()}return}
+    if(be!='off'&&n-heard>11000&&n>retry){heard=n;if(lastHi&&be=='tts')hindiFailed();ep++;fly=0;if(be=='syn'){synth.resume();synth.cancel()}else T.resume().catch(()=>{});pump()}},2000);
+  function pump(){if(!live||paused||quiet||!st.on||be=='off')return;const depth=be=='tts'?2:1;while(fly<depth){if(!Q.length)Q.push(...chatter());const t=Q.shift(),mine=ep;fly++;
+      lastHi=t.hi;const sent=performance.now(),p=be=='tts'?T.add([wire(t)]):synSay(t);p.then(z=>{if(mine==ep){fly--;if(be=='tts'&&t.hi&&z&&z.playedMs===0){hindiFailed();ep++;fly=0;again(100);return}fails=0;last=heard=performance.now();setTimeout(pump,be=='tts'?0:st.style=='argue'?40:260)}},e=>be=='tts'&&fail(e,mine))}}
+  // an event: finish the sentence if it is small, cut in if it is big
+  function say(k,big){if(!live||!st.on||quiet||be=='off')return;let x=exchange(k);if(st.style=='cuss'&&(k=='dot'&&(G.bad||0)>=1.5||(k=='out'||k=='bowled')&&(G.bad||0)>=2))x=k=='dot'?exchange(rst()):[...x,...exchange(rst())];// cutting in restarts the voice, so it is kept for moments that deserve it and not done twice in a breath
+    const now=performance.now();if(!big||(k!='start'&&now-lastCut<3500)){Q=[...x];pump();return}lastCut=now;heard=now;
+    ep++;fly=0;Q=[];const mine=ep;lastHi=!!(x[0]&&x[0].hi);if(be=='tts'){fly=x.length;T.speak(x.map(wire)).then(()=>{if(mine==ep){fly=0;fails=0;heard=performance.now();pump()}},e=>fail(e,mine));}else{if(be=='syn')synth.cancel();Q=x;pump()}}
+  function stop(){ep++;fly=0;Q=[];if(T){const p=Promise.race([T.resume().catch(()=>{}).then(()=>T.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,900))]);stopping=p;p.then(()=>{if(stopping==p)stopping=null})}if(synth){synth.resume();synth.cancel()}}
+  const note=s=>{el('cnote').textContent=s};
+  function chooseBackend(){if(noTag&&hiMode=='tag')hiMode='guess';be=denied?'off':T?(drawn&&!sndOn?'off':hiMode=='dev'&&st.lang!='en'?'syn':'tts'):synth?'syn':'off'}
+  // phones keep sound off until the player taps the app's own button, so the match waits for that tap
+  function gate(on){if(on==!el('gate').hidden)return;el('gate').hidden=!on;G.hold=on}
+  async function slot(){if(!T||!T.soundButton||slot.b)return;slot.b=1;try{drawn=await T.soundButton(el('snd'),{tone:'dark'});el('mute').hidden=drawn;if(live&&st.on&&drawn&&!sndOn){be='off';ep++;fly=0;gate(true)}}catch{slot.b=0}}
+  async function begin(){live=true;paused=false;needTap=false;quiet=false;fails=0;heard=performance.now();if(!st.on)return;if(synth&&be=='syn'){synth.resume();synth.cancel()}const lim=retry>performance.now();chooseBackend();if(lim&&be=='tts'&&synth)be='syn';ep++;fly=0;Q=[];const m=ep;
+    if(drawn&&!sndOn){gate(true);return}if(be=='off'){note(denied?'':'No voice is available on this device.');return}
+    if(stopping){await stopping;if(m!=ep||!live)return} // let the last match finish going quiet before this one speaks
+    if(be=='tts')T.resume().catch(()=>{});say('start',true);if(st.fresh)fresh();slot()}
+  async function restart(k){note('');paused=false;quiet=false;needTap=false;fails=0;hiMode=noTag?'guess':'tag';noHi=false;heard=performance.now();stop();const m=ep;if(!live||!st.on)return;await stopping;await new Promise(r=>setTimeout(r,60));if(m!=ep||!live||!st.on)return;
+    chooseBackend();if(retry>performance.now()&&synth&&be=='tts')be='syn';if(drawn&&!sndOn){gate(true);return}if(be=='tts')await T.resume().catch(()=>{});if(m!=ep)return;lastCut=0;say(k,true);if(st.fresh)fresh()}
+  function end(){live=false;el('gate').hidden=true;stop()}
+  const pause=p=>{if(paused==p)return;paused=p;if(!live||!st.on)return;if(p){if(be=='tts')T.pause().catch(()=>{});else if(be=='syn')synth.pause()}else{if(be=='tts'&&T.active()){T.resume().catch(()=>{});if(!fly)pump()}else if(be=='syn'){synth.resume();if(!synth.speaking){ep++;fly=0;pump()}}else{if(be=='tts'){ep++;fly=0}pump()}}};
+  // ---------- optional: Claude writes new small talk for this match, on the viewer's own usage
+  async function fresh(){const key=st.style+st.lang;if(!sample||(own[key]&&own[key].length>3)||fresh.b)return;fresh.b=1;note('Claude is writing new chat for this match.');
+    const S={funny:'warm, silly and quick, like two old friends',serious:'expert, calm and analytical',boring:'painfully dull and flat, obsessed with trivial details, which is the joke',romance:'gently and playfully flirting with each other, two colleagues of many years who are clearly in love, warm, witty, wholesome, never explicit',argue:'constantly bickering and contradicting each other, never hateful',cuss:'extremely sweary, filthy and loud (fuck, shit, bastard, arsehole, chutiyapa, saala and similar in every turn), aimed at the game, the ball, the weather or each other, never a slur, never about family, bodies or backgrounds'}[st.style]+(st.style=='cuss'&&st.lang!='en'?'. In Hindi, use बहनचोद as an exclamation in one or two of them':''),L={en:'Indian English',hi:'conversational Hindi written in Devanagari',both:'a mix: some exchanges fully in Indian English, some fully in conversational Hindi in Devanagari, never both in one turn'}[st.lang];
+    try{const a=await sample.json(`Two cricket commentators, Kiran and Robin, are filling the time between balls in a night match. Write ${G.ov>=20?36:G.ov>=5?22:14} separate bits of small talk about cricket life: gully cricket, tea, umpires, pitches, weather, kit, old club stories, food at the ground, odd rules. Style: ${S}. Language: ${L}. Each bit is 3 or 4 short turns meant to be spoken aloud, alternating speakers. Keep Hindi free of first person verb endings that show gender. Do not name real people or teams, do not describe the current ball or score, use no stage directions and no dashes. Reply with only a JSON array of strings, turns separated by the character |, for example ["First turn.|Reply.|Answer."]`,{cache:false});
+      const ok=(Array.isArray(a)?a:[]).filter(x=>typeof x=='string'&&x.includes('|')&&x.length<700).map(x=>x.replace(/[{}<>]/g,''));if(ok.length){own[key]=ok;note('Claude has written '+ok.length+' new conversations for this match.')}else note('')}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e&&e.code)){sample=null;st.fresh=false;el('frb').hidden=true;sync()}note('No new chat this time. The usual lines carry on.')}fresh.b=0}
+  // ---------- settings
+  function sync(){document.querySelectorAll('#cst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.style));document.querySelectorAll('#cla button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.lang));el('con').setAttribute('aria-pressed',st.on);el('con').textContent=st.on?'Commentary on':'Commentary off';el('fr').setAttribute('aria-pressed',st.fresh);el('mute').setAttribute('aria-pressed',!st.on||quiet);
+    const N={funny:'Funny',serious:'Serious',boring:'Boring',argue:'Arguing',cuss:'Cussing',romance:'Romantic'}[st.style],M={en:'English',hi:'Hindi',both:'English and Hindi'}[st.lang];el('cmb').textContent=st.on?`Commentary: ${N}, ${M}`:'Commentary: off';try{localStorage.setItem('nn_com',JSON.stringify(st))}catch{}}
+  let before='';function open(o){el('com').hidden=!o;if(o){before=JSON.stringify(st);if(document.body.className=='play'){G.pause=true;pause(true)}el('cdn').focus({preventScroll:true})}else{G.pause=false;const ch=before!=JSON.stringify(st);if(live){if(ch)restart('start');else pause(false)}}}
+  function init(){try{Object.assign(st,JSON.parse(localStorage.getItem('nn_com')||'{}'))}catch{}if(!LINES.en[st.style])st.style='funny';if(!['en','hi','both'].includes(st.lang))st.lang='both';
+    document.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{st.style=b.dataset.k;sync()});document.querySelectorAll('#cla button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.k;sync()});
+    el('con').onclick=()=>{st.on=!st.on;sync()};el('fr').onclick=()=>{st.fresh=!st.fresh;sync()};el('cmb').onclick=()=>open(true);el('com2').onclick=()=>open(true);el('cdn').onclick=()=>open(false);
+    el('gno').onclick=()=>{quiet=true;sync();gate(false)};
+    el('mute').onclick=()=>{const on=st.on&&!quiet;quiet=false;st.on=!on;sync();if(st.on)restart('start');else stop()};
+    addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('com').hidden){e.preventDefault();open(false)}});
+    addEventListener('pointerdown',()=>{if(needTap&&T){needTap=false;be='tts';ep++;fly=0;pump()}},true);
+    if(synth)synth.getVoices();sync();
+    const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+    use('tts').then(t=>{T=t;if(!t)return;t.onPosition?.(()=>{heard=performance.now()});t.languages?.().then(l=>{if(Array.isArray(l)&&!l.some(x=>/^hi/i.test(x)))noTag=true}).catch(()=>{});
+      t.onSound?.(({drawn:d,on})=>{const was=sndOn;drawn=d;sndOn=on;el('mute').hidden=d;if(!d)return;if(on&&!was){st.on=true;quiet=false;fails=0;heard=performance.now();sync();if(live){gate(false);note('');be='tts';if(synth)synth.cancel();ep++;fly=0;Q=[];if(!slot.s){slot.s=1;say('start',true);if(st.fresh)fresh()}else pump()}}else if(!on&&was){be='off';ep++;fly=0;if(synth)synth.cancel()}});slot();
+      if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
+    use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
+  return{st,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
