@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.3 (2026-12-26)
+
+**Connection test page**
+
+- connection-test.html checks whether a phone can reach the relays that carry live matches.
+
 ## 0.7.2 (2026-12-25)
 
 **Live matches that connect**
