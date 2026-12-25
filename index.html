@@ -106,7 +106,7 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 #pz{position:fixed;inset:0;background:#170a12b8;display:grid;place-content:center;justify-items:stretch;gap:10px;text-align:center}#pz[hidden]{display:none}
 #pz h2{font-size:58px;font-weight:800;line-height:1;margin:0 0 10px}#pz button{width:min(270px,74vw);min-height:56px;font-size:21px;background:#3a2a3a}#pz #res{background:#c8341a}
 </style>
-<div class="hud" id="pz" hidden role="dialog" aria-label="Game paused"><h2>Paused</h2><button id="res">Resume</button><div id="pzs" class="sheet"></div><button id="psim" hidden>Skip to the end of their innings</button><button id="gfx"></button><button id="pq">Exit to start screen</button><button id="pver"></button></div>
+<div class="hud" id="pz" hidden role="dialog" aria-label="Game paused"><h2>Paused</h2><button id="res">Resume</button><div id="pzs" class="sheet"></div><button id="psim" hidden>Skip to the end of their innings</button><button id="gfx"></button><button id="pq">Exit to start screen</button></div>
 <style>
 #menu{position:fixed;left:0;right:0;bottom:0;padding:90px 18px 22px;background:linear-gradient(#0000,#170a12e6 34%,#170a12)}.play #menu{display:none}
 #menu>*{max-width:440px;margin-inline:auto}#ttl{font-size:52px;font-weight:800;line-height:.95;margin-block:0 4px}#sub{margin-block:0 14px;font-size:18px}
@@ -167,7 +167,7 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 <button id="bgo">Bowl</button><button id="bmt" hidden>Tap when it is in the middle<span id="bmb"><i id="bnd"></i></span></button></section>
 <section class="pn" id="sb" hidden aria-label="Scoreboard"><div class="shd"><h2 id="sbt"></h2></div><div class="bd"><div id="sbb" class="sheet"></div><div id="sbx"></div></div><div class="ft"><button class="go" id="sbg"></button><button class="alt" id="sbs" hidden>Skip their innings and bat on</button></div></section>
 <section class="pn" id="sc2" hidden aria-label="Scorecard"><div class="shd"><h2>Scorecard</h2><button id="scc">Close</button></div><div class="bd sheet" id="scx"></div></section>
-<style>body:has(#pz:not([hidden])) #bwl{visibility:hidden}#ver{position:fixed;left:10px;top:10px;min-height:44px;padding:0 14px;background:#1c1020cc;font-size:16px;z-index:1}body:not(.menu) #ver,.teaming #ver,.clipping #ver{display:none}#pz #pver{min-height:44px;font-size:16px;font-weight:500;background:none}#nw{height:min(620px,88%);z-index:6}#nwb h3{font-size:22px;font-weight:800;margin:14px 0 0}#nwb h3:first-child{margin-top:0}#nwb p{margin:0 0 6px;color:#ffc24d;font-weight:700}#nwb ul{margin:0 0 10px;padding-left:20px;font-size:17px}#nwb li{margin-bottom:5px}</style>
+<style>body:has(#pz:not([hidden])) #bwl{visibility:hidden}#ver{position:fixed;left:10px;top:10px;min-height:44px;padding:0 14px;background:#1c1020cc;font-size:16px;z-index:1}body:not(.menu) #ver,.end #ver,.teaming #ver,.clipping #ver{display:none}#nw{height:min(620px,88%);z-index:6}#nwb h3{font-size:22px;font-weight:800;margin:14px 0 0}#nwb h3:first-child{margin-top:0}#nwb p{margin:0 0 6px;color:#ffc24d;font-weight:700}#nwb ul{margin:0 0 10px;padding-left:20px;font-size:17px}#nwb li{margin-bottom:5px}</style>
 <section class="pn" id="nw" hidden aria-label="Release notes"><div class="shd"><h2>What is new</h2><button id="nwc">Close</button></div><div class="bd" id="nwb"></div></section>
 <section class="pn" id="ts" hidden aria-label="Toss"><div class="shd"><h2 id="tst">The toss</h2><button id="tsx">Close</button></div><div class="bd"><div id="cw"><div id="coin"><span><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M30 4l7 6-17 21-8-7z"/><path d="M12 26l6 5-7 9-5-4z"/><circle cx="35" cy="35" r="7"/></svg></span><span><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M11 10h5v32h-5zM21.5 10h5v32h-5zM32 10h5v32h-5zM10 5h13v3H10zM25 5h13v3H25z"/></svg></span></div></div><p id="tsm" role="status"></p><div id="tsc"></div></div></section>
 <section class="pn" id="mp" hidden aria-label="Play with a friend"><div class="shd"><h2 id="mph">Play with a friend</h2><button id="mpx">Close</button></div><div class="bd"><p id="mpm" role="status"></p>
@@ -183,7 +183,7 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.2.1'</script>
+<script>window.VER='0.2.2'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};

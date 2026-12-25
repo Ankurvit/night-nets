@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.2.2 (2026-12-25)
+
+**Version number on the start screen only**
+
+- The version number no longer shows in the pause menu or after a match.
+
 ## 0.2.1 (2026-12-25)
 
 **Version numbers and release notes**
