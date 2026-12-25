@@ -15,6 +15,10 @@ const REC=(()=>{
       const nm=q.replace(/\{n\}/g,c.n).replace(/\{f\}/g,c.f).replace(/\{k\}/g,c.k).replace(/\{x\}/g,c.x).replace(/\{q\}/g,c.q).replace(/\{me\}/g,c.me).replace(/\{tm\}/g,c.tm).replace(/\{c\}/g,h?'आपके दोस्त':'your friend');
       let bad=0;const L=nm.split(/(\{\w+\})/).map(x=>x.trim()).filter(x=>x&&!/^[\s,.!?।]+$/.test(x)).map(x=>{if(NUM.test(x))return{d:c.num?c.num(x.slice(1,-1)):0};if(/^\{/.test(x))bad=1;let t=x.replace(/^[,.!?।]\s*/,'');t=h?CM.dev(t):t;t=t[0].toUpperCase()+t.slice(1);const o=own&&t.includes(h?CM.dev(own):own)?own:/(बल्लेबाज़|गेंदबाज़|the batter|the bowler)/i.test(t)&&/^(बल्ले|गेंद|The b)/.test(own)?own:'';return{t:t.replace(/\bXI\b/g,'Eleven').replace(/([\w,] )The (batter|bowler|home side|visitors)/g,'$1the $2').replace(/([\w,] )Your friend/g,'$1your friend'),p:o,b:/\{k\}/.test(q)&&!/\{[nf]\}/.test(q)?1:0}});if(!bad)out.push(...L)}
     flush();return out}
+  // Hindi is recorded a whole turn at a time
+  const NM=/\{(n|f|x|q)\}/;
+  function turn(raw,c){let s=CM.him(raw,true,c.sex);if(/\{(runs|w|need)\}/.test(s)){const m=/\{(runs|w|need)\}/.exec(s),v=c.num(m[1]);if(!(v>=0&&v<=(m[1]=='runs'?160:m[1]=='w'?10:60)))return[];if(m[1]=='w'&&v<2)return[{t:v?'बस एक विकेट गिरा है अब तक।':'और विकेट? अभी तक एक भी नहीं!',p:''}];return[{t:s.replace(m[0],HNUM(v)),p:'',num:1,v:m[1]=='runs'?v:0}]}
+    const own=NM.test(s)?(/\{x\}/.test(s)?c.x:/\{q\}/.test(s)?c.q:c.n):'';s=s.replace(/\{n\}/g,c.n).replace(/\{f\}/g,c.f).replace(/\{x\}/g,c.x).replace(/\{q\}/g,c.q);return/\{/.test(s)?[]:[{t:CM.dev(s),p:own}]}
   const h1=l=>l=='hi'?'गेंदबाज़':'The bowler';
   const CORE=/^(six|four|runs|dot|out|bowled|appeal|notout|review|drop|close|live|back|start|over|newbat|wide|reply|chat)$/;
   // one breath, one recording: of the parts of a turn, keep the one that carries it. Scores were spliced, so they wait for a proper take
@@ -30,9 +34,9 @@ const REC=(()=>{
   function warm(style,langs,names,bowlers){if(!on)return;const a=[];for(const l of langs){for(const n of names){const q=man.packs.includes(l+'-n-'+slug(n))?slug(n):'any';a.push(l+'-n-'+q,l+'-n-'+q+'-'+style)}for(const n of bowlers)a.push(l+'-k-'+slug(n),l+'-k-'+slug(n)+'-'+style)}for(const l of langs)a.push(l+'-num0');for(const e of['start','four','six','out','bowled','bhit','bwkt','dot','runs','drop','close','appeal','notout','chat'])for(const l of langs)a.push(l+'-'+style+'-'+e);for(const l of langs)a.push(...man.packs.filter(p=>p.startsWith(l+'-g-')),...man.packs.filter(p=>p.startsWith(l+'-'+style+'-')));for(const l of langs)for(const n of names)a.push(l+'-n-'+slug(n)+'-r');load([...new Set(a)])}
   function init(){if(ready)return ready;return ready=(async()=>{if(window.claude||!/^http/.test(location.protocol)||!window.fetch)return false;try{const r=await fetch('voices/index.json?v='+VER);if(!r.ok)return false;man=await r.json();V=man.v;on=true;try{for(const q of await(await caches.open('nn-voices')).keys())if(!q.url.endsWith('v='+V))(await caches.open('nn-voices')).delete(q)}catch{}return true}catch{return false}})()}
   // where a part lives: names and numbers say so themselves, the rest is in the list
-  function find(who,l,p){if(p.d!==undefined)return p.d>=0&&p.d<=250?{id:l+'-num'+(p.d<100?0:1),k:who+''+p.d}:null;const k=key(who,p.t);if(p.p){const b=l+(p.b?'-k-':'-n-')+slug(p.p);return{ids:[b,b+'-'+CM.st.style,b+'-r'],k}}const i=man.at[k];return i===undefined?null:{id:man.packs[i],k}}
+  function find(who,l,p){if(p.d!==undefined)return p.d>=0&&p.d<=250?{id:l+'-num'+(p.d<100?0:1),k:who+''+p.d}:null;const k=key(who,p.t);if(p.num)return{id:'hi-num'+Math.min(4,Math.floor(p.v/40)),k};if(p.p){const b=l+(p.b?'-k-':'-n-')+slug(p.p);return{ids:[b,b+'-'+CM.st.style,b+'-r'],k}}const i=man.at[k];return i===undefined?null:{id:man.packs[i],k}}
   const limit=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('slow')),ms))]);
-  async function clips(t,C){const l=t.hi?'hi':'en',out=[];for(const raw of t.raw.slice(-1)){let ok=[];const real=one(parts(raw,t.hi,C),!t.i),any=one(parts(raw,t.hi,{...C,n:GEN[l][0],f:GEN[l][1],k:h1(l),x:GEN[l][0],q:GEN[l][0]}),!t.i);
+  async function clips(t,C){const l=t.hi?'hi':'en',out=[];for(const raw of t.raw.slice(-1)){let ok=[];const cut=t.hi?turn:(r,c)=>one(parts(r,false,c),!t.i),real=cut(raw,C),any=cut(raw,{...C,n:GEN[l][0],f:GEN[l][1],k:h1(l),x:GEN[l][0],q:GEN[l][0]});
       for(let i=0;i<real.length;i++){let c=null;for(const p of real[i].p&&any.length==real.length?[real[i],any[i]]:[real[i]]){const f=find(t.who,l,p);if(!f)continue;for(const id of f.ids||[f.id]){if(!id||!man.packs.includes(id))continue;let pk;try{pk=await limit(get(id),3500)}catch{lost=true;continue}const e=pk.ix[f.k];if(e){c={b:pk.b.slice(pk.at+e[0],pk.at+e[0]+e[1]),n:real[i].d!==undefined};break}}if(c)break}ok.push(c)}
       // half a sentence is worse than none: numbers need both neighbours
       if(real.some(p=>p.d!==undefined)&&ok.some(x=>!x))ok=ok.filter((x,i)=>x&&!x.n&&!(real[i-1]&&real[i-1].d!==undefined)&&!(real[i+1]&&real[i+1].d!==undefined));out.push(...ok.filter(Boolean))}return out}
@@ -49,12 +53,22 @@ const REC=(()=>{
       for(const a of own.map(nm))cx.push({side:'bowl',...G2,sex:'he',k:a.n,x:'',q:'',me:me[0],tm:tm[0]});return cx};
     const C={en:ctx('en'),hi:ctx('hi')};
     const line=(l,s,pack,e)=>{const h=l=='hi',w=CM.starts(s);s.split('|').forEach((raw,i)=>{for(const who of w>=0?[(w+i)%2]:[0,1]){const named=/\{(n|f|k|x|q|me|tm)\}/.test(raw),use=[...new Set((raw.match(/\{(n|f|k|x|q|me|tm)\}/g)||[]).map(q=>q.slice(1,-1)))],L=named?[...new Map(C[l].map(c=>[c.side+c.sex+use.map(u=>c[u]).join(),c])).values()]:[C[l][0],{...C[l][0],sex:C[l][0].sex=='he'?'she':'he'}];for(const c of L)for(let z=0;z<(/\{(pace|speed)\}/.test(raw)?3:1);z++)for(const p of parts(raw.trim(),h,{...c,pace:z,speed:z}))add(who,l,p,pack,i?'reply':e)}})};
-    const T=CM.lines();for(const l of['en','hi']){for(const st in T.LINES[l])for(const e in T.LINES[l][st])for(const s of T.LINES[l][st][e])line(l,s,l+'-'+st+'-'+e,e);for(const st in T.BOWLX[l])for(const e in T.BOWLX[l][st])for(const s of T.BOWLX[l][st][e])line(l,s,l+'-'+st+'-b'+e,e=='hit'?'four':'out');
+    const T=CM.lines();
+    // Hindi, whole turns
+    {const put=(who,raw,c,pack,e)=>{for(const p of turn(raw,c)){const id=p.p?'hi-n-'+slug(p.p)+(CORE.test(e)||e=='air'||e=='gnd'?'':'-r'):p.num?'hi-num'+Math.min(4,Math.floor(p.v/40)):pack,k=key(who,p.t);J.set(id+k,{id,k,who,l:'hi',t:p.t,e})}};
+      const nm=(p,side)=>({side,n:cap(p.name.split(' ')[0]),f:cap(p.name),x:cap(p.name),q:cap(p.name),sex:p.sex}),g=GEN.hi[0],W=[...own.map(p=>nm(p,'bat')),...opp.map(p=>nm(p,'bowl')),{side:'any',n:g,f:g,x:g,q:g,sex:'he'},{side:'any',n:g,f:g,x:g,q:g,sex:'she'}],side={lose:'bat',win:'bat',mwin:'bat',mlose:'bat',mtie:'bat',wonbat:'bat',lostbat:'bat',inn2bat:'bat',wonbowl:'bowl',lostbowl:'bowl',inn2bowl:'bowl',start:'bat',roast:'bat',roast2:'bat',review:'bat'};
+      for(const e in HC)HC[e].forEach((s,i)=>{const who=i%2;if(NM.test(s)){for(const c of W)if(c.side=='any'||!side[e]||side[e]==c.side||/^m/.test(e))put(who,s,c,'',e in{wonbat:1,lostbat:1,inn2bat:1,wonbowl:1,lostbowl:1,inn2bowl:1}?'start':e)}else for(let n=0;n<=(e=='wk'?10:e=='need'?60:160);n++)put(who,s,{sex:'he',num:()=>n},'hi-g-over',e)});
+      const text=(s,pack,e,fix)=>{const w=CM.starts(s);s.split('|').forEach((r,i)=>{if(CM.pure(r))for(const who of fix!==undefined?[(fix+i)%2]:w>=0?[(w+i)%2]:[0,1])for(const sex of['he','she'])put(who,r.trim(),{sex},pack,i||fix!==undefined?'reply':e)})};
+      for(const st in T.LINES.hi)for(const e in T.LINES.hi[st])for(const s of T.LINES.hi[st][e])if(CM.pure(s))text(s,'hi-'+st+'-'+e,e);
+      for(const st in T.BOWLX.hi)for(const e in T.BOWLX.hi[st])for(const s of T.BOWLX.hi[st][e])if(CM.pure(s))text(s,'hi-'+st+'-b'+e,e=='hit'?'four':'out');
+      for(const e in T.EVERY.hi)for(const s of T.EVERY.hi[e]){const r=s.split('|').slice(1).join('|');if(r&&CM.pure(r))text(r,'hi-g-'+e,'reply')}
+      for(const e in T.TOSS_IN.hi)for(const s of T.TOSS_IN.hi[e])text(s.split('|').slice(1).join('|'),'hi-g-start','reply',1);
+      for(const e in T.BC)for(const s of T.BC[e])if(CM.pure(s))text(s,'hi-cuss-x'+e,e)}
+    for(const l of['en']){for(const st in T.LINES[l])for(const e in T.LINES[l][st])for(const s of T.LINES[l][st][e])line(l,s,l+'-'+st+'-'+e,e);for(const st in T.BOWLX[l])for(const e in T.BOWLX[l][st])for(const s of T.BOWLX[l][st][e])line(l,s,l+'-'+st+'-b'+e,e=='hit'?'four':'out');
       for(const e in T.EVERY[l])for(const s of T.EVERY[l][e])line(l,s,l+'-g-'+e,e);for(const e in T.LEAD_IN[l])for(const s of T.LEAD_IN[l][e])line(l,s,l+'-g-'+e,e);for(const e in T.TEAM_IN[l])for(const s of T.TEAM_IN[l][e])line(l,s,l+'-g-'+e,e);
       for(const s of[...T.LIVE[l],...T.LIVE_LONG[l],...T.FREE_OVER[l]])line(l,s,l+'-g-live','live');for(const e in T.TOSS_IN[l])for(const s of T.TOSS_IN[l][e])line(l,s,l+'-g-start','start');for(const e in T.DUEL_IN[l])for(const s of T.DUEL_IN[l][e])line(l,s,l+'-g-duel',e);
       for(const e in T.CALL[l])for(const s of T.CALL[l][e])line(l,s,l+'-g-'+e,e);for(const e in T.SHOT[l])for(const s of T.SHOT[l][e])line(l,s,l+'-g-shot',e=='air'?'four':'runs');for(const s of T.LINK[l])line(l,s,l+'-g-live','chat')}
-    for(const e in T.BC)for(const s of T.BC[e])line('hi',s,'hi-cuss-x'+e,e);
-    for(const l of['en','hi'])for(const who of[0,1])for(let n=0;n<=250;n++)J.set(l+who+n,{id:l+'-num'+(n<100?0:1),k:who+''+n,who,l,t:''+n,e:'num'});
+    for(const l of['en'])for(const who of[0,1])for(let n=0;n<=250;n++)J.set(l+who+n,{id:l+'-num'+(n<100?0:1),k:who+''+n,who,l,t:''+n,e:'num'});
     return[...J.values()]}
   const cap=x=>(x||'').toLowerCase().replace(/(^|\s)\S/g,y=>y.toUpperCase());
   return{init,has,say,stop,warm,all,parts,get man(){return man},get packs(){return packs}}})();

@@ -38,7 +38,7 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `commentary.js`, `lines.js` | The commentators and what they say |
 | `releases.js` | The version history shown in the game |
 | `m0.js` to `m5.js`, `assets.js` | 3D models, packed small |
-| `voice.js`, `voices/` | Plays the recorded commentary (made with Kokoro, Apache 2.0, by the job in `tools/voices`) |
+| `hindi.js`, `voice.js`, `voices/` | Plays the recorded commentary (English with Kokoro, Apache 2.0, `tools/voices`; Hindi with Chatterbox, MIT, `tools/voices-hindi`) |
 | `unpack.js` | Unpacks the models on the phone |
 
 ## Versions

@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.8.0 (2026-12-26)
+
+**Hindi commentary, recorded again**
+
+- On the web version, Kiran and Robin have new, more expressive Hindi voices.
+- Every Hindi line is one whole recording with the player's name in it. Nothing is joined together.
+- The Hindi calls were rewritten the way people talk.
+- Hindi scores are read out again at the end of an over.
+- Voices: Chatterbox, a free open model (MIT). English keeps its current voices for now.
+
 ## 0.7.5 (2026-12-26)
 
 **Only relays that work**
