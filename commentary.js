@@ -37,7 +37,7 @@ const CM=(()=>{
   const starts=s=>{const a=s.split('|');for(let i=0;i<a.length;i++){const t=a[i];let w=-1;if(/मेरा नाम किरण|(I am|I'm|this is) Kiran/i.test(t))w=0;else if(/मेरा नाम रॉबिन|(I am|I'm|this is) Robin/i.test(t))w=1;else if(/Robin|रॉबिन/.test(t)&&!/Kiran|किरण/.test(t))w=0;else if(/Kiran|किरण/.test(t)&&!/Robin|रॉबिन/.test(t))w=1;if(w>=0)return(w+i)%2}
     for(let i=0;i<a.length;i++){const w=/(ता|रहा|गया|चुका|आया) हूँ/.test(a[i])?1:/(ती|रही|गई|चुकी|आई) हूँ/.test(a[i])?0:-1;if(w>=0)return(w+i)%2}return -1};
   let lastWho=1;
-  const turns=(s,who)=>{const w=starts(s);if(w>=0)who=w;return s.split('|').map((x,i)=>{const h=isHi(s);return{raw:[x.trim()],who:(who+i)%2,text:h?dev(fill(x.trim(),h)):fill(x.trim(),h),hi:h}})};
+  const turns=(s,who)=>{const cut=s.indexOf('\u0002');if(cut>=0){const x=s.slice(cut+1),w=starts(x),f=w>=0?1-w:who;return[...turns(s.slice(0,cut),f),...turns(x,1-f)]}const w=starts(s);if(w>=0)who=w;return s.split('|').map((x,i)=>{const h=isHi(s);return{raw:[x.trim()],who:(who+i)%2,text:h?dev(fill(x.trim(),h)):fill(x.trim(),h),hi:h}})};
   const langs=()=>hiMode=='en'||be=='syn'&&noHi?['en']:st.lang=='both'?['en','hi']:[st.lang];
   // in "both", they stay in one language for a few exchanges and only change it with a new topic
   let turnL=Math.random()<.5?0:1,topics=0;const nextL=()=>{const ls=langs();return ls[turnL%ls.length]},newTopic=()=>{if(++topics>=3){topics=0;turnL++}};
@@ -49,7 +49,7 @@ const CM=(()=>{
       runs:['{n} के खाते में रन।','गैप मिला {n} को, और रन पूरे।','{n} का हल्का सा धक्का, और स्कोर आगे।','स्कोर चलता रहे, यही चाहिए {n} को।','{n} की अच्छी प्लेसमेंट, रन मिल गए।']}},
     SHOT={en:{air:['{n} goes up in the air!','That is high from {n}!','{n} takes it on!'],gnd:['{n} plays it away.','Off the bat of {n}.','{n} finds some room.']},hi:{air:['{n} ने हवा में खेला है!','ऊँची गई है ये, {n} का शॉट!','{n} ने उठाकर मारा!'],gnd:['{n} ने खेल दिया।','{n} के बल्ले से निकली।']}};
   // every exchange says the batter's name, in every style: added in front when the line does not have it
-  const named=x=>/\{[nfq]\}/.test(x),lead=(l,k,x)=>named(x)?x:pick(l+'lead'+k+(G.team||k=='pout'&&G.side=='bowl'?'t':''),((G.team||k=='pout'&&G.side=='bowl')&&TEAM_IN[l][k])||LEAD_IN[l][k]||LEAD_IN[l].live)+' '+x;
+  const named=x=>/\{[nfq]\}/.test(x),lead=(l,k,x)=>named(x)?x:pick(l+'lead'+k+(G.team||k=='pout'&&G.side=='bowl'?'t':''),((G.team||k=='pout'&&G.side=='bowl')&&TEAM_IN[l][k])||LEAD_IN[l][k]||LEAD_IN[l].live)+(be=='rec'?'\u0002':' ')+x;
   // one word on a fixed ration: a quarter of exchanges in Hindi, a fifth in both, spread out rather than bunched
   const ration={n:0,used:0,since:9};
   function salty(l,k){const share=st.style!='cuss'||st.lang=='en'?0:st.lang=='hi'?.25:.20;if(!share)return null;ration.n++;ration.since++;
@@ -108,7 +108,7 @@ const CM=(()=>{
   // what the recorded voices need to know about this moment
   const scene=()=>{const c=G,left=c.max-c.balls,need=Math.max(0,c.target-c.runs),rr=left>0?need/left:0,cp=x=>(x||'').toLowerCase().replace(/(^|\s)\S/g,y=>y.toUpperCase()),nm=cp(c.name||'Nainy Gill'),kmh=D?D.kmh:120,V={o:Math.floor(c.balls/6),w:c.wk,t:c.target,b:Math.min(c.wk+1,c.wmax||11),br:c.br||0,bb:c.bb||0,need,balls:left,runs:c.runs,kmh,m:c.m||70,no:c.nb?+c.nb.num:-1,df:Math.max(0,(c.target||1)-1),cr:c.chal?c.chal.runs:-1};
     return{side:c.side=='bowl'||c.mp&&!c.co?'bowl':'bat',sex:c.sex,n:nm.split(' ')[0],f:nm,k:BW().n.split(' ')[0],x:cp(c.oname),q:cp(c.nb&&c.nb.name),me:MATCH.mine()=='Nainy XI'?'Nainy XI':SC[0],tm:MATCH.theirName()=='Lakeside XI'?'Lakeside XI':SC[1],num:k=>Math.round(V[k]??-1),pace:rr<1?0:rr<2?1:2,speed:kmh<95?0:kmh<130?1:2}};let SC=['The home side','The visitors'];
-  async function recSay(t){SC=t.hi?['मेज़बान टीम','मेहमान टीम']:['The home side','The visitors'];const mine=ep,g=new Promise(r=>setTimeout(()=>r('slow'),22000));let z;try{z=await Promise.race([REC.say(t,scene()),g])}catch(e){z='none'}if(mine!=ep)return;if(z=='ok')recBad=0;else if(z!='cut'&&++recBad>5&&synth){be='syn';recBad=0;note('The recorded voices did not load, so your phone\'s own voices have taken over for this match.')}}
+  async function recSay(t){SC=t.hi?['मेज़बान टीम','मेहमान टीम']:['The home side','The visitors'];const mine=ep,g=new Promise(r=>setTimeout(()=>r('slow'),22000));let z;try{z=await Promise.race([REC.say(t,scene()),g])}catch(e){z='none'}if(mine!=ep)return;if(z=='ok')recBad=0;else if(z!='cut'&&z!='skip'&&++recBad>5&&synth){be='syn';recBad=0;note('The recorded voices did not load, so your phone\'s own voices have taken over for this match.')}}
   // the batter in, the one due next, and whoever is bowling; the rest wait until they are needed
   const warm=()=>{if(be=='rec'){const c=scene(),R=G.side=='bowl'?MATCH.theirs():G.team?TEAM.list:[],nx=R[G.nx]||(G.on&&R[Math.max(...G.on)+1]);REC.warm(st.style,langs(),[c.n,...(nx?[nx.name]:[])],G.side=='bowl'?[c.k]:BOWL.map(b=>b.n))}};
   let rest=[],restAt=0,talkAt=0,coolT=0,lastK='';

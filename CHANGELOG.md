@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.0 (2026-12-25)
+
+**Bowlers who rotate, and ten levels**
+
+- When you bat against the computer, the other captain now picks the bowlers. Five bowlers with their own pace, swing or spin take turns, and none bowls two overs running.
+- You can no longer choose the bowling in a match. Free nets still lets you.
+- Difficulty is a bar from 1 to 10. At 10 the ball is quicker and moves more, the timing window is half the size, fielders are sharper and the target is bigger.
+- When you bowl, higher levels bat better, and the bowling meter moves faster.
+- Commentary no longer joins two recordings in one line: one person makes the call, the other answers. Scores are not read out for now, because they were stitched together from pieces.
+
 ## 0.6.1 (2026-12-25)
 
 **Trying more human voices**

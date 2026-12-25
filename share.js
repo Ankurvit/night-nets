@@ -83,11 +83,11 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
 // outside Claude the game lives at its own address
 const WEB=!window.claude&&/^http/.test(location.protocol),LINK=WEB?location.origin+location.pathname.replace(/index\.html$/,''):'https://claude.ai/artifact/MHLhSGrHMdzsxinhMpZopC';
 const seeded=(a,b)=>{let s=(a*2654435761^(b+1)*1597334677)>>>0;return()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const DUEL=(()=>{const el=i=>document.getElementById(i),D1={easy:'e',medium:'m',hard:'h'},D2={e:'easy',m:'medium',h:'hard'};let prev=null,arm=false,offer=null,ov=2,mine=null;
+const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],D2=c=>({e:2,m:5,h:8})[c]||'abcdfgijkl'.indexOf(c)+1;let prev=null,arm=false,offer=null,ov=2,mine=null;
   const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')},plain=s=>(s||'').normalize('NFD').replace(/[^a-z]/gi,'').slice(0,12).toLowerCase()||'friend',cap=s=>s[0].toUpperCase()+s.slice(1);
-  const pack=c=>{const s=[c.ov+D1[c.diff],c.runs,c.balls,c.wk,c.kmh,c.seed.toString(36).padStart(4,'0'),plain(c.name)].join('-');return'nn-'+s+'-'+sum(s)};
+  const pack=c=>{const s=[c.ov+D1(c.diff),c.runs,c.balls,c.wk,c.kmh,c.seed.toString(36).padStart(4,'0'),plain(c.name)].join('-');return'nn-'+s+'-'+sum(s)};
   // reads a code out of a link or a whole pasted message; anything that does not add up is refused
-  function read(txt){const m=/nn-(([25])([emh])-(\d{1,3})-(\d{1,2})-(\d{1,2})-(\d{2,3})-([a-z0-9]{4})-([a-z]{1,12}))-([a-z0-9]{2})(?![a-z0-9])/i.exec((txt||'').toLowerCase());if(!m||sum(m[1])!=m[10])return null;const c={ov:+m[2],diff:D2[m[3]],runs:+m[4],balls:+m[5],wk:+m[6],kmh:+m[7],seed:parseInt(m[8],36),name:cap(m[9])};
+  function read(txt){const m=/nn-(([25])([a-m])-(\d{1,3})-(\d{1,2})-(\d{1,2})-(\d{2,3})-([a-z0-9]{4})-([a-z]{1,12}))-([a-z0-9]{2})(?![a-z0-9])/i.exec((txt||'').toLowerCase());if(!m||sum(m[1])!=m[10])return null;const c={ov:+m[2],diff:D2(m[3]),runs:+m[4],balls:+m[5],wk:+m[6],kmh:+m[7],seed:parseInt(m[8],36),name:cap(m[9])};
     return c.balls>=1&&c.balls<=c.ov*6&&c.runs<=c.balls*8&&c.wk<=FMT[c.ov].w&&c.kmh>=60&&c.kmh<=160?c:null}
   function lock(c){if(!prev)prev={ov:G.ov,diff:G.diff,kmh:G.kmh,len:G.len,mov:G.mov};G.ov=c.ov;G.diff=c.diff;G.kmh=c.kmh;G.len=G.mov='mix';syncBowl();arm=true}
   // called at the start of every innings: anything that is not a challenge gets the player's own settings back
@@ -96,7 +96,7 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1={easy:'e',medium:'m',
   const ui=on=>{el('side').disabled=on;el('chg').hidden=on};
   function set(o=ov){const d=prev?prev.diff:G.diff;lock({ov:o,diff:d,kmh:clamp(G.kmh,60,160)});G.chal=null;G.seed=floor(random()*1679616);mine=null;close();start('set');ui(true)}
   function take(c){lock(c);G.chal=c;G.seed=c.seed;offer=null;mine=null;close();card();start('chase');ui(true)}
-  const card=()=>{const c=offer;el('chal').hidden=!c;if(c){el('cht').textContent=c.name+' made '+c.runs+' off '+c.balls;el('chd').textContent='You face the same '+c.balls+(c.balls>1?' balls':' ball')+', on '+c.diff+'. Make '+(c.runs+1)+' to win.'}};
+  const card=()=>{const c=offer;el('chal').hidden=!c;if(c){el('cht').textContent=c.name+' made '+c.runs+' off '+c.balls;el('chd').textContent='You face the same '+c.balls+(c.balls>1?' balls':' ball')+', on level '+c.diff+'. Make '+(c.runs+1)+' to win.'}};
   function hash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const c=read(h);if(c&&c.balls&&G.st=='menu'){offer=c;close();card()}}
   const me=()=>el('dme').value.trim();
   function message(){if(!mine)return'';const code=pack({...mine,name:me()||mine.name}),who=me()||'I';return`${who} made ${mine.runs} off ${mine.balls} ${mine.balls>1?'balls':'ball'} on Night Nets. Same bowling, your turn. Beat it: ${LINK}#${code}\n\nIf the challenge does not open, tap Send a challenge in the game and paste this message.`}

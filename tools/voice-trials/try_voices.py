@@ -25,6 +25,8 @@ if which == 'chatterbox':
     import torch, perth
     if getattr(perth, 'PerthImplicitWatermarker', None) is None:
         perth.PerthImplicitWatermarker = perth.DummyWatermarker
+    load = torch.load
+    torch.load = lambda *a, **k: load(*a, **{**k, 'map_location': 'cpu'})
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     try:
         m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device('cpu'), t3_model='v3')

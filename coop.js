@@ -31,8 +31,8 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   // a throw to one end can be sent straight on to the other if nobody is home there
   function again(e,r){if(relay>2||short(1-e).d<=0)return false;relay++;B.end=1-e;B.held=r.i+1;r.st='hold';r.t=0;r.aim=[0,1,B.end?18.9:-1.22];return true}
   // ---------- the computer's bowler. The striker's phone makes the ball up and sends it
-  function ball(){const L=random(),lk=L<.12?'york':L<.42?'full':L<.76?'good':'short',M=random(),k=M<.3?'none':M<.55?'ins':M<.8?'out':M<.9?'off':'leg',sp=k=='off'||k=='leg',v0=sp?84:122,kmh=v0*(.97+.06*random())*({easy:.95,medium:1,hard:1.06}[G.diff]||1),pz=rr2(...LZ[lk]),ln=random()<.52?rr2(-.40,-.12):rr2(-.12,.12),v=kmh/3.6,[ax,sm]=MATCH.shape(k,pz,v);let px=ln;for(let i=0;i<3;i++){const d=sim(v,px,pz,ax,sm);px+=(ln-at(d,tz(d,.4))[0])*(MR[2]-pz)/(MR[2]-.4)}
-    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz,kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal'}}
+  function ball(){const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v);let px=b.ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(b.ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
+    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal'}}
   let wait0=0;function tick(dt){if(!on()||!G.aim)return;wait0+=dt;if(striker()&&MP.peerReady()&&wait0>.8){const b=ball();MP.send('ball',b);MATCH.deliver(b)}}
   function ready(){wait0=0;el('wt').textContent=striker()?'You are on strike':'You are at the other end. '+MP.name+' is on strike'}
   // ---------- picking the next batter: 15 seconds for whoever got out, then 15 for the partner, then the next name on the list

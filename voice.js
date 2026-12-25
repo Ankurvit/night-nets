@@ -17,9 +17,11 @@ const REC=(()=>{
     flush();return out}
   const h1=l=>l=='hi'?'गेंदबाज़':'The bowler';
   const CORE=/^(six|four|runs|dot|out|bowled|appeal|notout|review|drop|close|live|back|start|over|newbat|wide|reply|chat)$/;
+  // one breath, one recording: of the parts of a turn, keep the one that carries it. Scores were spliced, so they wait for a proper take
+  function one(L,first){const N=L.map((p,i)=>i).filter(i=>L[i].d===undefined&&!(L[i-1]&&L[i-1].d!==undefined)&&!(L[i+1]&&L[i+1].d!==undefined)).map(i=>L[i]);if(N.length<2)return N;const nm=N.find(p=>p.p);return[first&&nm?nm:N.reduce((a,b)=>b.t.length>a.t.length?b:a)]}
   const slug=n=>/बल्ले|गेंदबाज़|batter|bowler/i.test(n)||!n?'any':n.split(' ')[0].toLowerCase();
   // ---------- on the phone
-  let man=null,on=false,V='';const packs={},want=[];let busy=0,src=[],bus=null,token=0,ready=null;
+  let lost=false,man=null,on=false,V='';const packs={},want=[];let busy=0,src=[],bus=null,token=0,ready=null;
   const has=()=>on;
   async function get(id){if(packs[id])return packs[id];return packs[id]=(async()=>{const u='voices/'+id+'.bin?v='+V;let c=null,r=null;try{c=await caches.open('nn-voices');r=await c.match(u)}catch{}if(!r){r=await fetch(u);if(!r.ok)throw Error(id+' '+r.status);if(c)c.put(u,r.clone()).catch(()=>{})}const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);return{b,at:4+n,ix:JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))}})().catch(e=>{delete packs[id];throw e})}
   function next(){while(busy<2&&want.length){const id=want.shift();if(packs[id])continue;busy++;get(id).catch(()=>{}).finally(()=>{busy--;next()})}}
@@ -30,11 +32,11 @@ const REC=(()=>{
   // where a part lives: names and numbers say so themselves, the rest is in the list
   function find(who,l,p){if(p.d!==undefined)return p.d>=0&&p.d<=250?{id:l+'-num'+(p.d<100?0:1),k:who+''+p.d}:null;const k=key(who,p.t);if(p.p){const b=l+(p.b?'-k-':'-n-')+slug(p.p);return{ids:[b,b+'-'+CM.st.style,b+'-r'],k}}const i=man.at[k];return i===undefined?null:{id:man.packs[i],k}}
   const limit=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('slow')),ms))]);
-  async function clips(t,C){const l=t.hi?'hi':'en',out=[];for(const raw of t.raw){let ok=[];const real=parts(raw,t.hi,C),any=parts(raw,t.hi,{...C,n:GEN[l][0],f:GEN[l][1],k:h1(l),x:GEN[l][0],q:GEN[l][0]});
-      for(let i=0;i<real.length;i++){let c=null;for(const p of real[i].p&&any.length==real.length?[real[i],any[i]]:[real[i]]){const f=find(t.who,l,p);if(!f)continue;for(const id of f.ids||[f.id]){if(!id||!man.packs.includes(id))continue;let pk;try{pk=await limit(get(id),3500)}catch{continue}const e=pk.ix[f.k];if(e){c={b:pk.b.slice(pk.at+e[0],pk.at+e[0]+e[1]),n:real[i].d!==undefined};break}}if(c)break}ok.push(c)}
+  async function clips(t,C){const l=t.hi?'hi':'en',out=[];for(const raw of t.raw.slice(-1)){let ok=[];const real=one(parts(raw,t.hi,C),!t.i),any=one(parts(raw,t.hi,{...C,n:GEN[l][0],f:GEN[l][1],k:h1(l),x:GEN[l][0],q:GEN[l][0]}),!t.i);
+      for(let i=0;i<real.length;i++){let c=null;for(const p of real[i].p&&any.length==real.length?[real[i],any[i]]:[real[i]]){const f=find(t.who,l,p);if(!f)continue;for(const id of f.ids||[f.id]){if(!id||!man.packs.includes(id))continue;let pk;try{pk=await limit(get(id),3500)}catch{lost=true;continue}const e=pk.ix[f.k];if(e){c={b:pk.b.slice(pk.at+e[0],pk.at+e[0]+e[1]),n:real[i].d!==undefined};break}}if(c)break}ok.push(c)}
       // half a sentence is worse than none: numbers need both neighbours
       if(real.some(p=>p.d!==undefined)&&ok.some(x=>!x))ok=ok.filter((x,i)=>x&&!x.n&&!(real[i-1]&&real[i-1].d!==undefined)&&!(real[i+1]&&real[i+1].d!==undefined));out.push(...ok.filter(Boolean))}return out}
-  async function say(t,C){const my=++token;audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(!AC)throw Error('no audio');const L=await clips(t,C);if(my!=token)return'cut';if(!L.length)return'none';const bufs=await Promise.all(L.map(c=>AC.decodeAudioData(c.b)));if(my!=token)return'cut';
+  async function say(t,C){const my=++token;lost=false;audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(!AC)throw Error('no audio');const L=await clips(t,C);if(my!=token)return'cut';if(!L.length)return lost?'none':'skip';const bufs=await Promise.all(L.map(c=>AC.decodeAudioData(c.b)));if(my!=token)return'cut';
     if(!bus){bus=AC.createDynamicsCompressor();bus.threshold.value=-12;bus.ratio.value=6;bus.attack.value=.004;bus.release.value=.15;bus.connect(MIX)}const m=t.m||{rate:1,vol:.9},rate=Math.max(.95,Math.min(1.1,1+(m.rate-1)*.35)),g=AC.createGain();g.gain.value=.55+.4*m.vol;g.connect(bus);let at=AC.currentTime+.03;duck(true);
     return new Promise(done=>{bufs.forEach((b,i)=>{const d=b.getChannelData(0);let a=0,z=d.length-1;while(a<z&&Math.abs(d[a])<.012)a++;while(z>a&&Math.abs(d[z])<.012)z--;a=Math.max(0,a-200);z=Math.min(d.length-1,z+500);const s=AC.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(g);s.start(at,a/b.sampleRate,(z-a)/b.sampleRate);at+=(z-a)/b.sampleRate/rate+(L[i].n||L[i+1]&&L[i+1].n?.03:.16);src.push(s);if(i==bufs.length-1)s.onended=()=>{if(my==token){src=[];duck(false)}done('ok')}})})}
   function stop(){token++;for(const s of src)try{s.stop()}catch{}src=[];duck(false)}
