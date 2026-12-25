@@ -1,0 +1,54 @@
+# Records the commentary in Hindi with Chatterbox, a free open model (MIT). The finished audio goes to the voices-hindi-draft branch to be checked before the game uses it.
+# Runs when the files in tools/voices change, or by hand from the Actions tab.
+name: Record Hindi commentary
+on:
+  push:
+    branches: [main]
+    paths: ['tools/voices-hindi/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voices-hindi
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install the voice model
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper lameenc "setuptools<81"
+      - name: Record
+        run: python tools/voices-hindi/record.py part ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hi-part-${{ matrix.part }}
+          path: part-*.pkl
+          retention-days: 3
+  join:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Pack
+        run: python tools/voices-hindi/record.py join && du -sh voices-hindi
+      - name: Save the audio for checking
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b voices-hindi-draft
+          git add voices-hindi
+          git commit -q -m "Recorded commentary, to be checked"
+          git push -f origin voices-hindi-draft

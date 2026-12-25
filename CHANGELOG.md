@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.1 (2026-12-25)
+
+**Recording Hindi again, more like people**
+
+- Added a job on GitHub that records the Hindi commentary with a more expressive free voice model, one whole line at a time. Nothing in the game changes until it has been checked.
+
 ## 0.7.0 (2026-12-25)
 
 **Bowlers who rotate, and ten levels**
