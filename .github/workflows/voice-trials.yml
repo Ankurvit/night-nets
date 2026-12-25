@@ -1,0 +1,37 @@
+# Records one short scene with other free, more expressive voice models so they can be compared by ear. Results go to the voice-trials branch.
+name: Try other voices
+on:
+  push:
+    branches: [main]
+    paths: ['tools/voice-trials/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [chatterbox, svara]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - if: matrix.model == 'chatterbox'
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts soundfile "setuptools<81"
+      - if: matrix.model == 'svara'
+        run: |
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "optimum[openvino]" snac soundfile
+      - run: python tools/voice-trials/try_voices.py ${{ matrix.model }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan "trial-${{ matrix.model }}"
+          git rm -rqf --cached . && git add -f trials && git commit -qm "Trial: ${{ matrix.model }}" && git push -f origin "trial-${{ matrix.model }}"

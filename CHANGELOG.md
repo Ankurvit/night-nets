@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.6.1 (2026-12-25)
+
+**Trying more human voices**
+
+- Added a job on GitHub that records one short scene with two more expressive free voice models, to compare with the current ones. Nothing in the game changes.
+
 ## 0.6.0 (2026-12-25)
 
 **Real voices**
