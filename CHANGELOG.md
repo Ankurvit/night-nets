@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.5.2 (2026-12-25)
+
+**Recording job repaired**
+
+- The voice recording job now uses fixed versions of its tools, because the newest ones do not work together. Nothing in the game changes.
+
 ## 0.5.1 (2026-12-25)
 
 **Groundwork for real voices**
