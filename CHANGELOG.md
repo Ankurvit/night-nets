@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.5.0 (2026-12-25)
+
+**Commentators who take turns**
+
+- Kiran and Robin no longer talk over each other. The one speaking always finishes the sentence, then the other replies.
+- They go quiet while the ball is bowled and played, then call it, react, and pick up the conversation where they left it.
+- In English and Hindi together, they stay in one language for a few topics instead of changing every time.
+- Ordinary balls get a short call, with more variety.
+- Kiran and Robin no longer answer to each other's names.
+
 ## 0.4.1 (2026-12-25)
 
 **Commentary that does not drop out**
