@@ -2,6 +2,7 @@
 // ---------- release notes, newest first. The build turns this list into CHANGELOG.md, so there is one place to write them.
 // Versions are 0.x.y: x goes up for a major update and y goes back to 0, y goes up for a minor one.
 const RELEASES=[
+  {v:'0.7.4',d:'2026-12-26',t:'Automatic check of the relays',n:['GitHub now checks that the relays for live matches work whenever that code changes.']},
   {v:'0.7.3',d:'2026-12-26',t:'Connection test page',n:['connection-test.html checks whether a phone can reach the relays that carry live matches.']},
   {v:'0.7.2',d:'2026-12-25',t:'Live matches that connect',n:['Playing with a friend now works when a mobile network blocks direct links. The match goes through free public relays, encrypted between the two phones.','You can leave the game to send the invitation. When you come back it reconnects, and your friend is kept waiting until then.','A short gap in signal or a quick look at another app no longer ends the match.','Uploaded faces arrive after you are connected, so joining is quicker.']},
   {v:'0.7.1',d:'2026-12-25',t:'Recording Hindi again, more like people',n:['Added a job on GitHub that records the Hindi commentary with a more expressive free voice model, one whole line at a time. Nothing in the game changes until it has been checked.']},

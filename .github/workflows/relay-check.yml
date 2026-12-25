@@ -1,0 +1,19 @@
+# Checks that the relays used for live matches are reachable and that the game's code works with them
+name: Check live match relays
+on:
+  push:
+    branches: [main]
+    paths: ['relay.js', 'tools/relay-check/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/relay-check/check.js

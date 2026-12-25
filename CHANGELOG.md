@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.4 (2026-12-26)
+
+**Automatic check of the relays**
+
+- GitHub now checks that the relays for live matches work whenever that code changes.
+
 ## 0.7.3 (2026-12-26)
 
 **Connection test page**
