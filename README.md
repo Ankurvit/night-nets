@@ -34,7 +34,12 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `team.js`, `look.js` | The team editor, face photos, hair and beards |
 | `share.js` | Clips and challenges |
 | `commentary.js`, `lines.js` | The commentators and what they say |
+| `releases.js` | The version history shown in the game |
 | `assets.js` | 3D models |
+
+## Versions
+
+Every push has a version number, 0.x.y. A major update raises x and sets y back to 0. A minor update raises y. The notes for each one are in [CHANGELOG.md](CHANGELOG.md) and in the game: tap the version number on the start screen.
 
 ## Live matches
 

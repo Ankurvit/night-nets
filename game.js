@@ -319,7 +319,7 @@ let booted=0;async function boot(d){if(booted++)return;try{
   await paint('Turning on the floodlights');try{await Promise.race([document.fonts.load('800 50px "Saira Condensed"'),wait(1200)])}catch{}
   led();await TEAM.init();G.bw=-1;setBowler(0);await Promise.race([Promise.all([faceReady,face2Ready]),wait(6000)]);
   await paint('Letting the crowd in');MEN.forEach((q,i)=>{q.P=pp({})});home();MEN.forEach(placeMan);crowdSheet();
-  CLIP.init();DUEL.init();MATCH.init();MP.init();await paint('Players walking out');step(.016);render();$('load').remove();requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
+  CLIP.init();DUEL.init();MATCH.init();MP.init();NEWS.init();await paint('Players walking out');step(.016);render();$('load').remove();requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
 CM.init();
 $('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
