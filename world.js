@@ -177,8 +177,8 @@ const SKIN0=[.44,.215,.150],shirtTex=new Map();
 function playerShirt(P){const k=P.name+'|'+P.num;let t=shirtTex.get(k);if(!t){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(P.name).width>330);x.fillText(P.name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,256,385);x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,652,215);
     t=tex(0,0,c,{mip:1});shirtTex.set(k,t);if(shirtTex.size>5){const o=shirtTex.keys().next().value;gl.deleteTexture(shirtTex.get(o));shirtTex.delete(o)}}return t}
 function playerFace(P){if(P.star)return TF;if(P.tex)return P.tex;if(P.cv){P.tex=tex(0,0,P.cv,{mip:1});return P.tex}return TF}
-const STARTER={name:'MEERA RAWAT',num:'26',sex:'she',hair:'curls',star:1,skin:SKIN0};
-function drawBody(p,VP,eye,sh,R=star){const u=use(p,VP,eye),P=R.pl||STARTER,man=P.sex=='he';let B=R.B;if(man){B=R.B.slice();for(const i of[15,16]){for(let k=0;k<12;k++)B[i*16+k]=0}}
+const NAINY={name:'NAINY GILL',num:'26',sex:'she',hair:'curls',star:1,skin:SKIN0};
+function drawBody(p,VP,eye,sh,R=star){const u=use(p,VP,eye),P=R.pl||NAINY,man=P.sex=='he';let B=R.B;if(man){B=R.B.slice();for(const i of[15,16]){for(let k=0;k<12;k++)B[i*16+k]=0}}
   gl.uniformMatrix4fv(u.uB,false,B);if(!sh){bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,1);gl.uniform1f(u.uBeard,0);gl.uniform1f(u.uBack,1);gl.uniform3fv(u.uKit,[...RUST,...NAVY,...RUST,...P.skin,...CREAM])}
   const d=(k,m,rig)=>{const s=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,s.mn);gl.uniform3fv(u.uSz,s.sz);gl.uniform3fv(u.uOff,['head','hair','hairS','cap'].includes(k)?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(s)};
   if(man)d('man',20);else{d('head',0);d('jersey',2);d('trou',3);d('arms',1);d('shoes',6)}
@@ -201,13 +201,13 @@ function crowdSheet(){const W=16*96,H=4*144,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t
   MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);TCR={t};gl.clearColor(0,0,0,1)}
 const twins=()=>[...(S.star?[star]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[])];
 function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
-  for(const o of twins()){g(G_bat,o.bat);if(!sh&&(o.pl||STARTER).star)g(G_acc,o.head)}
+  for(const o of twins()){g(G_bat,o.bat);if(!sh&&(o.pl||NAINY).star)g(G_acc,o.head)}
   for(const b of S.stumps)g(b.k?G_bail:G_stump,b.m);
   if(S.ball.on)g(G_ball,mm(T(...S.ball.p),RX(-S.ball.r),RY(.35)));
   if(!sh){g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}
 function scene(VP,eye,noScr){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
-  let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);u=use(P_HR,VP,eye);gl.uniformMatrix4fv(u.uModel,false,o.head);gl.uniform3fv(u.uSway,o.sway);if((o.pl||STARTER).hair=='curls')drawG(HAIR)}
+  let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);u=use(P_HR,VP,eye);gl.uniformMatrix4fv(u.uModel,false,o.head);gl.uniform3fv(u.uSway,o.sway);if((o.pl||NAINY).hair=='curls')drawG(HAIR)}
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
   u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);
   u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);

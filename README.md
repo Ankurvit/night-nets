@@ -32,4 +32,4 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `commentary.js`, `lines.js` | The commentators and what they say |
 | `assets.js` | 3D models |
 
-All players and bowlers are invented.
+The default batter appears with her permission. Every other player and bowler is invented.

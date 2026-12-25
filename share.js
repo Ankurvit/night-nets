@@ -39,7 +39,7 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
   const nm=s=>(s||'').toUpperCase();
   function type(x,s,cx,y,px,wt=800,col='#fff1d8',al='left',mw=W-96){x.textAlign=al;let f=px;do{x.font=`${wt} ${f}px ${FONT}`;f-=3}while(x.measureText(s).width>mw&&f>18);x.fillStyle=col;x.shadowColor='#0009';x.shadowBlur=18;x.fillText(s,cx,y);x.shadowBlur=0}
   function dots(x,X,Y,w,h){x.fillStyle='#a92a16';x.fillRect(X,Y,w,h);x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.fillStyle='#fff1d8';for(let a=0;a<w;a+=17)for(let b=0;b<h;b+=17){x.beginPath();x.arc(X+a+8+((b/17)%2?8:0),Y+b+8,2.7,0,7);x.fill()}x.restore()}
-  function letter(x,o,t,ph){const{r,c,k}=o,m=r.meta,w=k=='worst',P=m.pl||STARTER,sh=x.createLinearGradient(0,H*.62,0,H);sh.addColorStop(0,'#170a1200');sh.addColorStop(1,'#170a12e6');x.fillStyle=sh;x.fillRect(0,H*.62,W,H*.38);
+  function letter(x,o,t,ph){const{r,c,k}=o,m=r.meta,w=k=='worst',P=m.pl||NAINY,sh=x.createLinearGradient(0,H*.62,0,H);sh.addColorStop(0,'#170a1200');sh.addColorStop(1,'#170a12e6');x.fillStyle=sh;x.fillRect(0,H*.62,W,H*.38);
     const base=H-250; // clear of the buttons that Reels and Shorts lay over a video
     if(ph=='in'){const u=1-(1-clamp(t/.45))**3;dots(x,48,base-168,14+90*u,20);type(x,nm(P.name),48,base-34,118);type(x,'No. '+P.num+', facing '+BOWL[m.bw].n,48,base+16,40,700)}
     else if(ph=='live'||ph=='slow'){const T0=ph=='live'?r.fr[o.i].T:1e9,done=r.res>=0&&T0>=r.fr[r.res].T;x.fillStyle='#1c1020e6';x.fillRect(48,base-2,470,72);dots(x,48,base-2,22,72);type(x,nm(P.name),88,base+30,33,800,'#fff1d8','left',410);type(x,ph=='slow'?'Slow motion':BOWL[m.bw].n+', '+m.kmh+' km/h',88,base+59,26,500,'#ffc24d','left',410);
@@ -71,7 +71,7 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
   function stop(keep){const o=on;on=null;if(!o)return;o.keep=keep;el('clp').hidden=true;el('clr').hidden=false;if(o.mr&&o.mr.state!='inactive')try{o.mr.stop()}catch{}}
   const drop=()=>{const v=el('clv');v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url=blob=null};
   function shut(){stop(false);drop();el('cl').hidden=true;leave()}
-  const fileName=()=>{const m=HL[got].meta;return('Night Nets '+nm((m.pl||STARTER).name)+' '+m.txt).replace(/[^\p{L}\p{N} ._-]/gu,'')+'.'+ext};
+  const fileName=()=>{const m=HL[got].meta;return('Night Nets '+nm((m.pl||NAINY).name)+' '+m.txt).replace(/[^\p{L}\p{N} ._-]/gu,'')+'.'+ext};
   // on an ordinary web page: the phone's own share sheet, or a plain download where there is none
   async function webSave(){const f=new File([blob],fileName(),{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],text:'Night Nets '+LINK});return}catch(e){if(e.name=='AbortError')return}
     const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();el('cln').textContent='Saved to your downloads.'}

@@ -1,7 +1,7 @@
 'use strict';
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let best=0;try{best=+localStorage.getItem('nn_best')||0}catch{}
-const G={st:'menu',t:0,mode:'chase',lvl:1,runs:0,wk:0,balls:0,max:12,target:26,log:[],loft:false,ov:2,diff:'medium',bw:0,br:0,bb:0,wmax:3,kmh:120,len:'mix',mov:'mix',pause:false,hold:false,name:'MEERA RAWAT',num:'26',streak:0,top:0};
+const G={st:'menu',t:0,mode:'chase',lvl:1,runs:0,wk:0,balls:0,max:12,target:26,log:[],loft:false,ov:2,diff:'medium',bw:0,br:0,bb:0,wmax:3,kmh:120,len:'mix',mov:'mix',pause:false,hold:false,name:'NAINY GILL',num:'26',streak:0,top:0};
 let D=null,W=null,cur=PS.hero,pose=PS.hero,B=null,rec=[],trail=[],dust=[],broke=0,brokeV=0,look=[0,1.7,17],lookT=[0,1.7,17],camE=[0,2,-5],camC=[0,1,0],camF=40,ts=1,cheer=0,prevHead=null;
 // ---------- sound, made on the fly
 let AC,crowd,crowdG,crowdF,mach,roarEnd=0,bedT=0;

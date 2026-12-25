@@ -2,7 +2,7 @@
 // ---------- eleven players. Photos are turned into a face map on this device and stay on it
 const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no real person in it
   const el=i=>document.getElementById(i),N=512,K=N/1000;
-  const FIRST=['MEERA RAWAT','AARAV MEHTA','RIYA SEN','KARTIK BOSE','MEHER KAUR','ISHAAN DUTTA','TARA IYER','NIKHIL RANE','ZOYA ALI','ROHAN PILLAI','ANIKA DAS'];
+  const FIRST=['NAINY GILL','AARAV MEHTA','RIYA SEN','KARTIK BOSE','MEHER KAUR','ISHAAN DUTTA','TARA IYER','NIKHIL RANE','ZOYA ALI','ROHAN PILLAI','ANIKA DAS'];
   const load=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};let warned=false;
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{warned=true;return false}};
   const lin=c=>Math.pow(c/255,2.2),mk=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -70,6 +70,6 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
     document.querySelectorAll('#psx button').forEach(b=>b.onclick=()=>{const p=list[cur];p.sex=b.dataset.k;if(!p.face&&!p.own)dress(p);marks();save()});document.querySelectorAll('#phr button').forEach(b=>b.onclick=()=>{list[cur].hair=b.dataset.k;marks();save()});
     el('ped').onclick=()=>{save();back()};el('tbk').onclick=()=>{if(!el('pal').hidden){endAlign();return}save();back()};el('tdn').onclick=close;el('c').addEventListener('pointerdown',()=>{if(!el('team').hidden)close()});addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('team').hidden){e.preventDefault();close()}});el('edt').onclick=open;document.querySelectorAll('#who button').forEach(b=>b.onclick=()=>{TEAM.on=b.dataset.k=='t';put('nn_teamon',TEAM.on);sync()})}
   const open=()=>{document.body.classList.add('teaming');el('team').hidden=false;back()},close=()=>{endAlign();save();document.body.classList.remove('teaming');el('team').hidden=true;sync()};
-  let guest=null;const solo1=()=>({...(PUB?guest||(guest=(p=>(dress(p),p))(defaults(0))):STARTER),name:(el('fn').value.trim()||'MEERA RAWAT').toUpperCase().slice(0,12),num:(el('fnum').value.replace(/\D/g,'')||'26').slice(0,2)});
+  let guest=null;const solo1=()=>({...(PUB?guest||(guest=(p=>(dress(p),p))(defaults(0))):NAINY),name:(el('fn').value.trim()||'NAINY GILL').toUpperCase().slice(0,12),num:(el('fnum').value.replace(/\D/g,'')||'26').slice(0,2)});
   const sync=()=>{document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k=='t')==TEAM.on));el('one').hidden=TEAM.on;el('edt').hidden=!TEAM.on;star.pl=TEAM.on?list[0]:solo1()};
   return{on:!!load('nn_teamon'),init:async()=>{await init();wire();sync()},sync,roster:()=>TEAM.on?list:Array(12).fill(solo1()),get list(){return list},fromPhoto,edit,_pick:c=>{photo=c;zoom(1)},_pts:p=>{pts=p;apply()},open,close}})();
