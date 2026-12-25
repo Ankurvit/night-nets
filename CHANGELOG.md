@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.5.1 (2026-12-25)
+
+**Groundwork for real voices**
+
+- Added a job on GitHub that records commentary with Kokoro, a free AI voice model. For now it makes short samples, so the voices can be chosen. Nothing in the game sounds different yet.
+
 ## 0.5.0 (2026-12-25)
 
 **Commentators who take turns**
