@@ -2,6 +2,7 @@
 // ---------- release notes, newest first. The build turns this list into CHANGELOG.md, so there is one place to write them.
 // Versions are 0.x.y: x goes up for a major update and y goes back to 0, y goes up for a minor one.
 const RELEASES=[
+  {v:'0.6.0',d:'2026-12-25',t:'Real voices',n:['On the web version, Kiran and Robin now speak with recorded AI voices in English and Hindi, a woman and a man in every style, instead of the phone\'s robotic ones.','All the built-in players are called by name. Anyone else is "the batter" until their name is recorded.','The voices are fetched a little at a time while you play, and stay on the phone afterwards.','The crowd is a touch quieter again.','Voices: Kokoro, a free open model (Apache 2.0).']},
   {v:'0.5.3',d:'2026-12-25',t:'A quieter crowd',n:['The crowd is less than half as loud, and drops further while a commentator is speaking.','The recording job now records the full commentary in the chosen voices. They arrive in the next version.']},
   {v:'0.5.2',d:'2026-12-25',t:'Recording job repaired',n:['The voice recording job now uses fixed versions of its tools, because the newest ones do not work together. Nothing in the game changes.']},
   {v:'0.5.1',d:'2026-12-25',t:'Groundwork for real voices',n:['Added a job on GitHub that records commentary with Kokoro, a free AI voice model. For now it makes short samples, so the voices can be chosen. Nothing in the game sounds different yet.']},

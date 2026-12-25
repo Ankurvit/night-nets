@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.6.0 (2026-12-25)
+
+**Real voices**
+
+- On the web version, Kiran and Robin now speak with recorded AI voices in English and Hindi, a woman and a man in every style, instead of the phone's robotic ones.
+- All the built-in players are called by name. Anyone else is "the batter" until their name is recorded.
+- The voices are fetched a little at a time while you play, and stay on the phone afterwards.
+- The crowd is a touch quieter again.
+- Voices: Kokoro, a free open model (Apache 2.0).
+
 ## 0.5.3 (2026-12-25)
 
 **A quieter crowd**
