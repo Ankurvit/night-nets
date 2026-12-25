@@ -186,19 +186,47 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.3.0'</script>
+<script>window.VER='0.3.1';window.MH='7c0d84eb'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
-const crashed=ls('nn_boot'),saved=ls('nn_tier');window.TIER=saved!=null?+saved:crashed?2:matchMedia('(pointer:coarse)').matches?1:0;if(saved=='0'&&crashed)window.TIER=2;ls('nn_boot','1');
+// older versions took a slow download for a crash and switched to lighter graphics: undo that once
+if(!ls('nn_dl')){ls('nn_dl','1');ls('nn_boot',null);if(ls('nn_tier')=='2')ls('nn_tier',null)}
+const crashed=ls('nn_boot'),saved=ls('nn_tier');window.TIER=saved!=null?+saved:crashed?2:matchMedia('(pointer:coarse)').matches?1:0;if(saved=='0'&&crashed)window.TIER=2;
 let ok=0,failed=0;window.bootOK=()=>{ok=1;ls('nn_boot',null);if(crashed)ls('nn_tier','2')};
 window.bootFail=e=>{if(failed++)return;console.error(e);let b=$('load');if(!b){b=document.createElement('div');b.id='load';b.innerHTML='<div><b id="lt"></b><p id="le"></p><button id="lr">Try again</button><button id="ll">Start with lighter graphics</button></div>';document.body.append(b);wire()}
- const m=String(e&&e.message||e);$('lt').textContent=m=='no-webgl2'?'This browser cannot draw the stadium':m=='graphics-lost'?'The phone ran out of graphics memory':'The game could not start';$('le').textContent=m=='no-webgl2'?'The game needs WebGL 2. Closing other tabs or updating the app can help.':'Lighter graphics should fix it. Code: '+m.slice(0,140);$('lr').hidden=$('ll').hidden=false;if($('lb'))$('lb').hidden=true};
+ const m=String(e&&e.message||e);$('lt').textContent=m=='no-webgl2'?'This browser cannot draw the stadium':m=='graphics-lost'?'The phone ran out of graphics memory':'The game could not start';$('le').textContent=m=='no-webgl2'?'The game needs WebGL 2. Closing other tabs or updating the app can help.':'Lighter graphics should fix it. Code: '+m.slice(0,140);$('lr').hidden=$('ll').hidden=false;if($('lb'))$('lb').hidden=true;
+ if(e&&e.net){$('lt').textContent='The connection dropped';$('le').textContent=m;$('ll').hidden=true}};
 const wire=()=>{$('lr').onclick=()=>location.reload();$('ll').onclick=()=>{ls('nn_tier','2');ls('nn_boot',null);location.reload()}};wire();
 addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
 try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
-const F=[['assets.js','Carrying in the kit'],['engine.js','Rolling the pitch'],['world.js','Building the stadium'],['look.js','Fitting the kit'],['lines.js','Waking the commentators'],['commentary.js','Waking the commentators'],['team.js','Naming the eleven'],['match.js','Ruling the scorecard'],['share.js','Setting up the cameras'],['mp.js','Finding a second player'],['coop.js','Pairing the openers'],['releases.js','Checking the programme'],['game.js','Tossing the coin']];
-const get=(i,n=0)=>{if(i>=F.length||failed)return;$('lt').textContent=F[i][1];$('lb').firstChild.style.width=8+i/F.length*92+'%';const s=document.createElement('script');const q=[window.claude?'':'v='+VER,n?'r='+n:''].filter(Boolean).join('&');s.src=F[i][0]+(q?'?'+q:'');s.onload=()=>setTimeout(()=>get(i+1),20);s.onerror=()=>{s.remove();n<3?setTimeout(()=>get(i,n+1),700*(n+1)):bootFail('Could not download '+F[i][0]+'. Check your connection.')};document.body.append(s)};
-setTimeout(()=>get(0),30);setTimeout(()=>{if(!ok&&!failed){$('le')&&($('le').textContent='Taking longer than usual.');if($('ll'))$('ll').hidden=$('lr').hidden=false}},18000)}
+const CODE=['engine.js','unpack.js','world.js','look.js','lines.js','commentary.js','team.js','match.js','share.js','mp.js','coop.js','releases.js','game.js'],
+ SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
+// models keep one address until they change, so an update never downloads them again
+const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];
+const web=!window.claude&&/^http/.test(location.protocol)&&window.fetch&&window.AbortController,KEEP='nn-models';
+const url=(i,n)=>F[i][0]+(web?'?v='+(F[i][2]?MH:VER)+(n?'&r='+n:''):n?'?r='+n:'');
+let next=0,left=F.length,t0=Date.now();
+const pct=()=>got.reduce((a,b)=>a+b,0)/ALL,show=()=>{if(failed)return;const p=Math.min(1,pct());$('lb').firstChild.style.width=4+p*76+'%';if(Date.now()-t0>7000&&left)$('le').textContent='Slow connection. '+Math.floor(p*100)+'% downloaded.'};
+const dropped=()=>{const e=Error('Check your signal, then try again. What has arrived is kept.');e.net=1;bootFail(e)};
+const wait=n=>new Promise(r=>setTimeout(r,n));
+// on the web: read the bytes as they come, give up on a stalled part after 12 seconds and ask for it again
+async function pull(i,n){const c=new AbortController;let k=setTimeout(()=>c.abort(),12000);const live=()=>{clearTimeout(k);k=setTimeout(()=>c.abort(),12000)};
+ try{const r=await fetch(url(i,n),{signal:c.signal});if(!r.ok)throw Error(r.status);let s='';if(r.body&&r.body.getReader){const d=new TextDecoder,q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;live();s+=d.decode(value,{stream:true});got[i]=Math.min(F[i][1],s.length/1024);show()}s+=d.decode()}else s=await r.text();return s}finally{clearTimeout(k)}}
+async function one(i){const big=F[i][2];if(!web){if(big)await tag(i);got[i]=F[i][1];return}
+ let c=null;if(big)try{c=await caches.open(KEEP);const m=await c.match(url(i,0));if(m){text[i]=await m.text();got[i]=F[i][1];return}}catch{}
+ for(let n=0;;n++){try{text[i]=await pull(i,n);break}catch(e){got[i]=0;if(n>=5)throw e;await wait(500*(n+1))}}
+ got[i]=F[i][1];if(c)c.put(url(i,0),new Response(text[i])).catch(()=>{})}
+const tag=(i,n=0)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=url(i,n);s.onload=ok;s.onerror=()=>{s.remove();n<3?wait(700*(n+1)).then(()=>tag(i,n+1)).then(ok,no):no(Error(F[i][0]))};document.body.append(s)});
+const lane=async()=>{while(next<F.length&&!failed){const i=next++;await one(i);left--;show()}};
+const start=async()=>{$('lt').textContent='Carrying in the kit';const tick=setInterval(show,1000);
+ try{await Promise.all([lane(),lane(),lane()])}catch(e){clearInterval(tick);console.error(e);return dropped()}clearInterval(tick);if(failed)return;$('le').textContent='';
+ if(web)try{const c=await caches.open(KEEP);for(const q of await c.keys())if(!q.url.endsWith('v='+MH))c.delete(q)}catch{}
+ ls('nn_boot','1'); // from here on a reload means the graphics failed, not the network
+ setTimeout(()=>{if(!ok&&!failed){$('le')&&($('le').textContent='Taking longer than usual.');if($('ll'))$('ll').hidden=$('lr').hidden=false}},18000);
+ for(let i=0;i<F.length&&!failed;i++){const f=F[i];if(SAY[f[0]])$('lt').textContent=SAY[f[0]];$('lb')&&($('lb').firstChild.style.width=80+i/F.length*20+'%');
+  if(web){const s=document.createElement('script');s.textContent=text[i]+'\n//# sourceURL='+f[0];text[i]=null;document.body.append(s)}else if(!f[2])try{await tag(i)}catch{return dropped()}
+  await wait(20)}};
+wait(30).then(start)}
 </script>
 </body></html>

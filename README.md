@@ -36,7 +36,8 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `share.js` | Clips and challenges |
 | `commentary.js`, `lines.js` | The commentators and what they say |
 | `releases.js` | The version history shown in the game |
-| `assets.js` | 3D models |
+| `m0.js` to `m5.js`, `assets.js` | 3D models, packed small |
+| `unpack.js` | Unpacks the models on the phone |
 
 ## Versions
 

@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.3.1 (2026-12-25)
+
+**Opens much faster on a phone**
+
+- The 3D models download at less than half the size, and look the same.
+- The loading bar shows real progress on a slow connection.
+- If the signal drops, the game picks up the missing part instead of getting stuck.
+- The models stay on your phone, so an update no longer downloads them again.
+- A slow download is no longer mistaken for a graphics problem. If that had switched you to lighter graphics, full graphics are back.
+
 ## 0.3.0 (2026-12-25)
 
 **Bat with a friend on the same team**

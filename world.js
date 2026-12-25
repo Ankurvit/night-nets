@@ -1,6 +1,5 @@
 'use strict';
 // ---------- load baked meshes
-const BIN=Uint8Array.from(atob(BLOB),c=>c.charCodeAt(0)).buffer;window.BLOB=null;
 const HO=[0,1.505,.085],CZ=8.84;
 const SK={};
 for(const k in MESH){const m=MESH[k],a=gl.createVertexArray();gl.bindVertexArray(a);
