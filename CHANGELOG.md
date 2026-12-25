@@ -2,6 +2,14 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.4.0 (2026-12-25)
+
+**Choose your batter, and a proper pair of commentators**
+
+- In One batter mode, tap Batter to pick anyone from your team of eleven.
+- On the web version, the commentators are now a woman and a man in every mode and language. If a phone has only one Hindi voice, the second commentator uses a lower or higher version of it.
+- On the web version, voices are pushed around less when the crowd gets loud, so they sound less mechanical.
+
 ## 0.3.1 (2026-12-25)
 
 **Opens much faster on a phone**
