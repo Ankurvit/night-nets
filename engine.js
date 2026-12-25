@@ -81,24 +81,28 @@ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(
 const AL={aP:0,aN:1,aJ:2,aW:3,aC:4,aM:5,aU:6};
 // ---------- skinned character
 const VS_SKIN=`in vec4 aP;in vec4 aN;in uvec4 aJ;in vec4 aW;uniform vec3 uMn,uSz,uOff;uniform mat4 uB[17];uniform mat4 uVP,uModel;uniform bool uRigid;
-out vec3 vB,vW,vN;out float vA,vM;void main(){vM=aP.w*16.;vB=aP.xyz*uSz+uMn;vec3 p=vB+uOff;mat4 m=uRigid?uModel:uB[aJ.x]*aW.x+uB[aJ.y]*aW.y+uB[aJ.z]*aW.z+uB[aJ.w]*aW.w;
+out vec3 vB,vW,vN;out float vA,vM;
+uniform vec3 uFc;vec3 morph(vec3 p,vec3 h){if(h.y>.10||h.z<-.13)return p;float s=h.x<0.?-1.:1.,u=abs(h.x);float a=exp(-pow((h.y+.042)/.030,2.)-pow((u-.052)/.026,2.)-pow((h.z+.012)/.045,2.));float j=exp(-pow((h.y+.088)/.026,2.))*smoothstep(.012,.05,u)*smoothstep(-.12,-.05,h.z);float n=exp(-pow((h.y+.030)/.017,2.)-pow(u/.017,2.))*smoothstep(-.005,.012,h.z);p.x+=s*(a*uFc.x*.0085+j*uFc.y*.0085+n*u*uFc.z*.55);p.z+=a*uFc.x*.0045;return p;}
+uniform float uBd;
+void main(){vM=aP.w*16.;vB=aP.xyz*uSz+uMn;vec3 p=vB+uOff;if(uBd>.5&&!uRigid&&p.y>1.40){vec3 h=p-vec3(0.,1.505,.085);float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));float q=smoothstep(.96,1.25,e)*smoothstep(-.06,.02,h.y);vec3 c=vec3(0.,.030,-.080),r=vec3(.0765,.086,.098),z=(h-c)/r;float l=length(z);if(l<1.)h=mix(h,c+z/l*r,q);p=h+vec3(0.,1.505,.085);}if(!uRigid&&p.y>1.36&&(uFc.x!=0.||uFc.y!=0.||uFc.z!=0.))p=morph(p,p-vec3(0.,1.505,.085));mat4 m=uRigid?uModel:uB[aJ.x]*aW.x+uB[aJ.y]*aW.y+uB[aJ.z]*aW.z+uB[aJ.w]*aW.w;
 vec4 w=m*vec4(p,1.);vW=w.xyz;vN=mat3(m)*aN.xyz;vA=max(aN.w,0.);gl_Position=uVP*w;}`;
-const FS_CHAR=`in vec3 vB,vW,vN;in float vA,vM;out vec4 o;uniform int uMat;uniform sampler2D uFace2;uniform vec3 uKit[5],uSkin;uniform float uBack,uBeard,uPal,uPhoto;uniform sampler2D uFace,uShirt;`+LIGHT+`
+const FS_CHAR=`in vec3 vB,vW,vN;in float vA,vM;out vec4 o;uniform int uMat;uniform sampler2D uFace2;uniform vec3 uKit[5],uSkin;uniform float uBack,uBeard,uPal,uPhoto,uHm;uniform vec3 uHC,uMain;uniform sampler2D uFace,uShirt;`+LIGHT+`
+float buzz(vec3 h){float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));return smoothstep(1.,1.07,e)*smoothstep(-.045,-.02,h.y+.25*min(h.z+.06,0.));}
 float dots(vec2 p,float r){vec2 g=p;float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 f=fract(g)-.5;float d=length(f)-r;return 1.-smoothstep(-fwidth(d),fwidth(d),d);}
 void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3 extra=vec3(0.);float sh=shadow(vW,N);
  vec3 B=vB;const vec3 rust=vec3(.40,.030,.018),cream=vec3(.80,.74,.62),navy=vec3(.018,.022,.05);
  if(uMat==0){vec2 uv=vec2(.5+B.x/.35,(408.-B.y/.00035)/1000.);a=pow(texture(uFace,uv).rgb,vec3(2.2));
   float front=smoothstep(-.075,-.025,B.z);vec3 sk=uSkin;a=mix(sk,a,max(front*smoothstep(-.155,-.10,B.y),0.));a*=1.04;
-  float g=dot(a,vec3(.33));float n=texture(uNoise,B.xy*38.).r;a=mix(a,vec3(.010,.008,.007),smoothstep(.0585,.0635,abs(B.x-.001))*smoothstep(-.03,.0,B.y));
+  float g=dot(a,vec3(.33));float n=texture(uNoise,B.xy*38.).r;a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(B.x-.001))*smoothstep(-.03,.0,B.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uSkin,max(buzz(B),smoothstep(.028,.05,B.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uSkin,.22+.25*n),buzz(B));
   float eye=max(1.-smoothstep(.006,.011,length((B.xy-vec2(-.0325,-.0025))*vec2(.62,1.25))),1.-smoothstep(.006,.011,length((B.xy-vec2(.029,.0005))*vec2(.62,1.25))));eye*=step(-.02,B.z);
   r=mix(.52,.13,eye*step(g,.35));r=mix(r,.38,smoothstep(.012,.004,length((B.xy-vec2(-.003,-.058))*vec2(.32,1.))));
   N=bump(N,vW,n,.00022*(1.-eye));w=.5;ao=mix(ao,1.,.25);
   vec3 V=normalize(uEye-vW);extra=a*vec3(.55,.16,.08)*pow(1.-max(dot(N,V),0.),2.5)*.5;}
  else if(uMat>=20){int k=uMat==20?int(vM+.5):uMat-10;float n=texture(uNoise,B.xy*30.).r;const vec3 HF=vec3(0.,1.505,.085);
-  if(k==0){vec3 h=B-HF;vec2 uv=vec2(.5+h.x/.35,(408.-h.y/.00035)/1000.);vec3 f=pow(texture(uFace2,uv).rgb/vec3(.784,.588,.478),vec3(2.2));f=mix(vec3(1.),f,smoothstep(-.075,-.03,h.z));f*=1.-uBeard*.72*smoothstep(-.030,-.048,h.y)*smoothstep(-.115,-.095,h.y)*smoothstep(-.09,-.06,h.z)*smoothstep(.018,.030,length((h.xy-vec2(0.,-.062))*vec2(.62,1.4)))*(.7+.5*n);a=uKit[3]*f;if(uPhoto>.5){vec3 q=pow(texture(uFace2,uv).rgb,vec3(2.2));a=mix(uKit[3],q,smoothstep(-.075,-.025,h.z)*smoothstep(-.155,-.10,h.y));a=mix(a,vec3(.010,.008,.007),smoothstep(.0585,.0635,abs(h.x))*smoothstep(-.02,.01,h.y));}r=.5;w=.5;}
-  else if(k==1){a=vec3(.010,.008,.007)*(.5+1.1*n);r=.55;N=bump(N,vW,texture(uNoise,B.xy*vec2(50.,9.)).r,.0016);}
+  if(k==0){vec3 h=B-HF;vec2 uv=vec2(.5+h.x/.35,(408.-h.y/.00035)/1000.);vec3 f=pow(texture(uFace2,uv).rgb/vec3(.784,.588,.478),vec3(2.2));f=mix(vec3(1.),f,smoothstep(-.075,-.03,h.z));f*=1.-uBeard*.72*smoothstep(-.030,-.048,h.y)*smoothstep(-.115,-.095,h.y)*smoothstep(-.09,-.06,h.z)*smoothstep(.018,.030,length((h.xy-vec2(0.,-.062))*vec2(.62,1.4)))*(.7+.5*n);a=uKit[3]*f;if(uPhoto>.5){vec3 q=pow(texture(uFace2,uv).rgb,vec3(2.2));a=mix(uKit[3],q,smoothstep(-.075,-.025,h.z)*smoothstep(-.155,-.10,h.y));a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(h.x))*smoothstep(-.02,.01,h.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uKit[3],max(buzz(h),smoothstep(.028,.05,h.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uKit[3],.22+.25*n),buzz(h));}r=.5;w=.5;}
+  else if(k==1){if(uHm<.5||uHm>1.5)discard;a=vec3(.010,.008,.007)*uHC*(.5+1.1*n);r=.55;N=bump(N,vW,texture(uNoise,B.xy*vec2(50.,9.)).r,.0016);}
   else if(k==4||k==5){a=uKit[3]*(.92+.16*n);r=.5;w=.3;}
-  else if(k==2){a=uKit[0];float ax=abs(B.x);vec2 sq=vec2(ax-.162,B.y-1.305);float h=dot(sq,vec2(.643,-.766));a=mix(a,uKit[4],smoothstep(.003,.0,abs(h-.222)-.009)*step(.215,ax));a=mix(a,uKit[4],smoothstep(.004,.002,abs(ax-.135-.02*sin(B.y*9.))-.006)*step(B.y,1.2)*step(ax,.2));a=mix(a,uKit[4],step(1.352,B.y)*step(ax,.09));
+  else if(k==2){a=uKit[0];float ax=abs(B.x);vec2 sq=vec2(ax-.162,B.y-1.305);float h=dot(sq,vec2(.643,-.766));a=mix(a,uKit[4],smoothstep(.003,.0,abs(h-.222)-.009)*step(.215,ax));a=mix(a,uKit[4],smoothstep(.004,.002,abs(ax-.135-.02*sin(B.y*9.))-.006)*step(B.y,1.2)*step(ax,.2)*step(uPal,.5));a=mix(a,uKit[4],step(1.352,B.y)*step(ax,.09));
    if(uPal>.5){float dr=.30*smoothstep(1.13,.87,B.y);a=mix(a,uKit[4],dots(B.xy*34.,dr)*smoothstep(.05,.09,dr)*step(ax,.2));a=mix(a,uKit[4],dots(vec2(h,atan(B.z+.015,dot(sq,vec2(.766,.643)))*.0573)*36.,.24)*smoothstep(.20,.205,ax));}
    if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a);}
    N=bump(N,vW,texture(uNoise,B.xy*60.).g,.0004);r=.72;w=.08;}
@@ -107,30 +111,31 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   else{a=uKit[2];r=.6;N=bump(N,vW,texture(uNoise,B.xy*30.).g,.0001);}
   a*=mix(vec3(1.),vec3(1.),uPal);vec3 V=normalize(uEye-vW);extra=a*pow(1.-max(dot(N,V),0.),3.)*.3;}
  else if(uMat==1){a=uSkin*1.02;float n=texture(uNoise,B.xy*30.).r;a*=.93+.14*n;r=.5;w=.3;N=bump(N,vW,n,.0003);}
- else if(uMat==2){a=rust;float ax=abs(B.x);
+ else if(uMat==2){a=uMain;float ax=abs(B.x);
   float arm=smoothstep(.20,.205,ax);float side=smoothstep(.0,.004,ax-.128+.05*smoothstep(1.25,.9,B.y)-.0*B.z)*step(B.y,1.21);
   vec2 q=vec2(B.x,B.y)*34.;float fade=smoothstep(1.10,.90,B.y)*.30;float dr=.30*smoothstep(1.13,.87,B.y);float d=dots(q,dr)*smoothstep(.05,.09,dr);
   vec2 sq=vec2(ax-.162,B.y-1.305);float sd=dots(vec2(dot(sq,vec2(.643,-.766)),atan(B.z+.015,dot(sq,vec2(.766,.643)))*.0573)*36.,.24);
-  a=mix(a,cream,d*step(ax,.2));a=mix(a,cream,sd*arm);
-  float cuff=smoothstep(.003,.0,abs(dot(vec2(ax-.162,B.y-1.305),vec2(.65,-.76))-.222)-.008);a=mix(a,cream,cuff*step(.215,ax));
-  a=mix(a,navy,smoothstep(.0045,.0035,abs(length(vec2(ax-.0,B.z*1.05+.008))-.079)-.0+max(0.,1.355-B.y)*1.));
-  if(ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)/.34,(1.36-B.y)/.34);if(B.z<0.){a=mix(a,cream,texture(uShirt,vec2(u.x*.5,u.y)).a);}else a=mix(a,cream,texture(uShirt,vec2(.5+u.x*.5,u.y)).a);}
+  a=mix(a,uKit[4],d*step(ax,.2));a=mix(a,uKit[4],sd*arm);
+  float cuff=smoothstep(.003,.0,abs(dot(vec2(ax-.162,B.y-1.305),vec2(.65,-.76))-.222)-.008);a=mix(a,uKit[4],cuff*step(.215,ax));
+  a=mix(a,uKit[1],smoothstep(.0045,.0035,abs(length(vec2(ax-.0,B.z*1.05+.008))-.079)-.0+max(0.,1.355-B.y)*1.));
+  if(ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)/.34,(1.36-B.y)/.34);if(B.z<0.){a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5,u.y)).a);}else a=mix(a,uKit[4],texture(uShirt,vec2(.5+u.x*.5,u.y)).a);}
   float kn=texture(uNoise,B.xy*vec2(60.,60.)).g;float wv=sin(B.x*2600.)*sin(B.y*2600.);N=bump(N,vW,kn+wv*.06,.0004);r=.72;w=.08;vec3 V=normalize(uEye-vW);extra=a*pow(1.-max(dot(N,V),0.),3.)*.35;}
- else if(uMat==3){a=navy*1.5;float st=smoothstep(.013,.011,abs(B.z+.0));a=mix(a,rust,st*step(.1,abs(B.x)-.0));float kn=texture(uNoise,B.xy*40.).g;N=bump(N,vW,kn,.0005);r=.68;w=.08;vec3 V=normalize(uEye-vW);extra=vec3(.03,.035,.06)*pow(1.-max(dot(N,V),0.),3.);}
+ else if(uMat==3){a=uKit[1]*1.5;float st=smoothstep(.013,.011,abs(B.z+.0));a=mix(a,uMain,st*step(.1,abs(B.x)-.0));float kn=texture(uNoise,B.xy*40.).g;N=bump(N,vW,kn,.0005);r=.68;w=.08;vec3 V=normalize(uEye-vW);extra=vec3(.03,.035,.06)*pow(1.-max(dot(N,V),0.),3.);}
  else if(uMat==4){a=vec3(.80,.77,.70);float ax=abs(B.x)-.109;float back=step(B.z,-.028);float str=step(abs(fract((B.y-.10)/.17)-.5),.12);
-  a=mix(a,navy,back*str);a=mix(a,rust,step(.655,B.y));a=mix(a,rust,smoothstep(.0045,.0035,abs(ax))*step(.0,B.z)*step(B.y,.40));
+  a=mix(a,navy,back*str);a=mix(a,uMain,step(.655,B.y));a=mix(a,uMain,smoothstep(.0045,.0035,abs(ax))*step(.0,B.z)*step(B.y,.40));
   float dt=texture(uNoise,B.xy*3.).b;a*=.86+.2*dt;a=mix(a,vec3(.30,.36,.17),smoothstep(.17,.07,B.y)*.35*dt);r=.5;}
- else if(uMat==5){a=vec3(.82,.79,.72);float cu=dot(B-vec3(0.,.036,.062),vec3(0.,.742,.670));a=mix(a,rust,step(.004,cu)*step(cu,.040)*step(abs(B.x),.022));a=mix(a,navy,step(.052,cu));a*=.85+.2*texture(uNoise,B.xy*20.).r;r=.6;}
- else if(uMat==7){float n=texture(uNoise,B.xy*vec2(26.,5.)).r;a=vec3(.0085,.0062,.0055)*(.4+1.2*n);N=bump(N,vW,n,.0025);r=.5;ao*=.8;}
- else{a=vec3(.82,.80,.76);a=mix(a,rust,step(B.y,.024));a=mix(a,rust,smoothstep(.007,.005,abs(B.z-.02-(B.y-.05)*.7))*step(.024,B.y));a*=.88+.18*texture(uNoise,B.xz*9.).r;r=.45;}
+ else if(uMat==5){a=vec3(.82,.79,.72);float cu=dot(B-vec3(0.,.036,.062),vec3(0.,.742,.670));a=mix(a,uMain,step(.004,cu)*step(cu,.040)*step(abs(B.x),.022));a=mix(a,navy,step(.052,cu));a*=.85+.2*texture(uNoise,B.xy*20.).r;r=.6;}
+ else if(uMat==7){float n=texture(uNoise,B.xy*vec2(26.,5.)).r;a=vec3(.0085,.0062,.0055)*uHC*(.4+1.2*n);N=bump(N,vW,n,.0025);r=.5;ao*=.8;}
+ else{a=vec3(.82,.80,.76);a=mix(a,uMain,step(B.y,.024));a=mix(a,uMain,smoothstep(.007,.005,abs(B.z-.02-(B.y-.05)*.7))*step(.024,B.y));a*=.88+.18*texture(uNoise,B.xz*9.).r;r=.45;}
  vec3 c=lit(a,N,vW,r,m,ao,sh,w)+extra*(.4+.6*sh);o=vec4(c,1.);}`;
 // ---------- hair strands
 const VS_HAIR=`in vec4 aP;in vec4 aN;in vec4 aC;uniform mat4 uVP,uModel;uniform vec3 uEye,uSway;out vec3 vW,vTg;out vec2 vS;out float vR;
-void main(){float t=aP.w;vec4 w=uModel*vec4(aP.xyz,1.);w.xyz+=uSway*t*t;vec3 g=normalize(mat3(uModel)*aN.xyz);vec3 s=normalize(cross(g,uEye-w.xyz));
+uniform vec3 uFc;vec3 morph(vec3 p,vec3 h){if(h.y>.10||h.z<-.13)return p;float s=h.x<0.?-1.:1.,u=abs(h.x);float a=exp(-pow((h.y+.042)/.030,2.)-pow((u-.052)/.026,2.)-pow((h.z+.012)/.045,2.));float j=exp(-pow((h.y+.088)/.026,2.))*smoothstep(.012,.05,u)*smoothstep(-.12,-.05,h.z);float n=exp(-pow((h.y+.030)/.017,2.)-pow(u/.017,2.))*smoothstep(-.005,.012,h.z);p.x+=s*(a*uFc.x*.0085+j*uFc.y*.0085+n*u*uFc.z*.55);p.z+=a*uFc.x*.0045;return p;}
+void main(){float t=aP.w;vec4 w=uModel*vec4(uFc.x!=0.||uFc.y!=0.?morph(aP.xyz,aP.xyz):aP.xyz,1.);w.xyz+=uSway*t*t;vec3 g=normalize(mat3(uModel)*aN.xyz);vec3 s=normalize(cross(g,uEye-w.xyz));
 w.xyz+=s*aN.w*aC.x*(1.-.75*t*t);vW=w.xyz;vTg=g;vS=vec2(aN.w,t);vR=aC.y;gl_Position=uVP*w;}`;
-const FS_HAIR=`in vec3 vW,vTg;in vec2 vS;in float vR;out vec4 o;`+LIGHT+`
+const FS_HAIR=`in vec3 vW,vTg;in vec2 vS;in float vR;out vec4 o;uniform vec3 uHC;`+LIGHT+`
 vec3 kk(vec3 T,vec3 V,vec3 L,vec3 a){float tl=dot(T,L);float d=sqrt(max(0.,1.-tl*tl));vec3 h=normalize(L+V);float th=dot(T,h);float s=sqrt(max(0.,1.-th*th));return a*d*.7+vec3(.055,.046,.042)*pow(s,90.)*(.3+vR)+a*1.6*pow(s,14.);}
-void main(){vec3 T=normalize(vTg),V=normalize(uEye-vW);vec3 a=mix(vec3(.0065,.0048,.0044),vec3(.034,.015,.009),smoothstep(.6,1.,vS.y)*(.2+.8*vR));
+void main(){vec3 T=normalize(vTg),V=normalize(uEye-vW);vec3 a=mix(vec3(.0065,.0048,.0044),vec3(.034,.015,.009),smoothstep(.6,1.,vS.y)*(.2+.8*vR))*uHC;
  a*=.55+.9*vR;float sh=shadow(vW,V)*.8+.2;float core=.45+.55*smoothstep(.0,.55,vS.y);
  vec3 c=(kk(T,V,L0,a)*1.9*sh+kk(T,V,normalize(L1),a)*vec3(1.1,.8,.55)+kk(T,V,normalize(L2),a)*vec3(.6,.7,.95)+kk(T,V,normalize(L3),a)*vec3(.55,.62,.8)+a*.35)*core;o=vec4(c,1.);}`;
 // ---------- props, stadium
@@ -186,7 +191,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
  col+=g*pow(1.-max(V.y,0.),4.)*.30*(1.-pit);
  for(int i=0;i<16;i++){vec2 q=p-uMen[i].xy;if(dot(q,q)<3.5&&uMen[i].z>0.){float c0=.42*exp(-dot(q,q)*7.);for(int j=0;j<4;j++){vec2 d=j==0?vec2(.62,-.50):j==1?vec2(-.66,-.52):j==2?vec2(.55,.67):vec2(-.60,.61);float t=clamp(dot(q,d)*.95,0.,1.);vec2 e2=q-d*t*1.15;c0+=.17*(1.-t)*exp(-dot(e2,e2)*22.);}col*=1.-min(c0,.75);}}
  col*=1.-uBlob.w*exp(-dot(p-uBlob.xy,p-uBlob.xy)*uBlob.z);
- if(uMark.w>0.){vec2 m=(p-uMark.xy)*vec2(1.,.55);float d=length(m);float ring=ln(d-.20,.018)+ln(d-.20*fract(uT*1.3),.010)*.6+smoothstep(.05,.03,d);col=mix(col,vec3(2.6,.75,.25),clamp(ring,0.,1.)*uMark.w*.9);}
+ if(uMark.w>0.){vec2 m=(p-uMark.xy)*vec2(1.,.55)/(1.+uMark.z);float d=length(m);float ring=ln(d-.20,.018)+ln(d-.20*fract(uT*1.3),.010)*.6+smoothstep(.05,.03,d);col=mix(col,vec3(2.6,.75,.25),clamp(ring,0.,1.)*uMark.w*.9);}
  col=mix(col,vec3(.16,.15,.21),(1.-exp(-dist*.0016)));
  o=vec4(col,1.);}`;
 const VS_FULL=`out vec2 vU;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vU=p*.5+.5;gl_Position=vec4(p,.99999,1.);}`;
