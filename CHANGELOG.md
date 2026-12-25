@@ -2,6 +2,17 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.3.0 (2026-12-25)
+
+**Bat with a friend on the same team**
+
+- Live matches now have two ways to play: against each other, or on the same team against the computer.
+- On the same team, one of you is the striker and the other the non striker, and you run independently. A run counts when both of you get home, and either of you can be run out.
+- Whoever is out has 15 seconds to pick the next batter. If the time runs out, the partner picks.
+- When your side is bowling, you take turns to bowl the overs, and the other one can set the field.
+- A batter who is given safe on a close call now gets the run.
+- Both of you need this version to play together.
+
 ## 0.2.2 (2026-12-25)
 
 **Version number on the start screen only**

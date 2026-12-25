@@ -5,7 +5,7 @@ A mobile cricket fun game. Play it at https://ankurvit.github.io/night-nets/
 A 3D cricket batting game that runs in a phone browser. Plain JavaScript and WebGL 2, with no build step. Live matches load one library, PeerJS, to connect the two phones.
 
 - Toss the coin, then bat and bowl a full match of 2 to 50 overs, on easy, medium or hard
-- Play a friend live: one bats, the other bowls
+- Play a friend live, against each other or batting together on the same team
 - Change hair, eyes, cheeks, moustache, beard, skin tone and glasses in 3D
 - Build a team of eleven with names, numbers and face photos. Photos stay on the device
 - Two spoken commentators in English, Hindi or both
@@ -31,6 +31,7 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `game.js` | The match: bowling, batting, running, umpires |
 | `match.js` | Toss, innings, bowling, the computer's batting, scorecards |
 | `mp.js` | Live matches between two phones |
+| `coop.js` | Two friends on the same team |
 | `team.js`, `look.js` | The team editor, face photos, hair and beards |
 | `share.js` | Clips and challenges |
 | `commentary.js`, `lines.js` | The commentators and what they say |
