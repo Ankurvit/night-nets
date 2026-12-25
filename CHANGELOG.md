@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.7.5 (2026-12-26)
+
+**Only relays that work**
+
+- Live matches use the two relays that passed a real test over the internet. A third one was down and has been removed.
+
 ## 0.7.4 (2026-12-26)
 
 **Automatic check of the relays**

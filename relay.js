@@ -2,7 +2,7 @@
 // Carries a live match when two phones cannot reach each other directly, which is common on mobile data.
 // Messages pass through free public MQTT relays. Anyone can listen there, so everything is encrypted: the room comes from the code, and each match makes its own keys
 const RELAY=(()=>{
-  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
+  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
   const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   // ---------- just enough MQTT 3.1.1: connect, subscribe to one topic, publish, ping
   function link(url,topic,onmsg,onup){let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0;
@@ -18,7 +18,7 @@ const RELAY=(()=>{
     const retry=()=>{if(dead)return;clearTimeout(T);T=setTimeout(open,back);back=Math.min(15000,back*2)};open();
     return{get up(){return up&&ws&&ws.readyState==1},send(s){try{ws.send(pkt(0x30,[...str(topic),...E.encode(s)]))}catch{}},wake(force){if(!force&&up&&ws&&ws.readyState==1)return;back=500;const w=ws;ws=null;up=false;try{w&&w.close()}catch{}open()},end(){dead=true;clearTimeout(T);clearInterval(ping);const w=ws;ws=null;try{w&&w.close()}catch{}}}}
   // ---------- the room
-  async function open(code,onmsg,hosts=window.NN_RELAYS||HOSTS){if(!S)throw new Error('nocrypto');
+  async function open(code,onmsg,hosts=globalThis.NN_RELAYS||HOSTS){if(!S)throw new Error('nocrypto');
     const bits=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('night-nets-live-1'),iterations:200000},await S.importKey('raw',E.encode(code),'PBKDF2',false,['deriveBits']),512));
     const topic='nightnets/'+[...bits.slice(0,14)].map(b=>b.toString(16).padStart(2,'0')).join(''),K0=await S.importKey('raw',bits.slice(32),'AES-GCM',false,['encrypt','decrypt']),pair=await S.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveBits']),pub=b64(await S.exportKey('raw',pair.publicKey)),id=b64(crypto.getRandomValues(new Uint8Array(9)));
     const seal=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=await S.encrypt({name:'AES-GCM',iv},k,E.encode(JSON.stringify(o)));return b64(iv)+b64(c)},unseal=async(k,s)=>JSON.parse(X.decode(await S.decrypt({name:'AES-GCM',iv:un(s.slice(0,16))},k,un(s.slice(16)))));

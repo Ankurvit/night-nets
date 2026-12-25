@@ -47,6 +47,6 @@ Every push has a version number, 0.x.y. A major update raises x and sets y back 
 
 ## Live matches
 
-Two phones meet through free public MQTT relays (EMQX, HiveMQ, Eclipse), and switch to a direct link through PeerJS when their networks allow one. Relay messages are encrypted with keys made for each match. If you expect many players, run your own relay and change the addresses in `relay.js`.
+Two phones meet through free public MQTT relays (EMQX and HiveMQ), and switch to a direct link through PeerJS when their networks allow one. Relay messages are encrypted with keys made for each match. If you expect many players, run your own relay and change the addresses in `relay.js`.
 
 The default batter appears with her permission. Every other player and bowler is invented.

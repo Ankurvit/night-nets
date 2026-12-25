@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#120e18;color:#fff1d8;font:18px/1.5 system-ui,sans-serif;padding:24px;max-width:560px}h1{font-size:26px;margin:0 0 6px}li{margin:10px 0}b{color:#ffc24d}a{color:#ffc24d}</style></head><body>
 <h1>Connection test</h1><p>Checks whether this phone can reach the relays that carry live matches.</p><ul id="l"></ul><p id="s" role="status">Testing</p><p><a href="./">Back to the game</a></p>
 <script src="relay.js"></script><script>
-(async()=>{const H=[['EMQX','wss://broker.emqx.io:8084/mqtt'],['HiveMQ','wss://broker.hivemq.com:8884/mqtt'],['Eclipse','wss://mqtt.eclipseprojects.io:443/mqtt']],L=document.getElementById('l');
+(async()=>{const H=[['EMQX','wss://broker.emqx.io:8084/mqtt'],['HiveMQ','wss://broker.hivemq.com:8884/mqtt']],L=document.getElementById('l');
 // two players on one relay: they must find each other, then pass 20 messages each way, encrypted
 const one=async(n,hosts,li)=>{const code=Math.random().toString(36).slice(2,8).padEnd(6,'x'),t0=performance.now(),rt=[];let a,b,got=0;
  try{let big=0;b=await RELAY.open(code,m=>{if(m.n!=null)b.send({r:m.n,x:m.x&&m.x.length})},hosts);a=await RELAY.open(code,m=>{if(m.r!=null){got++;rt.push(performance.now()-sent[m.r]);if(m.x==2200)big++}},hosts);const sent=[];
@@ -10,5 +10,5 @@ const one=async(n,hosts,li)=>{const code=Math.random().toString(36).slice(2,8).p
   for(let i=0;i<20;i++){sent[i]=performance.now();a.send({n:i,x:i%5?'':'x'.repeat(2200)});await new Promise(r=>setTimeout(r,150))}await new Promise(r=>setTimeout(r,2500));rt.sort((x,y)=>x-y);
   li.innerHTML='<b>'+n+'</b>: works. Met in '+(met/1000).toFixed(1)+' s, '+got+' of 20 came back, '+Math.round(rt[rt.length>>1]||0)+' ms there and back';return got}catch(e){li.innerHTML='<b>'+n+'</b>: no connection';return 0}finally{a&&a.close();b&&b.close()}};
 const r=await Promise.all([...H.map(h=>[h[0],[h[1]]]),['All together, as in the game',H.map(h=>h[1])]].map(([n,h])=>{const li=document.createElement('li');li.innerHTML='<b>'+n+'</b>: testing';L.append(li);return one(n,h,li)}));
-document.getElementById('s').textContent=r[3]?'Finished. Live matches can connect from here.':'Finished. No relay can be reached from here. Try another network.'})();
+document.getElementById('s').textContent=r[2]?'Finished. Live matches can connect from here.':'Finished. No relay can be reached from here. Try another network.'})();
 </script></body></html>
