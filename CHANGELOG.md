@@ -2,6 +2,14 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.4.1 (2026-12-25)
+
+**Commentary that does not drop out**
+
+- On the web version, the game checks that every line really starts and says it again if the phone lost it. This is meant to fix the silence some phones had while bowling.
+- If the voices still stop, the next tap brings them back.
+- Hindi commentary now has the players' names in Hindi, so they are said properly.
+
 ## 0.4.0 (2026-12-25)
 
 **Choose your batter, and a proper pair of commentators**

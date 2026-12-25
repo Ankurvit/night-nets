@@ -31,7 +31,9 @@ const CM=(()=>{
   // the words carry the tone as well: flat lines lose their shouting, big ones gain it
   const voiced=(t,m)=>m.e>=.8?t.replace(/[.।](?=\s*$)/,'!'):m.e<.22?t.replace(/!+/g,isHi(t)?'।':'.'):t;
   const deliver=(a,k)=>a.map((t,i)=>{const m=moodOf(k,i);return{...t,m,text:voiced(t.text,m)}});
-  const turns=(s,who)=>s.split('|').map((x,i)=>{const h=isHi(s);return{who:(who+i)%2,text:fill(x.trim(),h),hi:h}});
+  // a Hindi voice stumbles over names in English letters
+  const DEV={Nainy:'नैनी',Gill:'गिल',Aarav:'आरव',Mehta:'मेहता',Riya:'रिया',Sen:'सेन',Kartik:'कार्तिक',Bose:'बोस',Meher:'मेहर',Kaur:'कौर',Ishaan:'ईशान',Dutta:'दत्ता',Tara:'तारा',Iyer:'अय्यर',Nikhil:'निखिल',Rane:'राणे',Zoya:'ज़ोया',Ali:'अली',Rohan:'रोहन',Pillai:'पिल्लई',Anika:'अनिका',Das:'दास',Vivaan:'विवान',Sood:'सूद',Rehan:'रेहान',Batra:'बत्रा',Nakul:'नकुल',Hegde:'हेगड़े',Faiz:'फ़ैज़',Merchant:'मर्चेंट',Dhruv:'ध्रुव',Lobo:'लोबो',Harsh:'हर्ष',Bedi:'बेदी',Sahil:'साहिल',Nair:'नायर',Aman:'अमन',Joshi:'जोशी',Kabir:'कबीर',Rao:'राव',Dev:'देव',Kulkarni:'कुलकर्णी',Imran:'इमरान',Qazi:'क़ाज़ी',Ankur:'अंकुर',Lakeside:'लेकसाइड',XI:'इलेवन'},dev=x=>x.replace(/[A-Za-z]+/g,w=>DEV[w]||w);
+  const turns=(s,who)=>s.split('|').map((x,i)=>{const h=isHi(s);return{who:(who+i)%2,text:h?dev(fill(x.trim(),h)):fill(x.trim(),h),hi:h}});
   const langs=()=>hiMode=='en'||be=='syn'&&noHi?['en']:st.lang=='both'?['en','hi']:[st.lang];
   // in "both", each exchange stays in one language so the reply makes sense, and the next one switches
   let turnL=0;const nextL=()=>{const ls=langs();return ls[turnL++%ls.length]};
@@ -59,10 +61,14 @@ const CM=(()=>{
   // returns the voice for a speaker, and whether it has to be shifted because the phone only has one
   function cast(vs,hi,who){const m=vs.filter(v=>lng(v).startsWith(hi?'hi':'en')&&!JOKE.test(v.name)).sort((a,b)=>rank(b)-rank(a));if(!m.length)return null;const a=m.find(v=>sexOf(v)==who);if(a)return{v:a,p:1};
     const other=m.find(v=>sexOf(v)==1-who),free=m.find(v=>sexOf(v)<0&&v!=other);if(free&&other)return{v:free,p:1};const v=other||m[Math.min(who,m.length-1)],s=sexOf(v);return{v,p:s==0||s<0&&who==1&&m.length<2?(who?.62:1):s==1?(who?1:1.55):1}}
+  let lastHush=-1e9,lastGo=0,stuck=false;const hush=()=>{synth.resume();if(synth.speaking||synth.pending){synth.cancel();lastHush=performance.now()}};
   const time=t=>Math.max(1500,t.text.length*(st.style=='boring'?82:66));let noHi=false;
   function synSay(t){const vs=synth.getVoices(),m=vs.filter(v=>v.lang.replace('_','-').toLowerCase().startsWith(t.hi?'hi':'en')),c=cast(vs,t.hi,t.who);if(vs.length&&!m.length){if(t.hi){noHi=true;Q=[];note('This device has no Hindi voice, so the backup voice is English.')}return Promise.resolve()}
-    return new Promise(r=>{const u=new SpeechSynthesisUtterance(t.text),v=c&&c.v;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):t.hi?'hi-IN':'en-IN';const m=t.m||{rate:1,pitch:1,vol:.9};u.pitch=Math.max(.4,Math.min(1.8,(c?c.p:1)*(1+(m.pitch-1)*.5)));u.rate=Math.max(.6,Math.min(1.5,(st.style=='boring'?.84:st.style=='argue'?1.06:.98)*(1+(m.rate-1)*.6)));u.volume=m.vol;let done=0;const f=()=>{if(!done){done=1;clearTimeout(w);r()}};
-      const guard=()=>{if(paused){w=setTimeout(guard,1500);return}f()};let w=setTimeout(guard,time(t)*2.2+3000);u.onend=f;u.onerror=f;synSay.u=u;synth.speak(u)})}
+    return new Promise(r=>{const u=new SpeechSynthesisUtterance(t.text),v=c&&c.v;if(v)u.voice=v;u.lang=v?v.lang.replace('_','-'):t.hi?'hi-IN':'en-IN';const m=t.m||{rate:1,pitch:1,vol:.9};u.pitch=Math.max(.4,Math.min(1.8,(c?c.p:1)*(1+(m.pitch-1)*.5)));u.rate=Math.max(.6,Math.min(1.5,(st.style=='boring'?.84:st.style=='argue'?1.06:.98)*(1+(m.rate-1)*.6)));u.volume=m.vol;let done=0,going=0,tries=0,chk=0;const mine=ep;const f=()=>{if(!done){done=1;clearTimeout(w);clearTimeout(chk);r()}};
+      // iPhones can swallow a line that comes straight after a cut, with no error: check that it really started, and if not clear the voice and say it again
+      const go=()=>{if(done||mine!=ep){f();return}lastGo=performance.now();synth.speak(u);chk=setTimeout(look,v&&v.localService===false?6000:1800)},look=()=>{if(done||going||mine!=ep)return;if(paused){chk=setTimeout(look,800);return}if(++tries>2){stuck=true;hush();f();return}hush();chk=setTimeout(go,160)};
+      u.onstart=()=>{going=1;stuck=false;heard=performance.now();clearTimeout(chk)};
+      const guard=()=>{if(paused){w=setTimeout(guard,1500);return}f()};let w=setTimeout(guard,time(t)*2.2+3000);u.onend=f;u.onerror=()=>{if(going||mine!=ep)f()};synSay.u=u;const rest=130-(performance.now()-lastHush);rest>0?setTimeout(go,rest):go()})}
   const wire=t=>{return{text:t.text,voice:VO[t.who],...(t.hi?hiMode=='tag'?{language:'hi'}:{}:{language:'en'}),rate:+Math.max(.72,Math.min(1.42,(st.style=='boring'?.84:st.style=='argue'?1.10:st.style=='serious'?1:1.03)*(t.m?t.m.rate:1))).toFixed(2),gapBeforeMs:st.style=='argue'?0:t.m?t.m.gap:140}};
   // whatever goes wrong with one line, the talk picks itself up again; only the player can silence it
   // Hindi can fail on its own while English is fine: try it untagged, then with the device's Hindi voice, and only then speak English
@@ -80,20 +86,20 @@ const CM=(()=>{
   setInterval(()=>{if(!live||!st.on||paused||quiet||denied||document.hidden||(drawn&&!sndOn)||G.hold||G.pause)return;const n=performance.now();
     if(be=='syn'&&T&&retry&&n>retry&&!synth.speaking&&hiMode!='dev'){retry=0;be='tts';fails=0;ep++;fly=0;note('');pump();return}
     if(be=='off'&&!needTap&&(T||synth)){chooseBackend();if(be!='off'){ep++;fly=0;pump()}return}
-    if(be!='off'&&n-heard>11000&&n>retry){heard=n;if(lastHi&&be=='tts')hindiFailed();ep++;fly=0;if(be=='syn'){synth.resume();synth.cancel()}else T.resume().catch(()=>{});pump()}},2000);
+    if(be!='off'&&n-heard>11000&&n>retry){heard=n;if(lastHi&&be=='tts')hindiFailed();ep++;fly=0;if(be=='syn')hush();else T.resume().catch(()=>{});pump()}},2000);
   function pump(){if(!live||paused||quiet||!st.on||be=='off')return;const depth=be=='tts'?2:1;while(fly<depth){if(!Q.length)Q.push(...chatter());const t=Q.shift(),mine=ep;fly++;
       lastHi=t.hi;const sent=performance.now(),p=be=='tts'?T.add([wire(t)]):synSay(t);p.then(z=>{if(mine==ep){fly--;if(be=='tts'&&t.hi&&z&&z.playedMs===0){hindiFailed();ep++;fly=0;again(100);return}fails=0;last=heard=performance.now();setTimeout(pump,be=='tts'?0:st.style=='argue'?40:260)}},e=>be=='tts'&&fail(e,mine))}}
   // an event: finish the sentence if it is small, cut in if it is big
   function say(k,big){if(!live||!st.on||quiet||be=='off')return;let x=exchange(k);if(st.style=='cuss'&&(k=='dot'&&(G.bad||0)>=1.5||(k=='out'||k=='bowled')&&(G.bad||0)>=2))x=k=='dot'?exchange(rst()):[...x,...exchange(rst())];// cutting in restarts the voice, so it is kept for moments that deserve it and not done twice in a breath
     const now=performance.now();if(!big||(k!='start'&&now-lastCut<3500)){Q=[...x];pump();return}lastCut=now;heard=now;
-    ep++;fly=0;Q=[];const mine=ep;lastHi=!!(x[0]&&x[0].hi);if(be=='tts'){fly=x.length;T.speak(x.map(wire)).then(()=>{if(mine==ep){fly=0;fails=0;heard=performance.now();pump()}},e=>fail(e,mine));}else{if(be=='syn')synth.cancel();Q=x;pump()}}
-  function stop(){ep++;fly=0;Q=[];if(T){const p=Promise.race([T.resume().catch(()=>{}).then(()=>T.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,900))]);stopping=p;p.then(()=>{if(stopping==p)stopping=null})}if(synth){synth.resume();synth.cancel()}}
+    ep++;fly=0;Q=[];const mine=ep;lastHi=!!(x[0]&&x[0].hi);if(be=='tts'){fly=x.length;T.speak(x.map(wire)).then(()=>{if(mine==ep){fly=0;fails=0;heard=performance.now();pump()}},e=>fail(e,mine));}else{if(be=='syn')hush();Q=x;pump()}}
+  function stop(){ep++;fly=0;Q=[];if(T){const p=Promise.race([T.resume().catch(()=>{}).then(()=>T.stop()).catch(()=>{}),new Promise(r=>setTimeout(r,900))]);stopping=p;p.then(()=>{if(stopping==p)stopping=null})}if(synth)hush()}
   const note=s=>{el('cnote').textContent=s};
   function chooseBackend(){if(noTag&&hiMode=='tag')hiMode='guess';be=denied?'off':T?(drawn&&!sndOn?'off':hiMode=='dev'&&st.lang!='en'?'syn':'tts'):synth?'syn':'off'}
   // phones keep sound off until the player taps the app's own button, so the match waits for that tap
   function gate(on){if(on==!el('gate').hidden)return;el('gate').hidden=!on;G.hold=on}
   async function slot(){if(!T||!T.soundButton||slot.b)return;slot.b=1;try{drawn=await T.soundButton(el('snd'),{tone:'dark'});el('mute').hidden=drawn;if(live&&st.on&&drawn&&!sndOn){be='off';ep++;fly=0;gate(true)}}catch{slot.b=0}}
-  async function begin(){live=true;paused=false;needTap=false;quiet=false;fails=0;heard=performance.now();if(!st.on)return;if(synth&&be=='syn'){synth.resume();synth.cancel()}const lim=retry>performance.now();chooseBackend();if(lim&&be=='tts'&&synth)be='syn';ep++;fly=0;Q=[];const m=ep;
+  async function begin(){live=true;paused=false;needTap=false;quiet=false;fails=0;heard=performance.now();if(!st.on)return;if(synth&&be=='syn')hush();const lim=retry>performance.now();chooseBackend();if(lim&&be=='tts'&&synth)be='syn';ep++;fly=0;Q=[];const m=ep;
     if(drawn&&!sndOn){gate(true);return}if(be=='off'){note(denied?'':'No voice is available on this device.');return}
     if(stopping){await stopping;if(m!=ep||!live)return} // let the last match finish going quiet before this one speaks
     if(be=='tts')T.resume().catch(()=>{});say('start',true);if(st.fresh)fresh();slot()}
@@ -116,7 +122,7 @@ const CM=(()=>{
     el('gno').onclick=()=>{quiet=true;sync();gate(false)};
     el('mute').onclick=()=>{const on=st.on&&!quiet;quiet=false;st.on=!on;sync();if(st.on)restart('start');else stop()};
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('com').hidden){e.preventDefault();open(false)}});
-    addEventListener('pointerdown',()=>{if(needTap&&T){needTap=false;be='tts';ep++;fly=0;pump()}},true);
+    addEventListener('pointerdown',()=>{if(stuck&&be=='syn'&&live&&st.on&&!paused){stuck=false;hush();ep++;fly=0;pump()}if(needTap&&T){needTap=false;be='tts';ep++;fly=0;pump()}},true);
     if(synth)synth.getVoices();sync();
     const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
     use('tts').then(t=>{T=t;if(!t)return;t.onPosition?.(()=>{heard=performance.now()});t.languages?.().then(l=>{if(Array.isArray(l)&&!l.some(x=>/^hi/i.test(x)))noTag=true}).catch(()=>{});
