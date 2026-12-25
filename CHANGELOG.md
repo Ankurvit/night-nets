@@ -2,6 +2,13 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.5.3 (2026-12-25)
+
+**A quieter crowd**
+
+- The crowd is less than half as loud, and drops further while a commentator is speaking.
+- The recording job now records the full commentary in the chosen voices. They arrive in the next version.
+
 ## 0.5.2 (2026-12-25)
 
 **Recording job repaired**
