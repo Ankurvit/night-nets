@@ -2,7 +2,7 @@
 name: integration tests
 on:
   push:
-    branches: [main, internet-test]
+    branches: [main, internet-test, tests-only]
   workflow_dispatch:
 concurrency:
   group: 'tests-${{ github.ref }}'
