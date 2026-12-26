@@ -1,0 +1,22 @@
+# Joins the recorded lines of one run and saves them on a branch made from main
+name: Join recorded commentary
+on:
+  push:
+    branches: [join-natural]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/download-artifact@v4
+        with: {path: parts, run-id: '51981479678', github-token: '${{ github.token }}'}
+      - run: |
+          python tools/voices-natural/record.py join
+          mkdir /tmp/o; cp -r voices/take-*.bin /tmp/o/; cp -r tools/voices-natural /tmp/o/vn
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf parts; git checkout -q -f -B voices-natural-draft origin/main; mkdir -p tools/voices-natural; cp /tmp/o/take-*.bin voices/; cp -r /tmp/o/vn/. tools/voices-natural/
+          git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "Natural commentary, to be checked"; git push -f origin voices-natural-draft
