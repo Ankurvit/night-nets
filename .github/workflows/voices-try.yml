@@ -1,0 +1,35 @@
+# A listening sample of livelier commentary, saved to the voices-try-out branch.
+name: Commentary sample
+on:
+  push:
+    branches: [voices-try]
+permissions:
+  contents: write
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [en-argue, en-funny, hi-funny, hi-argue, hi-romance]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper soundfile "setuptools<81"
+          python tools/voices-try/try.py ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.n }}', path: '*.mp3', retention-days: 3}
+  save:
+    needs: say
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {path: sample, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan voices-try-out; git rm -rfq --cached .; git add -f sample; git commit -qm "Commentary sample"; git push -f origin voices-try-out
