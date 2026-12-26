@@ -10,7 +10,7 @@ concurrency: voices-fetch
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 185
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
