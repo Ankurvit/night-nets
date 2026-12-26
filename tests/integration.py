@@ -143,10 +143,26 @@ def gully_one_tip_one_hand_is_a_setting(t):
     g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>[true,false].map(on=>{GLY.tip=on;let n=0;for(let i=0;i<300;i++){home();const q=MEN[3];q.x=0;q.z=20;B={p:[0,.8,20],v:[2,1,0],t:1,first:9,air:true,th:0,tip:1};G.st='field';W={k:'drive',hit:2,th:0};RND=random;G.wk=0;G.balls=3;take(q,.3);if(B.catch)n++;G.q=[]}return n/300})""");check(.25<r[0]<.75 and r[1]==0,r)
     g.evaluate("$('quit').click()");g.click('#vnb');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(not g.is_visible('#rnr'),'the rain can be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
 @test
-def gully_mini_games_can_be_won(t):
+def gully_fetch_games_are_decided_by_your_taps(t):
     g=t.page(2);g.evaluate(GUL)
+    play="""([k,how])=>{B={p:[k=='dry'?-4.8:4.8,.03,12],v:[0,0,0],t:0};home();G.st='hold';G.t=0;let fin=0,n=0,taps=0,top=0;G.q=[GLY[k](1)];G.fin=()=>{fin=1};const btn=()=>document.querySelector('#gmg button'),tap=()=>{taps++;btn().onpointerdown(new PointerEvent('pointerdown'))};while(!fin&&n++<2400){step(1/60);const m=GLY.mg;if(!m)continue;top=max(top,k=='dry'?1-m.wet:m.h);if(how=='well'&&btn().className=='now'&&n%8==0)tap();if(how=='wild'&&n%7==0)tap()}return{s:+(n/60).toFixed(1),taps,top,hid:$('gmg').hidden,fin,body:document.body.className,mini:document.body.dataset.mini||''}}"""
     for k in('dry','climb'):
-        r=g.evaluate("""k=>{B={p:[k=='dry'?-4.8:4.8,.03,12],v:[0,0,0],t:0};G.st='hold';G.t=0;let fin=0;G.q=[GLY[k](1)];G.fin=()=>{fin=1};let n=0,py=0;while(!fin&&n++<2400){step(1/60);const b=document.querySelector('#gmg button'),t=document.querySelector('#gmg b')?.textContent||'';if(!b||n<30)continue;if(k=='dry'){const y=S.ball.p[1];if(n==31||y>.7&&py>y)b.onpointerdown(new PointerEvent('pointerdown'));py=y}else if(!/Freeze/.test(t)&&n%14==0)b.onpointerdown(new PointerEvent('pointerdown'))}return[fin,n,$('gmg').hidden,document.body.className]}""",k);check(r[0]==1 and r[1]<1150 and r[2] and r[3]=='play',f'{k} {r}')
+        w,x,z=[g.evaluate(play,[k,how]) for how in('well','wild','idle')];print('   ',k,w,x,z)
+        check(all(r['fin'] and r['hid'] and r['body']=='play' and not r['mini'] for r in(w,x,z)),f'{k} did not end cleanly {w} {x} {z}')
+        check(w['top']>=1 and w['s']<13,f'{k}: playing it well does not win {w}');check(z['top']<.2,f'{k}: it wins without a single tap {z}');check(x['s']>w['s'] and x['top']>.6,f'{k}: wild tapping should be slower, but not hopeless {x} {w}')
+@test
+def gully_fetch_game_by_touch_after_a_real_shot(t):
+    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+    for trial in(True,False):
+        for k,ev in(('dry','naali'),('climb','house')):
+            g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([k,trial])=>{if(!trial){G.balls=1}while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return'missed';if(k=='dry'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(!GLY.mg&&n++<900)step(1/60);return GLY.mg?'on':'no game, '+$('msg').innerText}""",[k,trial])
+            if r=='missed':g.close();continue
+            check(r=='on',f"{ev}, {'first ball' if trial else 'later ball'}: {r}");b=g.locator('#gmg button').bounding_box();x,y=b['x']+b['width']/2,b['y']+b['height']/2;at=lambda:g.evaluate("GLY.mg?(GLY.mg.h??1-GLY.mg.wet):1");check(g.evaluate("([x,y])=>document.elementFromPoint(x,y).tagName",[x,y])=='BUTTON','something lies over the button')
+            a=at()
+            for i in range(26):
+                if g.evaluate("!!GLY.mg&&GLY.mg.good"):g.touchscreen.tap(*((x,y) if i%2 else (195,300))) # the button, or anywhere else on the screen
+                g.evaluate("for(let i=0;i<7;i++)step(1/60)")
+            check(at()>a+.2,f'{ev}: real taps on the screen did nothing, {a} to {at()}');n=g.evaluate("()=>{let n=0;while(G.st!='run'&&n++<2600)step(1/60);return n}");check(n<2600,'the match did not go on after '+ev);g.close()
 @test
 def gully_visitors_come_and_go(t):
     g=t.page(2);g.evaluate(GUL)
@@ -178,6 +194,21 @@ def umpires_dress_for_the_ground(t):
 def everybody_bounces_the_same_on_mars(t):
     g=t.page(2);r=g.evaluate("""()=>{const go=v=>{VN.use(v);G.ov=5;MATCH.begin('bat',true);const o={bat:0,mate:0,field:0,drop:0,bowl:0};for(let k=0;k<10;k++){G.wk=0;G.balls=0;G.q=[];newBall();while(D.t<tz(D,.56)-LEAD){step(1/60);if(D.t>-RUNUP+.4)o.bowl=max(o.bowl,MEN[0].y||0)}G.loft=false;swing([20,-30,45,-50][k%4]);let n=0;while(G.st!='field'&&n++<90)step(1/60);if(G.st!='field')continue;runCall();let p=0;for(let i=0;i<150&&G.st=='field';i++){step(1/60);if(RN.used){o.drop=max(o.drop,p-star.y);p=star.y}o.bat=max(o.bat,star.y||0);o.mate=max(o.mate,MEN[PT].y||0);for(const q of MEN)if(FI(q.i)&&q.st=='go'&&!q.air)o.field=max(o.field,q.y||0)}}$('quit').click();return o};return[go(4),go(0)]}""")
     m,e=r;check(all(.33<m[k]<.42 for k in('bat','mate','field','bowl')),f'bounces differ on Mars {m}');check(m['drop']<.06,f"the batter drops {m['drop']:.2f} m in one frame");check(all(e[k]==0 for k in('bat','mate','field','bowl')),f'somebody bounces on Earth {e}')
+# ---------- the team editor
+@test
+def face_preview_is_seen_and_follows_every_change(t):
+    for w,h in((430,760),(375,600)):
+        g=t.page(2,w,h);g.click('#tmo');g.evaluate("()=>{TEAM.on=false;document.getElementById('edt').click();run(.5)}")
+        r=g.evaluate("""()=>{const c=S.cam,VP=mm(persp(c.f*DG,cv.clientWidth/cv.clientHeight,.1,400),lookM(c.e,c.c)),y=p=>(.5-.5*(VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13])/(VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15]))*cv.clientHeight,e=R.eye;return{eyes:y(e),chin:y([e[0],e[1]-.13,e[2]]),top:y([e[0],e[1]+.20,e[2]]),panel:$('team').getBoundingClientRect().top}}""")
+        check(r['top']>0 and r['chin']<r['panel']-8,f'the face is hidden behind the menu at {w} by {h}: {r}')
+    shot="(()=>{fr=0;render();fr=0;render();const k=document.createElement('canvas');k.width=60;k.height=100;const x=k.getContext('2d');x.drawImage(cv,0,0,60,100);return Array.from(x.getImageData(0,0,60,38).data)})()"
+    g.evaluate("window.pic=()=>{S.t=1;step(1/60);S.t=1;step(1/60);return "+shot+"};0");a=g.evaluate("pic()")
+    for pick in('Afro','Bald','Short'):
+        g.evaluate("k=>[...document.querySelectorAll('#ted button')].find(b=>b.textContent.trim()==k).click()",pick);g.wait_for_timeout(120);b=g.evaluate("pic()");d=sum(abs(x-y) for x,y in zip(a,b))/len(a);check(d>.35,f'{pick} did not change the picture ({d:.2f})');a=b
+    # every choice on every page of the menu has to show on the face
+    r=g.evaluate("""async()=>{const wait=n=>new Promise(r=>setTimeout(r,n)),W=cv.width,shot=()=>{S.t=1;step(1/60);S.t=1;step(1/60);fr=0;render();fr=0;render();const k=document.createElement('canvas');k.width=W;k.height=300;const x=k.getContext('2d');x.drawImage(cv,0,0);return x.getImageData(0,0,W,300).data},dif=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4)if(abs(a[i]-b[i])+abs(a[i+1]-b[i+1])+abs(a[i+2]-b[i+2])>13)n++;return n};
+      const dead=[],seen={};[...document.querySelectorAll('#lkp button')].find(b=>b.textContent.trim()=='Short').click();await wait(120);const tabs=[...document.querySelectorAll('#lkt button')].map(b=>b.textContent);for(const T of tabs){const open=()=>[...document.querySelectorAll('#lkt button')].find(b=>b.textContent==T).click();open();const n=document.querySelectorAll('#lkp button,#lkp input').length;seen[T]=n;for(let i=0;i<n;i++){open();let c=document.querySelectorAll('#lkp button,#lkp input')[i];if(!c||c.getAttribute('aria-pressed')=='true')continue;if(T=='Hair'&&c.parentNode.className=='dt'){[...document.querySelectorAll('#lkp button')].find(b=>b.textContent.trim()=='Short').click();await wait(110);c=document.querySelectorAll('#lkp button,#lkp input')[i]}const a=shot(),nm=T+': '+(c.textContent||c.getAttribute('aria-label')||c.parentNode.textContent||c.style.background);if(c.tagName=='INPUT'){c.value=c.max;c.dispatchEvent(new Event('input',{bubbles:true}))}else c.click();await wait(110);const d=dif(a,shot());if(d<12&&!/dark/i.test(nm))dead.push(nm+' '+d)}}return{seen,dead}}""")
+    print('   ',r);check(sum(r['seen'].values())>30,f'the menu is nearly empty {r["seen"]}');check(not r['dead'],f'changes that cannot be seen: {r["dead"]}')
 # ---------- Sharma Sir ki Class
 CLASS="""window.cls=(o={})=>{window.NOWAIT=1;Object.assign(SIR.cfg,{lang:'en',lv:5,bowl:'sir',n:24,snd:false},o);SIR.begin();SIR.plan0=SIR.plan0||SIR.plan;SIR.plan=SIR.plan0};
 window.ballIs=(lk,mk='none',ln=0,kmh=120)=>{SIR.plan=()=>({lk,mk,ln,kmh,pz:(LZ[lk][0]+LZ[lk][1])/2})};

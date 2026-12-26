@@ -8,7 +8,7 @@ const LOOK=(()=>{
   // ---------- paint
   function paint(src,fx,hc){const n=src.width,k=n/1000,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,n,n);
     // size of eyes and lips: pull the picture around their centres
-    const warps=[];if(fx.es)for(const cx of[413,587])warps.push([cx,409,66,50,1+.26*fx.es,1+.34*fx.es]);if(fx.lf)warps.push([500,579,112,58,1+.05*fx.lf,1+.42*fx.lf]);
+    const warps=[];if(fx.es)for(const cx of[413,587])warps.push([cx,409,66,50,1+.26*fx.es,1+.34*fx.es]);if(fx.lf)warps.push([500,579,112,58,1+.05*fx.lf,1+.62*fx.lf]);
     for(const[cx,cy,rx,ry,sx,sy]of warps){const X0=floor((cx-rx)*k),Y0=floor((cy-ry)*k),w=Math.ceil(2*rx*k),h=Math.ceil(2*ry*k),s=x.getImageData(X0,Y0,w,h),d=x.createImageData(w,h),A=s.data,O=d.data;
       for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=(i+.5)/w*2-1,v=(j+.5)/h*2-1,r=u*u+v*v,f=r<1?(1-r)**2:0,px=clamp(((u*mix(1,1/sx,f))+1)/2*w-.5,0,w-1.001),py=clamp(((v*mix(1,1/sy,f))+1)/2*h-.5,0,h-1.001),a=floor(px),b=floor(py),fx_=px-a,fy=py-b,o=(j*w+i)*4,q=(b*w+a)*4;
         for(let z=0;z<4;z++)O[o+z]=(A[q+z]*(1-fx_)+A[q+4+z]*fx_)*(1-fy)+(A[q+w*4+z]*(1-fx_)+A[q+w*4+4+z]*fx_)*fy}x.putImageData(d,X0,Y0)}
@@ -19,8 +19,8 @@ const LOOK=(()=>{
     if(fx.ec&&IRIS[fx.ec]){const T=IRIS[fx.ec];for(const cx of[413,587]){// the iris is the darkest small disc near the middle of the eye
         let bx=cx,by=409,best=1e9;for(let a=cx-18;a<=cx+18;a+=2)for(let b=399;b<=419;b+=2){let s=0;for(const[p,q]of[[0,0],[7,0],[-7,0],[0,6],[0,-5]]){const o=at(a+p,b+q);s+=d[o]+d[o+1]+d[o+2]}s+=abs(a-cx)*4+abs(b-409)*5;if(s<best){best=s;bx=a;by=b}}
         const r=13.5*(1+.3*(fx.es||0));for(let j=floor((by-r)*k);j<=(by+r)*k;j++)for(let i=floor((bx-r)*k);i<=(bx+r)*k;i++){const a=i/k-bx,b=j/k-by,q=hypot(a,b)/r;if(q>1)continue;const o=(j*n+i)*4,l=(d[o]+d[o+1]+d[o+2])/3;if(l>128)continue;const m=ss(1,.78,q)*ss(.30,.46,q)*ss(128,88,l),g=.72+.5*q*q-(q>.86?.45:0)+.25*sin(atan2(b,a)*17);for(let z=0;z<3;z++)d[o+z]=mix(d[o+z],T[z]*g,m*.9)}}}
-    if(fx.lc&&LIPC[fx.lc]){const T=LIPC[fx.lc],Lm=[T[0],T[1],T[2]],mean=(T[0]+T[1]+T[2])/3;for(let j=floor(545*k);j<622*k;j++)for(let i=floor(400*k);i<600*k;i++){const a=i/k,b=j/k,u=(a-500)/80,h=19*(1+.35*(fx.lf||0))*sqrt(max(0,1-u*u)),v=(b-579)/max(h,.1);if(abs(u)>=1||abs(v)>1.25)continue;const o=(j*n+i)*4,r=d[o],l=(r+d[o+1]+d[o+2])/3,red=clamp((r/max(1,(d[o+1]+d[o+2])/2)-1.18)*4);if(l>175)continue;const m=ss(1.25,.75,abs(v))*(.45+.55*red)*.72;for(let z=0;z<3;z++)d[o+z]=mix(d[o+z],Lm[z]/mean*l*(.9),m)}}
-    if(fx.bl){for(let j=floor(400*k);j<590*k;j++)for(let i=floor(330*k);i<670*k;i++){const a=i/k,b=j/k,m=min(1,gs(a,b,392,492,44,34)+gs(a,b,608,492,44,34))*.42*fx.bl;if(m<.01)continue;const o=(j*n+i)*4;d[o]=min(250,d[o]*(1+.18*m));d[o+1]*=1-.42*m;d[o+2]*=1-.36*m}}
+    if(fx.lc&&LIPC[fx.lc]){const T=LIPC[fx.lc],Lm=[T[0],T[1],T[2]],mean=(T[0]+T[1]+T[2])/3;for(let j=floor(545*k);j<622*k;j++)for(let i=floor(400*k);i<600*k;i++){const a=i/k,b=j/k,u=(a-500)/80,h=19*(1+.35*(fx.lf||0))*sqrt(max(0,1-u*u)),v=(b-579)/max(h,.1);if(abs(u)>=1||abs(v)>1.25)continue;const o=(j*n+i)*4,r=d[o],l=(r+d[o+1]+d[o+2])/3,red=clamp((r/max(1,(d[o+1]+d[o+2])/2)-1.18)*4);if(l>175)continue;const m=ss(1.25,.75,abs(v))*(.55+.45*red)*.95;for(let z=0;z<3;z++)d[o+z]=mix(d[o+z],Lm[z]/mean*l*(.9),m)}}
+    if(fx.bl){for(let j=floor(400*k);j<590*k;j++)for(let i=floor(330*k);i<670*k;i++){const a=i/k,b=j/k,m=min(1,gs(a,b,392,492,44,34)+gs(a,b,608,492,44,34))*.85*fx.bl;if(m<.01)continue;const o=(j*n+i)*4;d[o]=min(250,d[o]*(1+.18*m));d[o+1]*=1-.42*m;d[o+2]*=1-.36*m}}
     x.putImageData(id,0,0);
     // brows and facial hair are drawn hair by hair, in the colour of the hair
     const col=(a,s=1)=>`rgba(${hc.map(v=>Math.round(clamp(255*Math.pow(v*.0085*1.2,1/2.2)*s,8,215))).join()},${a})`;let sd=77;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;x.save();x.scale(k,k);x.lineCap='round';

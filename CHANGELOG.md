@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.17.1 (2026-12-26)
+
+**Fetch games in gully cricket, fixed**
+
+- Drying the ball: your taps decide it now. Tap when the ball is back in the hand and the button glows. Miss it and you have to pick the ball up again.
+- Climbing the wall: uncle starts to turn before he looks, so you have time to stop. Being seen costs you a little, not the whole climb.
+- Hitting the trial ball into a house now sends you to fetch it too.
+- You can tap anywhere on the screen, not only on the button.
+- Face and look: the face is now in full view above the menu on phones, and every change shows on it straight away. Blush and lip colour are easier to see.
+
 ## 0.17.0 (2026-12-26)
 
 **Sharma Sir ki Class**
