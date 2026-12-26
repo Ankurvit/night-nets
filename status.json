@@ -1,0 +1,1188 @@
+{
+ "at": 1798316294672,
+ "now": "Recording the last 349 lines for v0.24. Test runs for v0.25, v0.26 and v0.27",
+ "log": [
+  [
+   1798307803187,
+   "v0.21 went live"
+  ],
+  [
+   1798309843187,
+   "v0.23 passed its full test run"
+  ],
+  [
+   1798310263187,
+   "v0.27: your own team, the team list and both pickers work, and 6 new tests pass"
+  ],
+  [
+   1798310383187,
+   "All 20 new models are ready for the grounds"
+  ],
+  [
+   1798310563187,
+   "This progress page was made"
+  ],
+  [
+   1798310563219,
+   "Progress page is ready"
+  ],
+  [
+   1798311405152,
+   "This page went online"
+  ],
+  [
+   1798311405152,
+   "New request: Maya and Raja say the players' names you choose. Looking for a list of 10,000 or more names"
+  ],
+  [
+   1798311432642,
+   "Found name lists with well over 10,000 Indian first names. Added as v0.31"
+  ],
+  [
+   1798311460279,
+   "v0.23 passed all 27 match checks"
+  ],
+  [
+   1798311543462,
+   "v0.23 went live"
+  ],
+  [
+   1798311610492,
+   "Started early test runs for v0.25, v0.26 and v0.27 to find problems sooner"
+  ],
+  [
+   1798311711103,
+   "New idea added as v0.32: singing commentary. A sample comes first"
+  ],
+  [
+   1798312205740,
+   "v0.28: language buttons for Punjabi, Bhojpuri and Haryanvi work, 2 new tests pass"
+  ],
+  [
+   1798312479415,
+   "You chose the four human fixes. They go into v0.25, before the daily challenge"
+  ],
+  [
+   1798313211255,
+   "Four singing samples are ready for you to hear"
+  ],
+  [
+   1798313211255,
+   "v0.25: they now talk over each other, pause, react and say less. 2 new tests pass"
+  ],
+  [
+   1798313403467,
+   "v0.29: daily challenge, streak, points and super over work, with 7 new tests"
+  ],
+  [
+   1798313999891,
+   "Fixed: the fielder you place by hand stays there. Goes out with v0.24"
+  ],
+  [
+   1798313999891,
+   "New priorities: gully first, a funny first minute, one-tap video clips, group photo to team"
+  ],
+  [
+   1798314411524,
+   "Laughs, gasps, sighs and groans are recorded and packed: 83 of them"
+  ],
+  [
+   1798314727095,
+   "Singing commentary approved: all four styles go into v0.35"
+  ],
+  [
+   1798315407778,
+   "New: v0.30 is the opponent that plays to the situation. Later builds move back by one"
+  ],
+  [
+   1798315800460,
+   "v0.30 now also has special shots for the computer and moving the batter in his stance"
+  ],
+  [
+   1798316294672,
+   "1,100 of 1,449 lines for v0.24 are good. The other 349 are being recorded now"
+  ]
+ ],
+ "builds": [
+  {
+   "v": "0.24",
+   "t": "Natural commentary",
+   "eta": "4 am Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Voice recording",
+     "w": 30,
+     "state": "run",
+     "run": 52002994683,
+     "jobs": 11,
+     "mins": 70,
+     "last": {
+      "jobs": [
+       {
+        "name": "record (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (8)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       },
+       {
+        "name": "record (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (7)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (9)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       },
+       {
+        "name": "record (5)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:08Z"
+       },
+       {
+        "name": "record (2)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       },
+       {
+        "name": "record (0)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       },
+       {
+        "name": "record (6)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       },
+       {
+        "name": "record (1)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:17:56Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.25",
+   "t": "Step out, sweeps and scoop",
+   "eta": "6:30 am Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "run",
+     "run": 52001212297,
+     "jobs": 5,
+     "mins": 25,
+     "note": "Early run",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:20Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:22Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:19Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:19Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:19Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.26",
+   "t": "Pretty Gullu Cricket",
+   "eta": "9 am Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Voice recording",
+     "w": 25,
+     "state": "wait",
+     "run": 51989682487,
+     "jobs": 11,
+     "mins": 300,
+     "note": "Starts when the first recording ends",
+     "last": {
+      "jobs": [
+       {
+        "name": "record (4)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:00Z"
+       },
+       {
+        "name": "record (3)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (0)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (6)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (5)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (2)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (1)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (8)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (9)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "join",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:02Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "run",
+     "run": 52001151793,
+     "jobs": 5,
+     "mins": 25,
+     "note": "Early run",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:46Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:44Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:46Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:46Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:44Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.27",
+   "t": "Your own team, pick batter and bowler",
+   "eta": "10:30 am Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "run",
+     "run": 52001178997,
+     "jobs": 5,
+     "mins": 25,
+     "note": "Early run",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:59Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:03:09Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:59Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:59Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:02:58Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.28",
+   "t": "Bhojpuri, Punjabi, Haryanvi",
+   "eta": "1 pm Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Lines and stories written",
+     "w": 20,
+     "state": "done"
+    },
+    {
+     "n": "Voice recording",
+     "w": 25,
+     "state": "wait",
+     "run": 51989682487,
+     "jobs": 11,
+     "mins": 300,
+     "note": "Starts when the first recording ends",
+     "last": {
+      "jobs": [
+       {
+        "name": "record (4)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:00Z"
+       },
+       {
+        "name": "record (3)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (0)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (6)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (5)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (7)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (2)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:04:02Z"
+       },
+       {
+        "name": "record (1)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (8)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "record (9)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-26T20:03:55Z"
+       },
+       {
+        "name": "join",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:02Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Language buttons",
+     "w": 15,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.29",
+   "t": "Daily challenge, streak, points, super over",
+   "eta": "3 pm Sunday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Rules agreed",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 35,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 10,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 20,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 20,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.30",
+   "t": "Smart opponent, and move the batter in his stance",
+   "eta": "Monday, about 4 am",
+   "live": false,
+   "stages": [
+    {
+     "n": "Plan agreed",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 45,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.31",
+   "t": "One-tap video clip with commentary",
+   "eta": "Monday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Plan agreed",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 45,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.32",
+   "t": "Group photo to team, and a taunt link",
+   "eta": "Monday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Plan agreed",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 45,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.33",
+   "t": "Gully first, and a funny first minute",
+   "eta": "Tuesday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Plan agreed",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 45,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.34",
+   "t": "20 new models in the other grounds",
+   "eta": "Tuesday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Models prepared",
+     "w": 20,
+     "state": "done"
+    },
+    {
+     "n": "Placed in the grounds",
+     "w": 30,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 18,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.35",
+   "t": "Maya and Raja say 10,000+ player names",
+   "eta": "Tuesday or Wednesday",
+   "live": false,
+   "stages": [
+    {
+     "n": "Name lists found",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Code written",
+     "w": 20,
+     "state": "wait"
+    },
+    {
+     "n": "Name recording",
+     "w": 35,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 5,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.36",
+   "t": "Singing commentary",
+   "eta": "Wednesday (first guess)",
+   "live": false,
+   "stages": [
+    {
+     "n": "Your choices",
+     "w": 5,
+     "state": "done"
+    },
+    {
+     "n": "Sample for you to hear",
+     "w": 10,
+     "state": "done",
+     "note": "Ready by Sunday morning",
+     "part": 0.2,
+     "run": 51995130086,
+     "jobs": 5,
+     "mins": 20,
+     "last": {
+      "jobs": [
+       {
+        "name": "say (rap)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T19:11:46Z"
+       },
+       {
+        "name": "say (filmi)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T19:11:45Z"
+       },
+       {
+        "name": "say (qawwali)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T19:11:46Z"
+       },
+       {
+        "name": "say (folk)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T19:11:45Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Songs written in five languages",
+     "w": 20,
+     "state": "wait"
+    },
+    {
+     "n": "Recording",
+     "w": 25,
+     "state": "wait"
+    },
+    {
+     "n": "Code written",
+     "w": 10,
+     "state": "wait"
+    },
+    {
+     "n": "New tests written",
+     "w": 5,
+     "state": "wait"
+    },
+    {
+     "n": "Full test run",
+     "w": 10,
+     "state": "wait"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 10,
+     "state": "wait"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "wait"
+    }
+   ]
+  },
+  {
+   "v": "0.21",
+   "t": "Red landing mark, fetch fix, skill stars",
+   "eta": "11:27 pm Saturday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Everything",
+     "w": 1,
+     "state": "done"
+    }
+   ]
+  },
+  {
+   "v": "0.23",
+   "t": "New players, bright grounds, your photo",
+   "eta": "12:28 am Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "done"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "done",
+     "run": 51989433837,
+     "jobs": 27,
+     "mins": 25,
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:33Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:35Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:37Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:36Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:46Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:26:20Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:46Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:40Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:44Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:43Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:29Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:28:26Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:34:03Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:34:05Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:35:16Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:45:45Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:43:48Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T18:50:54Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:48:26Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:41:23Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:57Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:41:19Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:48:23Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:50:58Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:45:41Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:35:10Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ]
+  }
+ ]
+}
