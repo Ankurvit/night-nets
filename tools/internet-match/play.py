@@ -32,7 +32,7 @@ with sync_playwright() as p:
         g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
         R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
         g.evaluate("window.bootOK&&bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
-        g.evaluate("([v,r,o,host])=>{TEAM.on=host;TEAM.sync();TEAM.roster().forEach((p,i)=>p.hand=i%3?'r':'l');G.ov=host?o:(o==2?5:2);G.diff=host?6:2;VN.use(host?v:(v+2)%5);RAIN.pct=host?r:35;menuUI()}",[VEN,RAINP,OV,role=='host'])
+        g.evaluate("([v,r,o,host,n])=>{TEAM.on=host;TEAM.sync();TEAM.roster().forEach((p,i)=>p.hand=i%3?'r':'l');G.ov=host?o:(o==2?5:2);G.diff=host?6:2;VN.use(host?v:(v+2)%5);RAIN.pct=host?r:35;RAIN.sky=host?['windy','snow','random','cloudy','sunny','rain','windy','random','windy','rain','snow','windy','sunny'][n%13]:'sunny';menuUI()}",[VEN,RAINP,OV,role=='host',seed%13])
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
@@ -47,7 +47,7 @@ with sync_playwright() as p:
             g.wait_for_timeout(1500)
             if mode=='team':g.click('#mpv2')
             g.wait_for_timeout(1500);g.click('#mpg')
-        g.wait_for_function("!$('ts').hidden||document.body.className=='play'",timeout=90000);R['settings']=g.evaluate('[G.ov,G.diff,S.v,RAIN.pct].join()');t=time.time()
+        g.wait_for_function("!$('ts').hidden||document.body.className=='play'",timeout=90000);R['settings']=g.evaluate('[G.ov,G.diff,S.v,RAIN.pct,RAIN.sky].join()');t=time.time()
         while g.evaluate("document.body.className")!='play' and time.time()-t<60:
             g.evaluate("()=>{const c=$('tsc');if(!$('ts').hidden&&c.firstChild)c.firstChild.click()}");g.wait_for_timeout(500)
         log('match on:',g.evaluate("[G.side,G.ov,G.co].join()"));g.evaluate(GO);t=time.time();done=False;last=-1
