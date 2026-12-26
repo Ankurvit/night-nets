@@ -2,7 +2,7 @@
 // ---------- where the fielders stand, and the ICC men's playing conditions that say where they may
 // The batter is right handed and stands at 0,0. The off side is x<0, the bowler comes from z=20, and everything is in metres.
 const RING=27.43; // 30 yards, measured from the middle stump at each end
-const FI=i=>i<10||i==13; // the eleven who field: 0 bowls, 1 keeps wicket, the other nine can be placed
+const FI=i=>S.v==5?i<6&&i!=GLY.gone:i<10||i==13; // the eleven who field: 0 bowls, 1 keeps wicket, the other nine can be placed
 const ringD=(x,z)=>hypot(x,z<-1.22?z+1.22:z>18.9?z-18.9:0);
 const FIELD={
   normal:{2:[[-2.3,-10.4],[-24,3],[-22,17],[-10,32],[11,31],[24,14],[50,4],[-30,-34],[15,-16]],
@@ -17,7 +17,7 @@ const FS=(()=>{const el=i=>document.getElementById(i);
   const T20={5:9,6:11,7:13,8:14,9:16,10:18,11:20,12:22,13:23,14:25,15:27,16:29,17:31,18:32,19:34,20:36};
   // first and last block of a one day innings of 20 to 50 overs, straight from the ICC table
   const P1=[4,4,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10],P3=[4,4,4,4,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10],blocks=o=>[P1[o-20],o-P3[o-20]];
-  function phase(balls=G.balls,max=G.max,ov=G.ov){if(G.mode=='nets')return{lim:5,name:'Free nets',left:0,tag:''};const o=Math.ceil(max/6);
+  function phase(balls=G.balls,max=G.max,ov=G.ov){if(S.v==5)return{lim:9,name:'No circle in the gully. Four fielders to place',left:0,tag:''};if(G.mode=='nets')return{lim:5,name:'Free nets',left:0,tag:''};const o=Math.ceil(max/6);
     if(ov>20&&o>=20){const[a,b]=blocks(o),k=balls<a*6?0:balls<b*6?1:2;return{lim:[2,4,5][k],name:'Powerplay '+(k+1),left:[a*6,b*6,max][k]-balls,tag:'powerplay '+(k+1)}}
     const p=T20[o]||Math.round(o*1.8);return balls<p?{lim:2,name:'Powerplay',left:p-balls,tag:'powerplay'}:{lim:5,name:'After the powerplay',left:0,tag:''}}
   const isOut=p=>ringD(p[0],p[1])>RING,isLeg=p=>p[0]>0,isBack=p=>p[0]>0&&p[1]<.5;
@@ -36,7 +36,7 @@ const FS=(()=>{const el=i=>document.getElementById(i);
   function clean(a){if(!Array.isArray(a)||a.length!=9)return null;const F=[];for(const p of a){if(!Array.isArray(p)||!Number.isFinite(+p[0])||!Number.isFinite(+p[1]))return null;F.push([99,99])}for(let i=0;i<9;i++)if(!put(F,i,clamp(+a[i][0],-64,64),clamp(+a[i][1],-55,73)))return null;return F}
   const saved=()=>clean(store('nn_fld'));let ball=null;
   // the nine who can be placed, for the ball about to be bowled
-  function now(){const lim=phase().lim,k=G.side=='bat'&&(!G.mp||G.co)?'normal':G.fld;if(k=='custom'&&(ball||G.fp))return fit(ball||G.fp,lim);return preset(k,lim)}
+  function now(){if(S.v==5)return GLY.field();const lim=phase().lim,k=G.side=='bat'&&(!G.mp||G.co)?'normal':G.fld;if(k=='custom'&&(ball||G.fp))return fit(ball||G.fp,lim);return preset(k,lim)}
   // ---------- names of the positions
   function name(x,z,F=[]){const r=hypot(x,z),a=atan2(-x,z)/DG,q=abs(a),off=a>=0,o=isOut([x,z]);
     if(o)return q<34?(off?'Long off':'Long on'):q<74?(off?'Deep extra cover':'Deep midwicket'):q<98?(off?'Deep point':'Deep square leg'):q<122?(off?'Deep backward point':'Deep backward square'):q<166?(off?'Third':'Fine leg'):'Long stop';

@@ -13,13 +13,14 @@ const RAIN=(()=>{const el=i=>document.getElementById(i),MIN={50:20,20:5,10:3,5:2
   // a side with three wickets for the innings is treated like a side of ten that has already lost seven
   const lost=w=>10-min(10,G.wmax)+w,rn=()=>G.mt&&G.mt.rn;
   // the weather for the whole match is settled at the toss; both phones in a live match get the same numbers
-  function make(){const p=shared?shared.p:pct,r=seeded(shared?shared.s:floor(random()*1e9),31);shared=null;const N=G.ov,plan=[];
+  function make(){const p=shared?shared.p:pct,sd=shared?shared.s:floor(random()*1e9),r=seeded(sd,31);shared=null;const N=G.ov,plan=[];if(S.v==5)return{p:0,plan,n1:N*6,n2:N*6,cut1:0,cut2:0,hit:0,end:'',log:[],gw:sd}; // the gully plays on through anything, and nobody chooses the weather
+    
     if(r()*100<p){const n=r()<.28&&N>2?2:1;let from=0;for(let k=0;k<n;k++){const u=r(),L=r()<.10?99:max(1,Math.round(N*mix(.12,.62,r())));
         if(!from&&u<.45)plan.push({i:1,b:max(1,floor(N*6*mix(.15,.85,r()))),L});else if(!from&&u<.60){plan.push({i:1,b:1e4,L});from=1}else{plan.push({i:2,b:max(1,floor(N*6*mix(.12,.62,r()))),L});from=1}}plan.sort((a,b)=>a.i-b.i||a.b-b.b)}
     return{p,plan,n1:N*6,n2:N*6,cut1:0,cut2:0,hit:0,end:'',log:[]}}
   const floor_=()=>(MIN[G.ov]||1)*6;
   // resources: what each side was given to bat with
-  const R1=()=>DLS.left(G.ov*6,10-min(10,FMT[G.ov].w))-rn().cut1,R2=()=>DLS.left(rn().n2,10-min(10,FMT[G.ov].w))-rn().cut2;
+  const R1=()=>DLS.left(G.ov*6,10-min(10,WK()))-rn().cut1,R2=()=>DLS.left(rn().n2,10-min(10,WK()))-rn().cut2;
   const target=S1=>rn()&&rn().hit?DLS.target(S1,R1(),R2()):S1+1;
   // what one break does. The overs lost come off both sides equally before the change of innings, and off the chasing side after it
   function apply(e){const m=rn(),b=G.balls,first=G.mt.inn==1,w=lost(G.wk);m.hit++;e.done=1;const o={was:G.max,b,tgt0:G.target,L:e.L};
@@ -60,7 +61,9 @@ const RAIN=(()=>{const el=i=>document.getElementById(i),MIN={50:20,20:5,10:3,5:2
   // ---------- the meter: the chance of rain in what is left of the match, climbing as the clouds come over
   function chance(){const m=rn();if(!m||m.end)return 0;const T_=2*m.n1,done=G.mt.inn==1?G.balls:m.n1+G.balls,rest=clamp(1-done/T_),e=m.plan.find(q=>!q.done);let v=m.p*(.35+.65*rest);if(e&&e.i==G.mt.inn){const d=e.b-G.balls,near=max(3,G.ov*1.2);if(d<=near)v=max(v,mix(96,m.p,clamp(d/near)))}else if(!e&&m.p<100)v*=.6+.4*abs(sin(done*.31));return Math.round(clamp(v,0,99)/5)*5}
   function meter(){const b=el('rnm'),m=rn(),on=!!(m&&m.p>0)&&document.body.className=='play';b.hidden=!on;if(!on)return;const c=live?100:chance();b.firstChild.textContent=(S.v==4?'Storm ':'Rain ')+c+'%';b.lastChild.firstChild.style.width=c+'%';if(!live)want=clamp((c-45)/110)}
-  function tick(dt){wet+=clamp(want-wet,-dt*.35,dt*.5);S.wet=wet;S.pour=live?min(1,(S.pour||0)+dt*.8):max(0,(S.pour||0)-dt*.9)}
+  // the gully's weather: it makes its own mind up, and changes it every over or so. 0 sun, 1 clouds, 2 drizzle, 3 a proper downpour
+  let gw=-1;function lane(){const m=rn();if(S.v!=5||!m||m.gw==null||document.body.className!='play')return-1;const o=floor(((G.mt.inn-1)*G.ov*6+G.balls)/8),r=seeded(m.gw+floor(o/2)*7919,5)();return r<.42?0:r<.66?1:r<.84?2:3}
+  function tick(dt){if(S.v==5){const k=lane();if(k!=gw){if(gw>=0&&k>=0){if(k>1&&gw<2)setTimeout(()=>G.st!='end'&&msg('Rain','nobody is going in','',1500),900);else if(k<2&&gw>1)setTimeout(()=>G.st!='end'&&msg('Rain stops','the lane is still wet','',1500),900)}gw=k;sound(k>1)}want=[0,.38,.62,.92][max(0,k)];wet+=clamp(want-wet,-dt*.22,dt*.35);S.wet=wet;const p=[0,0,.34,.85][max(0,k)];S.pour=(S.pour||0)+clamp(p-(S.pour||0),-dt*.4,dt*.4);return}if(gw>=0){gw=-1;sound(0);want=0}wet+=clamp(want-wet,-dt*.35,dt*.5);S.wet=wet;S.pour=live?min(1,(S.pour||0)+dt*.8):max(0,(S.pour||0)-dt*.9)}
   function sound(on){if(!AC||!audio.noise)return;if(on&&!snd){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=audio.noise;s.loop=true;f.type=S.v==4?'bandpass':'highpass';f.frequency.value=S.v==4?260:1500;g.gain.value=0;s.connect(f).connect(g).connect(MIX);s.start();g.gain.setTargetAtTime(S.v==4?.30:.075,AC.currentTime,.8);snd={s,g}}else if(!on&&snd){const q=snd;snd=null;q.g.gain.setTargetAtTime(0,AC.currentTime,.5);q.s.stop(AC.currentTime+3)}}
   function ui(){const i=el('rnr');if(!i)return;i.value=pct;i.style.setProperty('--p',pct+'%');el('rnv').textContent=pct?pct+'%':'none, clear skies';VN.ui()}
   function init(){pct=clamp(Math.round((store('nn_rain')??20)/5)*5,0,100);el('rnr').oninput=()=>{pct=+el('rnr').value;store('nn_rain',pct);ui();MP.share()};el('rng').onclick=back;ui()}

@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.15.0 (2026-12-26)
+
+**Gullu Cricket: six a side in a narrow lane**
+
+- A sixth ground, a lane between houses with balconies, washing lines, a parked car and an open naali. The ball comes back off the walls.
+- Gully rules: six a side, a wicket of stacked stones, no circle, no leg before, no runs behind the wicket, the first ball is a trial, and the last batter bats alone. One tip, one hand is out unless you switch it off in Match settings.
+- Hit it over a house or through a window and you are out. Whoever hit the ball has to fetch it: climb while uncle is not looking, or bounce the naali water out of it.
+- Once an over somebody turns up: aunty with a bucket, a scooter, the street dog, or a mum calling her son home for dinner.
+- The weather does what it likes, and play carries on through the rain.
+- An umpire with his own way of giving things.
+- Works in multiplayer, against each other and on the same team.
+
 ## 0.14.0 (2026-12-26)
 
 **A big step up in graphics, most of all on newer phones**
