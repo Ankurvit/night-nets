@@ -46,3 +46,4 @@ else:
     for n, (ix, body) in P.items():
         h = json.dumps(ix, separators=(',', ':')).encode(); open(f'voices/{n}.bin', 'wb').write(struct.pack('<I', len(h)) + h + body); print(n, len(ix), len(body) // 1024, 'kB')
     print('missing', miss, 'of', len(JOBS)); json.dump(rep, open('tools/voices-natural/scores.json', 'w'), ensure_ascii=False, indent=0)
+# three
