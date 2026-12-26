@@ -1,4 +1,4 @@
-# Records the whole-line commentary. The result goes to the voices-natural-draft branch to be checked first.
+# Records the whole-line commentary. The result goes to the voices-natural-draft2 branch to be checked first.
 name: Record natural commentary
 on:
   push:
@@ -10,7 +10,7 @@ concurrency: voices-natural
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 185
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
@@ -37,4 +37,4 @@ jobs:
       - run: |
           python tools/voices-natural/record.py join
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b voices-natural-draft; git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "Natural commentary, to be checked"; git push -f origin voices-natural-draft
+          git checkout -b voices-natural-draft2; git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "Natural commentary, to be checked"; git push -f origin voices-natural-draft2

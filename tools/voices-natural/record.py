@@ -13,16 +13,16 @@ if sys.argv[1] != 'join':
     except TypeError: m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device('cpu'))
     ear = WhisperModel('small', device='cpu', compute_type='int8'); flat = lambda s: re.sub(r'[^\u0904-\u0939\u0958-\u0961a-z]', '', s.lower().replace('\u093c', '')); cond = None
     for i, j in enumerate(todo):
-        if time.time() - t0 > 160 * 60: print('OUT OF TIME, left', len(todo) - i); break
+        if time.time() - t0 > 290 * 60: print('OUT OF TIME, left', len(todo) - i); break
         c = (j['w'], j['e'])
         if c != cond: m.prepare_conditionals('tools/voices-hindi/' + ['woman.wav', 'man.wav'][j['w']], exaggeration=j['e']); conds = m.conds; cond = c
         want, best, good = flat(j['t']), None, 0
         for go in range(5):
             torch.manual_seed(1000 * go + 7 * i + me); m.conds = conds
-            a = m.generate(j['t'], language_id=j['l'], exaggeration=j['e'], cfg_weight=.3, temperature=.85 - .06 * go).cpu().numpy().flatten(); loud = np.where(np.abs(a) > .012)[0]
+            a = m.generate(j['t'], language_id='en' if j['l'] == 'en' else 'hi', exaggeration=j['e'], cfg_weight=.3, temperature=.85 - .06 * go).cpu().numpy().flatten(); loud = np.where(np.abs(a) > .012)[0]
             if not len(loud): continue
             a = a[max(0, loud[0] - 200):loud[-1] + 500]; sec, usual = len(a) / m.sr, len(j['t']) / 13 + .6
-            heard = ' '.join(s.text for s in ear.transcribe(librosa.resample(a, orig_sr=m.sr, target_sr=16000), language=j['l'], beam_size=1, condition_on_previous_text=False)[0])
+            heard = ' '.join(s.text for s in ear.transcribe(librosa.resample(a, orig_sr=m.sr, target_sr=16000), language='en' if j['l'] == 'en' else 'hi', beam_size=1, condition_on_previous_text=False)[0])
             sc = difflib.SequenceMatcher(None, want, flat(heard)).ratio() - max(0, sec / usual - 1.9) * .5 - max(0, .4 - sec / usual); lively = 0
             if len(a) > 4000: f = librosa.yin(a, fmin=70, fmax=420, sr=m.sr); f = f[(f > 75) & (f < 410)]; lively = min(.6, float(np.std(np.log2(f)))) if len(f) > 4 else 0
             v = min(sc, .85) * 2 + (0 if j['e'] < .4 else lively)
