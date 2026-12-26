@@ -143,8 +143,11 @@ def umpires_dress_for_the_ground(t):
     g=t.page(2);r=g.evaluate("()=>[0,1,2,5].map(v=>{VN.use(v);MATCH.begin('bat',true);run(1);fr=0;render();const o=twins().filter(x=>x.pl&&x.pl.ump).map(x=>x.pl.ump);$('quit').click();return o.join()})");check(r==['','2','','1'],r)
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
-def two(t,ven,team):
-    c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c);c.add_init_script("window.NN_TABS=1;try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
+def two(t,ven,team,relays=None,mute=None):
+    c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
+    if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
+    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
+    if mute:P[1].evaluate('m=>{window.RMUTE=m}',mute)
     for g in P:g.evaluate(READ('drive_team.js' if team else 'drive_against.js'))
     a,h=P;a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
     h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.fill('#mpn','Rohan');h.fill('#mpi',code);h.click('#mpj');h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
@@ -157,9 +160,12 @@ def two(t,ven,team):
         a.wait_for_timeout(500)
     t0=time.time()
     while time.time()-t0<240:
-        s=[g.evaluate('drive(14)') for g in P];a.wait_for_timeout(8)
+        s=[g.evaluate('drive(%d)'%(14 if relays is None else 4)) for g in P];a.wait_for_timeout(8 if relays is None else 60)
+        if relays is not None and any(g.evaluate("!$('lost').hidden") for g in P):check(False,'the connection was lost '+str([g.evaluate('JSON.stringify(RSTAT)') for g in P]))
         if s==['menu end','menu end']:break
     check(s==['menu end','menu end'],f'the match did not finish {s} '+str([g.evaluate("[G.st,G.balls,G.wk,G.aim,MATCH.phase].join()") for g in P]))
+    if mute:
+        r=P[1].evaluate('RSTAT');print('   ',r,round(time.time()-t0),'s');check(r['muted']<r['sent']*.25,f'still talking to relays that ignore it: {r}')
     k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}');L=sum([g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(L)>3 and len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
 @test
 def two_phones_against_each_other(t):two(t,0,False)
@@ -169,6 +175,12 @@ def two_phones_on_the_same_team(t):two(t,1,True)
 def two_phones_gully_against_each_other(t):two(t,5,False)
 @test
 def two_phones_gully_on_the_same_team(t):two(t,5,True)
+@test
+def hotel_wifi_match_with_strict_relays(t):two(t,5,False,{'rate':2.5})
+@test
+def hotel_wifi_match_when_two_relays_are_down(t):two(t,0,True,{'rate':3,'dead':['relay.primal.net','offchain.pub']})
+@test
+def match_survives_relays_that_drop_one_side_in_silence(t):two(t,5,False,{'rate':6,'dead':['offchain.pub']},['relay.primal.net','bitcoiner.social'])
 @test
 def blocked_wifi_is_explained(t):
     c=t.b.new_context();t.open.append(c);c.add_init_script("window.WebSocket=class{constructor(){setTimeout(()=>this.onerror&&this.onerror({}),50)}send(){}close(){}}");c.route('**/unpkg.com/**',lambda r:r.abort());g=t.page(ctx=c);g.click('#mpo');g.click('#mpv');g.wait_for_function("/mobile data/.test($('mpm').textContent)",timeout=40000)

@@ -1,0 +1,8 @@
+// pretend relays: the usual ports are blocked, and the four on the web port pass messages between two pages. They are as moody as real ones: slow, and strict about how often one sender may speak
+(()=>{const C=new BroadcastChannel('relays'),L=new Set(),P=Object.assign({rate:4,big:65000,delay:350,dead:[]},window.RELAYS||{});window.RSTAT={sent:0,refused:0,why:{},max:0};
+C.onmessage=e=>{for(const w of L)if(w.host==e.data.h&&w.topic==e.data.t)w.in(['EVENT','m',e.data.e])};
+window.WebSocket=class{constructor(u){this.readyState=0;this.host=new URL(u).host;this.tok=P.rate*5;this.at=performance.now();setTimeout(()=>{if(/:\d+$/.test(this.host)||P.dead.includes(this.host)){this.readyState=3;this.onerror&&this.onerror({});return}this.readyState=1;L.add(this);this.onopen&&this.onopen({})},80)}
+in(d){if(this.readyState==1)setTimeout(()=>this.onmessage&&this.onmessage({data:JSON.stringify(d)}),P.delay/2)}
+send(s){if(this.readyState!=1)return;const d=JSON.parse(s);if(d[0]=='REQ'){if(d[1]=='m')this.topic=d[2]['#x'][0];this.in(['EOSE',d[1]]);return}if(d[0]!='EVENT')return;const n=performance.now();this.tok=Math.min(P.rate*5,this.tok+(n-this.at)/1000*P.rate);this.at=n;RSTAT.sent++;RSTAT.max=Math.max(RSTAT.max,s.length);
+const no=w=>{RSTAT.refused++;RSTAT.why[w]=(RSTAT.why[w]||0)+1;this.in(['OK',d[1].id,false,w])};if(s.length>P.big)return no('invalid: event too large');if(this.tok<1)return no('rate-limited: slow down');this.tok--;if((window.RMUTE||[]).includes(this.host)){RSTAT.muted=(RSTAT.muted||0)+1;return}this.in(['OK',d[1].id,true,'']);this.in(['EVENT','m',d[1]]);setTimeout(()=>C.postMessage({h:this.host,t:d[1].tags[0][1],e:d[1]}),P.delay/2)}
+close(){this.readyState=3;L.delete(this)}}})();

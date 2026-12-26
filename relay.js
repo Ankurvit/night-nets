@@ -54,7 +54,7 @@ const RELAY=(()=>{
     async function got(s,l){const a=s.split('.');if(a.length!=3||a[0]==id||shut)return;try{
         if(a[1]=='*'){const o=await unseal(K0,a[2]);const old=peers.get(a[0]);if(!old||old.p!=o.p){if(peers.size>8)return;const z=await S.deriveBits({name:'ECDH',public:await S.importKey('raw',un(o.p),{name:'ECDH',namedCurve:'P-256'},false,[])},pair.privateKey,256),m=await S.importKey('raw',z,'HKDF',false,['deriveKey']);
             peers.set(a[0],{p:o.p,k:await S.deriveKey({name:'HKDF',hash:'SHA-256',salt:bits.slice(14,32),info:E.encode('match')},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']),l:null,t:0});greet()}return}
-        if(a[1]!=id)return;const q=peers.get(a[0]);if(!q){greet();return}const o=await unseal(q.k,a[2]);const now=Date.now();if(!q.l||!q.l.up||q.l==l||q.l.slow&&!l.slow||now-q.tl>1800){q.l=l;q.tl=now}q.t=now;for(const m of Array.isArray(o)?o:[o])onmsg(m)}catch(e){if(e&&e.name!='OperationError')console.warn(e)}}
+        if(a[1]!=id)return;const q=peers.get(a[0]);if(!q){greet();return}const o=await unseal(q.k,a[2]);const now=Date.now();if(!q.l||!q.l.up||q.l==l||q.l.slow&&!l.slow||now-q.tl>1800){q.l=l;q.tl=now}q.t=now;for(const m of Array.isArray(o)?o:[o])if(m&&m.rl!=null){q.far=+m.rl||0;q.on=m.on|0}else onmsg(m)}catch(e){if(e&&e.name!='OperationError')console.warn(e)}}
     const links=hosts.map(u=>{const l=(u.startsWith('nostr:')?nlink:link)(u.replace('nostr:',''),topic,s=>{chain=chain.then(()=>got(s,l))},()=>greet());return l});
     // keep saying hello until somebody answers, slowly after that
     let n=0;const hi=setInterval(()=>{n++;if(!peers.size||n%8==0)greet()},1500);
@@ -64,6 +64,8 @@ const RELAY=(()=>{
       send(o){if(o.a)box=box.filter(m=>!m.a);box.push(o);if(!wait)wait=setTimeout(ship,gapT())},
       wake(force){for(const l of links)l.wake(force);greet()},close(){shut=true;clearInterval(hi);clearTimeout(wait);for(const l of links)l.end()}};
     // small messages travel together, a few times a second
-    function gapT(){const u=links.filter(l=>l.up);for(const q of peers.values())if(q.l&&q.l.up&&Date.now()-q.tl<2200)return q.l.slow?300:70;return u.length&&u.every(l=>l.slow)?300:70}
-    function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{const s=id+'.'+to+'.'+await seal(q.k,o);if(q.l&&q.l.up&&Date.now()-q.tl<2200)q.l.send(s);else all(s)}).catch(()=>{})}}}
+    function way(q){const l=q.t&&Date.now()-q.t<2600&&q.far<2600&&q.on>=0?links[q.on]:null;return l&&l.up?l:null}
+    function gapT(){const u=links.filter(l=>l.up);for(const q of peers.values()){const l=way(q);if(l)return l.slow?300:70}return u.length&&u.every(l=>l.slow)?300:70}
+    function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{// every parcel says when we last heard the other phone, and on which relay, so that they answer where it gets through. A relay can drop one side and say nothing, so while they are not hearing us, use every relay there is
+      const s=id+'.'+to+'.'+await seal(q.k,[{rl:q.t?Math.min(99999,Date.now()-q.t):99999,on:links.indexOf(q.l)},...o]),w=way(q);if(w)w.send(s);else all(s)}).catch(()=>{})}}}
   return{open}})();

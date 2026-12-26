@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.16.1 (2026-12-26)
+
+**Steadier live matches on hotel Wi-Fi**
+
+- A live match could drop when a relay carried one phone and quietly ignored the other. Each phone now tells the other whether it is being heard, and they use every relay until both are.
+
 ## 0.16.0 (2026-12-26)
 
 **Every ground has its own trouble**
