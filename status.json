@@ -1,0 +1,7302 @@
+{
+ "at": 1798903775949,
+ "now": "Bhoot League is in its full check",
+ "log": [
+  [
+   1798307803187,
+   "v0.21 went live"
+  ],
+  [
+   1798309843187,
+   "v0.23 passed its full test run"
+  ],
+  [
+   1798310263187,
+   "v0.27: your own team, the team list and both pickers work, and 6 new tests pass"
+  ],
+  [
+   1798310383187,
+   "All 20 new models are ready for the grounds"
+  ],
+  [
+   1798310563187,
+   "This progress page was made"
+  ],
+  [
+   1798310563219,
+   "Progress page is ready"
+  ],
+  [
+   1798311405152,
+   "This page went online"
+  ],
+  [
+   1798311405152,
+   "New request: Maya and Raja say the players' names you choose. Looking for a list of 10,000 or more names"
+  ],
+  [
+   1798311432642,
+   "Found name lists with well over 10,000 Indian first names. Added as v0.31"
+  ],
+  [
+   1798311460279,
+   "v0.23 passed all 27 match checks"
+  ],
+  [
+   1798311543462,
+   "v0.23 went live"
+  ],
+  [
+   1798311610492,
+   "Started early test runs for v0.25, v0.26 and v0.27 to find problems sooner"
+  ],
+  [
+   1798311711103,
+   "New idea added as v0.32: singing commentary. A sample comes first"
+  ],
+  [
+   1798312205740,
+   "v0.28: language buttons for Punjabi, Bhojpuri and Haryanvi work, 2 new tests pass"
+  ],
+  [
+   1798312479415,
+   "You chose the four human fixes. They go into v0.25, before the daily challenge"
+  ],
+  [
+   1798313211255,
+   "Four singing samples are ready for you to hear"
+  ],
+  [
+   1798313211255,
+   "v0.25: they now talk over each other, pause, react and say less. 2 new tests pass"
+  ],
+  [
+   1798313403467,
+   "v0.29: daily challenge, streak, points and super over work, with 7 new tests"
+  ],
+  [
+   1798313999891,
+   "Fixed: the fielder you place by hand stays there. Goes out with v0.24"
+  ],
+  [
+   1798313999891,
+   "New priorities: gully first, a funny first minute, one-tap video clips, group photo to team"
+  ],
+  [
+   1798314411524,
+   "Laughs, gasps, sighs and groans are recorded and packed: 83 of them"
+  ],
+  [
+   1798314727095,
+   "Singing commentary approved: all four styles go into v0.35"
+  ],
+  [
+   1798315407778,
+   "New: v0.30 is the opponent that plays to the situation. Later builds move back by one"
+  ],
+  [
+   1798315800460,
+   "v0.30 now also has special shots for the computer and moving the batter in his stance"
+  ],
+  [
+   1798316294672,
+   "1,100 of 1,449 lines for v0.24 are good. The other 349 are being recorded now"
+  ],
+  [
+   1798320046427,
+   "v0.26 and v0.28 voices did not fail. They were paused so that v0.24 goes first"
+  ],
+  [
+   1798320046427,
+   "Mars fixed: everybody floats again. Goes out with v0.24"
+  ],
+  [
+   1798320162841,
+   "v0.26 and v0.28 voice recordings: stopped at 1:48 am so that v0.24 goes first"
+  ],
+  [
+   1798320767593,
+   "All v0.24 voice lines are recorded: 1,447 of 1,449"
+  ],
+  [
+   1798320767593,
+   "The default player will be called Riya Mehta from v0.25"
+  ],
+  [
+   1798321354468,
+   "One v0.24 test found leftover lines the game never uses. Removed, and the tests run again"
+  ],
+  [
+   1798321354468,
+   "v0.25 will have the word back in Hindi cussing, and Riya Mehta"
+  ],
+  [
+   1798322950275,
+   "v0.24 went live"
+  ],
+  [
+   1798323889165,
+   "Riya Mehta and the cuss lines are recorded"
+  ],
+  [
+   1798323889165,
+   "Romantic lines are slower now, with longer pauses"
+  ],
+  [
+   1798326427006,
+   "Three v0.25 tests were too strict or too quick. Fixed, and the test set runs again"
+  ],
+  [
+   1798328543181,
+   "Gully house rules test fixed: it now always uses sunny weather"
+  ],
+  [
+   1798328543181,
+   "ElevenLabs: romantic in Hindi and English, and funny in English are recorded"
+  ],
+  [
+   1798329031876,
+   "Test run stopped by me: the test copy had the old voice files, not the game's fault"
+  ],
+  [
+   1798329031876,
+   "ElevenLabs: funny in Hindi and cuss in both languages recorded"
+  ],
+  [
+   1798329769041,
+   "ElevenLabs: argue and serious recorded in both languages"
+  ],
+  [
+   1798330493299,
+   "v0.25 full test run passed, all 5 parts"
+  ],
+  [
+   1798330493299,
+   "ElevenLabs: all six styles recorded in Hindi and English"
+  ],
+  [
+   1798331386729,
+   "v0.25 released on both links"
+  ],
+  [
+   1798331386729,
+   "v0.26 sent to the full check"
+  ],
+  [
+   1798331386729,
+   "v0.25 went live"
+  ],
+  [
+   1798331528114,
+   "ElevenLabs: shouts recorded for all three voice pairs"
+  ],
+  [
+   1798334738057,
+   "ElevenLabs voices: 1,833 recordings cut, checked and packed"
+  ],
+  [
+   1798337019301,
+   "v0.26 released: prettier gully, commentary about fetching the ball"
+  ],
+  [
+   1798337019301,
+   "v0.26 went live"
+  ],
+  [
+   1798341478298,
+   "v0.27 held back: one gully match counted a ball to a different batter on the two phones"
+  ],
+  [
+   1798344575487,
+   "v0.28: Bhojpuri, Punjabi and Haryanvi voices all recorded"
+  ],
+  [
+   1798345831063,
+   "Fixed: after a late ball one phone stopped waiting for the friend's choice of next batter"
+  ],
+  [
+   1798347128167,
+   "He said yes to 1,200 names and to Bhojpuri, Punjabi and Haryanvi in ElevenLabs. Singing samples sent"
+  ],
+  [
+   1798348458841,
+   "v0.27.0 released: your own team, and new human voices in Hindi and English"
+  ],
+  [
+   1798348458841,
+   "v0.27 went live"
+  ],
+  [
+   1798348628842,
+   "All 1,200 names recorded in all six voices"
+  ],
+  [
+   1798350106216,
+   "The 20 new models move up from v0.34 to v0.31"
+  ],
+  [
+   1798350164176,
+   "The 20 new models move up again, into v0.29"
+  ],
+  [
+   1798350219093,
+   "Decided: the 20 new models go into v0.31. v0.29 stays this evening"
+  ],
+  [
+   1798351594152,
+   "One gully match stopped after a wicket. Six more are being played to find the cause"
+  ],
+  [
+   1798351594152,
+   "Random team names built and tested here"
+  ],
+  [
+   1798354119590,
+   "Found and fixed: the last batters could differ between two phones"
+  ],
+  [
+   1798354119590,
+   "Controls screen, five a side gully and quicker start built for v0.28.1"
+  ],
+  [
+   1798354476536,
+   "Slow opening explained: since v0.26 the page loaded itself five times. Fixed in v0.28"
+  ],
+  [
+   1798356404139,
+   "Gully freeze found and fixed"
+  ],
+  [
+   1798358902679,
+   "v0.28 went live"
+  ],
+  [
+   1798360666804,
+   "v0.29 went live"
+  ],
+  [
+   1798361990238,
+   "v0.30 sent to the full test run and the whole matches. Started on live matches that survive a closed page."
+  ],
+  [
+   1798364355448,
+   "The multiplayer fix is now part of v0.30, about 5 pm"
+  ],
+  [
+   1798364709063,
+   "Live matches now survive closing the page. Tested ten times over"
+  ],
+  [
+   1798366274539,
+   "Chrome and Safari together are part of every test run now"
+  ],
+  [
+   1798366728376,
+   "Android and iPhone in every combination are part of the tests"
+  ],
+  [
+   1798366940671,
+   "This page can now name the tests that are running and waiting"
+  ],
+  [
+   1798367503242,
+   "Two graphics releases planned: v0.33 and v0.34"
+  ],
+  [
+   1798369465337,
+   "Rain now always stops play and Duckworth-Lewis sets the target (v0.31)"
+  ],
+  [
+   1798369465337,
+   "New home page, play menu and loading page built (v0.31)"
+  ],
+  [
+   1798369465337,
+   "10 Meshy models coloured and downloaded"
+  ],
+  [
+   1798369854861,
+   "v0.30 went live"
+  ],
+  [
+   1798372278755,
+   "v0.31 went live"
+  ],
+  [
+   1798378614646,
+   "v0.32 released, with ground, overs, difficulty and weather back on the friends screen"
+  ],
+  [
+   1798378614646,
+   "v0.32 went live"
+  ],
+  [
+   1798378817729,
+   "This page now checks the live game itself, and shows the right plan"
+  ],
+  [
+   1798378968247,
+   "v0.32.1 released: a QR code to join"
+  ],
+  [
+   1798381117228,
+   "The small pitch with both batters stands above the Run button"
+  ],
+  [
+   1798383237042,
+   "All 5,000 names and 300 fact exchanges recorded"
+  ],
+  [
+   1798386043254,
+   "Fixed: matches with a friend on the same team stopped"
+  ],
+  [
+   1798389439704,
+   "All 5,000 names cut and checked in six voices"
+  ],
+  [
+   1798392035953,
+   "Last full test run started at 10:07 pm"
+  ],
+  [
+   1798392370839,
+   "v0.33 went live"
+  ],
+  [
+   1798394299344,
+   "Started on the sample tournament scene"
+  ],
+  [
+   1798394823097,
+   "Reported: fielders sometimes wait beside the ball. Fixing it now"
+  ],
+  [
+   1798395173191,
+   "Fixed: fielders no longer wait beside the ball. 1,980 test balls, none left lying"
+  ],
+  [
+   1798395250516,
+   "New request: less chatting, more about the game, and a slightly slower game"
+  ],
+  [
+   1798395822938,
+   "Sample tournament scene sent for approval"
+  ],
+  [
+   1798397147817,
+   "Mohalla Premier League opening approved"
+  ],
+  [
+   1798398479323,
+   "Fielding fixed further: a stopped ball is picked up within 2.5 seconds"
+  ],
+  [
+   1798398482281,
+   "New release planned: 0.34, match talk in every style. Later ones move back one"
+  ],
+  [
+   1798398659132,
+   "Match talk: English and Hindi written (432 lines)"
+  ],
+  [
+   1798398819005,
+   "Match talk: Bhojpuri and Punjabi written"
+  ],
+  [
+   1798398988111,
+   "Match talk: all five languages written, recording started"
+  ],
+  [
+   1798400061374,
+   "Match talk recorded in all five languages. Two matches of 0.33.1 are repeated because one test machine started 21 minutes late"
+  ],
+  [
+   1798401987972,
+   "0.33.1: 4 tests of the full run failed because of the tests themselves, not the game. They are fixed. Two test machines never started at GitHub, so everything runs again"
+  ],
+  [
+   1798403122376,
+   "0.34: 2,160 match-talk lines cut and built in, commentary tests pass here"
+  ],
+  [
+   1798404365846,
+   "0.33.1: full suite passed, 12 of 13 matches passed"
+  ],
+  [
+   1798404807623,
+   "v0.33 went live"
+  ],
+  [
+   1798404868544,
+   "0.34 sent into its full tests"
+  ],
+  [
+   1798409766524,
+   "0.34 sent again: test machines now wait 45 minutes for each other"
+  ],
+  [
+   1798416546771,
+   "0.34: all 13 matches passed. Fixed: silent pair on slow phones, answers cut off. New: tap to bring the bowler in at once"
+  ],
+  [
+   1798421389340,
+   "0.34: one test depended on luck, and GitHub had no Mac for the Mars match. Both run again"
+  ],
+  [
+   1798423634602,
+   "0.34 is live: match talk in every style"
+  ],
+  [
+   1798423646119,
+   "v0.34 went live"
+  ],
+  [
+   1798429132071,
+   "0.34 on the live site: the full test run passed again. 0.35 started"
+  ],
+  [
+   1798429664299,
+   "0.35: the clear screen and the TV camera work. Pictures follow when light and shadow are in"
+  ],
+  [
+   1798429738522,
+   "0.35: real sun and shade built. Before and after pictures sent"
+  ],
+  [
+   1798430550890,
+   "0.35 built: clear screen, TV cameras, real light, big moments, three new tests"
+  ],
+  [
+   1798431678406,
+   "Asked for: all 12 slow motion replays, DRS when bowling, Hawk-Eye, a natural clean catch check. New versions 0.36 and 0.37, later ones move back two"
+  ],
+  [
+   1798432357187,
+   "Asked for: commentators name and praise the stadium at the start. Goes into 0.36"
+  ],
+  [
+   1798432537270,
+   "Controls screen: checkbox removed, it always shows. Goes into 0.36"
+  ],
+  [
+   1798434413332,
+   "0.35: two tests were out of date and failed. Fixed. Pause over the batter list fixed too. All tests start again"
+  ],
+  [
+   1798435539410,
+   "0.36: clean catch redone: he dives and gets his hands under the ball"
+  ],
+  [
+   1798437354652,
+   "v0.35 went live"
+  ],
+  [
+   1798437373608,
+   "v0.35 went live"
+  ],
+  [
+   1798437373608,
+   "0.35.0 is live"
+  ],
+  [
+   1798437943220,
+   "0.36 sent for its full tests"
+  ],
+  [
+   1798439134444,
+   "0.37: all eight replays built, 4 new tests pass here"
+  ],
+  [
+   1798439882407,
+   "0.36: all 26 match computers passed. One of the tests found that the praise for the stadium could leave a silence on slow internet, fixed"
+  ],
+  [
+   1798441591076,
+   "v0.36 went live"
+  ],
+  [
+   1798441610222,
+   "v0.36 went live"
+  ],
+  [
+   1798441610222,
+   "0.36.0 is out: DRS, Hawk-Eye, clean catches, wicket replays, a look round the ground"
+  ],
+  [
+   1798442045191,
+   "0.38 built: living players, a pitch that wears, a crowd that reacts, new people round the rope. Five new tests pass"
+  ],
+  [
+   1798443378952,
+   "0.37: the forwards and backwards replay started too early, so the ball was out of the picture. Fixed"
+  ],
+  [
+   1798444964710,
+   "v0.37 went live"
+  ],
+  [
+   1798444964710,
+   "0.37.0 is out: more slow motion replays and the best moments video"
+  ],
+  [
+   1798445343255,
+   "0.37.0 is live. Ground shots could lob up when the timing was off: fixed for 0.38, with two new tests"
+  ],
+  [
+   1798446001543,
+   "0.38 goes into its full tests again, with the Ground shot fix, the Commentary button and four more tests"
+  ],
+  [
+   1798446256218,
+   "Nine ideas for a more realistic game planned for 0.40, 0.41 and 0.42. The other tournaments move to 0.43 and later"
+  ],
+  [
+   1798446608732,
+   "Confidence meter planned for 0.41, with the answers to eight questions"
+  ],
+  [
+   1798447442496,
+   "0.39 built: Mohalla Premier League with seven films in Hindi and English, the one over game and the rematch"
+  ],
+  [
+   1798448613755,
+   "0.39: three faults from today's report fixed, 4 new tests pass"
+  ],
+  [
+   1798449272009,
+   "v0.38 went live"
+  ],
+  [
+   1798449278707,
+   "v0.38 went live"
+  ],
+  [
+   1798449356755,
+   "0.38 live at 2:44 pm"
+  ],
+  [
+   1798456921942,
+   "v0.39 went live"
+  ],
+  [
+   1798471679425,
+   "v0.40 went live"
+  ],
+  [
+   1798476317570,
+   "v0.40.1 went live"
+  ],
+  [
+   1798481769832,
+   "Asked: more gripping commentary in close games. Looking into it now"
+  ],
+  [
+   1798482250411,
+   "Gully: a ball inside a home is a dot ball now, every time. Added to 0.40.2"
+  ],
+  [
+   1798482250411,
+   "Sleek look chosen for 0.41, before the body movement"
+  ],
+  [
+   1798482938104,
+   "The handover file for the next developer is written"
+  ],
+  [
+   1798485356866,
+   "0.40.2 is held back: one test about two phones needs a closer look"
+  ],
+  [
+   1798489314039,
+   "v0.40.2 went live"
+  ],
+  [
+   1798493376448,
+   "0.41: a test showed that the small map was hidden too early. Fixed: it stays until the ball is bowled"
+  ],
+  [
+   1798493399917,
+   "Next after 0.41: a sample of a more lifelike bowling action, for Ankur to judge first"
+  ],
+  [
+   1798498795954,
+   "A sample of the new bowling action is ready for 0.42"
+  ],
+  [
+   1798502680168,
+   "v0.41 went live"
+  ],
+  [
+   1798507306735,
+   "All tests passed on the live 0.41"
+  ],
+  [
+   1798518015507,
+   "Ankur said yes to new voices for close finishes. Hindi sample first"
+  ],
+  [
+   1798519945559,
+   "Ankur liked the sample. The other 1,392 lines are being written"
+  ],
+  [
+   1798520282784,
+   "Handover now has the stories planned for the next four leagues"
+  ],
+  [
+   1798521077423,
+   "All 30 sets of close finish lines are written. Recording has started"
+  ],
+  [
+   1798521389134,
+   "All close finish lines are recorded"
+  ],
+  [
+   1798522409714,
+   "0.42 is built with 1,440 new recordings and sent to the full check"
+  ],
+  [
+   1798523470269,
+   "Ankur said: do not pause. The confidence meter is being built"
+  ],
+  [
+   1798525017248,
+   "The confidence meter works here, with 7 new tests. Next: the full check"
+  ],
+  [
+   1798525919663,
+   "v0.42 went live"
+  ],
+  [
+   1798525927466,
+   "0.42 is live"
+  ],
+  [
+   1798527426146,
+   "0.44 is built: faces that react, real ground sounds, and a sun that goes down"
+  ],
+  [
+   1798529884422,
+   "v0.43 went live"
+  ],
+  [
+   1798529892234,
+   "0.43, the confidence meter, is live"
+  ],
+  [
+   1798532357482,
+   "Sound that comes back after a call or another app: fixed, two new tests"
+  ],
+  [
+   1798536093675,
+   "0.44.0 released"
+  ],
+  [
+   1798543303398,
+   "Every build now shows how many integration tests it runs"
+  ],
+  [
+   1798545328804,
+   "0.45: two tests were out of date, not the game. Both corrected and passed"
+  ],
+  [
+   1798546133570,
+   "v0.45 went live"
+  ],
+  [
+   1798546769183,
+   "0.45.2 started: the long walk back to the pavilion"
+  ],
+  [
+   1798547049780,
+   "Asked for: tournament commentary, goes into 0.45.3"
+  ],
+  [
+   1798548087957,
+   "0.45.2: the long walk is built, 516 new lines recorded"
+  ],
+  [
+   1798550154827,
+   "The full check found two phones that saw different balls in 0.45.1. Fixed, new test, and both small versions are now one: 0.45.2"
+  ],
+  [
+   1798553846114,
+   "v0.45.2 went live"
+  ],
+  [
+   1798553846114,
+   "Stopped on purpose: the credits come back on Saturday. All lines for 0.45.3 are written and saved"
+  ],
+  [
+   1798557435304,
+   "v0.45.3 went live"
+  ],
+  [
+   1798559313120,
+   "Corrected: 0.45.4 and 0.45.5 were shown as live by mistake"
+  ],
+  [
+   1798562095384,
+   "v0.45.4 went live"
+  ],
+  [
+   1798570702792,
+   "v0.45.5 went live"
+  ],
+  [
+   1798582146019,
+   "v0.45.6 went live"
+  ],
+  [
+   1798635214760,
+   "v0.45.7 went live"
+  ],
+  [
+   1798848121911,
+   "v0.45.8 went live"
+  ],
+  [
+   1798872352720,
+   "v0.46 went live"
+  ],
+  [
+   1798881694412,
+   "v0.47 went live"
+  ],
+  [
+   1798893454121,
+   "0.47.1 is live"
+  ],
+  [
+   1798898417326,
+   "v0.48 went live"
+  ],
+  [
+   1798903775949,
+   "v0.49 went live"
+  ]
+ ],
+ "builds": [
+  {
+   "v": "0.50",
+   "t": "Bhoot League",
+   "eta": "About 10:05 pm today",
+   "live": false,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "run",
+     "kind": "tests",
+     "w": 3,
+     "run": 53317679368,
+     "sha": "718fb5b0f964544bbb381937ce5051abb8723110",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:11Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:23Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "run",
+     "kind": "matches",
+     "w": 2,
+     "run": 53317679342,
+     "sha": "718fb5b0f964544bbb381937ce5051abb8723110",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "direct",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:26Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:25Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:14Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:28Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:14Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:11Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:29Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:10Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T15:29:08Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "wait",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "v": "0.51",
+   "t": "Over the Clouds: a new ground on a moving cloud",
+   "eta": "About 11:15 pm today",
+   "live": false,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "wait",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "wait",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "wait",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "v": "0.52",
+   "t": "Badal Cup",
+   "eta": "Built. Waits for your yes",
+   "live": false,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "wait",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "wait",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "wait",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "v": "Later",
+   "t": "Players who move like people",
+   "eta": "Waits for your answer: skip it, or film a real bowler",
+   "live": false,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "wait",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "wait",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "wait",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "wait",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "wait",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Movement taken from real people",
+    "Weight and contact in every shot, turn and slide",
+    "Bowlers with their own run-up and action"
+   ]
+  },
+  {
+   "v": "0.21",
+   "t": "Skill stars",
+   "eta": "11:27 pm Saturday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Everything",
+     "w": 1,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Batting and bowling stars for each player",
+    "Red landing mark"
+   ]
+  },
+  {
+   "v": "0.23",
+   "t": "Bright grounds and your real face",
+   "eta": "12:28 am Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "done"
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "done",
+     "run": 51989433837,
+     "jobs": 27,
+     "mins": 25,
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:33Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:35Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:37Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:36Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:46Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:26:20Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:46Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:40Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:44Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:24:43Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:29Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:28:26Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:34:03Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:34:05Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:35:16Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:45:45Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:43:48Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T18:50:54Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:48:26Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:41:23Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:30:57Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:41:19Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:48:23Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:50:58Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:45:41Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T18:35:10Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Full stands and brighter grounds",
+    "Your photo as the player's face"
+   ],
+   "tests": 75
+  },
+  {
+   "v": "0.24",
+   "t": "Commentary that sounds natural",
+   "eta": "3:38 am Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Voice recording",
+     "w": 30,
+     "state": "done",
+     "run": 52002994683,
+     "jobs": 11,
+     "mins": 70,
+     "last": {
+      "jobs": [
+       {
+        "name": "record (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (8)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:18:33Z"
+       },
+       {
+        "name": "record (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (7)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:18:07Z"
+       },
+       {
+        "name": "record (9)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:21:33Z"
+       },
+       {
+        "name": "record (5)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:18:08Z"
+       },
+       {
+        "name": "record (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:23:28Z"
+       },
+       {
+        "name": "record (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:30:09Z"
+       },
+       {
+        "name": "record (6)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T20:28:17Z"
+       },
+       {
+        "name": "record (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T20:31:24Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "done",
+     "run": 52012869123,
+     "jobs": 5,
+     "mins": 25,
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (0)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:42:22Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:42:22Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:42:22Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:42:22Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:42:22Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "done",
+     "run": 52011687266,
+     "jobs": 28,
+     "mins": 15,
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:32:13Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:12Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:32:13Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:13Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:32:09Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:12Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:33:47Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:12Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:38:18Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:40:03Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:24Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:38:36Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:32:13Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:38:36Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:12Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:39:49Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:38:58Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:40:02Z"
+       },
+       {
+        "name": "direct",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-26T21:32:07Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Whole lines recorded in one breath",
+    "Mars: everybody floats again",
+    "Hand-placed fielders stay where you put them"
+   ],
+   "tests": 80
+  },
+  {
+   "v": "0.25",
+   "t": "New shots, livelier commentary",
+   "eta": "Released 5:58 am",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "done",
+     "run": 52027404576,
+     "jobs": 5,
+     "mins": 40,
+     "note": "All 5 parts passed",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:50:41Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:50:42Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-26T23:50:43Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:50:52Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:50:57Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "done",
+     "run": 52017720326,
+     "jobs": 27,
+     "mins": 15,
+     "last": {
+      "jobs": [
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:24:25Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:54:13Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:28Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:23Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:27Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:23Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:27Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T00:14:23Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:24:23Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:05:07Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:50:05Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:16:29Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:21:08Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:08:14Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:27:56Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:24:53Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:07:08Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:10:47Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:27:58Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:32:28Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:42:53Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:03:14Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:24:31Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:34:08Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:32:29Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T22:57:24Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Step out, sweep, reverse sweep and scoop",
+    "They talk over each other, pause and laugh",
+    "Riya Mehta is the first player"
+   ],
+   "tests": 87
+  },
+  {
+   "v": "0.26",
+   "t": "A prettier gully",
+   "eta": "07:32",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Voice recording",
+     "w": 25,
+     "state": "done",
+     "note": "Stopped at 1:48 am, started again at 2:51 am",
+     "run": 52010520128,
+     "jobs": 6,
+     "mins": 110,
+     "last": {
+      "jobs": [
+       {
+        "name": "record (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:22:09Z"
+       },
+       {
+        "name": "record (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:22:09Z"
+       },
+       {
+        "name": "record (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:22:11Z"
+       },
+       {
+        "name": "record (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:22:10Z"
+       },
+       {
+        "name": "record (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T21:22:10Z"
+       },
+       {
+        "name": "join",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-26T23:36:20Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Full test run",
+     "w": 15,
+     "state": "done",
+     "run": 52031631147,
+     "jobs": 5,
+     "mins": 45,
+     "note": "Early run",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:29:19Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:30:49Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:33:37Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T00:37:42Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T01:16:43Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 15,
+     "state": "done"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "New houses, shops and people in the gully",
+    "Commentary about fetching the ball"
+   ],
+   "tests": 89
+  },
+  {
+   "v": "0.27",
+   "t": "Your own team, and new voices",
+   "eta": "10:47 am Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Code written",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 25,
+     "state": "done",
+     "run": 52056810819,
+     "jobs": 5,
+     "mins": 45,
+     "note": "Early run",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T04:28:21Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T04:28:19Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T04:28:19Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T04:28:19Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T04:28:21Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches on separate computers",
+     "w": 25,
+     "state": "done"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "A random team on every phone, with names, faces and skills",
+    "Edit all eleven in one list",
+    "Choose the next batter and the next bowler",
+    "New human voices in Hindi and English, three pairs"
+   ],
+   "tests": 97
+  },
+  {
+   "v": "0.28",
+   "t": "Opens much faster, three languages, controls screen",
+   "eta": "1:39 pm Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "w": 30,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 35,
+     "state": "done",
+     "run": 52074868306,
+     "jobs": 5,
+     "mins": 75,
+     "kind": "tests",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (0)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:25:46Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:25:46Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:25:46Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:25:46Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:25:46Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "w": 15,
+     "state": "done",
+     "run": 52074868290,
+     "jobs": 27,
+     "mins": 30,
+     "kind": "matches",
+     "last": {
+      "jobs": [
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:33Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:48Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:58:50Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:37Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T07:58:45Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:33Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:39Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:39Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:33Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:33:26Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:38Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:37Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:33Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:48Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:17Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:34Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:47Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:38Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:47Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:38Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:38Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:32:13Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:38Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:39Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:47Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T07:25:37Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "The game opens much faster",
+    "A controls screen before every match: batting on the left, bowling on the right",
+    "Gully cricket is five players a side, with one fielder less",
+    "Bhojpuri, Punjabi and Haryanvi in all six styles",
+    "Your own random team name, from about 17,000 names",
+    "Stories are remembered, so none comes back before all have been told",
+    "Fixed: the last batters could differ between two phones",
+    "Romantic: both talk about the cricket while a ball is in play, and flirt only in between",
+    "They go on with the same conversation after a ball",
+    "Net practice has no Romantic style",
+    "Fixed: a gully match could freeze when a batter got home just in time"
+   ],
+   "tests": 115
+  },
+  {
+   "v": "0.29",
+   "t": "Daily challenge, points, new home screen",
+   "eta": "2:07 pm Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Daily challenge, points, super over",
+     "w": 20,
+     "state": "done"
+    },
+    {
+     "n": "New home screen",
+     "w": 10,
+     "state": "done",
+     "part": 0.8,
+     "note": "Built, being checked"
+    },
+    {
+     "n": "1,200 names",
+     "w": 10,
+     "state": "done",
+     "part": 1.0,
+     "note": ""
+    },
+    {
+     "n": "Human voices for the three languages",
+     "w": 10,
+     "state": "done",
+     "part": 0.75,
+     "note": "All 71 recorded. Each line is being cut out"
+    },
+    {
+     "n": "New tests written",
+     "w": 7,
+     "state": "done",
+     "part": 0.7
+    },
+    {
+     "n": "Full test run",
+     "w": 35,
+     "state": "done",
+     "kind": "tests",
+     "run": 52079344612,
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:09:03Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:09:03Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:54Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:56Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:56Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "w": 15,
+     "state": "done",
+     "kind": "matches",
+     "run": 52079344606,
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:55Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:09:11Z"
+       },
+       {
+        "name": "relays",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:54Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:52Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:51Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:52Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:09:12Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T08:08:49Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Daily challenge with the same balls for everybody",
+    "Streak, points and super over",
+    "New home screen: Ground, Match length, Difficulty and Weather each have their own button",
+    "Continue your last match and Play new match are easy to tell apart",
+    "Maya and Raja call 1,200 player names",
+    "Human voices for Bhojpuri, Punjabi and Haryanvi"
+   ],
+   "tests": 125
+  },
+  {
+   "v": "0.30",
+   "t": "Multiplayer that holds, and an opponent that thinks",
+   "eta": "4:42 pm Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "w": 35,
+     "state": "done"
+    },
+    {
+     "n": "New stories and Sharma Sir recorded",
+     "w": 8,
+     "state": "done",
+     "part": 0.7,
+     "note": "Recorded. The lines are being cut"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 35,
+     "state": "done",
+     "kind": "tests",
+     "run": 52093830530,
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T10:19:12Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T10:19:02Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T10:19:05Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T10:19:04Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T10:32:36Z"
+       }
+      ]
+     },
+     "sha": "2cc09cc5a26bfa7ba7b30179b3de3ba14ec7b2ed"
+    },
+    {
+     "n": "Matches between two phones",
+     "w": 15,
+     "state": "done",
+     "kind": "matches"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Multiplayer: two big buttons and a 5 character code. A tapped link joins by itself",
+    "Two phones that see the same code now find each other: lines that have gone dead are built again, and there are more servers",
+    "The invitation survives WhatsApp, a reload and closing the panel",
+    "A live match goes on after a phone is minimised or closed",
+    "Controls screen after the toss, right before the first ball, and in Pause",
+    "Two links: one without cussing, one with cussing as a choice",
+    "Net practice is the name on the menu",
+    "The computer bats, bowls and sets its field for the situation",
+    "It steps out, sweeps and scoops",
+    "Move your batter in the stance",
+    "Change the line of the ball during the run-up",
+    "Autoplay for an over or an innings",
+    "Simpler names for the grounds",
+    "Eight new cussing stories: four in Hindi, four in English",
+    "New human voice for Sharma Sir",
+    "Bowl over the wicket or around the wicket"
+   ],
+   "tests": 151
+  },
+  {
+   "v": "0.31",
+   "t": "20 new models in the other grounds",
+   "eta": "5:20 pm Sunday",
+   "live": true,
+   "feats": [
+    "Beach: palm trees, umbrella, boat, crab, beach hut",
+    "Snow: chalet, pine trees, stupa, cable car",
+    "Village: bullock cart, cow, banyan tree, mud hut, school",
+    "Mars: dome, rover, UFO, alien",
+    "Main stadium: trophy, elephant"
+   ],
+   "stages": [
+    {
+     "n": "Models made",
+     "w": 15,
+     "state": "done"
+    },
+    {
+     "n": "Placed in the grounds",
+     "w": 20,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 35,
+     "state": "done",
+     "kind": "tests",
+     "run": 52098934797,
+     "sha": "87cdcd9013471675d61e95a6b6ee685f34abbefc",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T11:04:20Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T11:04:19Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T11:04:18Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T11:04:30Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T11:04:55Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "w": 15,
+     "state": "done",
+     "kind": "matches"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "tests": 160
+  },
+  {
+   "v": "0.32",
+   "t": "Squad of 16, one batter or team of 11",
+   "eta": "7:06 pm Sunday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "w": 35,
+     "state": "done",
+     "note": "Writing the new lines and stories"
+    },
+    {
+     "n": "New tests written",
+     "w": 8,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "w": 35,
+     "state": "done",
+     "kind": "tests",
+     "run": 52106908319,
+     "sha": "e3335a77c945f9bd55773949c50bbf56ce310d62",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T12:14:30Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T12:14:37Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T12:14:36Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-27T12:14:30Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-27T12:14:35Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "w": 15,
+     "state": "done",
+     "kind": "matches"
+    },
+    {
+     "n": "Put live",
+     "w": 5,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Pick 11 of your 16 in the Play menu, under 40 stars",
+    "Team of 11 or One batter at every match",
+    "The computer picks from 16 too",
+    "Ground, overs, difficulty and weather on the friends screen",
+    "0.32.1: a QR code your friend can scan"
+   ],
+   "tests": 166
+  },
+  {
+   "v": "0.33",
+   "t": "Commentators who watch the ball",
+   "eta": "2:23 am Monday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Lines written",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Five hours recorded",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Every line cut out",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "5,000 names recorded",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Cricket facts recorded",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52164292528,
+     "sha": "aab6b628139d04323b8ee3af6a4e0e9b7a53332a",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T20:06:20Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T20:06:42Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T20:06:21Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T20:06:57Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-27T20:06:58Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52164292535,
+     "sha": "aab6b628139d04323b8ee3af6a4e0e9b7a53332a",
+     "last": {
+      "jobs": []
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Where the ball went, the shot, how the chase stands",
+    "275 new stories",
+    "300 true cricket facts, each style in its own way",
+    "5,000 spoken names, with Chintoo, Puggi and Dolo",
+    "A small pitch above the Run button shows both batters",
+    "Your partner shouts, in your commentary language"
+   ],
+   "tests": 183
+  },
+  {
+   "v": "0.34",
+   "t": "Match talk in every style",
+   "eta": "07:36",
+   "live": true,
+   "stages": [
+    {
+     "n": "Lines written in five languages",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Recorded",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Every line cut out",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52192735627,
+     "sha": "768b1e605fdc478365de848908dd81bfae0cb82d",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T01:29:23Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:59Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:59Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:00Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:00Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52192735629,
+     "sha": "768b1e605fdc478365de848908dd81bfae0cb82d",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:59Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:58Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:06Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:06Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:55Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:55Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:00Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:59Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:59Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:09:00Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:58Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:57Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:55Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-28T00:08:53Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:55Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:26:58Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:08:55Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:17:48Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:19:24Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:22:45Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:17:52Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:18:06Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:25:54Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:19:27Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T00:17:12Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T00:10:37Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T01:00:45Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "The romantic pair flirts about the shot, the arguing pair argues about it",
+    "All six styles, all five languages, each with its own jokes"
+   ],
+   "tests": 182
+  },
+  {
+   "v": "0.35",
+   "t": "Graphics: screen, camera, light and big moments",
+   "eta": "11:26",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52228996521,
+     "sha": "98b2c555f7da528775b10971d88645c5baa19592",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T05:06:47Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T05:06:47Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52228996545,
+     "sha": "98b2c555f7da528775b10971d88645c5baa19592",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:47Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:47Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:43Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:43Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:48Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:43Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:48Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:43Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:17:11Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:46Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:44Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:43Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:47Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:08:31Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:06:48Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:17:07Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:15:01Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:24:15Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:18:44Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:17:17Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:19:40Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:24:11Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:24:53Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:17:14Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T05:34:56Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Clear screen",
+    "TV camera",
+    "Real light and shadow",
+    "Moments that hit",
+    "Fixed: Pause and the next batter list no longer open on top of each other",
+    "The controls screen comes up before every match, without the checkbox"
+   ],
+   "tests": 186,
+   "added": 4
+  },
+  {
+   "v": "0.36",
+   "t": "DRS, Hawk-Eye and a proper third umpire",
+   "eta": "Mon 28 Dec 12:36",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52236575273,
+     "sha": "91c497bf5088136c597f23bbf4d645855f6f389f",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:32Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:30Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:10:48Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T06:07:25Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T06:05:41Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52236575269,
+     "sha": "91c497bf5088136c597f23bbf4d645855f6f389f",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:31Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:32Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:30Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:32Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:32Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:30Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:32Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:27Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:29Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:33Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:42Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:05:27Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:12:50Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:12:45Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:10:49Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:15:16Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:15:13Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:25:59Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:15:20Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:14:03Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:26:13Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:15:20Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:25:43Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:27:29Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:26:11Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:26:02Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T06:35:58Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Review button for the bowling side: lbw and caught behind",
+    "Hawk-Eye like on TV: pitching, impact, wickets",
+    "A new clean catch check",
+    "Slow motion: stump camera, great catches, edge check, stumpings",
+    "The commentators name the stadium at the start and say something nice about it"
+   ],
+   "tests": 193,
+   "added": 7
+  },
+  {
+   "v": "0.37",
+   "t": "More slow motion replays",
+   "eta": "Mon 28 Dec 13:32",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52245032021,
+     "sha": "969a1d6c3cf2f3cbe9bb78b20d5d877df09fa2ee",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-28T07:07:08Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:19Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52245032094,
+     "sha": "969a1d6c3cf2f3cbe9bb78b20d5d877df09fa2ee",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:19Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:04Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:18:52Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:22:00Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:09Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:26:34Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:26:33Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:36:21Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:10Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:27:02Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:13:08Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:27:19Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:21:58Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:10Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:18:52Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:08:54Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:30:59Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:13:10Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:24Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:36:14Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:07:10Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:27:10Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:14:43Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T07:57:43Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Bat camera, ball camera, spin around",
+    "Last ball from two angles",
+    "Best moments reel and replay button",
+    "Gully phone replay and bloopers"
+   ],
+   "tests": 197,
+   "added": 4
+  },
+  {
+   "v": "0.38",
+   "t": "Ground shots stay down, living players, pitch and crowd",
+   "eta": "Mon 28 Dec, 2:44 pm",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52255521389,
+     "sha": "7870f74e0a1caf461307118a09fc8106b0a36036",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:56Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:21:25Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52255521279,
+     "sha": "7870f74e0a1caf461307118a09fc8106b0a36036",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:44Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:37:40Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:25:02Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:34:25Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:59Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:46:06Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:44Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:38:35Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:52Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:38:08Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:34:25Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:26:42Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:26:45Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:45:02Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:38:13Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:36:40Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:19:45Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:46:06Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:46:15Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:46:19Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T08:59:09Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Commentary button back on the match screen",
+    "Ground shots stay on the ground",
+    "Living players",
+    "A pitch that wears",
+    "A crowd that reacts",
+    "New Meshy models"
+   ],
+   "tests": 206,
+   "added": 9
+  },
+  {
+   "v": "0.39",
+   "t": "Mohalla Premier League",
+   "eta": "Mon 28 Dec, 4:52 pm",
+   "live": true,
+   "stages": [
+    {
+     "n": "Sample scene for you to judge",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52277085855,
+     "sha": "da554f3172d39ad902477dba91e99d3e21193d49",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:40Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:40Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52277085753,
+     "sha": "da554f3172d39ad902477dba91e99d3e21193d49",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:39Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T10:35:40Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:37Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:44Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:36Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:37Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:41Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:36Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:37:24Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:49Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2026-12-28T10:35:34Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "First tournament with a story",
+    "Trophy room and family WhatsApp group",
+    "Progress is saved",
+    "One over: six balls from the home screen",
+    "Rematch at one tap",
+    "Same team or against each other, chosen on the QR code screen",
+    "The pitch stays fresh for the whole match",
+    "Fixed: changing the commentary no longer sounds like a new match",
+    "Fixed: the replay title leaves with the replay",
+    "Fixed: fielders stay on the rope after a wicket"
+   ],
+   "tests": 217,
+   "added": 12
+  },
+  {
+   "v": "0.40",
+   "t": "Scoreboard on every ground",
+   "eta": "Mon 28 Dec, 8:57 pm",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "run",
+     "kind": "tests",
+     "w": 3,
+     "run": 52357438862,
+     "sha": "13eef3c0d15aaf19b79229702ca0f334f7a7dc19",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:34:08Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:34:08Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:08Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "run",
+     "kind": "matches",
+     "w": 2,
+     "run": 52357438726,
+     "sha": "13eef3c0d15aaf19b79229702ca0f334f7a7dc19",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:16:05Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:33:08Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:25:35Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:53Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:13Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:34:10Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:24Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:34:09Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:33:20Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:50Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:49:36Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:35:57Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:00Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:38:12Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "The full scorecard on a big board at the ground",
+    "The camera looks at it now and then",
+    "Tournament menu on the home page",
+    "League film starts by itself, with sound",
+    "Necks fixed, Riya has her own body",
+    "Good phones go back to full graphics",
+    "Slower fielders in the gully"
+   ],
+   "tests": 226,
+   "added": 9
+  },
+  {
+   "v": "0.40.1",
+   "t": "Every league film has its sound",
+   "eta": "Mon 28 Dec, 10:15 pm",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 2
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "All seven films are heard, also after the screen was locked"
+   ],
+   "tests": 227,
+   "added": 1
+  },
+  {
+   "v": "0.40.2",
+   "t": "Restart the tournament",
+   "eta": "1:51 am Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52357438862,
+     "sha": "13eef3c0d15aaf19b79229702ca0f334f7a7dc19",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:34:08Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:34:08Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:08Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52357438726,
+     "sha": "13eef3c0d15aaf19b79229702ca0f334f7a7dc19",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T19:16:05Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:33:08Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:25:35Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:00Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:53Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:13Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:34:10Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:24Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:34:09Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:33:20Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:50Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:49:36Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:56Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:35:57Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:36:00Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:38:12Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:24:01Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T18:23:59Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Restart the tournament, with the intro film",
+    "Watch the intro at any time",
+    "A tournament button in Pause",
+    "Gully: a ball inside a home is a dot ball, every time"
+   ],
+   "tests": 228,
+   "added": 1
+  },
+  {
+   "v": "0.41",
+   "t": "Sleek look",
+   "eta": "5:34 am Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52389472016,
+     "sha": "2c728e52eaedef952c69d898550dadf7c0f027b1",
+     "last": {
+      "jobs": []
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52389472058,
+     "sha": "2c728e52eaedef952c69d898550dadf7c0f027b1",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:22Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:19Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:22Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:22Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:35:49Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:31:03Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:37Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:30Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:38:34Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:35:50Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:36:28Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:37:31Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:19Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:31Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:29:23Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:38:35Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:36:41Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:40:52Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:40:56Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:43:52Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-28T21:54:03Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "New two-tone kit",
+    "Closer camera and a stronger edge of light",
+    "Cleaner ball trail, buttons that fade",
+    "More grip in close finishes"
+   ],
+   "tests": 232,
+   "added": 4
+  },
+  {
+   "v": "0.42",
+   "t": "Close finishes have their own voices",
+   "eta": "12:01 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52457271426,
+     "sha": "a32d4be671fa187f8a54f6b53ce1bbdc3a8a7cd9",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:12Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:00Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-29T05:33:01Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2026-12-29T05:33:02Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:01Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52457271632,
+     "sha": "a32d4be671fa187f8a54f6b53ce1bbdc3a8a7cd9",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:01Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:00Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:01Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:02Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:02Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:02Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:00Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:01Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:43:05Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:34:44Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:39:42Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:32:57Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:33:00Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:39:45Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:43:19Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:46:52Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:43:31Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:41:08Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:43:27Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:45:51Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:45:43Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T05:59:32Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Movement taken from real people",
+    "Weight and contact in every shot, turn and slide",
+    "Bowlers with their own run-up and action"
+   ]
+  },
+  {
+   "v": "0.43",
+   "t": "Confidence meter",
+   "eta": "1:06 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52465036095,
+     "sha": "279b5883cd10f5a65f1c77976366cfd8e85d2309",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:40:50Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:48:21Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:42:58Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:49:34Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:49:38Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52465035516,
+     "sha": "279b5883cd10f5a65f1c77976366cfd8e85d2309",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:33Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:31Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:28Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:34Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:48Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:34Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:44Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:29Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:33Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:28Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:29Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:33Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:40:46Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:40:33Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:40:48Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:33Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:32Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:33:13Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:31:34Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:43:05Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:48:34Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:42:04Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:43:34Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:40:45Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:43:34Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:41:57Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T06:56:59Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Confidence meter for the batter and the bowler",
+    "A talk with your partner or your bowler",
+    "A new ball that swings and an old one that grips",
+    "Tired bowlers and nervous new batters"
+   ],
+   "tests": 242,
+   "added": 10
+  },
+  {
+   "v": "0.44",
+   "t": "Faces, sound and light",
+   "eta": "2:51 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 52480266608,
+     "sha": "1431c42034116ef1e0d7306be31a4b11c8b1b71e",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:26:19Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:26:20Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:26Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:54Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:54Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 52480266586,
+     "sha": "1431c42034116ef1e0d7306be31a4b11c8b1b71e",
+     "last": {
+      "jobs": [
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:17Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:19Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:19Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:17Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:19Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:29Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:21Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:08Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:31Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:18Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:21Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:26:28Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:32Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:18Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:31Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:18:14Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:09Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:26:35Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:19:54Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:27:09Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-29T08:36:10Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Faces that react",
+    "Real ground sound",
+    "Afternoon light that turns into floodlights"
+   ],
+   "tests": 247,
+   "added": 5
+  },
+  {
+   "v": "0.45",
+   "t": "Shaadi Cup",
+   "eta": "5:37 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "run",
+     "kind": "tests",
+     "w": 3,
+     "run": 53211758478,
+     "sha": "c85ebe19067cc11a320786830bd4a0d890868ee7",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2027-01-01T22:54:56Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:55:02Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T23:01:19Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "run",
+     "kind": "matches",
+     "w": 2,
+     "run": 53211758470,
+     "sha": "c85ebe19067cc11a320786830bd4a0d890868ee7",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:50:14Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:54:48Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:54:56Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:56:41Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:56:44Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:56:46Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T23:01:18Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:59:07Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T22:48:32Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-01T23:12:45Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "A second tournament with seven films, voices in Hindi and English",
+    "Five new opponents and a wedding group chat"
+   ],
+   "tests": 249,
+   "added": 2
+  },
+  {
+   "v": "0.45.2",
+   "t": "Easier batting, and the long walk back",
+   "eta": "7:47 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "A new Riya on the loading page and the front page",
+    "Every level is easier, and the ball is a little slower",
+    "Stories, jokes and facts are back, and the bowler waits for them",
+    "The commentators remember what they said in earlier matches",
+    "No more \"he\" for a woman, no more talk of a chase that is not there",
+    "Walk back to the pavilion with how, runs, balls, fours, sixes and the score",
+    "A timing meter you can see",
+    "The batter walks all the way to the pavilion",
+    "A standing ovation and a raised bat after a good innings",
+    "The new batter comes out at the same time",
+    "New commentary for the walk in all five languages"
+   ],
+   "tests": 273,
+   "added": 24
+  },
+  {
+   "v": "0.45.3",
+   "t": "Rain stops play at once",
+   "eta": "8:47 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "No drop falls before play stops"
+   ],
+   "tests": 257
+  },
+  {
+   "v": "0.45.4",
+   "t": "Out for a duck",
+   "eta": "10:05 pm Tuesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Out for 0: a duck or one of 19 other animals crosses the screen with its real sound"
+   ]
+  },
+  {
+   "v": "0.45.5",
+   "t": "Commentators with much more to say",
+   "eta": "00:28 Wednesday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "About 4,900 new lines and jokes in five languages and six styles",
+    "The tournament is announced, with its own stories and what this match means"
+   ]
+  },
+  {
+   "v": "0.45.6",
+   "t": "Autoplay for two friends",
+   "eta": "03:39 Wednesday",
+   "stages": [
+    {
+     "n": "Built",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 1,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "kind": "tests",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "Matches between two phones",
+     "kind": "matches",
+     "w": 2,
+     "state": "done"
+    },
+    {
+     "n": "Put live",
+     "w": 1,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Same team with a friend: autoplay their innings, skip to the end, or bowl again",
+    "Your batter: photo, name and look on one yellow button, and the name is kept",
+    "Fielders get to a ball that has stopped sooner"
+   ],
+   "live": true
+  },
+  {
+   "v": "0.45.7",
+   "t": "The right batter on strike",
+   "eta": "18:23 Wednesday",
+   "stages": [
+    {
+     "n": "Built",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 1,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "kind": "tests",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "Matches between two phones",
+     "kind": "matches",
+     "w": 2,
+     "state": "done"
+    },
+    {
+     "n": "Put live",
+     "w": 1,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "A four or a six no longer changes the strike when a run had been taken"
+   ],
+   "live": true
+  },
+  {
+   "v": "0.45.8",
+   "t": "Late cut and leg glance",
+   "eta": "5:32 am Saturday",
+   "stages": [
+    {
+     "n": "Built",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "New tests written",
+     "w": 1,
+     "state": "done"
+    },
+    {
+     "n": "Full test run",
+     "kind": "tests",
+     "w": 3,
+     "state": "done"
+    },
+    {
+     "n": "Matches between two phones",
+     "kind": "matches",
+     "w": 2,
+     "state": "done"
+    },
+    {
+     "n": "Put live",
+     "w": 1,
+     "state": "done"
+    }
+   ],
+   "feats": [
+    "Late cut and leg glance by swiping slanting down",
+    "What they say about the pressure is true, in all five languages",
+    "The spaceship on Mars brings the ball back after every six",
+    "Android: no zooming, full screen in a match, the back swipe pauses"
+   ],
+   "live": true
+  },
+  {
+   "v": "0.46",
+   "t": "Flying fielders",
+   "eta": "12:17 pm Saturday",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 53223063955,
+     "sha": "6a122ab0ac10d67e85a2b21823ffff1f3936f014",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:27Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 53223063962,
+     "sha": "6a122ab0ac10d67e85a2b21823ffff1f3936f014",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:14Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:30:58Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:47:23Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:14Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:14Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:29:13Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:50:16Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:42:30Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:53:39Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:51:33Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:50:16Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:42:38Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:38:33Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:40:03Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:42:45Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:53:33Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:49:22Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:57:14Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:52:18Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T00:51:36Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T01:06:43Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Fielders dive: some stops and catches succeed, some do not",
+    "On the rope one fielder saves the ball and flicks it to a second one, who throws",
+    "Not in the gully, and not on Mars"
+   ],
+   "tests": 251,
+   "added": 2
+  },
+  {
+   "v": "0.47",
+   "t": "Test match",
+   "eta": "2:51 pm Sat 2 Jan",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "Five days with 20, 40, 60 or 90 overs a day, saved after every ball",
+    "White clothes, and a pitch that cracks over five days",
+    "Declare, follow-on, new ball, night watchman, bad light",
+    "Rain that only costs overs, no Duckworth-Lewis",
+    "The rules in the settings, at the toss and under Pause",
+    "240 new lines from the commentators in five languages",
+    "Five animals in the village",
+    "A little tougher"
+   ]
+  },
+  {
+   "v": "0.47.1",
+   "t": "One button for the Test match",
+   "eta": "6:05 pm Sat 2 Jan",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ],
+   "feats": [
+    "One button called Test match, then the overs a day"
+   ]
+  },
+  {
+   "v": "0.48",
+   "t": "Office Cup",
+   "eta": "7:30 pm Sat 2 Jan",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 53298327630,
+     "sha": "c3b7187f8ad5981c5b1ef9105e1d822d2af0e103",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:49Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 53298327804,
+     "sha": "c3b7187f8ad5981c5b1ef9105e1d822d2af0e103",
+     "last": {
+      "jobs": [
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:36:48Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:47:00Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T13:06:30Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T13:06:30Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:49Z"
+       },
+       {
+        "name": "play (arena-against, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T13:03:44Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T13:03:42Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:53:43Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:50Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:53:42Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:45:09Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:45:10Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T12:38:34Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "queued",
+        "conclusion": null,
+        "started_at": "2027-01-02T12:36:47Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "v": "0.49",
+   "t": "Gali se Mars tak",
+   "eta": "8:58 pm Sat 2 Jan",
+   "live": true,
+   "stages": [
+    {
+     "n": "Built",
+     "state": "done",
+     "w": 3
+    },
+    {
+     "n": "New tests written",
+     "state": "done",
+     "w": 1
+    },
+    {
+     "n": "Full test run",
+     "state": "done",
+     "kind": "tests",
+     "w": 3,
+     "run": 53307454562,
+     "sha": "6fb3c15445eaf9d1c8b311ac1cb865ee47628ae4",
+     "last": {
+      "jobs": [
+       {
+        "name": "integration (2)",
+        "status": "completed",
+        "conclusion": "failure",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "integration (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:59Z"
+       },
+       {
+        "name": "integration (4)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:08:41Z"
+       },
+       {
+        "name": "integration (3)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:01:18Z"
+       },
+       {
+        "name": "integration (0)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Matches between two phones",
+     "state": "done",
+     "kind": "matches",
+     "w": 2,
+     "run": 53307454626,
+     "sha": "6fb3c15445eaf9d1c8b311ac1cb865ee47628ae4",
+     "last": {
+      "jobs": [
+       {
+        "name": "play (arena-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:20:11Z"
+       },
+       {
+        "name": "play (arena-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "play (himalaya-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:37:50Z"
+       },
+       {
+        "name": "play (arena-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:11:37Z"
+       },
+       {
+        "name": "relays",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "play (himalaya-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T15:16:32Z"
+       },
+       {
+        "name": "play (beach-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:30:16Z"
+       },
+       {
+        "name": "play (himalaya-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T15:16:51Z"
+       },
+       {
+        "name": "play (beach-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:29:59Z"
+       },
+       {
+        "name": "play (beach-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "play (village-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:59Z"
+       },
+       {
+        "name": "play (himalaya-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:39:16Z"
+       },
+       {
+        "name": "play (village-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "play (beach-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:02:59Z"
+       },
+       {
+        "name": "play (gully-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:30:49Z"
+       },
+       {
+        "name": "play (mars-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "play (mars-against, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:35:23Z"
+       },
+       {
+        "name": "play (gully-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:35:08Z"
+       },
+       {
+        "name": "play (mars-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:08:45Z"
+       },
+       {
+        "name": "play (village-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:01:17Z"
+       },
+       {
+        "name": "play (village-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:20:10Z"
+       },
+       {
+        "name": "play (gully-team, host)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:59Z"
+       },
+       {
+        "name": "play (gully-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:59Z"
+       },
+       {
+        "name": "play (mars-against, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:31:03Z"
+       },
+       {
+        "name": "play (arena-team, guest)",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:30:47Z"
+       },
+       {
+        "name": "direct",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T14:00:58Z"
+       },
+       {
+        "name": "compare",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2027-01-02T15:26:00Z"
+       }
+      ]
+     }
+    },
+    {
+     "n": "Put live",
+     "state": "done",
+     "w": 1
+    }
+   ]
+  }
+ ]
+}
