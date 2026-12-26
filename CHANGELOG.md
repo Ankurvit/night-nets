@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.11.0 (2026-12-26)
+
+**Rain, and the Duckworth-Lewis-Stern method**
+
+- Set the chance of rain next to the stadium, from none to 100%. During a match a small meter shows the chance, and it climbs as the clouds come over.
+- When it rains the covers go on, overs are lost, and the target is worked out again by the Duckworth-Lewis-Stern method. Tap How this was worked out to see the sum.
+- The game uses the Standard Edition: the table and formula the ICC publishes. The version used in internationals runs on private software.
+- Powerplays and bowling limits are worked out again for the shorter match, from the ICC tables.
+- If play cannot restart, the par score decides it. If too few overs were possible, there is no result: 20 overs in a 50 over match and 5 in a 20 over match. The ICC has no rule for shorter games, so here it is 3 overs of 10, 2 of 5 and 1 of 2.
+- On Mars it is a dust storm.
+- In a live match both phones get the same weather. Both need this version.
+
 ## 0.10.0 (2026-12-26)
 
 **Four new stadiums, one of them on Mars**
