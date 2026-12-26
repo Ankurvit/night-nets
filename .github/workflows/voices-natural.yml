@@ -2,11 +2,11 @@
 name: Record natural commentary
 on:
   push:
-    branches: [voices-natural]
+    branches: [voices-natural-rest]
     paths: ['tools/voices-natural/**']
 permissions:
   contents: write
-concurrency: voices-natural
+concurrency: voices-natural-rest
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -36,5 +36,7 @@ jobs:
         with: {path: parts}
       - run: |
           python tools/voices-natural/record.py join
+          mkdir /tmp/o; cp voices/take-*.bin /tmp/o/; cp -r tools/voices-natural /tmp/o/vn
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b voices-natural-draft; git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "Natural commentary, to be checked"; git push -f origin voices-natural-draft
+          rm -rf parts; git fetch -q origin main; git checkout -q -f -B voices-natural-rest-out FETCH_HEAD; mkdir -p tools/voices-natural; cp /tmp/o/take-*.bin voices/; cp -r /tmp/o/vn/. tools/voices-natural/
+          git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "The rest of the natural commentary"; git push -f origin voices-natural-rest-out
