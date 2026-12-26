@@ -118,6 +118,26 @@ def gully_visitors_come_and_go(t):
 @test
 def gully_weather_is_random_and_never_stops_play(t):
     g=t.page(2);r=g.evaluate("""()=>{VN.use(5);const k=new Set();for(let i=0;i<14;i++){G.ov=5;MATCH.begin('bat',true);run(4);k.add(S.pour>.6?'downpour':S.pour>.1?'drizzle':S.wet>.15?'clouds':'sun');G.balls=10;if(RAIN.hit(()=>{}))k.add('stopped');$('quit').click()}return[...k]}""");check('stopped' not in r and len(r)>=2,r)
+# ---------- the funny moments
+@test
+def funny_scenes_run_and_finish(t):
+    g=t.page(2)
+    for v,L in((1,('crab','wave')),(3,('cow','uncle','chai'))):
+        g.evaluate("v=>{if(document.body.className!='menu')$('quit').click();VN.use(v);G.ov=2;MATCH.begin('bat',true);run(2.6)}",v)
+        for e in L:check(g.evaluate("e=>{let f=0;home();G.st='hold';G.t=0;S.ball.p=[40,0,50];G.q=[FUN.EV[e]()];G.fin=()=>{f=1};let n=0;while(!f&&n++<600){step(1/60);if(n%60==0){fr=0;render()}}return f&&gl.getError()==0&&S.ball.on==0}",e),e+' did not finish')
+@test
+def funny_scenes_come_at_the_right_time(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o={},go=(v,r,b)=>{VN.use(v);G.ov=5;MATCH.begin('bat',true);run(.5);G.balls=b;G.wk=0;const q=[];FUN.after(r,q);const n=q.length;$('quit').click();return n};o.crab=go(1,4,2);o.beachDot=go(1,0,2);o.uncle=go(3,6,2);o.chai=go(3,0,3);o.himalaya=go(2,4,3)+go(2,6,3);o.mars=go(4,4,3);VN.use(3);MATCH.begin('bat',true);o.cow=!!FUN.interval();$('quit').click();VN.use(2);MATCH.begin('bat',true);o.cowElse=!!FUN.interval();return o}""")
+    check(r=={'crab':1,'beachDot':0,'uncle':1,'chai':1,'himalaya':0,'mars':0,'cow':True,'cowElse':False},r)
+@test
+def arena_lights_go_out_and_come_back(t):
+    g=t.page(2);r=g.evaluate("()=>{VN.use(0);G.ov=2;MATCH.begin('bat',true);run(1);const a=S.dark||0;G.balls=3;run(1);const b=S.dark;fr=0;render();G.balls=5;run(1.5);return[a,b,S.dark,gl.getError()]}");check(r[0]==0 and r[1]>.95 and r[2]<.05 and r[3]==0,r)
+@test
+def arena_drone_stops_some_big_hits(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);G.ov=20;MATCH.begin('bat',true);let seen=0,hit=0,n=0;for(let i=0;i<120;i++){G.balls=0;G.wk=0;G.q=[];newBall();let k=0;while(D.t<tz(D,.56)-LEAD)step(1/60);G.loft=true;swing((random()-.5)*30);while(G.st!='field'&&k++<40)step(1/60);if(G.st!='field')continue;n++;if(!FUN.dr)continue;seen++;const d=FUN.dr;k=0;while(G.st=='field'&&!d.hit&&k++<200)step(1/60);if(d.hit){hit++;if(!B.first)return'a ball off the drone can still be caught'}}return[n,seen,hit]}""");check(isinstance(r,list) and .03*r[0]<=r[1]<=.4*r[0] and r[2]>=.6*r[1],r)
+@test
+def umpires_dress_for_the_ground(t):
+    g=t.page(2);r=g.evaluate("()=>[0,1,2,5].map(v=>{VN.use(v);MATCH.begin('bat',true);run(1);fr=0;render();const o=twins().filter(x=>x.pl&&x.pl.ump).map(x=>x.pl.ump);$('quit').click();return o.join()})");check(r==['','2','','1'],r)
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
 def two(t,ven,team):

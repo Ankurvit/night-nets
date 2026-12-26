@@ -210,7 +210,7 @@ function launch(){const w=W,b=at(D,D.t);let v,el,th=w.th;
     if(w.loft){v=34.5*Q;el=w.hit==3?rr2(31,37):w.hit==2?rr2(27,42):rr2(42,62)}else{v=31*Q;el=w.hit==3?rr2(1,4):w.hit==2?rr2(2,8):rr2(3,26)}
     if(w.hit==1&&RND()<.38){th=RND()<.62?rr2(168,186):rr2(140,168);v=rr2(17,25);el=rr2(4,13);w.edge=1}}
   th*=DG;el*=DG;if(VN.mars()&&el>.17){v*=.88;el=min(1.2,el+.13)}if(S.v==5)v*=w.loft?.80:1.02; // a taped tennis ball does not fly like a leather one
-  const h=v*cos(el);B={p:b.slice(),v:[-sin(th)*h*G.H,v*sin(el),cos(th)*h],t:0,air:true,th,first:0,o:b.slice(),spd:v,max:0,edge:w.edge,back:cos(th)<-.02,tip:0};G.st='field';G.t=0;W.lt=D.t;S.mark=[0,0,0,0];plan();runUI();
+  const h=v*cos(el);B={p:b.slice(),v:[-sin(th)*h*G.H,v*sin(el),cos(th)*h],t:0,air:true,th,first:0,o:b.slice(),spd:v,max:0,edge:w.edge,back:cos(th)<-.02,tip:0};G.st='field';G.t=0;W.lt=D.t;S.mark=[0,0,0,0];FUN.launch();plan();runUI();
   crack(w.k=='block'?.35:[0,.45,.8,1][w.hit]);if(w.hit==3&&w.k!='block'){S.flash=calm?0:.10;ts=.10;roar(.45);if(navigator.vibrate)try{navigator.vibrate(25)}catch{}}
   for(let i=0;i<14;i++)dust.push([...b,(random()-.5)*2,random()*1.6,(random()-.5)*2,.35,.012,1.6,1.3,.9]);
   if(w.edge)msg('Edged','');$('tip').className=''}
@@ -221,7 +221,7 @@ function field(dt){const st=4,h=dt/st;B.t+=dt;if(B.re&&B.t>B.re){B.re=0;if(!B.he
     if(B.held){const q=MEN[B.held-1];B.p=mix3(q.o.gr.slice(12,15),q.o.gl.slice(12,15),q.st=='pick'||q.st=='set'||q.st=='recv'?.5:0)}
     else if(B.fly){B.fly.t+=h;const f=B.fly,u=clamp(f.t/f.T);B.p=mix3(f.a,f.b,u);B.p[1]+=4*f.h*u*(1-u);S.ball.r+=h*30;if(u>=1)arrive(f.e);if(G.st!='field')return}
     else{const bn=advance(p,v,B,h);S.ball.r+=len(v)*h*3;if(bn)for(let i=0;i<6;i++)dust.push([p[0],.05,p[2],(random()-.5)*2,random()*2,(random()-.5)*2,.4,.05,.12,.14,.05]);if(B.first===1)B.first=hypot(p[0],p[2])||1;
-      const d=hypot(p[0],p[2]),Rc=hypot(p[0],p[2]-CZ);B.max=max(B.max,d);if(S.v==5&&GLY.done(B))return;
+      const d=hypot(p[0],p[2]),Rc=hypot(p[0],p[2]-CZ);B.max=max(B.max,d);FUN.field();if(S.v==5&&GLY.done(B))return;
       if(Rc>66){const six=!B.first;G.top=max(G.top,Math.round(d));RN.on=false;six?result(6,'SIX',Math.round(d+p[1]*.8)+' metres','big'):result(4,'FOUR','through '+region(),'big');return}
       const q=MEN[B.who];if(B.live&&!B.dead){const dd=hypot(p[0]-q.x,p[2]-q.z);if(dd<1.05&&p[1]<VN.reach()+.05&&B.t>.12||B.t>B.tc+.05&&dd<1.6&&p[1]<VN.reach()+.05){take(q,dd);if(G.st!='field')return}else if(B.t>B.tc+.5){plan()}}}}
   // gather, look up, throw
@@ -280,7 +280,7 @@ function result(r,txt,sub,cls,fast,ran=0){if(G.mp){const z=MP.settleUp([r,txt,su
   if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
   MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:.85)];
   if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push(batReplay());q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
-  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());GLY.after(txt,q);G.q=q;G.fin=next}
+  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());GLY.after(txt,q);FUN.after(r,q);G.q=q;G.fin=next}
 const store=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||'null'):v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const KEEP=['sched','who','diff','ov','max','wmax','target','runs','wk','balls','log','rev','frev','top','lvl','bad','on','nx','pr','pb','team','odd','mode','mt','side','card','fld','fp','ven'];
 function save(){if(G.mode=='nets'||G.chal||G.mp||G.mt&&G.mt.co||G.seed!=null)return;const o={};for(const k of KEEP)o[k]=G[k];store('nn_inn',o)}
@@ -296,7 +296,7 @@ function scenes(dt){let c=G.q[0];if(c&&!c.go){c.go=1;G.t=0;if(c.f)$('tm').classN
   return c.f?c.f(G.t,dt):null}
 // ---------- every frame
 const port=()=>cv.clientWidth<cv.clientHeight;let brokeE=0;
-function step(dt){S.t+=dt;RAIN.tick(dt);bed();G.t+=dt;const wob=sin(S.t*2.1);cheer=max(0,cheer-dt*.32);S.cheer=min(1,cheer*1.6);S.flash=max(0,S.flash-dt*.7);S.glow=mix(S.glow,1,dt);
+function step(dt){S.t+=dt;RAIN.tick(dt);FUN.tick(dt);bed();G.t+=dt;const wob=sin(S.t*2.1);cheer=max(0,cheer-dt*.32);S.cheer=min(1,cheer*1.6);S.flash=max(0,S.flash-dt*.7);S.glow=mix(S.glow,1,dt);
   let ce,cc,cf,kC=1-exp(-dt*5);S.focus=null;
   if(G.st=='menu'||G.st=='end'){S.star=true;S.men=false;S.lone=false;star.x=star.z=star.yw=0;const P=G.st=='menu'?PS.hero:pose;const b=blend(P,P,0);b.pel[1]+=wob*.004;b.grip=add(b.grip,[0,wob*.005,0]);b.roll+=sin(S.t*.7)*1.2;S.dof=1;S.ball.on=0;S.mark=[0,0,0,0];
     const a=(calm?.15:.15+sin(S.t*.28)*.38)+(G.st=='end'?.1:0),p=port(),d=p?2.65:2.9,h=[.42,1.45,.05];ce=[h[0]+sin(a)*d-.1,1.50,h[2]+cos(a)*d];cc=[h[0]+(p?0:-.62*cos(a)),p?1.17:1.28,h[2]+(p?0:.62*sin(a))];cf=p?30:27;look=[h[0]+sin(a*.7)*d,1.50,3];if(document.body.classList.contains('facing')){const q=calm?.2:sin(S.t*.55)*.55,e=1.25;look=[h[0]+sin(q*.35)*3,1.5,3];ce=[h[0]+sin(q)*e,1.52,h[2]+cos(q)*e];cc=p?[h[0],1.36,h[2]]:[h[0]-.36*cos(q),1.5,h[2]+.36*sin(q)];cf=p?34:30}if(star.pl&&star.pl.hand=='l'){ce[0]*=-1;cc[0]*=-1;look[0]*=-1}broke=0;kC=1;setStumps(0);pose=b;solve(pose,S.base,look,star);trail=[];cur=pose;pose=P}

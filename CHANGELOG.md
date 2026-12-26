@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.16.0 (2026-12-26)
+
+**Every ground has its own trouble**
+
+- Night Nets Arena: the floodlights go out in the middle of an over and everybody plays by phone torches. A camera drone hovers where a big hit is going, and sometimes gets in the way.
+- Lehar Lagoon: a crab runs off with the ball after a four, a wave soaks the fielder on the rope, and the umpire has come dressed for a swim.
+- Bailgaadi Bowl: play stops for chai, a cow sits down on the pitch at the innings break, and uncle keeps the ball after a six.
+- Round things such as heads, cows and boats are lit from the right side now.
+- Integration tests play the whole game on every push.
+
 ## 0.15.0 (2026-12-26)
 
 **Gullu Cricket: six a side in a narrow lane**
