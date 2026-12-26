@@ -5,7 +5,8 @@ const RELAY=(()=>{
   const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://public.cloud.shiftr.io/ public public'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
   const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   // ---------- just enough MQTT 3.1.1: connect, subscribe to one topic, publish, ping
-  function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' ');let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0,rx=0;
+  function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' '); // a relay with a shared login gets fewer, bigger messages
+    const slow_=!!user;let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0,rx=0;
     const str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n&127;n>>=7;if(n)d|=128;l.push(d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
     function open(){if(dead)return;clearTimeout(T);try{ws=new WebSocket(url,'mqtt')}catch{retry();return}const me=ws;ws.binaryType='arraybuffer';buf=new Uint8Array(0);
       const slow=setTimeout(()=>{if(!up&&me==ws)try{me.close()}catch{}},9000);
@@ -17,7 +18,7 @@ const RELAY=(()=>{
         else if(h==3){const t=p[0]<<8|p[1];onmsg(X.decode(p.subarray(2+t)))}}};
       ws.onclose=ws.onerror=()=>{if(me!=ws)return;clearTimeout(slow);clearInterval(ping);up=false;ws=null;retry()}}
     const retry=()=>{if(dead)return;clearTimeout(T);T=setTimeout(open,back);back=Math.min(15000,back*2)};open();
-    return{get up(){return up&&ws&&ws.readyState==1},send(s){try{ws.send(pkt(0x30,[...str(topic),...E.encode(s)]))}catch{}},wake(force){if(!force&&up&&ws&&ws.readyState==1)return;back=500;const w=ws;ws=null;up=false;try{w&&w.close()}catch{}open()},end(){dead=true;clearTimeout(T);clearInterval(ping);const w=ws;ws=null;try{w&&w.close()}catch{}}}}
+    return{slow:slow_,get up(){return up&&ws&&ws.readyState==1},send(s){try{ws.send(pkt(0x30,[...str(topic),...E.encode(s)]))}catch{}},wake(force){if(!force&&up&&ws&&ws.readyState==1)return;back=500;const w=ws;ws=null;up=false;try{w&&w.close()}catch{}open()},end(){dead=true;clearTimeout(T);clearInterval(ping);const w=ws;ws=null;try{w&&w.close()}catch{}}}}
   // ---------- the room
   async function open(code,onmsg,hosts=globalThis.NN_RELAYS||HOSTS){if(!S)throw new Error('nocrypto');
     const bits=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode('night-nets-live-1'),iterations:200000},await S.importKey('raw',E.encode(code),'PBKDF2',false,['deriveBits']),512));
@@ -34,8 +35,9 @@ const RELAY=(()=>{
     let n=0;const hi=setInterval(()=>{n++;if(!peers.size||n%8==0)greet()},1500);
     return{get up(){return links.some(l=>l.up)},get peers(){return peers.size},
       // the relay that last worked carries it; if it has gone quiet, try them all
-      send(o){if(o.a)box=box.filter(m=>!m.a);box.push(o);if(!wait)wait=setTimeout(ship,70)},
+      send(o){if(o.a)box=box.filter(m=>!m.a);box.push(o);if(!wait)wait=setTimeout(ship,gapT())},
       wake(force){for(const l of links)l.wake(force);greet()},close(){shut=true;clearInterval(hi);clearTimeout(wait);for(const l of links)l.end()}};
     // small messages travel together, a few times a second
-    function ship(){wait=0;const o=box.splice(0,16);if(box.length)wait=setTimeout(ship,70);for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{const s=id+'.'+to+'.'+await seal(q.k,o);if(q.l&&q.l.up&&Date.now()-q.t<2200)q.l.send(s);else all(s)}).catch(()=>{})}}}
+    function gapT(){const u=links.filter(l=>l.up);for(const q of peers.values())if(q.l&&q.l.up&&Date.now()-q.t<2200)return q.l.slow?190:70;return u.length&&u.every(l=>l.slow)?190:70}
+    function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{const s=id+'.'+to+'.'+await seal(q.k,o);if(q.l&&q.l.up&&Date.now()-q.t<2200)q.l.send(s);else all(s)}).catch(()=>{})}}}
   return{open}})();
