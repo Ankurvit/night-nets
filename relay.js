@@ -33,7 +33,8 @@ const RELAY=(()=>{
     const links=hosts.map(u=>{const l=link(u,topic,s=>{chain=chain.then(()=>got(s,l))},()=>greet());return l});
     // keep saying hello until somebody answers, slowly after that
     let n=0;const hi=setInterval(()=>{n++;if(!peers.size||n%8==0)greet()},1500);
-    return{get up(){return links.some(l=>l.up)},get peers(){return peers.size},
+    return{get up(){return links.some(l=>l.up)},get main(){return links.some(l=>l.up&&!l.slow)}, // main: one of the dependable relays, not only the spare
+      get peers(){return peers.size},
       // the relay that last worked carries it; if it has gone quiet, try them all
       send(o){if(o.a)box=box.filter(m=>!m.a);box.push(o);if(!wait)wait=setTimeout(ship,gapT())},
       wake(force){for(const l of links)l.wake(force);greet()},close(){shut=true;clearInterval(hi);clearTimeout(wait);for(const l of links)l.end()}};

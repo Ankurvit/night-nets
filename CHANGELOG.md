@@ -2,6 +2,13 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.13.1 (2026-12-26)
+
+**Says so when Wi-Fi blocks a live match**
+
+- Some office, hotel and college Wi-Fi blocks live matches. The game now tells you, and asks you to switch to mobile data, instead of leaving you waiting.
+- The invitation message matches the new home screen.
+
 ## 0.13.0 (2026-12-26)
 
 **Better graphics, a simpler home screen, and one set of match settings**
