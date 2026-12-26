@@ -13,7 +13,7 @@ if sys.argv[1] != 'join':
     except TypeError: m = ChatterboxMultilingualTTS.from_pretrained(device=torch.device('cpu'))
     ear = WhisperModel('small', device='cpu', compute_type='int8'); flat = lambda s: re.sub(r'[^\u0904-\u0939\u0958-\u0961a-z]', '', s.lower().replace('\u093c', '')); cond = None
     for i, j in enumerate(todo):
-        if time.time() - t0 > 290 * 60: print('OUT OF TIME, left', len(todo) - i); break
+        if time.time() - t0 > 325 * 60: print('OUT OF TIME, left', len(todo) - i); break
         c = (j['w'], j['e'])
         if c != cond: m.prepare_conditionals('tools/voices-hindi/' + ['woman.wav', 'man.wav'][j['w']], exaggeration=j['e']); conds = m.conds; cond = c
         want, best, good = flat(j['t']), None, 0
