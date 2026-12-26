@@ -1,0 +1,59 @@
+# Records the running conversations and quickens the older lines. The result goes to the voices-story-draft branch to be checked first.
+name: Record storylines
+on:
+  push:
+    branches: [voices-story]
+    paths: ['tools/voices-story/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voices-story
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        args: ['en 0 1', 'quick 0 2', 'quick 1 2', 'hi 0 10', 'hi 1 10', 'hi 2 10', 'hi 3 10', 'hi 4 10', 'hi 5 10', 'hi 6 10', 'hi 7 10', 'hi 8 10', 'hi 9 10']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install the voice models
+        env:
+          A: ${{ matrix.args }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          case "$A" in
+            en*) pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q -r tools/voices/requirements.txt ;;
+            hi*) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper lameenc "setuptools<81" ;;
+          esac
+      - name: Record
+        run: python tools/voices-story/record.py ${{ matrix.args }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: story-${{ strategy.job-index }}
+          path: |
+            part-*.pkl
+            quick/*.bin
+          retention-days: 3
+  join:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Pack
+        run: python tools/voices-story/record.py join
+      - name: Save the audio for checking
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b voices-story-draft
+          git add voices tools/voices-story
+          git commit -q -m "Recorded storylines, to be checked"
+          git push -f origin voices-story-draft
