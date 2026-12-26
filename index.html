@@ -91,14 +91,15 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 #lkt{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 10px;padding:0 16px 2px;touch-action:pan-x;scrollbar-width:none}#lkt button{flex:none;padding:0 14px;background:#fff1d81f;min-height:44px}#lkp{min-height:104px}#lkp label{display:block;font-size:16px;margin-bottom:6px}#lkp input{accent-color:#ffc24d;background:none;padding:0;min-height:44px;touch-action:pan-x}#lkp .ch{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .dt{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}.dt button{width:46px;height:46px;border-radius:50%;padding:0;border:2px solid #fff1d84d}.dt button:not([style]){width:auto;border-radius:23px;padding:0 16px;background:#fff1d81f}#team .dt button[aria-pressed=true]{outline:3px solid #ffc24d;outline-offset:2px}#team .dt button[style][aria-pressed=true]{color:inherit}#lkr{width:100%;background:#fff1d81f}
 #pal p,#pfm p,#ten{margin:4px 0 8px;font-size:15px}#pcv{display:block;width:min(100%,330px);aspect-ratio:1;margin:auto;touch-action:none;border-radius:3px}#pzm{accent-color:#ffc24d;background:none;padding:0;width:min(100%,330px);margin:auto}#pow{width:100%;margin-top:8px}#ten:empty{display:none}
+#tsk,#stt{margin:4px 0 8px;font-size:17px;font-weight:700;color:#ffc24d}.skr{display:grid;grid-template-columns:70px auto 1fr 48px 48px;gap:8px;align-items:center;margin-bottom:8px;font-size:17px;font-weight:600}.skr small{font-size:14px;line-height:1.15}.skr button{background:#fff1d81f;font-size:24px;min-height:46px;padding:0}.st5{position:relative;font-size:21px;line-height:1;letter-spacing:1px;color:#fff1d83d;white-space:nowrap;font-family:system-ui,sans-serif}.st5 i{position:absolute;left:0;top:0;overflow:hidden;color:#ffc24d;font-style:normal}#snt{margin:0 0 8px;font-size:16px;color:#ff9a7a}#snt:empty{display:none}#ted #sbt1,#ted #sbh{grid-template-columns:1fr 1fr;margin-bottom:8px}#skp{width:100%;background:#fff1d81f;margin-bottom:6px}#skp:disabled{opacity:1}#psk[hidden],#sbx1[hidden]{display:none}
 .aligning #team{height:100%}
 @media(min-aspect-ratio:1/1){#team{height:100%;right:auto;width:min(50vw,560px)}}
 </style>
-<section id="team" hidden aria-label="Team editor"><div id="thd"><button id="tbk" hidden>Back</button><h2 id="tet">Your eleven</h2><button id="tdn">Done</button></div><div id="tls"><div id="tel"></div></div>
+<section id="team" hidden aria-label="Team editor"><div id="thd"><button id="tbk" hidden>Back</button><h2 id="tet">Your eleven</h2><button id="tdn">Done</button></div><div id="tls"><p id="tsk" role="status"></p><div id="tel"></div></div>
 <div id="ted" hidden><p id="ten" role="status"></p>
 <div id="pfm"><div class="r"><label>Name, as the commentators say it<input id="pn2" maxlength="14" autocomplete="off"></label><label>Number<input id="pnm" maxlength="2" inputmode="numeric" autocomplete="off"></label></div>
 <div class="two"><button id="pup">Upload face photo</button><button id="prn">Random face</button></div><button id="pow" hidden>Use the original face</button><input id="pfi" type="file" accept="image/*" hidden>
-<h3>Change the look</h3><div id="lkt" role="group" aria-label="Part of the face"></div><div id="lkp"></div>
+<div id="psk" hidden><h3>Skills</h3><p id="stt" role="status"></p><div class="skr"><span>Batting</span><b class="st5" id="sb1" role="img"></b><small id="sb1n"></small><button id="sb1m" type="button" aria-label="Fewer batting stars">&minus;</button><button id="sb1p" type="button" aria-label="More batting stars">+</button></div><div class="skr"><span id="swl">Bowling</span><b class="st5" id="sb2" role="img"></b><small id="sb2n"></small><button id="sb2m" type="button" aria-label="Fewer stars">&minus;</button><button id="sb2p" type="button" aria-label="More stars">+</button></div><p id="snt" role="status"></p><div id="sbx1"><div class="ch" id="sbt1" role="group" aria-label="Type of bowling"></div><div class="ch" id="sbh" role="group" aria-label="Bowling arm"><button type="button" data-k="r">Right arm</button><button type="button" data-k="l">Left arm</button></div></div><button id="skp" type="button"></button></div><h3>Change the look</h3><div id="lkt" role="group" aria-label="Part of the face"></div><div id="lkp"></div>
 <h3>Player</h3><div class="ch" id="psx" role="group" aria-label="Player"><button data-k="she">Woman</button><button data-k="he">Man</button></div><h3>Bats</h3><div class="ch" id="phd" role="group" aria-label="Bats"><button data-k="r">Right handed</button><button data-k="l">Left handed</button></div><button id="lkr">Undo all look changes</button>
 <p>Photos stay on this device. Use pictures of people who are happy to be in the game.</p><button id="ped">Save player</button></div>
 <div id="pal" hidden><p>Drag the circles onto both eyes and the middle of the mouth. A clear, front facing photo works best.</p><canvas id="pcv" width="600" height="600"></canvas><label>Zoom<input id="pzm" type="range" min="1" max="5" step="0.05" value="1"></label><button id="pzo">Use this face</button><button id="pzc" style="width:100%;margin-top:8px">Cancel</button></div></div></section>
@@ -211,7 +212,7 @@ body[data-cls] #side{pointer-events:none}body[data-cls] :is(#rad,#rn,#bk,#chg,#c
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.20.0';window.MH='7c0d84eb'</script>
+<script>window.VER='0.21.0';window.STAMP=1;window.MH='7c0d84eb'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -228,28 +229,32 @@ window.bootFail=e=>{if(failed++)return;console.error(e);let b=$('load');if(!b){b
 const wire=()=>{$('lr').onclick=()=>location.reload();$('ll').onclick=()=>{ls('nn_tier','2');ls('nn_boot',null);location.reload()}};wire();
 addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
 try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
-const CODE=['engine.js','unpack.js','world.js','venues.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','hindi.js','voice.js','commentary.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
+const CODE=['engine.js','unpack.js','world.js','venues.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','hindi.js','voice.js','commentary.js','skill.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
  SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
 // models keep one address until they change, so an update never downloads them again
 const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];
 const web=!window.claude&&/^http/.test(location.protocol)&&window.fetch&&window.AbortController,KEEP='nn-models';
-const url=(i,n)=>F[i][0]+(web?'?v='+(F[i][2]?MH:VER)+(n?'&r='+n:''):n?'?r='+n:'');
+const url=(i,n)=>F[i][0]+(web?'?v='+(F[i][2]?MH:VER)+(n?'&r='+n+(F[i][2]?'':'-'+Date.now()):''):n?'?r='+n:'');
 let next=0,left=F.length,t0=Date.now();
 const pct=()=>got.reduce((a,b)=>a+b,0)/ALL,show=()=>{if(failed)return;const p=Math.min(1,pct());$('lb').firstChild.style.width=4+p*76+'%';if(Date.now()-t0>7000&&left)$('le').textContent='Slow connection. '+Math.floor(p*100)+'% downloaded.'};
 const dropped=()=>{const e=Error('Check your signal, then try again. What has arrived is kept.');e.net=1;bootFail(e)};
 const wait=n=>new Promise(r=>setTimeout(r,n));
 // on the web: read the bytes as they come, give up on a stalled part after 12 seconds and ask for it again
 async function pull(i,n){const c=new AbortController;let k=setTimeout(()=>c.abort(),12000);const live=()=>{clearTimeout(k);k=setTimeout(()=>c.abort(),12000)};
- try{const r=await fetch(url(i,n),{signal:c.signal});if(!r.ok)throw Error(r.status);let s='';if(r.body&&r.body.getReader){const d=new TextDecoder,q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;live();s+=d.decode(value,{stream:true});got[i]=Math.min(F[i][1],s.length/1024);show()}s+=d.decode()}else s=await r.text();return s}finally{clearTimeout(k)}}
+ try{const r=await fetch(url(i,n),{signal:c.signal,cache:n&&!F[i][2]?'reload':'default'});if(!r.ok)throw Error(r.status);let s='';if(r.body&&r.body.getReader){const d=new TextDecoder,q=r.body.getReader();for(;;){const{done,value}=await q.read();if(done)break;live();s+=d.decode(value,{stream:true});got[i]=Math.min(F[i][1],s.length/1024);show()}s+=d.decode()}else s=await r.text();return s}finally{clearTimeout(k)}}
+// just after a release a phone can be handed the new page and yesterday's code. Every code file ends with its version, so one from another version is asked for again
+const stale=(i,s)=>!!window.STAMP&&!F[i][2]&&!s.trimEnd().endsWith('//@'+VER);
+async function renew(){let n=0;try{n=+sessionStorage.getItem('nn_mix')||0;sessionStorage.setItem('nn_mix',n+1)}catch{n=9}if(n<4){$('le').textContent='A new version is arriving.';await wait(1500+2500*n);location.replace(location.pathname+'?u='+Date.now()+location.hash);return new Promise(()=>{})}}
 async function one(i){const big=F[i][2];if(!web){if(big)await tag(i);got[i]=F[i][1];return}
  let c=null;if(big)try{c=await caches.open(KEEP);const m=await c.match(url(i,0));if(m){text[i]=await m.text();got[i]=F[i][1];return}}catch{}
- for(let n=0;;n++){try{text[i]=await pull(i,n);break}catch(e){got[i]=0;if(n>=5)throw e;await wait(500*(n+1))}}
+ for(let n=0;;n++){try{text[i]=await pull(i,n);if(stale(i,text[i])){if(n<3){await wait(700*(n+1));continue}await renew()}break}catch(e){got[i]=0;if(n>=5)throw e;await wait(500*(n+1))}}
  got[i]=F[i][1];if(c)c.put(url(i,0),new Response(text[i])).catch(()=>{})}
 const tag=(i,n=0)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=url(i,n);s.onload=ok;s.onerror=()=>{s.remove();n<3?wait(700*(n+1)).then(()=>tag(i,n+1)).then(ok,no):no(Error(F[i][0]))};document.body.append(s)});
 const lane=async()=>{while(next<F.length&&!failed){const i=next++;await one(i);left--;show()}};
 const start=async()=>{$('lt').textContent='Carrying in the kit';const tick=setInterval(show,1000);
  try{await Promise.all([lane(),lane(),lane()])}catch(e){clearInterval(tick);console.error(e);return dropped()}clearInterval(tick);if(failed)return;$('le').textContent='';
  if(web)try{const c=await caches.open(KEEP);for(const q of await c.keys())if(!q.url.endsWith('v='+MH))c.delete(q)}catch{}
+ try{sessionStorage.removeItem('nn_mix')}catch{}
  ls('nn_boot','1'); // from here on a reload means the graphics failed, not the network
  setTimeout(()=>{if(!ok&&!failed){$('le')&&($('le').textContent='Taking longer than usual.');if($('ll'))$('ll').hidden=$('lr').hidden=false}},18000);
  for(let i=0;i<F.length&&!failed;i++){const f=F[i];if(SAY[f[0]])$('lt').textContent=SAY[f[0]];$('lb')&&($('lb').firstChild.style.width=80+i/F.length*20+'%');

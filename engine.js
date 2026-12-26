@@ -224,7 +224,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
  {float nr=exp(-dist*.085);vec2 bp=p*mat2(.93,.37,-.37,.93);float b1=texture(uNoise,bp*vec2(17.,3.4)).r,b2=texture(uNoise,bp.yx*vec2(23.,4.1)+.3).g;float bl=mix(b1,b2,stripe);g*=mix(1.,.38+1.28*bl,nr);g+=vec3(.05,.075,.012)*smoothstep(.68,.92,bl)*nr;}
  g*=mix(vec3(1.),vec3(.86,.93,.80),.6);
  if(uV==4){vec3 m1=mix(vec3(.29,.095,.040),vec3(.42,.155,.068),mix(stripe,st2,.32));m1*=.78+.44*n1.r;m1*=.82+.36*n2.g;m1*=mix(1.,.6+.8*n3.r,.3+.5*det);g=m1;}
- if(uV==5){vec3 m1=mix(vec3(.255,.225,.185),vec3(.345,.305,.250),n1.r);m1*=.80+.40*n2.g;m1*=mix(1.,.72+.55*n4.g,.35+.65*det);float cr0=texture(uNoise,p*vec2(.33,.21)+n3.rg*.03).b;m1*=1.-.45*smoothstep(.012,.0,abs(cr0-.5));float pt=smoothstep(.62,.66,texture(uNoise,p*.043+.31).g);m1=mix(m1,vec3(.115,.112,.110)*(.8+.5*n4.r),pt*.8);m1*=1.-.35*smoothstep(3.6,5.1,abs(p.x));m1=mix(m1,vec3(.30,.24,.17),smoothstep(.55,.8,n2.r)*.35);g=m1;}
+ if(uV==5){vec3 m1=mix(vec3(.255,.225,.185),vec3(.345,.305,.250),n1.r);m1*=.80+.40*n2.g;m1*=mix(1.,.72+.55*n4.g,.35+.65*det);float cr0=texture(uNoise,p*vec2(.33,.21)+n3.rg*.03).b;m1*=1.-.45*smoothstep(.012,.0,abs(cr0-.5));float pt=smoothstep(.62,.66,texture(uNoise,p*.043+.31).g);m1=mix(m1,vec3(.115,.112,.110)*(.8+.5*n4.r),pt*.8);m1*=1.-.35*smoothstep(3.6,5.1,abs(p.x));m1=mix(m1,vec3(.30,.24,.17),smoothstep(.55,.8,n2.r)*.35);m1*=vec3(.50,.53,.60);float st5=smoothstep(.10,-.10,max(abs(p.x)-1.45,abs(p.y-8.84)-11.4)+(n3.g-.5)*.22);m1=mix(m1,vec3(.33,.205,.115)*(.82+.24*n2.g+.12*n4.g),st5*.94);g=m1;}
  if(uV==6){vec3 m1=mix(vec3(.30,.205,.120),vec3(.42,.30,.18),n1.r);m1*=.80+.40*n2.g;m1*=mix(1.,.72+.55*n4.g,.35+.65*det);float gr6=smoothstep(.46,.62,texture(uNoise,p*.033+.2).g*.6+n2.r*.4+.10*smoothstep(4.,16.,abs(p.x)));g=mix(m1,g*vec3(1.35,1.05,.9),gr6*.85);g=mix(g,vec3(.45,.43,.36),smoothstep(.70,.86,n3.r)*gr6*.30);}
  float rough=.9;vec3 N=vec3(0.,1.,0.);float h=(n4.g*.018+n3.r*.03);
  float square=uV==5?0.:smoothstep(.4,-.4,max(abs(p.x)-10.5,abs(p.y-8.84)-13.));g=mix(g,g*vec3(1.22,1.12,1.0),square*.7);
@@ -256,7 +256,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
  col+=g*pow(1.-max(V.y,0.),4.)*.30*(1.-pit);
  col*=menSh(p);
  col*=1.-uBlob.w*exp(-dot(p-uBlob.xy,p-uBlob.xy)*uBlob.z);
- if(uMark.w>0.){vec2 m=(p-uMark.xy)*vec2(1.,.55)/(1.+uMark.z);float d=length(m);float ring=ln(d-.20,.018)+ln(d-.20*fract(uT*1.3),.010)*.6+smoothstep(.05,.03,d);col=mix(col,vec3(2.6,.75,.25),clamp(ring,0.,1.)*uMark.w*.9);}
+ if(uMark.w>0.){vec2 m=(p-uMark.xy)*vec2(1.,.55)/(1.22*(1.+uMark.z));float d=length(m);float edge=max(ln(d-.20,.050),smoothstep(.095,.075,d)),ring=max(max(ln(d-.20,.030),smoothstep(.070,.050,d)),ln(d-.20*fract(uT*1.3),.012)*.7);float w8=min(1.,uMark.w*1.6);col=mix(col,vec3(1.5),clamp(edge,0.,1.)*w8*.85);col=mix(col,uV==5?vec3(.80,.004,.018):vec3(1.35,.012,.02),clamp(ring,0.,1.)*w8);}
  col=mix(col,fc,1.-exp(-dist*fg));
  col+=sky(vec3(0.,.25,1.))*pow(1.-max(V.y,0.),3.)*uWet*.22;
  o=vec4(col,1.);}`;
@@ -337,3 +337,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
+//@0.21.0

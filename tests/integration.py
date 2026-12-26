@@ -359,6 +359,24 @@ def sharma_sir_stays_out_of_matches(t):
     g=klass(t);g.evaluate("()=>{ideal();$('quit').click();VN.use(0);G.ov=2;MATCH.begin('bat',true);run(3)}");r=g.evaluate("[SIR.on,S.v,MEN.filter(q=>q.on).length,G.mode,!!G.mt,!$('sir').hidden]");check(r[0] is False and r[1]==0 and r[2]>11 and r[4] and not r[5],f'something of the class is still there {r}');check(g.evaluate("(MEN[10].o.pl||{}).name!='SIR'||!dressed(10)"),'Sharma Sir is umpiring the match')
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
+# ---------- skills of the eleven
+@test
+def skills_never_go_over_the_limit(t):
+    g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();const L=TEAM.list,o={start:STARS.total(L),lim:STARS.LIMIT};document.querySelectorAll('#tel button')[0].click();
+      const was=L[0].rb;$('sb1p').click();o.same=L[0].rb==was;o.why=$('snt').textContent;$('sb1m').click();o.less=L[0].rb==was-.5;o.after=STARS.total(L);$('sb1p').click();o.back=L[0].rb==was;
+      for(let i=0;i<20;i++)$('sb2m').click();o.low=L[0].rw;for(const p of L){p.rb=1;p.rw=1}o.free=STARS.total(L);for(let i=0;i<20;i++){$('sb1p').click();$('sb2p').click()}o.top=[L[0].rb,L[0].rw,STARS.total(L)];
+      document.querySelector('#sbt1 [data-k=leg]').click();document.querySelector('#sbh [data-k=l]').click();o.type=[L[0].bt,L[0].bh,L[0].hand];$('skp').click();o.kp=L.filter(p=>p.kp).length;o.kp0=L[0].kp;return o}""")
+    check(r['start']==40==r['lim'],f'weight {r}');check(r['same'] and 'weight' in r['why'],f'went over the limit {r}');check(r['less'] and r['back'] and r['after']==39.5,f'stars do not move by a half {r}');check(r['low']==1 and r['free']==0,f'one star is not free {r}')
+    check(r['top']==[5,5,10],f'five stars {r}');check(r['type'][0]=='leg' and r['type'][1]=='l' and r['type'][2]=='r',f'bowling type or arm {r}');check(r['kp']==1 and r['kp0'],f'not exactly one keeper {r}');g.reload();g.wait_for_function(WAIT,timeout=120000)
+    check(g.evaluate("TEAM.list[0].bt+TEAM.list[0].bh+TEAM.list[0].rb")=='legl5','skills were not remembered')
+@test
+def stars_change_how_the_game_plays(t):
+    g=t.page(2);r=g.evaluate("""()=>{const p=(rb,rw,bt='fast')=>({rb,rw,bt,bh:'r',kp:false}),a=p(1,1),b=p(3,3),c=p(5,5);return{win:[a,b,c].map(STARS.win),power:[a,b,c].map(STARS.power),pace:[a,b,c].map(STARS.pace),sweep:[a,b,c].map(STARS.sweep),gloves:[a,b,c].map(STARS.gloves),bend:[a,b,c].map(STARS.bend)}}""")
+    for k,v in r.items():check(v[0]<v[1]<v[2],f'{k} does not grow with the stars {v}')
+    check(r['win'][1]==1==r['power'][1],'three stars should play as the level says')
+    o=g.evaluate("""()=>{TEAM.on=true;VN.use(0);RAIN.sky='sunny';G.ov=5;const L=TEAM.list,o={};MATCH.begin('bat',true);run(.5);const q=G.ro[G.on[0]];q.rb=1;const w1=DF().win;q.rb=5;o.win=DF().win/w1;MATCH.begin('bowl',true);run(1);o.can=MATCH.canBowl().map(i=>L[i].kp);
+      const see=i=>{G.mt.bwl=i;MATCH.dressBowler();newBall();run(.5);return{b:[...document.querySelectorAll('#bk1 button')].filter(b=>!b.hidden).map(b=>b.dataset.k).join(),arm:G.arm,v:+[...document.querySelectorAll('button')].find(b=>/^Quicker/.test(b.textContent)).textContent.match(/\\d+/)[0]}};L[7].bt='fast';L[7].bh='r';L[9].bt='off';L[9].bh='l';o.fast=see(7);o.off=see(9);run(.1);o.mir=[MEN[0].o.mir,MEN[0].x<0];return o}""".replace('\\\\','\\'))
+    check(1.8<o['win']<1.9,f'batting stars do not change the time to hit {o}');check(not any(o['can']),'the keeper was asked to bowl');check(o['fast']['b']=='none,ins,out' and o['off']['b']=='none,off',f'wrong balls to choose {o}');check(o['fast']['arm']==1 and o['off']['arm']==-1,f'bowling arm {o}');check(o['fast']['v']>o['off']['v']+25,f'a spinner as quick as a fast bowler {o}')
 @test
 def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
     c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
@@ -391,6 +409,7 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny'):
     if mute:
         r=P[1].evaluate('RSTAT');print('   ',r,round(time.time()-t0),'s');check(r['muted']<r['sent']*.25,f'still talking to relays that ignore it: {r}')
     w=[g.evaluate("WX") for g in P];check(w[0]==w[1]==sky,f'different weather on the two phones {w}')
+    if team:q=[g.evaluate("MP.joint.map(p=>[p.name,p.rb,p.rw,p.bt,p.bh,p.kp].join()).join('|')") for g in P];check(q[0]==q[1],f'the two phones know different skills {q}')
     k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}');L=sum([g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(L)>3 and len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
 @test
 def two_phones_against_each_other(t):two(t,0,False)
@@ -413,6 +432,65 @@ def match_survives_relays_that_drop_one_side_in_silence(t):two(t,5,False,{'rate'
 @test
 def blocked_wifi_is_explained(t):
     c=t.b.new_context();t.open.append(c);c.add_init_script("window.WebSocket=class{constructor(){setTimeout(()=>this.onerror&&this.onerror({}),50)}send(){}close(){}}");c.route('**/unpkg.com/**',lambda r:r.abort());g=t.page(ctx=c);g.click('#mpo');g.click('#mpv');g.wait_for_function("/mobile data/.test($('mpm').textContent)",timeout=40000)
+@test
+def the_ball_trail_is_red(t):
+    g=t.page()
+    r=g.evaluate("""()=>{const L=[RED([0,1,5],.1,1),RED([0,1,5],.1,.5)];return{red:L.every(s=>s[4]>1&&s[4]>20*s[5]&&s[4]>20*s[6]||s[4]>.9&&s[4]>20*s[5]),solid:L[0][7]}}""")
+    check(r['red'],f'the trail is not red {r}');check(r['solid']>.7,'the trail is see-through, so it turns yellow on grass')
+@test
+def the_highlight_clip_has_the_red_trail(t):
+    g=t.page(2);r=g.evaluate("""()=>{MATCH.begin('bat',true);for(let n=0;n<6&&!Object.keys(CLIP.HL).length;n++){const b=G.balls;let w=0;while(G.balls==b&&w++<9000){if(G.st=='run'&&D&&!W&&D.t>tz(D,.56)-LEAD){G.loft=true;swing(20)}if(G.st=='field')MATCH.bat();if((G.st=='hold'||G.st=='scene')&&G.t>.25)G.t=99;step(1/60)}for(let i=0;i<60;i++)step(1/60)}CLIP.close();const k=Object.keys(CLIP.HL)[0];if(!k)return{k:0};const o=CLIP.begin(k);let red=0,yellow=0;const seen={};
+      for(let q=0;q<o.c.end;q+=.1){seen[CLIP.frame(o,q)]=1;for(const s of S.spr)if(s[7]>.05){if(s[4]>15*s[5]&&s[4]>15*s[6])red++;else yellow++}else if(s[4]>.3)yellow++}return{k,red,yellow,seen:Object.keys(seen).join()}}""");print('   ',r)
+    check(r['k'],'no clip was kept');check(r['red']>20 and not r['yellow'],f'wrong trail in the clip {r}');check(r['seen']=='in,live,slow,end',str(r))
+@test
+def gully_fetch_is_offered_in_every_kind_of_match(t):
+    for kind,go in(('normal',"MATCH.begin('bat',true)"),('challenge a friend',"DUEL.set(2)"),('chasing a friend',"DUEL.take({ov:2,diff:5,runs:9,balls:12,wk:1,kmh:120,seed:777,name:'Raj'})")):
+        for k in('house','naali'):
+            g=t.page(2);g.evaluate("()=>{VN.use(5);G.ov=2}");g.evaluate('()=>{'+go+';run(1)}')
+            r=g.evaluate("""k=>{G.balls=1;let n=0;while(D.t<tz(D,.56)-LEAD&&n++<2000)step(1/60);swing(0);n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return{miss:1};if(k=='naali'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(G.st=='field'&&n++<900)step(1/60);const s=[G.runs,G.wk,G.balls].join();n=0;while(!FT.now&&G.st!='run'&&n++<900)step(1/60);step(1/60);const o={on:FT.now&&FT.now.stage,wait:n/60,see:!$('gmg').hidden&&!$('fco').hidden};if(FT.now){run(.6);FT.tap();step(1/60);o.next=FT.now&&FT.now.stage;FT.now.skip();run(.2)}o.same=[G.runs,G.wk,G.balls].join()==s;o.back=G.st;return o}""",k)
+            print('   ',kind,k,r)
+            if not r.get('miss'):check(r['on']=='ask' and r['see'],f'{kind}: no choice to fetch from the {k} {r}');check(r['wait']<1.9,f'{kind}: the choice is late {r}');check(r['next']==('fence' if k=='house' else 'reach'),f'{kind}: Fetch does not start the game {r}');check(r['same'],f'{kind}: fetching changed the score {r}')
+            t.close()
+@test
+def gully_ball_stands_out_from_the_ground(t):
+    g=t.page(1,w=440,h=760);r=g.evaluate("""()=>{VN.use(5);RAIN.sky='sunny';G.ov=2;MATCH.begin('bat',true);run(1);G.balls=1;const out=[];const px=()=>{fr=0;render();const w=cv.width,h=cv.height,b=new Uint8Array(w*h*4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,b);return{b,w,h}};
+      for(const u of[.25,.4]){let n=0;while(D.t<u&&n++<2000)step(1/240);const V=lookM(S.cam.e,S.cam.c),P=mm(persp(S.cam.f*DG,cv.width/cv.height,.1,400),V),p=S.ball.p,q=P[3]*p[0]+P[7]*p[1]+P[11]*p[2]+P[15],x=(P[0]*p[0]+P[4]*p[1]+P[8]*p[2]+P[12])/q*.5+.5,y=(P[1]*p[0]+P[5]*p[1]+P[9]*p[2]+P[13])/q*.5+.5;
+        const I=px(),X=Math.round(x*I.w),Y=Math.round(y*I.h),R=Math.ceil(I.w*.03);let best=0,mean=[0,0,0],c=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const k=((Y+j)*I.w+X+i)*4;if(hypot(i,j)>R*.7){for(let a=0;a<3;a++)mean[a]+=I.b[k+a];c++}}mean=mean.map(a=>a/c);let red=0;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const k=((Y+j)*I.w+X+i)*4,d=hypot(I.b[k]-mean[0],I.b[k+1]-mean[1],I.b[k+2]-mean[2]);best=max(best,d);if(I.b[k]>130&&I.b[k]>2*I.b[k+1]&&I.b[k]>2*I.b[k+2])red++}out.push({best:Math.round(best),red,big:S.ball.k})}
+      return out}""");print('   ',r)
+    for q in r:check(q['best']>95 and q['red']>3,f'the ball is lost against the ground {r}')
+    check(r[0]['big']>1.2,'the ball should be drawn bigger when it is far away')
+@test
+def the_landing_mark_is_red_and_stands_out_on_every_ground(t):
+    g=t.page(1,w=440,h=760);r=g.evaluate("""()=>{const out={};for(const[v,sky]of[[0,'sunny'],[1,'sunny'],[2,'sunny'],[2,'snow'],[3,'sunny'],[3,'rain'],[4,'sunny'],[5,'sunny'],[5,'cloudy']]){VN.use(v);RAIN.sky=sky;G.ov=2;MATCH.begin('bat',true);run(1);let n=0;while((D.t<.12||!(S.mark[3]>.7))&&n++<1500)step(1/120);const o=S.mark.slice();
+      const px=m=>{S.mark=m;fr=0;render();const w=cv.width,h=cv.height,b=new Uint8Array(w*h*4);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,b);return b};const A=px([0,0,0,0]),B_=px(o);let red=0,white=0,bg=[0,0,0],c=0,rc=[0,0,0];
+      for(let k=0;k<A.length;k+=4){const d=hypot(A[k]-B_[k],A[k+1]-B_[k+1],A[k+2]-B_[k+2]);if(d<45)continue;c++;for(let a=0;a<3;a++)bg[a]+=A[k+a];if(B_[k]>120&&B_[k]>1.9*B_[k+1]&&B_[k]>1.9*B_[k+2]){red++;for(let a=0;a<3;a++)rc[a]+=B_[k+a]}else if(B_[k+1]>170)white++}
+      bg=bg.map(x=>x/(c||1));rc=rc.map(x=>x/(red||1));out[v+' '+sky]={red,white,diff:Math.round(hypot(bg[0]-rc[0],bg[1]-rc[1],bg[2]-rc[2]))};$('quit').click()}return out}""")
+    for k,q in r.items():print('   ',k,q)
+    for k,q in r.items():check(q['red']>60,f'ground {k}: the mark is not red {q}');check(q['diff']>95,f'ground {k}: the mark blends into the pitch {q}')
+@test
+def never_mixes_files_from_two_versions(t):
+    # an old copy of the gully code is handed out at first, the way a phone gets it in the minutes after a release
+    ver=re.search(r"window\.VER='([^']+)'",open(os.path.join(ROOT,'index.html')).read())[1];hits={'n':0}
+    for bad in(2,6):
+        hits['n']=0;c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+        def code(r):
+            f=r.request.url.split('?')[0].split('/')[-1];p=os.path.join(ROOT,f)
+            if not os.path.exists(p):return r.continue_()
+            s=open(p,encoding='utf-8').read()
+            if f=='index.html':return r.fulfill(body=s.replace('window.STAMP=0','window.STAMP=1'),content_type='text/html')
+            s=re.sub(r'\n//@[\d.]+\s*$','',s)
+            if f=='gully.js':
+                hits['n']+=1
+                if hits['n']<=bad:return r.fulfill(body=s.replace("FT.trip('house')","told('old','old')")+'\n//@0.0.1\n',content_type='text/javascript')
+            r.fulfill(body=s+('\n//@'+ver+'\n' if not re.match(r'm\d\.js|assets\.js',f) else ''),content_type='text/javascript')
+        c.route(re.compile(r'(index\.html|\.js)(\?|$)'),code);g=t.page(ctx=c);w=g.evaluate("GLY.after.toString().includes(\"FT.trip('house')\")");print('   ',bad,'old copies,',hits['n'],'asked, right code:',w);check(w,f'started with old code after {bad} old copies');check(hits['n']==bad+1,'asked the wrong number of times '+str(hits))
+@test
+def fetch_works_in_real_time_for_one_batter_and_eleven(t):
+    for eleven in(False,True):
+        g=t.page(2);g.evaluate("on=>{VN.use(5);G.ov=2;TEAM.on=on;TEAM.sync();MATCH.begin('bat',true);run(1)}",eleven)
+        r=g.evaluate("""()=>{G.balls=1;while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return 0;B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1];last=performance.now();frozen=0;return new Set(G.ro.map(q=>q.name)).size}""")
+        if not r:g.close();continue
+        check(r==(6 if eleven else 1),f'names in the team: {r}');g.wait_for_function("()=>FT.now&&FT.now.stage=='ask'",timeout=60000);b=g.locator('#gmg button').first;g.evaluate('()=>{window.T0=S.t}');g.wait_for_function('()=>S.t>T0+.7',timeout=60000);check(b.is_visible(),'no Fetch button');b.click();g.wait_for_function("()=>FT.now&&FT.now.stage=='fence'",timeout=60000);print('    eleven names' if eleven else '    one name','fetch starts');g.close()
 # ----------
 def main():
     bad=[];n=0

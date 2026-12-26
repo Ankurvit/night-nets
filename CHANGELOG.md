@@ -2,6 +2,20 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.21.0 (2026-12-26)
+
+**Skills for your team of eleven**
+
+- Every player has batting stars and bowling stars, from 1 to 5 in halves. One star is free, the rest count, and the team can weigh 40.
+- Pick each bowler's type: fast, medium, off spin or leg spin. One player keeps wicket.
+- Right or left handed is set separately for batting and for bowling. A left arm bowler comes in from the other side.
+- More batting stars give you more time and power. More bowling stars give pace, movement and an easier meter. A better keeper drops less.
+- The other team lives by the same limit.
+- The mark that shows where the ball will land is red now, with a white edge. So is the trail behind the ball.
+- Fixed: the choice to fetch the ball was missing in Challenge a friend matches in Gullu Cricket. It is there in every match now.
+- Fixed: just after a release, a phone could mix files from the old and the new version. The game now checks that every file belongs together before it starts.
+- Gullu Cricket: a bright red tape ball with a pale rim, a darker lane and a clear strip to bat on, so you can see the ball coming.
+
 ## 0.20.0 (2026-12-26)
 
 **Maya and Raja have a proper conversation**

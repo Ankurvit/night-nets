@@ -66,3 +66,4 @@ const FS=(()=>{const el=i=>document.getElementById(i);
     el('fex').onclick=close;el('feu').onclick=use;el('fez').onclick=()=>{zoom=!zoom;ui()};document.querySelectorAll('#fes button').forEach(b=>b.onclick=()=>{F=preset(b.dataset.k,phase().lim).map(p=>[...p]);sel=-1;ui()});addEventListener('resize',()=>F&&draw());
     addEventListener('keydown',e=>{if(e.key=='Escape'&&F){e.preventDefault();close()}})}
   return{phase,check,fit,clean,preset,now,name,saved,open,close,pick,init,ground,isOut,get busy(){return!!F},get F(){return F},set ball(v){ball=v}}})();
+//@0.21.0
