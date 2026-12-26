@@ -30,7 +30,7 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
   // strict Wi-Fi, in offices, hotels and colleges, can block the relays. Say so instead of leaving two people waiting
   const BLOCKED='This Wi-Fi seems to be blocking live matches. Turn Wi-Fi off, use mobile data, and try again.',blocked=()=>!!(raw&&raw.weak&&raw.weak()&&!them);
   // ---------- both phones must run the same version, so the page brings itself up to date before two people meet
-  const PV=13;async function newest(hash){if(!WEB)return true;try{const c=new AbortController,t=setTimeout(()=>c.abort(),5000),r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',signal:c.signal}),x=/VER=['"]([\d.]+)['"]/.exec(await r.text());clearTimeout(t);if(x&&x[1]!=window.VER&&sessionStorage.getItem('nn_up')!=x[1]){sessionStorage.setItem('nn_up',x[1]);say('Updating to the newest version');location.replace(location.pathname+'?u='+x[1]+hash);return false}}catch{}return true}
+  const PV=14;async function newest(hash){if(!WEB)return true;try{const c=new AbortController,t=setTimeout(()=>c.abort(),5000),r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store',signal:c.signal}),x=/VER=['"]([\d.]+)['"]/.exec(await r.text());clearTimeout(t);if(x&&x[1]!=window.VER&&sessionStorage.getItem('nn_up')!=x[1]){sessionStorage.setItem('nn_up',x[1]);say('Updating to the newest version');location.replace(location.pathname+'?u='+x[1]+hash);return false}}catch{}return true}
   // one set of match settings for both: whoever changes them changes them for the friend too
   function shareSet(){if(on&&document.body.className!='play'&&raw)send('set',{ov:min(20,G.ov),diff:G.diff,ven:S.v,rp:RAIN.pct,sk:RAIN.SKY.indexOf(RAIN.sky),tp:GLY.tip?1:0})}
   function takeSet(m){if(document.body.className=='play'||!el('ts').hidden)return;G.ov=[2,5,10,20].includes(m.ov)?m.ov:2;G.diff=lvlOf(num(m.diff,1,10,5));const v=num(m.ven,0,5)|0;if(v!=S.v)VN.use(v);RAIN.pct=Math.round(num(m.rp,0,100)/5)*5;RAIN.sky=RAIN.SKY[num(m.sk,0,5,5)|0];GLY.tip=m.tp!==0;menuUI()}
@@ -62,7 +62,7 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
     case'fld':if((G.co&&G.side=='bowl'||!G.co&&G.side=='bat'&&G.mp)&&(m.fld=='custom'||Object.hasOwn(FIELD,m.fld))){const fp=m.fld=='custom'?FS.clean(m.fp):null;if(m.fld=='custom'&&!fp)break;G.fld=m.fld;if(fp)G.fp=fp;if(G.aim)home();MATCH.ui()}break;
     case'pe':case'pk':case'pt':case'nb':if(G.co)CO.heard(m);break;
     case'ball':{const b={i:num(m.i,0,1e9)|0,px:num(m.px,-1.6,1.6),pz:num(m.pz,.5,12,5),kmh:num(m.kmh,55,160,120),k:Object.hasOwn(MOV,m.b)?m.b:'none',q:num(m.q,1,3,2)|0,seed:num(m.seed,0,2e9)|0,bwl:num(m.bwl,0,10)|0,fld:Object.hasOwn(FIELD,m.fld)?m.fld:'normal',am:m.am==-1?-1:1,bd:num(m.bd,.5,1.5,1),sk:num(m.sk,.8,1.2,1)};if(m.fld=='custom'&&(b.fp=FS.clean(m.fp)))b.fld='custom';wait_.push(b);break}
-    case'in':if(L.on&&!L.lead&&m.i==L.i)L.q.push({n:num(m.n,0,1e6)|0,a:m.a,w:m.w?1:0,th:num(m.th,-180,180),tap:m.tap?1:0,loft:!!m.loft});break;
+    case'in':if(L.on&&!L.lead&&m.i==L.i)L.q.push({n:num(m.n,0,1e6)|0,a:m.a,w:m.w?1:0,th:num(m.th,-180,180),tap:m.tap?1:0,loft:!!m.loft,sp:num(m.sp??0,0,2)|0,lag:num(m.lag??0,0,.25)});break;
     case't':if(L.on&&!L.lead&&m.i==L.i)L.last=max(L.last,num(m.n,0,1e9));break;
     case'res':if(m.i==L.i){const a=Array.isArray(m.a)?m.a:[0,'No run','',''];L.res={n:num(m.n,0,1e6)|0,a:[a[0]=='W'||a[0]=='Wd'?a[0]:num(a[0],0,6)|0,String(a[1]??'').slice(0,20),String(a[2]??'').slice(0,60),a[3]=='big'||a[3]=='out'?a[3]:'',a[4]?1:0,num(a[5],0,6)|0],odd:!!m.odd,po:!!m.po,ru:!!m.ru,e:m.e==null?null:m.e?1:0};if(L.pend){L.pend=false;force()}}break;
     case'pz':el('wt').textContent=m.on?name+' has paused':'';L.pz=!!m.on;break;
@@ -81,7 +81,7 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
   function live(b){Object.assign(L,{on:true,lead:G.co?(G.side=='bat'?CO.striker():myOver()):G.side=='bat',i:b.i,n:0,last:-1,q:[],res:null,pend:false,over:null});el('wt').textContent='';const a=ahead.filter(m=>m.i==b.i);ahead=ahead.filter(m=>m.i!=b.i);a.forEach(got)}
   function input(a,d={}){if(!G.mp||rep)return true;if(!L.on||!L.lead)return false;send('in',{i:L.i,n:L.n,a,...d});return true}
   function steps(r){accT=min(accT+r*(!L.lead&&L.on&&L.last-L.n>40&&L.last<1e8?1.3:1),.12);let k=0;while(accT>=1/60&&k++<7){if(L.on&&!L.lead&&L.n>=L.last){accT=0;break}
-      if(L.on&&!L.lead)for(const q of L.q)if(q.n==L.n){rep=true;if(q.a=='s'){G.loft=q.loft;swing(q.th,q.tap)}else if(CO.on())CO.act(q.w,q.a);else if(q.a=='r')runCall();else if(q.a=='b')backCall();else if(q.a=='d')diveCall();rep=false}
+      if(L.on&&!L.lead)for(const q of L.q)if(q.n==L.n){rep=true;if(q.a=='s'){G.loft=q.loft;swing(q.th,q.tap,q.sp,q.lag)}else if(q.a=='o')stepOut();else if(CO.on())CO.act(q.w,q.a);else if(q.a=='r')runCall();else if(q.a=='b')backCall();else if(q.a=='d')diveCall();rep=false}
       if(L.on&&L.lead&&G.co&&G.side=='bowl')MATCH.bat(); // decided between steps, like a tap, so both phones see it at the same moment
       const was=L.on;step(1/60);accT-=1/60;if(was&&L.on){L.n++;if(L.lead&&L.n%5==0)send('t',{i:L.i,n:L.n});if(!L.lead&&L.res&&!L.pend&&L.n>L.res.n+420)force()}}}
   const force=()=>{el('tv').hidden=true;solo=-1;S.star=true;track=null;G.fin=null;L.on=true;result(...L.res.a)};
@@ -101,4 +101,4 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
     // back from another app: phones cut the line while the game is hidden
     let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=performance.now();return}seen=performance.now();if(raw&&raw.wake)raw.wake(performance.now()-hid>4000);if(them)for(const p of out)p.t=0})}
   return{myOver,fresh,due,readyUp,peerReady,pair,get role(){return role},get co(){return co},get joint(){return joint},init,open,host,join,toss,send:(k,d)=>send(k,k=='ball'?{...d,k:k,b:d.k}:d),live,input,steps,settleUp,leave,share:shareSet,lost,id:()=>++ids+(role=='host'?0:5e8),get on(){return on},get name(){return name},get team(){return team},get bwl(){return bwl},set bwl(v){bwl=v},get L(){return L},get code(){return code},get key(){let h=7;for(const c of code||'x')h=(h*31+c.charCodeAt(0))%99991;return h+matchNo*13},take:()=>wait_.shift(),pauseSay:p=>on&&send('pz',{on:p?1:0})}})();
-//@0.23.0
+//@0.25.0

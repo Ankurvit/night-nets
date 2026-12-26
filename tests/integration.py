@@ -283,6 +283,61 @@ def commentators_are_maya_and_raja(t):
             f=os.path.join(ROOT,'voices',f'story-{l}-{s}.bin')
             if os.path.exists(f):
                 q=open(f,'rb').read();n=int.from_bytes(q[:4],'little');ix=json.loads(q[4:4+n]);k=g.evaluate("([l,s])=>[...STORY[l][s].st.flatMap((x,i)=>x.map((_,k)=>'s'+i+'-'+k)),...Object.entries(STORY[l][s].ev).flatMap(([e,a])=>a.map((_,i)=>e+i))]",[l,s]);miss=[x for x in k if x not in ix];check(not miss,f'{l} {s}: not recorded {miss}')
+# ---------- natural commentary: whole takes only
+NAT=BOX+""";Object.defineProperty(REC,'nat',{get:()=>true,configurable:true});REC.take=(p,k)=>!window.NOTAKE;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({who:t.who,k:t.k,chat:!!t.chat,raw:t.raw.join(' '),n:t.raw.length,tp:t.tp||null,at:performance.now()});return'ok'};0"""
+@test
+def natural_commentary_is_whole_lines_with_names_only_at_big_moments(t):
+    for lang in('en','hi'):
+        for s in(*STYLES,'serious'):
+            g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([s,l])=>{const N=['Nainy'],J=new Set(takeJobs(N).map(j=>j.p+j.k));await box(s,l);G.name='NAINY GILL';for(const k of['dot','four','runs','six','over','dot','out','newbat','drop','wide','four','six','appeal','notout','fifty','bowled','runs','win']){await zz(s=='boring'?1300:420);ends(k)}await zz(900);$('quit').click();return SAID.map(x=>({...x,job:!!x.tp&&J.has(x.tp.join(''))}))}""",[s,lang])
+            check(len(r)>12,f'{lang} {s}: hardly anybody talks {len(r)}');bad=[x for x in r if not x['tp'] or x['n']!=1 or not x['job'] or '{' in x['raw'] or not x['chat'] and re.search(r'\d',x['raw'])];check(not bad,f'{lang} {s}: not one whole recording {bad[:3]}')
+            nm=[x for x in r if re.search('Nainy|नैनी',x['raw'])];check(all(x['k'] in('six','four','out','bowled') for x in nm),f'{lang} {s}: a name at an ordinary moment {nm}')
+            t.close()
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='NAINY GILL';for(let i=0;i<14;i++){await zz(160);ends(i%2?'six':'four')}const a=SAID.filter(x=>/Nainy/.test(x.raw)).length;NOTAKE=1;await zz(400);SAID.length=0;for(let i=0;i<8;i++){await zz(160);ends('six')}const b=SAID.filter(x=>/Nainy/.test(x.raw)).length,c=SAID.filter(x=>x.k=='six').length;$('quit').click();return[a,b,c]}""");print('    names',r);check(r[0]>2,'the name is never called at a boundary');check(r[1]==0 and r[2]>5,f'a name without a recording must give way to a line without one {r}')
+@test
+def natural_stories_go_on_from_the_next_line_after_a_ball(t):
+    for s in('romance','serious','cuss'):
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async s=>{await box(s,'en');for(const k of['dot','four','runs','six','out','dot']){await zz(700);ends(k)}await zz(900);const q0=performance.now();await zz(3200);$('quit').click();const A=takeStories('en',s),F=[];for(const x of SAID)if(x.chat)F.push(A.map((a,i)=>[i,a.indexOf(x.raw),a.length]).find(q=>q[1]>=0)||null);const T=SAID.filter(x=>x.chat&&x.at>q0).map(x=>x.at),g=T.slice(1).map((x,i)=>x-T[i]).sort((a,b)=>a-b);return{F,gap:(g[g.length>>1]||9999)-25}}""",s);F=r['F'];check(len(F)>(3 if s=='serious' else 6) and all(F),f'{s}: too few story lines {F}')
+        for a,b in zip(F,F[1:]):check(a[0]==b[0] and b[1]==a[1]+1 or a[1]==a[2]-1 and b[1]==0,f'{s}: the story jumped {a} {b}')
+        print('   ',s,'gap',round(r['gap']));check(r['gap']<{'romance':900,'serious':650,'cuss':420}[s],f'{s}: long silence between lines {r["gap"]}');t.close()
+@test
+def natural_recordings_are_all_there(t):
+    f=os.path.join(ROOT,'voices','take-en.bin')
+    if not os.path.exists(f):print('    no recordings in this folder');return
+    check(json.load(open(os.path.join(ROOT,'voices','index.json'))).get('take'),'the site is not told about the new recordings')
+    g=t.page(2);J=g.evaluate("takeJobs(['Nainy','Aarav','Riya'])");P={};miss={}
+    for j in J:
+        if j['p'] not in P:
+            b=open(os.path.join(ROOT,'voices',j['p']+'.bin'),'rb').read();P[j['p']]=json.loads(b[4:4+int.from_bytes(b[:4],'little')])
+        if j['k'] not in P[j['p']]:miss.setdefault(j['p'],[]).append(j['t'])
+    n=sum(map(len,miss.values()));print('    missing',n,'of',len(J));check(n<=len(J)*.03,f'{n} lines were not recorded {str(miss)[:300]}')
+# ---------- stepping out, sweeps and scoops
+SHOT="""window.setB=(z,kmh=90,x=0)=>{newBall();const t=D.t;D=Object.assign(sim(kmh/3.6,x,z,0,0),{kmh,pz:z,name:'x',mov:'',t})};window.upTo=T=>{let n=0;while(D.t<T&&G.st=='run'&&n++<4000)step(1/240)};window.after=()=>{let n=0;while(G.st=='run'&&n++<900)step(1/240)};window.CC=(k,out)=>tz(D,ZC[k]+(out?STEP:0))-LEAD;0"""
+@test
+def new_shots_go_where_they_should(t):
+    for hand in('r','l'):
+        g=t.page(2);g.evaluate(SHOT);r=g.evaluate("""h=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand=h);const o={};for(const[n,k,sp,th,kmh,z]of[['sweep','sweep',1,-90,85,6],['rev','rev',1,90,85,6],['scoop','scoop',2,175,130,4]]){o[n]=[];for(let i=0;i<8;i++){MATCH.begin('bat',true);run(.4);setB(z,kmh);upTo(CC(k));swing(th*G.H,0,sp);const kk=W&&W.k;after();const p=B&&B.v;o[n].push([kk,W&&W.hit,G.st,p?Math.round(Math.atan2(-p[0]*G.H,p[2])*180/PI):null,B.v[1]>3])}}o.H=G.H;return o}""",hand);print('   ',hand,r['H'],{k:v[0] for k,v in r.items() if k!='H'})
+        check((r['H']<0)==(hand=='l'),'the batter has the wrong hand')
+        for k,lo,hi in(('sweep',-110,-50),('rev',50,110)):check(all(x[0]==k and x[1]==3 and lo<x[3]<hi for x in r[k]),f'{hand} {k} {r[k]}')
+        check(all(x[0]=='scoop' and x[1]==3 and abs(x[3])>140 and x[4] for x in r['scoop']),f'{hand} scoop {r["scoop"]}');t.close()
+@test
+def new_shots_are_risky_like_the_real_ones(t):
+    g=t.page(2);g.evaluate(SHOT);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';const c={},go=(n,f)=>{c[n]={};for(let i=0;i<24;i++){MATCH.begin('bat',true);run(.4);f();after();let n0=0;const m=G.st=='field'?'hit':$('msg').firstChild.textContent;c[n][m]=(c[n][m]||0)+1}};
+      go('sweep fast, late',()=>{setB(2.2,145);upTo(CC('sweep')+.075);swing(-90,0,1)});go('scoop, early',()=>{setB(2.2,135);upTo(CC('scoop')-.13);swing(180,0,2)});
+      go('out, spinner, miss',()=>{MEN[1].z=-6.6;setB(6,80);MEN[1].z=-6.6;upTo(-.3);stepOut();upTo(CC('drive',1)-.13);swing(0)});go('home, spinner, miss',()=>{setB(6,80);upTo(CC('drive')-.13);swing(0)});
+      const w=(k,sp,kmh)=>{let a=0;for(let e=-.12;e<.02;e+=.01){MATCH.begin('bat',true);run(.4);setB(5,kmh);upTo(CC(k)+e);swing(sp==2?180:-90,0,sp);if(W&&W.hit)a++}return a};c.win={spin:w('sweep',1,80),fast:w('sweep',1,145)};return c}""");print('   ',r)
+    check(sum(v for k,v in r['sweep fast, late'].items() if k in('BOWLED','HOWZAT?'))>12,'a missed sweep at a fast full ball should bowl you or bring an appeal');check(r['out, spinner, miss'].get('STUMPED',0)+r['out, spinner, miss'].get('BOWLED',0)>12,'stepping out and missing should get you stumped');check('STUMPED' not in r['home, spinner, miss'],'stumped inside the crease');check(r['win']['spin']>r['win']['fast'],'a sweep should be easier against spin')
+@test
+def new_shots_by_touch(t):
+    g=t.page(2,w=440,h=760);g.evaluate(SHOT);g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';MATCH.begin('bat',true);run(1)}")
+    def swipe(pts):
+        g.evaluate("()=>{setB(5,95);upTo(CC('drive')-.02)}");x,y=200,330;g.mouse.move(x,y);g.mouse.down()
+        for a,b in pts:g.mouse.move(x+a,y+b)
+        g.mouse.up();return g.evaluate("W&&[W.k,W.sp]")
+    for name,pts,want in(('up',[(0,-20),(0,-60)],'drive'),('up to the right',[(15,-20),(45,-50)],('drive','cut')),('to the left',[(-20,-5),(-60,-10)],('pull','flick')),('to the right',[(20,-3),(60,-4)],('cut','drive')),('straight down',[(0,20),(1,60),(2,110)],'scoop'),('down and bent left',[(0,20),(-4,45),(-25,70),(-65,85)],'sweep'),('down and bent right',[(0,20),(4,45),(25,70),(65,85)],'rev')):
+        r=swipe(pts);print('   ',name,r);check(r and r[0] in want,f'{name} played {r}')
+    r=g.evaluate("()=>{setB(6,85);upTo(-1);return[D.st]}");g.mouse.click(200,330);r1=g.evaluate("()=>{const a=D.st!=null;upTo(D.t+.1);return a}");g.mouse.click(200,330);r2=g.evaluate("()=>{const a=D.st!=null,z0=pose.pel[2];upTo(.45);return[a,pose.pel[2]-z0,!!W]}");print('    double tap',r1,r2);check(not r1,'one tap was enough');check(r2[0] and 1.1<r2[1]<1.6 and not r2[2],f'a double tap did not bring the batter down the ground {r2}')
+    r=g.evaluate("()=>{setB(6,85);upTo(.1);return 1}");g.mouse.click(200,330);check(g.evaluate("W&&W.k")=='block','a tap after the ball is bowled should still defend')
 # ---------- the team editor
 @test
 def face_preview_is_seen_and_follows_every_change(t):
@@ -528,10 +583,28 @@ def fetch_works_in_real_time_for_one_batter_and_eleven(t):
         if not r:g.close();continue
         check(r==(6 if eleven else 1),f'names in the team: {r}');g.wait_for_function("()=>FT.now&&FT.now.stage=='ask'",timeout=60000);b=g.locator('#gmg button').first;g.evaluate('()=>{window.T0=S.t}');g.wait_for_function('()=>S.t>T0+.7',timeout=60000);check(b.is_visible(),'no Fetch button');b.click();g.wait_for_function("()=>FT.now&&FT.now.stage=='fence'",timeout=60000);print('    eleven names' if eleven else '    one name','fetch starts');g.close()
 # ----------
+@test
+def commentators_say_less_and_do_not_repeat_themselves(t):
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='NAINY GILL';const quiet=[];for(let i=0;i<40;i++){const n=SAID.length;ends('dot');await zz(70);quiet.push(SAID.slice(n).some(x=>x.k=='dot')?0:1)}const small=SAID.filter(x=>/^(dot|runs|wide)$/.test(x.k)).map(x=>x.raw);for(let i=0;i<8;i++){ends('six');await zz(420)}const six=SAID.filter(x=>x.k=='six').length;$('quit').click();return{quiet:quiet.reduce((a,b)=>a+b)/40,rep:small.length-new Set(small).size,small:small.length,six}}""");print('    ',r)
+    check(.3<r['quiet']<1,f"dull balls in silence {r['quiet']}");check(r['small']>1 and r['rep']==0,f'the same remark twice in a match {r}');check(r['six']>=8,f'a six without a word {r}')
+@test
+def commentators_talk_like_people(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o={};for(const s of['argue','funny','romance','serious','boring']){const a=[];let snd=0;for(let i=0;i<900;i++){a.push(HUMAN.over(s,{who:0,chat:true},{who:1}));HUMAN.reset();if(HUMAN.sound(s,{who:0,chat:true,k:'chat'},false))snd++}o[s]=[a.filter(x=>x>0).length/900,a.filter(x=>x<-.2).length/900,Math.max(...a),Math.min(...a),snd/900]}HUMAN.reset();const w=[];for(let i=0;i<60;i++){const z=HUMAN.sound('funny',{who:0,k:'out',i:0},false);if(z)w.push(z[1])}o.out=[w.length,w.every(x=>x===1)];return o}""");print('    ',r)
+    check(r['argue'][0]>.55 and r['argue'][2]<.6,'they do not talk over each other in an argument');check(r['boring'][0]==0 and r['boring'][1]>.6,'boring must be slow');check(r['romance'][1]>.3,'nobody stops to think');check(all(.02<r[s][4]<.4 for s in('argue','funny','romance','serious','boring')),'too many or too few sounds');check(10<r['out'][0]<50 and r['out'][1],'a wicket gets a gasp from the other one, not every time')
+@test
+def a_fielder_placed_by_hand_stays_there(t):
+    g=t.page(2);g.evaluate("()=>{CM.st.on=false;TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand='r');MATCH.theirs().forEach(p=>p.hand='r');VN.use(0);RAIN.sky='sunny';G.ov=2;MATCH.begin('bowl',true);run(1)}")
+    for nm,x,z in(('Long on',14,46),('Long off',-14,50),('Fine leg',30,-32),('Long on',20,62)):
+        g.evaluate("()=>{const i=G.fp?1:0;G.fp=null;G.fk=null;G.fld='normal';localStorage.removeItem('nn_fld');localStorage.removeItem('nn_fldk');MATCH.ui()}");g.click('#bf1 [data-k=custom]');g.click('#fes [data-k=normal]');b=g.locator('#fec').bounding_box();k=b['width']/138;cz=g.evaluate('CZ');X=lambda v:b['x']+b['width']/2-v*k;Y=lambda v:b['y']+b['width']/2-(v-cz)*k
+        i,a,c=g.evaluate("()=>{const i=FS.F.findIndex(p=>FS.name(...p,FS.F)=='Mid on');return[i,...FS.F[i]]}");g.mouse.move(X(a),Y(c));g.mouse.down();g.mouse.move(X((a+x)/2),Y((c+z)/2),steps=4);g.mouse.move(X(x),Y(z),steps=4);g.mouse.up()
+        check(g.evaluate("i=>FS.name(...FS.F[i],FS.F)",i)==nm,f'{nm} could not be placed');g.click('#feu');told=g.text_content('#fep')
+        if not g.evaluate("$('fe').hidden"):check('moved to' in told and not told.startswith(nm),f'not told who moved: {told}');g.click('#feu')
+        r=g.evaluate("""i=>{const q=MEN[i+2],n=()=>FS.name(q.x*G.H,q.z,[]),o=[n()];MATCH.go();MATCH.release();let k=0;while(G.st!='field'&&G.st!='hold'&&k++<3000)step(1/60);o.push(n());while(!G.aim&&k++<20000){G.t=99;step(1/60);if(!$('sb').hidden)MATCH.shut()}o.push(n(),FS.check(FS.now(),FS.phase().lim).ok);G.balls=0;G.wk=0;return o}""",i);check(r==[nm,nm,nm,True],f'{nm}: {r} ({told})')
 def main():
     bad=[];n=0
     with sync_playwright() as p:
-        for f in TESTS:
+        part=[int(x) for x in os.environ.get('NN_PART','0/1').split('/')]
+        for f in TESTS[part[0]::part[1]]:
             if ONLY and ONLY not in f.__name__:continue
             for go in(1,2):
                 b=p.chromium.launch(args=ARGS);t=Game(b);t0=time.time();err=None

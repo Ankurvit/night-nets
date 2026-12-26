@@ -53,7 +53,7 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 <div class="hud" id="gate" hidden><div>Tap the sound button above to switch on the commentators<button id="gno">Play without them</button></div></div>
 <div class="hud" id="msg" role="status"></div>
 <div class="hud" id="tm"><span id="tl"></span><div id="bar"><i id="nd"></i></div></div>
-<div class="hud" id="tip">Swipe the way you want to hit as the ball pitches. Tap to defend. Then press Run.</div>
+<div class="hud" id="tip">Swipe the way you want to hit as the ball pitches. Tap to defend. Double tap early to step out. Swipe down to scoop, bend it to sweep.</div>
 <canvas class="hud" id="rad" width="232" height="232" aria-label="Field map"></canvas>
 <div class="hud" id="legs"><button id="rn" disabled><span>Run</span><small id="rc"></small></button><button id="bk" disabled>Back</button></div>
 <div class="hud" id="tv" hidden role="status"><span id="tvh">Third umpire</span><b id="tvt"></b><div id="tvr"></div></div>
@@ -212,7 +212,7 @@ body[data-cls] #side{pointer-events:none}body[data-cls] :is(#rad,#rn,#bk,#chg,#c
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.23.0';window.STAMP=1;window.MH='7c0d84eb'</script>
+<script>window.VER='0.25.0';window.STAMP=1;window.MH='7c0d84eb'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -229,7 +229,7 @@ window.bootFail=e=>{if(failed++)return;console.error(e);let b=$('load');if(!b){b
 const wire=()=>{$('lr').onclick=()=>location.reload();$('ll').onclick=()=>{ls('nn_tier','2');ls('nn_boot',null);location.reload()}};wire();
 addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
 try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
-const CODE=['engine.js','unpack.js','world.js','venues.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','hindi.js','voice.js','commentary.js','body.js','skill.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
+const CODE=['engine.js','unpack.js','world.js','venues.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','hindi.js','human.js','voice.js','commentary.js','body.js','skill.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
  SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
 // models keep one address until they change, so an update never downloads them again
 const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];
