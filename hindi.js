@@ -1,5 +1,5 @@
 'use strict';
-// Hindi calls written the way people talk, each one recorded whole with the name in it. Even ones are Kiran's, odd ones Robin's
+// Hindi calls written the way people talk, each one recorded whole with the name in it. Even ones are Maya's, odd ones Raja's
 const HC={
   six:['अरे अरे अरे! ये गई... ये गई! छक्का! {n}, क्या मारा है यार!','ओहोहो! {n} ने उठा के मारा... और गई सीधा स्टैंड में!','उफ़! क्या शॉट है! {n}... छक्का!','अरे बाप रे! {n}, ये तो मैदान के बाहर गई!','जाने दो, जाने दो... गई! {n} का छक्का!','हाहा! {n} ने तो गेंद को उड़ा ही दिया! पूरे छह!'],
   four:['और ये चौका! क्या बात है {n}!','वाह वाह वाह! {n}... गोली की तरह गई है ये!','अरे कोई रोको इसे! नहीं रुकेगी... चौका, {n}!','क्या टाइमिंग है यार {n} की! चार रन!','गैप मिला... और गई! {n}, शानदार!','हाय! {n} का ये शॉट... मज़ा आ गया!'],

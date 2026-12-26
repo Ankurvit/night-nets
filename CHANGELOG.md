@@ -2,6 +2,17 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.20.0 (2026-12-26)
+
+**Maya and Raja have a proper conversation**
+
+- Fixed: when the ball goes into a house or the naali, the choice to fetch it now comes straight away. Before, a tap to skip the umpire could press Continue by accident.
+- Looking for the ball in the yard: a big sign says cold, warm or hot after every look, and each place you tried keeps its colour.
+- The commentators are now Maya and Raja.
+- They tell one story at a time, and every line answers the one before it. When a ball is bowled they stop, talk about the ball, and carry on from the same place.
+- New stories for romantic, arguing, funny, cussing and boring, in English and Hindi.
+- They speak about 25% faster. Boring is slow, on purpose.
+
 ## 0.19.0 (2026-12-26)
 
 **Choose your weather**

@@ -149,7 +149,7 @@ window.clean=()=>[!FT.now,$('gmg').hidden,$('fsk').hidden,!document.body.dataset
 def gully_choose_to_fetch_or_continue(t):
     g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH)
     for k in('house','naali'):
-        g.evaluate("k=>toFetch(k)",k);check(g.is_visible('#gmg button >> text=Fetch the ball') and g.is_visible('#fco'),'the two choices are not there');s=g.evaluate("[G.runs,G.wk,G.balls].join()");g.click('#fco');g.evaluate("run(.2)");check(all(g.evaluate("clean()")),f'{k}: continue did not go back to the match {g.evaluate("clean()")}');check(g.evaluate("[G.runs,G.wk,G.balls].join()")==s,'continuing changed the score')
+        g.evaluate("k=>toFetch(k)",k);check(g.is_visible('#gmg button >> text=Fetch the ball') and g.is_visible('#fco'),'the two choices are not there');s=g.evaluate("[G.runs,G.wk,G.balls].join()");g.evaluate("run(.6)");g.click('#fco');g.evaluate("run(.2)");check(all(g.evaluate("clean()")),f'{k}: continue did not go back to the match {g.evaluate("clean()")}');check(g.evaluate("[G.runs,G.wk,G.balls].join()")==s,'continuing changed the score')
 @test
 def gully_fetch_the_ball_from_start_to_finish(t):
     g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH)
@@ -166,7 +166,7 @@ def gully_skip_works_at_every_moment(t):
             g.click('#fsk');g.evaluate("run(.2)");c=g.evaluate("clean()");check(all(c),f'{k}, skipped in {s}: {c}');check(g.evaluate("gl.getError()")==0,'drawing error')
 @test
 def gully_kid_tells_the_truth(t):
-    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH);r=g.evaluate("""()=>{const bad=[];for(let k=0;k<6;k++){toFetch('house');fetchPlay('well','search');step(1/60);const m=FT.now,b=FT.SPOT[m.ball];for(let i=0;i<FT.SPOT.length&&FT.now&&FT.now.stage=='search';i++){m.go(i);let n=0;while(FT.now&&m.busy&&n++<400&&!m.told)step(1/60);const d=hypot(FT.SPOT[i][1]-b[1],FT.SPOT[i][2]-b[2]),h=m.hint;if(i==m.ball?h!='Found it!':(d<2.7)!=/Hot/.test(h)||(d>=4.6)!=/Cold/.test(h))bad.push([i,m.ball,d.toFixed(1),h]);n=0;while(FT.now&&m.busy&&!m.found&&n++<200)step(1/60);if(m.found)break}FT.now.skip();run(.1)}return bad}""");check(not r,f'wrong hints {r}')
+    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH);r=g.evaluate("""()=>{const bad=[];for(let k=0;k<6;k++){toFetch('house');fetchPlay('well','search');step(1/60);const m=FT.now,b=FT.SPOT[m.ball];for(let i=0;i<FT.SPOT.length&&FT.now&&FT.now.stage=='search';i++){m.go(i);let n=0;while(FT.now&&m.busy&&n++<400&&!m.told)step(1/60);const d=hypot(FT.SPOT[i][1]-b[1],FT.SPOT[i][2]-b[2]),h=m.hint;if(i==m.ball?h!='Found it!':(d<2.7)!=/Hot/.test(h)||(d>=4.6)!=/Cold/.test(h))bad.push([i,m.ball,d.toFixed(1),h]);step(1/60);const e=$('fht'),sg=e.hidden?'':e.innerText.trim(),q=i==m.ball?'FOUND IT!':d<2.7?'HOT!':d<4.6?'WARM':'COLD',bt=$('fsp').children[i];const R=e.getBoundingClientRect(),over=[...$('fsp').children].some(b=>{const r=b.getBoundingClientRect();return r.left<R.right&&r.right>R.left&&r.top<R.bottom&&r.bottom>R.top});if(sg!=q||R.width<50||over||i!=m.ball&&bt.textContent.toUpperCase()!=q.replace('!',''))bad.push(['sign',i,sg,q,bt.textContent]);n=0;while(FT.now&&m.busy&&!m.found&&n++<200)step(1/60);if(m.found)break}FT.now.skip();run(.1)}return bad}""");check(not r,f'wrong hints {r}')
 @test
 def gully_fetch_by_touch_after_a_real_shot(t):
     c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
@@ -174,7 +174,7 @@ def gully_fetch_by_touch_after_a_real_shot(t):
         for k in('naali','house'):
             g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([k,trial])=>{if(!trial)G.balls=1;while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return'missed';if(k=='naali'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);return FT.now?'on':'no choice, '+$('msg').innerText}""",[k,trial])
             if r=='missed':g.close();continue
-            check(r=='on',f"{k}, {'first ball' if trial else 'later ball'}: {r}");w=g.evaluate("G.wk");g.touchscreen.tap(195,560) if False else g.locator('#gmg button').first.tap();check(g.evaluate("FT.now.stage") in('fence','reach'),'tapping Fetch did nothing')
+            check(r=='on',f"{k}, {'first ball' if trial else 'later ball'}: {r}");g.evaluate("run(.6)");w=g.evaluate("G.wk");g.touchscreen.tap(195,560) if False else g.locator('#gmg button').first.tap();check(g.evaluate("FT.now.stage") in('fence','reach'),'tapping Fetch did nothing')
             if k=='house':
                 for i in range(200):
                     s=g.evaluate("FT.now&&[FT.now.stage,FT.now.good]")
@@ -245,6 +245,44 @@ def umpires_dress_for_the_ground(t):
 def everybody_bounces_the_same_on_mars(t):
     g=t.page(2);r=g.evaluate("""()=>{const go=v=>{VN.use(v);G.ov=5;MATCH.begin('bat',true);const o={bat:0,mate:0,field:0,drop:0,bowl:0};for(let k=0;k<10;k++){G.wk=0;G.balls=0;G.q=[];newBall();while(D.t<tz(D,.56)-LEAD){step(1/60);if(D.t>-RUNUP+.4)o.bowl=max(o.bowl,MEN[0].y||0)}G.loft=false;swing([20,-30,45,-50][k%4]);let n=0;while(G.st!='field'&&n++<90)step(1/60);if(G.st!='field')continue;runCall();let p=0;for(let i=0;i<150&&G.st=='field';i++){step(1/60);if(RN.used){o.drop=max(o.drop,p-star.y);p=star.y}o.bat=max(o.bat,star.y||0);o.mate=max(o.mate,MEN[PT].y||0);for(const q of MEN)if(FI(q.i)&&q.st=='go'&&!q.air)o.field=max(o.field,q.y||0)}}$('quit').click();return o};return[go(4),go(0)]}""")
     m,e=r;check(all(.33<m[k]<.42 for k in('bat','mate','field','bowl')),f'bounces differ on Mars {m}');check(m['drop']<.06,f"the batter drops {m['drop']:.2f} m in one frame");check(all(e[k]==0 for k in('bat','mate','field','bowl')),f'somebody bounces on Earth {e}')
+# ---------- the commentary
+BOX="""window.SAID=[];CM.st.on=true;REC.has=()=>true;REC.init=async()=>true;REC.warm=()=>{};REC.stop=()=>{};window.MISS=null;window.DUR=25;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));if(MISS&&MISS(t))return'skip';SAID.push({who:t.who,sk:t.sk||'',k:t.k,chat:!!t.chat,raw:t.raw.join(' '),at:performance.now(),run:G.st});return'ok'};
+window.zz=ms=>new Promise(r=>setTimeout(r,ms));window.box=async(style,lang)=>{CM.st.style=style;CM.st.lang=lang;SAID.length=0;VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);await zz(80);G.st='hold';G.q=[{d:1e9,ask:1}];D=null};window.ends=k=>{CM.say(k,/six|four|out|drop/.test(k))};0"""
+STYLES=('romance','argue','funny','cuss','boring')
+@test
+def commentary_stories_run_in_order_and_survive_every_ball(t):
+    for lang in('en','hi'):
+        for s in STYLES if lang=='en' else('romance','cuss'):
+            g=t.page(2);g.evaluate(BOX);r=g.evaluate("""async([s,l])=>{await box(s,l);for(const k of['dot','four','runs','six','dot','out','drop','runs']){await zz(s=='boring'?3300:1100);ends(k)}await zz(s=='boring'?2500:1000);$('quit').click();return SAID}""",[s,lang]);S=[x for x in r if x['chat'] and x['sk']];check(len(S)>=(4 if s=='boring' else 12),f'{lang} {s}: only {len(S)} story lines {r}')
+            last=None
+            for x in S:
+                i,k=x['sk'][1:].split('-');i,k=int(i),int(k);check(x['who']==k%2,f'the wrong person says {x}')
+                if last:check((i==last[0] and k==last[1]+1) or (last[1]==15 and k==0),f'{lang} {s}: the story jumped from {last} to {(i,k)}')
+                else:check(k==0,f'the story starts in the middle {x}')
+                last=(i,k)
+            ev=[(n,x) for n,x in enumerate(r) if x['k'] in('six','four','out','drop') and not x['chat']];check(len(ev)>=6,f'{s}: calls are missing {[x["k"] for x in r]}')
+            for n,x in ev:
+                if x['sk']:check(x['who']==1 and x['sk'][:-1]==x['k'] and r[n-1]['k']==x['k'] and r[n-1]['who']==0,f'{lang} {s}: Raja answers {x["sk"]} after {r[n-1]}')
+            t.close()
+@test
+def commentary_never_answers_a_line_nobody_heard(t):
+    g=t.page(2);g.evaluate(BOX);r=g.evaluate("""async()=>{await box('argue','en');MISS=t=>t.k=='four'&&t.who==0;await zz(300);ends('four');await zz(700);$('quit').click();return SAID}""");check(not any(x['k']=='four' for x in r),f'an answer to nothing {r}');check(sum(1 for x in r if x['chat'])>2,'the story did not go on')
+    b=g.evaluate("""()=>{const L=REC.parts('That is gone! Somebody check if the ball has a passport!',false,{n:'Nainy',f:'Nainy Gill',sex:'she'});return L.length}""");check(b>=1,'no parts')
+@test
+def commentary_is_quicker_and_boring_is_slow(t):
+    r={}
+    for s in('argue','funny','romance','boring'):
+        g=t.page(2);g.evaluate(BOX);x=g.evaluate("""async s=>{DUR=20;await box(s,'en');await zz(s=='boring'?9000:3200);$('quit').click();return SAID.filter(x=>x.chat).map(x=>x.at)}""",s);check(len(x)>2,f'{s}: nobody talked {x}');d=sorted(b-a for a,b in zip(x,x[1:]));r[s]=d[len(d)//2]-20;t.close()
+    print('    gaps',{k:round(v) for k,v in r.items()});check(r['argue']<260 and r['funny']<330 and r['romance']<430,f'too much silence between them {r}');check(r['boring']>r['funny']*2.2,f'boring is not slow {r}')
+@test
+def commentators_are_maya_and_raja(t):
+    g=t.page(2);r=g.evaluate("""()=>{const s=JSON.stringify([CM.lines(),STORY,HC]);return{old:/Kiran|Robin|किरण|रॉबिन/.test(s),now:/Maya/.test(s)&&/Raja/.test(s)&&/माया/.test(s)&&/राजा/.test(s)}}""");check(not r['old'] and r['now'],f'old names left {r}')
+    b=g.evaluate("""()=>{const bad=[];for(const l of['en','hi'])for(const s of['romance','argue','funny','cuss','boring']){const q=STORY[l][s];if(q.st.length<3||q.st.some(x=>x.length%2||x.length<12))bad.push(l+s);for(const e of['six','four','out','drop','runs','dot'])if((q.ev[e]||[]).length<2)bad.push(l+s+e);for(const x of[...q.st.flat(),...Object.values(q.ev).flat()])if(l=='hi'!=/[\u0900-\u097f]/.test(x)||x.includes('{'))bad.push(x)}return bad}""");check(not b,f'stories with problems {b}')
+    for l in('en','hi'):
+        for s in STYLES:
+            f=os.path.join(ROOT,'voices',f'story-{l}-{s}.bin')
+            if os.path.exists(f):
+                q=open(f,'rb').read();n=int.from_bytes(q[:4],'little');ix=json.loads(q[4:4+n]);k=g.evaluate("([l,s])=>[...STORY[l][s].st.flatMap((x,i)=>x.map((_,k)=>'s'+i+'-'+k)),...Object.entries(STORY[l][s].ev).flatMap(([e,a])=>a.map((_,i)=>e+i))]",[l,s]);miss=[x for x in k if x not in ix];check(not miss,f'{l} {s}: not recorded {miss}')
 # ---------- the team editor
 @test
 def face_preview_is_seen_and_follows_every_change(t):
@@ -321,6 +359,13 @@ def sharma_sir_stays_out_of_matches(t):
     g=klass(t);g.evaluate("()=>{ideal();$('quit').click();VN.use(0);G.ov=2;MATCH.begin('bat',true);run(3)}");r=g.evaluate("[SIR.on,S.v,MEN.filter(q=>q.on).length,G.mode,!!G.mt,!$('sir').hidden]");check(r[0] is False and r[1]==0 and r[2]>11 and r[4] and not r[5],f'something of the class is still there {r}');check(g.evaluate("(MEN[10].o.pl||{}).name!='SIR'||!dressed(10)"),'Sharma Sir is umpiring the match')
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
+@test
+def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
+    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+    for txt,where in(('IN THE HOUSE','house'),('IN THE NAALI','naali')):
+        g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([txt,k])=>{G.balls=7;G.wk=1;home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};result(k=='naali'?0:'W',txt,'x','out');let n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);const wait=n/60,o={wait};$('fco').click();step(1/60);o.early=!!FT.now&&FT.now.stage;$('gmg').querySelector('button').click();step(1/60);o.early2=!!FT.now&&FT.now.stage;return o}""",[txt,where])
+        check(r['wait']<1.8,f'{txt}: the choice took {r["wait"]:.1f} seconds');check(r['early']=='ask' and r['early2']=='ask',f'{txt}: an old tap answered for the player {r}')
+        g.evaluate("run(.6)");g.locator('#fco').tap();g.evaluate("run(.1)");check(g.evaluate("!FT.now"),f'{txt}: Continue did nothing');g.close()
 def two(t,ven,team,relays=None,mute=None,sky='sunny'):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())

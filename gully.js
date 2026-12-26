@@ -93,7 +93,7 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
         cue(!dn&&(held||hard&&near())?'now':'');show(sT>0?said:'Bounce it dry',wet>0?held?'Tap to throw it down':'Tap again when it is back in the hand':'Back to the crease',1-wet,'Bounce');if(dn&&t>dn+1.1)G.t=99;const p=port();return{e:[x0+3.4,p?1.25:1.35,z+1.9],c:[x0+.40,p?.22:.62,z],f:p?54:36}}}}
   // everybody else just hears about it
   const told=(a,b)=>({d:2.2,on:()=>msg(a,b,'',1900)});
-  function after(txt,q){if(!live())return;if(txt=='TRIAL BALL')txt=was;const who=first(),B0=B;if(txt=='IN THE NAALI')q.push(mine()?FT.trip('naali'):told('In the naali',who+' may go in after it'));else if(txt=='IN THE HOUSE')q.push(mine()?FT.trip('house'):told('In the house',who+' may go and look for it'));else if(txt=='BROKEN GLASS')q.push(told('Nobody runs','whoever broke it owns up'));visit(q)}
+  function after(txt,q){if(!live())return;if(txt=='TRIAL BALL')txt=was;const who=first(),B0=B;const now1=x=>q.splice(1,q.length,x);if(txt=='IN THE NAALI')now1(mine()?FT.trip('naali'):told('In the naali',who+' may go in after it'));else if(txt=='IN THE HOUSE')now1(mine()?FT.trip('house'):told('In the house',who+' may go and look for it'));else if(txt=='BROKEN GLASS')q.push(told('Nobody runs','whoever broke it owns up'));visit(q)}
   // ---------- whatever comes down the lane next. One thing an over, in an order that both phones work out the same way
   const pal=()=>VN.kit;let GB=null,PR={};
   const ball=()=>GB||(GB=new Geo().lathe(Array.from({length:17},(_,i)=>[.036*sin(i/16*PI),-.036*cos(i/16*PI)]),24,M0,[.50,.62,.06],[.9,0,0]).tube(Array.from({length:25},(_,i)=>[cos(i/24*2*PI)*.0362,.004*sin(i/24*6*PI),sin(i/24*2*PI)*.0362]),.0052,6,[.55,.03,.03],[.35,0,0],1).build());
