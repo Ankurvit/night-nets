@@ -1,0 +1,1111 @@
+[
+{
+"n": "R-laugh-0",
+"k": "laugh",
+"w": 1,
+"i": 0,
+"s": 1.03,
+"voiced": 0.7,
+"bursts": 4,
+"noise": 0.019,
+"ask": "[laugh]",
+"words": [
+"Hehehehe"
+],
+"ok": true
+},
+{
+"n": "R-laugh-1",
+"k": "laugh",
+"w": 1,
+"i": 1,
+"s": 1.27,
+"voiced": 0.42,
+"bursts": 3,
+"noise": 0.029,
+"ask": "Ha ha! [laugh]",
+"words": [
+"haha"
+],
+"ok": true
+},
+{
+"n": "R-laugh-2",
+"k": "laugh",
+"w": 1,
+"i": 2,
+"s": 0.88,
+"voiced": 0.43,
+"bursts": 3,
+"noise": 0.018,
+"ask": "[laugh] [laugh]",
+"words": [
+"Ha,",
+"ha,",
+"ha."
+],
+"ok": true
+},
+{
+"n": "R-laugh-3",
+"k": "laugh",
+"w": 1,
+"i": 3,
+"s": 1.31,
+"voiced": 0.37,
+"bursts": 4,
+"noise": 0.013,
+"ask": "[laugh] Oh dear.",
+"words": [
+"Oh",
+"dear."
+],
+"ok": true
+},
+{
+"n": "R-laugh-4",
+"k": "laugh",
+"w": 1,
+"i": 4,
+"s": 1.12,
+"voiced": 0.81,
+"bursts": 6,
+"noise": 0.012,
+"ask": "[laugh]",
+"words": [
+"Ha",
+"ha",
+"ha",
+"ha!"
+],
+"ok": true
+},
+{
+"n": "R-laugh-5",
+"k": "laugh",
+"w": 1,
+"i": 5,
+"s": 1.67,
+"voiced": 0.0,
+"bursts": 7,
+"noise": 0.008,
+"ask": "Ha ha! [laugh]",
+"words": [
+"Ho",
+"-ho",
+"-ho!",
+"Heh",
+"-heh",
+"-heh",
+"-heh!"
+],
+"ok": true
+},
+{
+"n": "R-laugh-6",
+"k": "laugh",
+"w": 1,
+"i": 6,
+"s": 0.48,
+"voiced": 0.88,
+"bursts": 2,
+"noise": 0.015,
+"ask": "[laugh] [laugh]",
+"words": [
+"Ha",
+"ha."
+],
+"ok": false
+},
+{
+"n": "R-laugh-7",
+"k": "laugh",
+"w": 1,
+"i": 7,
+"s": 1.02,
+"voiced": 0.84,
+"bursts": 2,
+"noise": 0.004,
+"ask": "[laugh] Oh dear.",
+"words": [
+"huh?",
+"Oh",
+"dear!"
+],
+"ok": true
+},
+{
+"n": "R-laugh-8",
+"k": "laugh",
+"w": 1,
+"i": 8,
+"s": 0.75,
+"voiced": 0.75,
+"bursts": 2,
+"noise": 0.017,
+"ask": "[laugh]",
+"words": [
+"Ha!",
+"Ha!"
+],
+"ok": true
+},
+{
+"n": "R-laugh-9",
+"k": "laugh",
+"w": 1,
+"i": 9,
+"s": 1.38,
+"voiced": 0.34,
+"bursts": 4,
+"noise": 0.029,
+"ask": "Ha ha! [laugh]",
+"words": [
+"Ha,",
+"ha,",
+"ha,",
+"ha."
+],
+"ok": true
+},
+{
+"n": "R-laugh-10",
+"k": "laugh",
+"w": 1,
+"i": 10,
+"s": 1.16,
+"voiced": 0.32,
+"bursts": 3,
+"noise": 0.021,
+"ask": "[laugh] [laugh]",
+"words": [
+"Ha,",
+"ha,",
+"ha!"
+],
+"ok": true
+},
+{
+"n": "R-laugh-11",
+"k": "laugh",
+"w": 1,
+"i": 11,
+"s": 1.22,
+"voiced": 0.62,
+"bursts": 4,
+"noise": 0.016,
+"ask": "[laugh] Oh dear.",
+"words": [
+"Oh",
+"dear"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-0",
+"k": "chuckle",
+"w": 1,
+"i": 0,
+"s": 0.27,
+"voiced": 0.89,
+"bursts": 1,
+"noise": 0.024,
+"ask": "[chuckle]",
+"words": [],
+"ok": true
+},
+{
+"n": "R-chuckle-1",
+"k": "chuckle",
+"w": 1,
+"i": 1,
+"s": 1.16,
+"voiced": 0.65,
+"bursts": 2,
+"noise": 0.002,
+"ask": "[chuckle] Hm.",
+"words": [
+"Hmm.",
+"Hmm."
+],
+"ok": true
+},
+{
+"n": "R-chuckle-2",
+"k": "chuckle",
+"w": 1,
+"i": 2,
+"s": 0.82,
+"voiced": 0.96,
+"bursts": 2,
+"noise": 0.0,
+"ask": "Mm. [chuckle]",
+"words": [
+"Mm",
+"-hmm"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-3",
+"k": "chuckle",
+"w": 1,
+"i": 3,
+"s": 0.42,
+"voiced": 0.86,
+"bursts": 2,
+"noise": 0.016,
+"ask": "[chuckle]",
+"words": [
+"Ha",
+"ha."
+],
+"ok": true
+},
+{
+"n": "R-chuckle-4",
+"k": "chuckle",
+"w": 1,
+"i": 4,
+"s": 1.11,
+"voiced": 0.77,
+"bursts": 3,
+"noise": 0.009,
+"ask": "[chuckle] Hm.",
+"words": [
+"Mm",
+"-hmm"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-5",
+"k": "chuckle",
+"w": 1,
+"i": 5,
+"s": 1.5,
+"voiced": 0.43,
+"bursts": 3,
+"noise": 0.024,
+"ask": "Mm. [chuckle]",
+"words": [
+"Hmm"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-6",
+"k": "chuckle",
+"w": 1,
+"i": 6,
+"s": 1.03,
+"voiced": 0.61,
+"bursts": 3,
+"noise": 0.04,
+"ask": "[chuckle]",
+"words": [
+"This..."
+],
+"ok": true
+},
+{
+"n": "R-chuckle-7",
+"k": "chuckle",
+"w": 1,
+"i": 7,
+"s": 1.61,
+"voiced": 0.37,
+"bursts": 3,
+"noise": 0.012,
+"ask": "[chuckle] Hm.",
+"words": [
+"Ha",
+"ha.",
+"Mmm?"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-8",
+"k": "chuckle",
+"w": 1,
+"i": 8,
+"s": 1.47,
+"voiced": 0.34,
+"bursts": 4,
+"noise": 0.016,
+"ask": "Mm. [chuckle]",
+"words": [
+"Mm",
+"-hmm"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-9",
+"k": "chuckle",
+"w": 1,
+"i": 9,
+"s": 1.25,
+"voiced": 0.78,
+"bursts": 5,
+"noise": 0.016,
+"ask": "[chuckle]",
+"words": [
+"but"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-10",
+"k": "chuckle",
+"w": 1,
+"i": 10,
+"s": 1.49,
+"voiced": 0.53,
+"bursts": 4,
+"noise": 0.003,
+"ask": "[chuckle] Hm.",
+"words": [
+"mm",
+"-hmm"
+],
+"ok": true
+},
+{
+"n": "R-chuckle-11",
+"k": "chuckle",
+"w": 1,
+"i": 11,
+"s": 1.68,
+"voiced": 0.72,
+"bursts": 4,
+"noise": 0.016,
+"ask": "Mm. [chuckle]",
+"words": [
+"Mm",
+"-hmm.",
+"That",
+"you",
+"mean",
+"it"
+],
+"ok": true
+},
+{
+"n": "R-gasp-0",
+"k": "gasp",
+"w": 1,
+"i": 0,
+"s": 0.2,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.055,
+"ask": "[gasp]",
+"words": [],
+"ok": true
+},
+{
+"n": "R-gasp-1",
+"k": "gasp",
+"w": 1,
+"i": 1,
+"s": 0.94,
+"voiced": 0.43,
+"bursts": 2,
+"noise": 0.008,
+"ask": "[gasp] Oh!",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-gasp-2",
+"k": "gasp",
+"w": 1,
+"i": 2,
+"s": 0.9,
+"voiced": 0.72,
+"bursts": 2,
+"noise": 0.007,
+"ask": "[gasp] Ah!",
+"words": [
+"Oh!",
+"Ah!"
+],
+"ok": true
+},
+{
+"n": "R-gasp-4",
+"k": "gasp",
+"w": 1,
+"i": 4,
+"s": 0.44,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.001,
+"ask": "[gasp] Oh!",
+"words": [
+"Oh!"
+],
+"ok": true
+},
+{
+"n": "R-gasp-5",
+"k": "gasp",
+"w": 1,
+"i": 5,
+"s": 0.86,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.023,
+"ask": "[gasp] Ah!",
+"words": [
+"Ah"
+],
+"ok": true
+},
+{
+"n": "R-gasp-6",
+"k": "gasp",
+"w": 1,
+"i": 6,
+"s": 0.33,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.01,
+"ask": "[gasp]",
+"words": [
+"Ah!"
+],
+"ok": true
+},
+{
+"n": "R-gasp-7",
+"k": "gasp",
+"w": 1,
+"i": 7,
+"s": 0.88,
+"voiced": 0.0,
+"bursts": 2,
+"noise": 0.011,
+"ask": "[gasp] Oh!",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-gasp-8",
+"k": "gasp",
+"w": 1,
+"i": 8,
+"s": 0.68,
+"voiced": 0.0,
+"bursts": 2,
+"noise": 0.011,
+"ask": "[gasp] Ah!",
+"words": [
+"Ah"
+],
+"ok": true
+},
+{
+"n": "R-gasp-9",
+"k": "gasp",
+"w": 1,
+"i": 9,
+"s": 0.24,
+"voiced": 0.75,
+"bursts": 1,
+"noise": 0.027,
+"ask": "[gasp]",
+"words": [
+"Ah!"
+],
+"ok": true
+},
+{
+"n": "R-gasp-10",
+"k": "gasp",
+"w": 1,
+"i": 10,
+"s": 0.52,
+"voiced": 0.94,
+"bursts": 2,
+"noise": 0.001,
+"ask": "[gasp] Oh!",
+"words": [
+"Oh."
+],
+"ok": true
+},
+{
+"n": "R-gasp-11",
+"k": "gasp",
+"w": 1,
+"i": 11,
+"s": 0.9,
+"voiced": 0.0,
+"bursts": 2,
+"noise": 0.023,
+"ask": "[gasp] Ah!",
+"words": [
+"Ah"
+],
+"ok": true
+},
+{
+"n": "R-sigh-0",
+"k": "sigh",
+"w": 1,
+"i": 0,
+"s": 0.23,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.058,
+"ask": "[sigh]",
+"words": [],
+"ok": false
+},
+{
+"n": "R-sigh-1",
+"k": "sigh",
+"w": 1,
+"i": 1,
+"s": 0.74,
+"voiced": 0.5,
+"bursts": 2,
+"noise": 0.003,
+"ask": "[sigh] Oh.",
+"words": [
+"P",
+".O."
+],
+"ok": true
+},
+{
+"n": "R-sigh-2",
+"k": "sigh",
+"w": 1,
+"i": 2,
+"s": 1.22,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.012,
+"ask": "Ah. [sigh]",
+"words": [
+"Ah!"
+],
+"ok": true
+},
+{
+"n": "R-sigh-3",
+"k": "sigh",
+"w": 1,
+"i": 3,
+"s": 0.45,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.009,
+"ask": "[sigh]",
+"words": [
+"Huh."
+],
+"ok": true
+},
+{
+"n": "R-sigh-4",
+"k": "sigh",
+"w": 1,
+"i": 4,
+"s": 1.03,
+"voiced": 0.36,
+"bursts": 2,
+"noise": 0.004,
+"ask": "[sigh] Oh.",
+"words": [
+"Heh.",
+"Oh."
+],
+"ok": true
+},
+{
+"n": "R-sigh-5",
+"k": "sigh",
+"w": 1,
+"i": 5,
+"s": 1.36,
+"voiced": 0.0,
+"bursts": 2,
+"noise": 0.01,
+"ask": "Ah. [sigh]",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-sigh-6",
+"k": "sigh",
+"w": 1,
+"i": 6,
+"s": 0.29,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.04,
+"ask": "[sigh]",
+"words": [],
+"ok": false
+},
+{
+"n": "R-sigh-7",
+"k": "sigh",
+"w": 1,
+"i": 7,
+"s": 1.05,
+"voiced": 0.55,
+"bursts": 2,
+"noise": 0.004,
+"ask": "[sigh] Oh.",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-sigh-8",
+"k": "sigh",
+"w": 1,
+"i": 8,
+"s": 1.35,
+"voiced": 0.37,
+"bursts": 2,
+"noise": 0.021,
+"ask": "Ah. [sigh]",
+"words": [
+"Ah."
+],
+"ok": true
+},
+{
+"n": "R-sigh-9",
+"k": "sigh",
+"w": 1,
+"i": 9,
+"s": 0.39,
+"voiced": 0.92,
+"bursts": 1,
+"noise": 0.015,
+"ask": "[sigh]",
+"words": [
+"Ah"
+],
+"ok": false
+},
+{
+"n": "R-sigh-10",
+"k": "sigh",
+"w": 1,
+"i": 10,
+"s": 0.74,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.003,
+"ask": "[sigh] Oh.",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-sigh-11",
+"k": "sigh",
+"w": 1,
+"i": 11,
+"s": 1.61,
+"voiced": 0.31,
+"bursts": 2,
+"noise": 0.008,
+"ask": "Ah. [sigh]",
+"words": [
+"ah"
+],
+"ok": true
+},
+{
+"n": "R-groan-0",
+"k": "groan",
+"w": 1,
+"i": 0,
+"s": 0.43,
+"voiced": 0.93,
+"bursts": 2,
+"noise": 0.009,
+"ask": "[groan]",
+"words": [
+"Ah."
+],
+"ok": true
+},
+{
+"n": "R-groan-1",
+"k": "groan",
+"w": 1,
+"i": 1,
+"s": 0.82,
+"voiced": 0.92,
+"bursts": 2,
+"noise": 0.002,
+"ask": "[groan] Oh no.",
+"words": [
+"Oh,",
+"no."
+],
+"ok": true
+},
+{
+"n": "R-groan-2",
+"k": "groan",
+"w": 1,
+"i": 2,
+"s": 1.06,
+"voiced": 0.15,
+"bursts": 2,
+"noise": 0.005,
+"ask": "Ugh. [groan]",
+"words": [
+"Oh.",
+"Oh."
+],
+"ok": true
+},
+{
+"n": "R-groan-3",
+"k": "groan",
+"w": 1,
+"i": 3,
+"s": 0.29,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.002,
+"ask": "[groan]",
+"words": [
+"all."
+],
+"ok": false
+},
+{
+"n": "R-groan-4",
+"k": "groan",
+"w": 1,
+"i": 4,
+"s": 1.26,
+"voiced": 0.68,
+"bursts": 3,
+"noise": 0.011,
+"ask": "[groan] Oh no.",
+"words": [
+"Ah!",
+"Oh",
+"no!"
+],
+"ok": true
+},
+{
+"n": "R-groan-5",
+"k": "groan",
+"w": 1,
+"i": 5,
+"s": 1.71,
+"voiced": 0.48,
+"bursts": 1,
+"noise": 0.001,
+"ask": "Ugh. [groan]",
+"words": [
+"oh"
+],
+"ok": true
+},
+{
+"n": "R-groan-6",
+"k": "groan",
+"w": 1,
+"i": 6,
+"s": 0.48,
+"voiced": 0.69,
+"bursts": 1,
+"noise": 0.007,
+"ask": "[groan]",
+"words": [
+"Ugh."
+],
+"ok": true
+},
+{
+"n": "R-groan-7",
+"k": "groan",
+"w": 1,
+"i": 7,
+"s": 1.27,
+"voiced": 0.9,
+"bursts": 3,
+"noise": 0.002,
+"ask": "[groan] Oh no.",
+"words": [
+"Ugh,",
+"oh",
+"no."
+],
+"ok": true
+},
+{
+"n": "R-groan-8",
+"k": "groan",
+"w": 1,
+"i": 8,
+"s": 0.86,
+"voiced": 0.37,
+"bursts": 2,
+"noise": 0.017,
+"ask": "Ugh. [groan]",
+"words": [
+"Ah,",
+"ugh."
+],
+"ok": true
+},
+{
+"n": "R-groan-9",
+"k": "groan",
+"w": 1,
+"i": 9,
+"s": 0.44,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.002,
+"ask": "[groan]",
+"words": [
+"Mmm."
+],
+"ok": true
+},
+{
+"n": "R-groan-10",
+"k": "groan",
+"w": 1,
+"i": 10,
+"s": 1.11,
+"voiced": 0.97,
+"bursts": 3,
+"noise": 0.003,
+"ask": "[groan] Oh no.",
+"words": [
+"Oh,",
+"no."
+],
+"ok": true
+},
+{
+"n": "R-groan-11",
+"k": "groan",
+"w": 1,
+"i": 11,
+"s": 0.4,
+"voiced": 0.0,
+"bursts": 1,
+"noise": 0.037,
+"ask": "Ugh. [groan]",
+"words": [
+"ah"
+],
+"ok": true
+},
+{
+"n": "R-cough-0",
+"k": "cough",
+"w": 1,
+"i": 0,
+"s": 0.5,
+"voiced": 1.0,
+"bursts": 3,
+"noise": 0.011,
+"ask": "[cough]",
+"words": [
+"And",
+"we'll",
+"see",
+"you",
+"next",
+"time.",
+"Bye."
+],
+"ok": true
+},
+{
+"n": "R-cough-1",
+"k": "cough",
+"w": 1,
+"i": 1,
+"s": 0.37,
+"voiced": 1.0,
+"bursts": 1,
+"noise": 0.0,
+"ask": "[clear throat]",
+"words": [
+"Mm."
+],
+"ok": true
+},
+{
+"n": "R-cough-2",
+"k": "cough",
+"w": 1,
+"i": 2,
+"s": 1.0,
+"voiced": 0.56,
+"bursts": 3,
+"noise": 0.005,
+"ask": "[cough] Mm.",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-cough-3",
+"k": "cough",
+"w": 1,
+"i": 3,
+"s": 0.65,
+"voiced": 0.0,
+"bursts": 4,
+"noise": 0.026,
+"ask": "[cough]",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-cough-4",
+"k": "cough",
+"w": 1,
+"i": 4,
+"s": 1.04,
+"voiced": 0.73,
+"bursts": 2,
+"noise": 0.007,
+"ask": "[clear throat]",
+"words": [
+"Mm",
+"-hmm,",
+"okay"
+],
+"ok": true
+},
+{
+"n": "R-cough-5",
+"k": "cough",
+"w": 1,
+"i": 5,
+"s": 1.14,
+"voiced": 0.17,
+"bursts": 4,
+"noise": 0.023,
+"ask": "[cough] Mm.",
+"words": [],
+"ok": true
+},
+{
+"n": "R-cough-6",
+"k": "cough",
+"w": 1,
+"i": 6,
+"s": 0.71,
+"voiced": 0.0,
+"bursts": 3,
+"noise": 0.03,
+"ask": "[cough]",
+"words": [
+"Oh"
+],
+"ok": true
+},
+{
+"n": "R-cough-7",
+"k": "cough",
+"w": 1,
+"i": 7,
+"s": 0.52,
+"voiced": 0.59,
+"bursts": 2,
+"noise": 0.003,
+"ask": "[clear throat]",
+"words": [],
+"ok": true
+},
+{
+"n": "R-cough-8",
+"k": "cough",
+"w": 1,
+"i": 8,
+"s": 1.15,
+"voiced": 0.42,
+"bursts": 3,
+"noise": 0.012,
+"ask": "[cough] Mm.",
+"words": [
+"Boom.",
+"Boom."
+],
+"ok": true
+},
+{
+"n": "R-cough-9",
+"k": "cough",
+"w": 1,
+"i": 9,
+"s": 0.33,
+"voiced": 0.0,
+"bursts": 2,
+"noise": 0.064,
+"ask": "[cough]",
+"words": [],
+"ok": true
+},
+{
+"n": "R-cough-10",
+"k": "cough",
+"w": 1,
+"i": 10,
+"s": 0.37,
+"voiced": 0.83,
+"bursts": 2,
+"noise": 0.006,
+"ask": "[clear throat]",
+"words": [
+"Mm",
+"-mm."
+],
+"ok": true
+},
+{
+"n": "R-cough-11",
+"k": "cough",
+"w": 1,
+"i": 11,
+"s": 1.72,
+"voiced": 0.7,
+"bursts": 5,
+"noise": 0.004,
+"ask": "[cough] Mm.",
+"words": [
+"Hmm,",
+"meh",
+"meh!"
+],
+"ok": false
+}
+]
