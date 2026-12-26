@@ -46,6 +46,9 @@ def panels_open_and_close(t):
 @test
 def version_and_release_notes_agree(t):
     g=t.page();check(g.evaluate('RELEASES[0].v==VER'),'newest release note is not for this version');v=g.evaluate('RELEASES.map(r=>r.v)');check(len(set(v))==len(v),'a version appears twice');n=[tuple(map(int,x.split('.'))) for x in v];check(n==sorted(n,reverse=True),'release notes are out of order')
+@test
+def round_shapes_are_lit_from_the_right_side(t):
+    g=t.page(2);r=g.evaluate("""()=>{let bad=0,n=0;for(const pr of[[[.001,-1],[.7,-.7],[1,0],[.7,.7],[.001,1]],[[1,0],[1,2]]]){const G_=new Geo().lathe(pr,12,I4(),[1,1,1],[1,0,0]),V=G_.v,P=i=>[V[i*14],V[i*14+1],V[i*14+2]],N=i=>[V[i*14+3],V[i*14+4],V[i*14+5]];for(let i=0;i<G_.i.length;i+=3){const[a,b,c]=G_.i.slice(i,i+3),f=cross(sub(P(b),P(a)),sub(P(c),P(a)));if(len(f)<1e-6)continue;n++;if(dot(f,N(a))<0)bad++}}return[bad,n]}""");check(r[0]==0 and r[1]>40,r)
 # ---------- whole matches on every ground
 def whole(t,ven,rain=0):
     g=t.page(2)

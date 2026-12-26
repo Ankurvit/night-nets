@@ -320,7 +320,7 @@ class Geo{constructor(){this.v=[];this.i=[]}
   grid(nu,nv,f){const b=this.v.length/14;for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)this.vert(...f(i/nu,j/nv));for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=b+j*(nu+1)+i;this.i.push(a,a+1,a+nu+2,a,a+nu+2,a+nu+1)}return this}
   lathe(pr,seg,M,c,m,flat){for(let k=0;k<pr.length-1;k++){const a=pr[k],b=pr[k+1],d=nrm([b[1]-a[1],-(b[0]-a[0]),0]);
     const pd=k&&!flat?nrm([pr[k][1]-pr[k-1][1],pr[k-1][0]-pr[k][0],0]):d,nd=k<pr.length-2&&!flat?nrm([pr[k+2][1]-b[1],b[0]-pr[k+2][0],0]):d;
-    const na=nrm(add(d,pd)),nb=nrm(add(d,nd));this.grid(seg,1,(u,v)=>{const t=u*2*PI,q=v?b:a,n=v?nb:na;return[mp(M,[q[0]*cos(t),q[1],q[0]*sin(t)]),nrm(md(M,[n[0]*cos(t),n[1],n[0]*sin(t)])),c,m,[u,v]]})}return this}
+    const na=nrm(add(d,pd)),nb=nrm(add(d,nd));this.grid(seg,1,(u,v)=>{const t=-u*2*PI,q=v?b:a,n=v?nb:na;return[mp(M,[q[0]*cos(t),q[1],q[0]*sin(t)]),nrm(md(M,[n[0]*cos(t),n[1],n[0]*sin(t)])),c,m,[u,v]]})}return this}
   box(w,h,d,M,c,m){for(const[n,a,b]of[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[0,1,0],[1,0,0]]])
     this.grid(1,1,(u,v)=>{const p=add(add(n,a,u*2-1),b,v*2-1);return[mp(M,[p[0]*w/2,p[1]*h/2,p[2]*d/2]),nrm(md(M,n)),c,m,[u,v]]});return this}
   tube(pts,r,seg,c,m,closed){const n=pts.length;let ref=[.12,.98,.1];this.grid(seg,n-1,(u,v)=>{const k=Math.round(v*(n-1)),a=pts[closed?(k-1+n-1)%(n-1):max(0,k-1)],b=pts[closed?(k+1)%(n-1):min(n-1,k+1)],t=nrm(sub(b,a));const x=nrm(cross(abs(dot(t,ref))>.95?[1,0,0]:ref,t)),y=cross(t,x),A=u*2*PI,q=add(mul(x,cos(A)),y,sin(A)),R=typeof r=='function'?r(v):r;return[add(pts[k],q,R),q,c,m,[u,v]]});return this}
