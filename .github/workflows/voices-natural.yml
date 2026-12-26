@@ -1,0 +1,40 @@
+# Records the whole-line commentary. The result goes to the voices-natural-draft branch to be checked first.
+name: Record natural commentary
+on:
+  push:
+    branches: [voices-natural]
+    paths: ['tools/voices-natural/**']
+permissions:
+  contents: write
+concurrency: voices-natural
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 185
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper "setuptools<81"
+      - run: python tools/voices-natural/record.py ${{ matrix.n }} 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'natural-${{ matrix.n }}', path: 'part-*.pkl', retention-days: 5}
+  join:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: |
+          python tools/voices-natural/record.py join
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b voices-natural-draft; git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "Natural commentary, to be checked"; git push -f origin voices-natural-draft
