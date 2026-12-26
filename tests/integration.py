@@ -16,15 +16,51 @@ TESTS=[]
 def test(f):TESTS.append(f);return f
 def check(ok,why):
     if not ok:raise AssertionError(why)
+# COVER=1 also measures how much of the game's code the tests run, with the browser's own counter
+COVER=os.environ.get('COVER');COV={}
+def collect(t):
+    for cdp in t.cdp:
+        try:r=cdp.send('Profiler.takePreciseCoverage')['result']
+        except Exception:continue
+        for e in r:
+            f=e['url'].split('/')[-1].split('?')[0]
+            if not re.fullmatch(r'[a-z]+\.js',f) or not os.path.exists(os.path.join(ROOT,f)):continue
+            n=max(x['endOffset'] for q in e['functions'] for x in q['ranges']);c=COV.setdefault(f,[bytearray(n),{}]);m=bytearray(n)
+            for x in sorted((x for q in e['functions'] for x in q['ranges']),key=lambda x:(x['startOffset'],-x['endOffset'])):
+                a,b=x['startOffset'],x['endOffset'];m[a:b]=(b'\1' if x['count'] else b'\0')*(b-a)
+            if len(m)!=len(c[0]):continue
+            c[0]=bytearray((int.from_bytes(c[0],'big')|int.from_bytes(m,'big')).to_bytes(n,'big'))
+            for q in e['functions']:
+                k=(q['ranges'][0]['startOffset'],q['ranges'][0]['endOffset']);c[1][k]=c[1].get(k,0) or q['ranges'][0]['count']
+def cover_report():
+    DATA={'lines.js','hindi.js','sirlines.js','releases.js','assets.js'};T=[0,0,0,0];out=[]
+    for f in sorted(COV):
+        src=open(os.path.join(ROOT,f),encoding='utf-8').read();m,fn=COV[f];src=src.encode('utf-16-le');src=[src[i:i+2].decode('utf-16-le','replace') for i in range(0,len(src),2)];h=n=0;i=0
+        for line in ''.join(src).split('\n') if len(''.join(src))==len(src) else []:
+            if not line.strip().startswith('//'):
+                for k in range(i,min(i+len(line),len(m))):
+                    if src[k]>' ':n+=1;h+=m[k]
+            i+=len(line)+1
+        F=sum(1 for v in fn.values() if v);out.append((f,h,n,F,len(fn)))
+        if f not in DATA:T=[a+b for a,b in zip(T,(h,n,F,len(fn)))]
+    print('\ncoverage            code   functions')
+    for f,h,n,F,N in out:print(f'{f:16}{h/max(1,n)*100:7.1f}% {F/max(1,N)*100:8.1f}%  ({F} of {N}'+(')' if f not in DATA else ', data only, not in the total)'))
+    print(f'{"TOTAL":16}{T[0]/max(1,T[1])*100:7.1f}% {T[2]/max(1,T[3])*100:8.1f}%  ({T[2]} of {T[3]})')
+    miss={}
+    for f in COV:
+        src=open(os.path.join(ROOT,f),encoding='utf-8').read();miss[f]=[src[a:a+70].replace('\n',' ') for(a,b),v in COV[f][1].items() if not v and b-a>60]
+    json.dump(miss,open('/tmp/uncovered.json','w'),indent=0,ensure_ascii=False)
 class Game:
-    def __init__(s,b):s.b=b;s.open=[];s.errors=[]
+    def __init__(s,b):s.b=b;s.open=[];s.errors=[];s.cdp=[]
     def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash=''):
         c=ctx or s.b.new_context(viewport={'width':w,'height':h});
         if not ctx:s.open.append(c)
         if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
         g=c.new_page();g.on('pageerror',lambda e:s.errors.append(str(e)[:300]));g.on('console',lambda m:m.type=='error' and not re.search('net::|Failed to load',m.text) and s.errors.append(m.text[:300]))
+        if COVER:q=c.new_cdp_session(g);q.send('Profiler.enable');q.send('Profiler.startPreciseCoverage',{'callCount':False,'detailed':True});s.cdp.append(q)
         g.goto(URL+hash,wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.$=i=>document.getElementById(i);window.run=s=>{for(let i=0;i<s*60;i++)step(1/60)}}");g.evaluate(READ('solo.js'));return g
     def close(s):
+        if COVER:collect(s);s.cdp=[]
         for c in s.open:c.close()
         s.open=[]
 # ---------- the game opens
@@ -254,10 +290,12 @@ def main():
                 b=p.chromium.launch(args=ARGS);t=Game(b);t0=time.time();err=None
                 try:f(t);check(not t.errors,'errors on the page: '+' | '.join(t.errors[:3]))
                 except Exception as e:err=str(e) if isinstance(e,AssertionError) else traceback.format_exc()[-700:]
+                if COVER:collect(t)
                 b.close()
                 if not err or isinstance(err,str) and go==2:break
                 print(f'  retry {f.__name__}: {err[:300]}',flush=True)
             n+=1;print(('PASS' if not err else 'FAIL'),f'{time.time()-t0:5.0f}s',f.__name__.replace('_',' '),'' if not err else '\n     '+err,flush=True)
             if err:bad.append(f.__name__)
+    if COVER:cover_report()
     print(f'\n{n-len(bad)} of {n} passed'+(', failed: '+', '.join(bad) if bad else ''));sys.exit(1 if bad else 0)
 main()
