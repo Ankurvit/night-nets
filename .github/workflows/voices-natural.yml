@@ -2,11 +2,11 @@
 name: Record natural commentary
 on:
   push:
-    branches: [voices-fetch]
+    branches: [voices-riya]
     paths: ['tools/voices-natural/**']
 permissions:
   contents: write
-concurrency: voices-fetch
+concurrency: voices-riya
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [0, 1, 2, 3, 4]
+        n: [0, 1, 2]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -22,7 +22,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper "setuptools<81"
-      - run: python tools/voices-natural/record.py ${{ matrix.n }} 5
+      - run: python tools/voices-natural/record.py ${{ matrix.n }} 3
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'natural-${{ matrix.n }}', path: 'part-*.pkl', retention-days: 5}
@@ -38,5 +38,5 @@ jobs:
           python tools/voices-natural/record.py join
           mkdir /tmp/o; cp voices/take-*.bin /tmp/o/; cp -r tools/voices-natural /tmp/o/vn
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -rf parts; git fetch -q origin main; git checkout -q -f -B voices-fetch-out FETCH_HEAD; mkdir -p tools/voices-natural; cp /tmp/o/take-*.bin voices/; cp -r /tmp/o/vn/. tools/voices-natural/
-          git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "The rest of the natural commentary"; git push -f origin voices-fetch-out
+          rm -rf parts; git fetch -q origin main; git checkout -q -f -B voices-riya-out FETCH_HEAD; mkdir -p tools/voices-natural; cp /tmp/o/take-*.bin voices/; cp -r /tmp/o/vn/. tools/voices-natural/
+          git add -f voices/take-*.bin tools/voices-natural; git commit -q -m "The rest of the natural commentary"; git push -f origin voices-riya-out
