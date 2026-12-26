@@ -24,7 +24,7 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
     if(r.dir>0?r.s>=1:r.s<=0){r.s=r.dir>0?1:0;if(!r.back)r.done++;r.back=false;r.arr=++clock;if(r.more&&!B.dead){r.more=0;r.dir*=-1;r.sp=1.2}else{r.on=false;r.sp=0;if(r.dive)r.down=1}r.dive=null;ui()}}
   const bat=o=>{o.dir=[-.10,-.35,.92];o.face=[1,0,.1];return o};
   function body(r,dt){r.ph+=r.sp/VN.stride()*dt;const mv=r.on?clamp(r.sp/5,.2,1):0;if(r.dive?r.dive.ok||r.dive.t<1.25:r.down&&r.down<3){const up=r.dive?0:ss(1.4,2.2,r.down);return blend(pp({pel:[0,.20,-.05],lean:84,lf:[.12,-.72,0,.75,0],rf:[-.10,-.80,0,.75,.06],grip:[-.16,.20,1.02],lh:[.30,.16,.72],dir:[0,-.10,1],face:[0,1,.1]}),bat(pp({})),up)}
-    if(r.on&&!r.more&&(r.dir>0?1-r.s:r.s)<.12)return pp({pel:[0,.66,0],lean:46,lf:[.1,.5,0,0],rf:[-.1,-.45,0,.7],grip:[-.22,.50,.62],dir:[0,-.42,.9],face:[1,0,0]});const q=bat(r.on?pRun(r.ph,mv):pp({}));q.grip=[-.27,.98,.22+.2*sin(r.ph)*mv];return q}
+    if(r.on&&!r.more&&!VN.mars()&&(r.dir>0?1-r.s:r.s)<.12)return pp({pel:[0,.66,0],lean:46,lf:[.1,.5,0,0],rf:[-.1,-.45,0,.7],grip:[-.22,.50,.62],dir:[0,-.42,.9],face:[1,0,0]});const q=bat(r.on?pRun(r.ph,mv):pp({}));q.grip=[-.27,.98,.22+.2*sin(r.ph)*mv];return q}
   function running(dt){if(G.st!='field'){A.on=P.on=false;A.sp=P.sp=0}move(A,0,dt);move(P,1,dt);mirror();if(!RN.used)return;const t=(o,a)=>{let d=a-o.yw;d=atan2(sin(d),cos(d));o.yw+=d*(1-exp(-dt*11))};
     star.z=mix(0,17.35,A.s)+(A.used?.05:0);star.x=mix(0,.62,ss(0,.08,A.s))*G.H;t(star,A.on?(A.dir>0?0:PI):star.yw);pose=blend(pose,body(A,dt),1-exp(-dt*(A.dive?22:12)));
     const q=MEN[PT];q.x=1.35;q.z=mix(17.55,.2,P.s);t(q,P.on?(P.dir>0?PI:0):q.yw);ease(q,body(P,dt),dt,14)}

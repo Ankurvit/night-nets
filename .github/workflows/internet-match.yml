@@ -28,7 +28,7 @@ jobs:
       - run: pip install -q playwright && python -m playwright install --with-deps chromium
       - run: |
           set +e
-          N=$(( ${{ github.run_number }} * 13 + 10 )); S=${{ github.event.inputs.site || 'branch' }}
+          N=$(( ${{ github.run_number }} * 13 + 12 )); S=${{ github.event.inputs.site || 'branch' }}
           RESULT=h.json python tools/internet-match/play.py host against direct steady $N $S > h.txt 2>&1 & H=$!
           RESULT=g.json python tools/internet-match/play.py guest against direct steady $N $S > g.txt 2>&1; A=$?
           wait $H; B=$?; tail -40 h.txt; tail -40 g.txt

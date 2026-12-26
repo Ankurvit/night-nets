@@ -2,6 +2,22 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.17.0 (2026-12-26)
+
+**Sharma Sir ki Class**
+
+- Net practice is now a class. Six in the morning on a school ground, with torn nets, mist and tea on the boil.
+- Sharma Sir watches every ball and tells you in Hindi or English what was right and what to fix: timing, shot choice and footwork.
+- He sets drills, spots the ball that troubles you and bowls more of it, and writes a report card at the end.
+- Pick the level from 1 to 10, the kind of bowling and the length of the class.
+
+## 0.16.2 (2026-12-26)
+
+**Alien umpires on Mars**
+
+- The umpires at Mangal Maidan are locals now, with three eyes each for the close decisions.
+- Batters bound between the wickets on Mars exactly the way the fielders and the bowler do, all the way to the crease, and float down instead of dropping.
+
 ## 0.16.1 (2026-12-26)
 
 **Steadier live matches on hotel Wi-Fi**

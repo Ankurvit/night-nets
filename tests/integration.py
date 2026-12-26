@@ -34,7 +34,7 @@ def opens_with_full_phone_and_light_graphics(t):
         g=t.page(tier);check(g.evaluate('TIER')==tier,f'graphics level {tier} was not used');g.evaluate("()=>{fr=0;render()}");check(g.evaluate('gl.getError()')==0,'WebGL error on level '+str(tier));t.close()
 @test
 def home_screen_has_the_right_buttons(t):
-    g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Multiplayer','My team','Nets','Commentary'],txt)
+    g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Multiplayer','My team','Sharma Sir','Commentary'],txt)
     check(g.evaluate("[...document.querySelectorAll('#ic4 button')].every(b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width<=b.clientWidth+1})"),'a label does not fit its button');check(g.is_visible('#go'),'no Play button');check(g.evaluate("document.body.innerText.includes(VER)"),'version is not on the home screen')
     g.evaluate("MATCH.begin('bat',true);run(1)");check(not g.evaluate("document.body.innerText.includes('v'+VER)"),'version shows during a match')
 @test
@@ -93,9 +93,6 @@ def every_ground_can_be_picked_and_is_remembered(t):
     g=t.page(2);n=g.evaluate('VN.LIST.length');check(n==6,n);g.click('#vnb')
     for i in range(n):g.click(f'#vnl button:nth-child({i+1})');g.wait_for_function(f'S.v=={i}',timeout=30000)
     g.reload(wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);check(g.evaluate('S.v')==n-1,'the ground was forgotten')
-@test
-def nets_have_no_end(t):
-    g=t.page();g.click('#nets');g.evaluate('run(20)');check(g.evaluate("G.mode=='nets'&&G.st!='end'"),'nets ended')
 # ---------- gully cricket
 GUL="VN.use(5);G.ov=2;MATCH.begin('bat',true);run(1);"
 @test
@@ -140,7 +137,70 @@ def arena_drone_stops_some_big_hits(t):
     g=t.page(2);r=g.evaluate("""()=>{VN.use(0);G.ov=20;MATCH.begin('bat',true);let seen=0,hit=0,n=0;for(let i=0;i<120;i++){G.balls=0;G.wk=0;G.q=[];newBall();let k=0;while(D.t<tz(D,.56)-LEAD)step(1/60);G.loft=true;swing((random()-.5)*30);while(G.st!='field'&&k++<40)step(1/60);if(G.st!='field')continue;n++;if(!FUN.dr)continue;seen++;const d=FUN.dr;k=0;while(G.st=='field'&&!d.hit&&k++<200)step(1/60);if(d.hit){hit++;if(!B.first)return'a ball off the drone can still be caught'}}return[n,seen,hit]}""");check(isinstance(r,list) and .03*r[0]<=r[1]<=.4*r[0] and r[2]>=.6*r[1],r)
 @test
 def umpires_dress_for_the_ground(t):
-    g=t.page(2);r=g.evaluate("()=>[0,1,2,5].map(v=>{VN.use(v);MATCH.begin('bat',true);run(1);fr=0;render();const o=twins().filter(x=>x.pl&&x.pl.ump).map(x=>x.pl.ump);$('quit').click();return o.join()})");check(r==['','2','','1'],r)
+    g=t.page(2);r=g.evaluate("()=>[0,1,2,3,4,5,0].map(v=>{VN.use(v);MATCH.begin('bat',true);run(1);fr=0;render();fr=0;render();const o=twins().filter(x=>x.pl&&x.pl.ump).map(x=>x.pl.ump);$('quit').click();return o.join()})");check(r==['','2','','','3,3','1',''],f'who is umpiring where: {r}');check(g.evaluate('gl.getError()')==0,'WebGL error')
+@test
+def everybody_bounces_the_same_on_mars(t):
+    g=t.page(2);r=g.evaluate("""()=>{const go=v=>{VN.use(v);G.ov=5;MATCH.begin('bat',true);const o={bat:0,mate:0,field:0,drop:0,bowl:0};for(let k=0;k<10;k++){G.wk=0;G.balls=0;G.q=[];newBall();while(D.t<tz(D,.56)-LEAD){step(1/60);if(D.t>-RUNUP+.4)o.bowl=max(o.bowl,MEN[0].y||0)}G.loft=false;swing([20,-30,45,-50][k%4]);let n=0;while(G.st!='field'&&n++<90)step(1/60);if(G.st!='field')continue;runCall();let p=0;for(let i=0;i<150&&G.st=='field';i++){step(1/60);if(RN.used){o.drop=max(o.drop,p-star.y);p=star.y}o.bat=max(o.bat,star.y||0);o.mate=max(o.mate,MEN[PT].y||0);for(const q of MEN)if(FI(q.i)&&q.st=='go'&&!q.air)o.field=max(o.field,q.y||0)}}$('quit').click();return o};return[go(4),go(0)]}""")
+    m,e=r;check(all(.33<m[k]<.42 for k in('bat','mate','field','bowl')),f'bounces differ on Mars {m}');check(m['drop']<.06,f"the batter drops {m['drop']:.2f} m in one frame");check(all(e[k]==0 for k in('bat','mate','field','bowl')),f'somebody bounces on Earth {e}')
+# ---------- Sharma Sir ki Class
+CLASS="""window.cls=(o={})=>{window.NOWAIT=1;Object.assign(SIR.cfg,{lang:'en',lv:5,bowl:'sir',n:24,snd:false},o);SIR.begin();SIR.plan0=SIR.plan0||SIR.plan;SIR.plan=SIR.plan0};
+window.ballIs=(lk,mk='none',ln=0,kmh=120)=>{SIR.plan=()=>({lk,mk,ln,kmh,pz:(LZ[lk][0]+LZ[lk][1])/2})};
+window.kindOf=th=>{const y=at(D,tz(D,.5))[1],a=abs(th);return a<30?'drive':th>0?(y>.80||th>82?'cut':'drive'):y>.78?'pull':'flick'};
+window.bat=(th,e=0,o={})=>{let n=0;while(G.st!='run'&&n++<4000)step(1/60);if(th!=null){const k=o.tap?'block':kindOf(th),T=tz(D,ZC[k])-LEAD+e;while(D.t<T&&G.st=='run')step(1/480);G.loft=!!o.loft;swing(th,o.tap)}n=0;const c=SIR.A.length;while(SIR.A.length==c&&n++<4000)step(1/60);if(SIR.A.length==c)throw Error('the ball never ended '+G.st+' '+D.t);return SIR.A[SIR.A.length-1]};
+window.ideal=()=>{let n=0;while(G.st!='run'&&n++<4000)step(1/60);const y=at(D,tz(D,.4)),x=y[0]*G.H;if(abs(x)>.45)return bat(null);if(D.lk=='york')return bat(0,0,{tap:1});return bat(D.lk=='short'?(x<-.15?88:-60):x>.1?-45:0,0)};0"""
+def klass(t,**k):
+    g=t.page(2);g.evaluate(CLASS);g.evaluate("o=>cls(o)",k);return g
+@test
+def sharma_sir_class_opens_from_the_home_screen(t):
+    g=t.page(2);v=g.evaluate("S.v");d=g.evaluate("G.diff");g.click('#nets');check(g.is_visible('#sir'),'the class panel did not open');g.click('#sil button[data-k=en]');g.click('#sin button[data-k="12"]')
+    for _ in range(2):g.click('#sip')
+    lv=g.evaluate("SIR.cfg.lv");g.click('#sig');r=g.evaluate("()=>{run(1);return{v:S.v,lv:G.diff,n:SIR.cfg.n,lang:SIR.cfg.lang,on:SIR.on,men:MEN.filter(q=>q.on).map(q=>q.i),rain:S.wet||0,mt:!!G.mt,mp:!!G.mp,rnm:getComputedStyle($('rnm')).display,rn:getComputedStyle($('rn')).display}}")
+    check(r['on'] and r['v']==6 and r['lv']==lv and r['n']==12 and r['lang']=='en',f'the class started wrongly {r}');check(r['men']==[0,10],f'only the bowler and Sharma Sir should be there {r["men"]}');check(r['rain']==0 and not r['mt'] and not r['mp'] and r['rnm']=='none' and r['rn']=='none',f'rain, a match or runs in the class {r}')
+    g.click('#ext');g.click('#xpm');r=g.evaluate("[S.v,G.diff,SIR.on,document.body.className,document.body.dataset.cls||'']");check(r==[v,d,False,'menu',''],f'leaving the class did not put things back {r}')
+    g.reload();g.wait_for_function(WAIT,timeout=120000);check(g.evaluate("(document.getElementById('nets').click(),SIR.cfg.lv)")==lv,'the level was forgotten')
+@test
+def sharma_sir_says_what_he_saw(t):
+    g=klass(t,n=36);r=g.evaluate("""()=>{const o={},go=(n,b,...a)=>{ballIs(...b);if(G.st=='run')newBall();const k=SIR.heard.length,x=bat(...a);o[n]=[x.code,SIR.heard.slice(k).map(h=>h[0]),x.hit]};
+      go('perfect',['full'],0,0);go('early',['full'],0,-.095);go('late',['full'],0,.095);go('driveshort',['short'],0,.06);go('crossbat',['full'],90,.06);go('leavegood',['good','none',-.62],null);go('leavebad',['full'],null);go('block',['good'],0,0,{tap:1});go('loft',['full'],0,.055,{loft:1});go('loftgood',['full'],0,0,{loft:1});go('early2',['full'],0,-.18);go('perfect2',['short','none',.05],-60,0);return o}""")
+    print('   ',{k:v[1] for k,v in r.items()})
+    want={'perfect':['perfect'],'early':['early','edge','bowled'],'late':['late','edge','bowled'],'driveshort':['driveshort'],'crossbat':['pullfull','bowled'],'leavegood':['leavegood'],'leavebad':['bowled','leavebad'],'block':['block'],'loft':['loft','edge'],'loftgood':['loftgood'],'early2':['early2','bowled'],'perfect2':['perfect']}
+    for k,w in want.items():check(r[k][0] in w,f'{k}: he said {r[k]}')
+    check(all(v[1] for v in r.values()),f'a ball went by in silence {r}')
+@test
+def sharma_sir_spots_a_habit_and_an_improvement(t):
+    g=klass(t,n=36,bowl='fast');r=g.evaluate("""()=>{ballIs('full');newBall();for(let i=0;i<3;i++)bat(0,-.095);const a=SIR.heard.map(h=>h[0]);let b=[];for(let i=0;i<8;i++){bat(0,-.095);const k=SIR.heard.length;bat(0,-.02);b.push(...SIR.heard.slice(k).map(h=>h[0]))}return[a,b]}""")
+    check('early3' in r[0],f'three early balls and he did not notice {r[0]}');check('better' in r[1],f'he never said it got better {r[1]}')
+@test
+def sharma_sir_sets_drills_and_counts_them(t):
+    g=klass(t,n=36);r=g.evaluate("""()=>{const o=[];let d=null;for(let i=0;i<30&&SIR.st.done<2;i++){d=SIR.st.drill;ideal();o.push([d,SIR.st.got,SIR.st.tries,$('need').textContent])}return{o,done:SIR.st.done,heard:SIR.heard.map(h=>h[0])}}""")
+    check(any(x[0] for x in r['o']),f'no drill was ever set {r}');check('dok' in r['heard'] and r['done']>=1,f'a perfect batter finished no drill {r}');check(any(' of 3' in x[3] for x in r['o']),'the drill is not on the board')
+    f=g.evaluate("""()=>{const o={};for(const k in SIR.DR){const s=SIR.st;const b=[...Array(20)].map(()=>SIR.DR[k].b());o[k]=b.every(z=>LZ[z[0]]&&['none','off','leg','ins','out'].includes(z[1])&&isFinite(z[2]))}return o}""");check(all(f.values()),f'a drill asks for a ball that does not exist {f}')
+@test
+def sharma_sir_bowls_at_the_weak_spot(t):
+    g=klass(t,n=36);r=g.evaluate("""()=>{const o=[];for(let i=0;i<34;i++){while(G.st!='run')step(1/60);const c=D.lk=='york'?'york':'x';o.push([SIR.st.weak,D.lk]);D.lk=='york'||D.lk=='short'?bat(0,-.2):ideal()}return{o,h:SIR.heard.map(h=>h[0]).filter(k=>/^weak/.test(k))}}""")
+    check(r['h'],f'he never found the weak spot {r["o"]}');w=[x for x in r['o'] if x[0] in('york','short')];check(len(w)>=2 and all(x[0]==x[1] for x in w),f'he found it but bowled something else {w}')
+@test
+def sharma_sir_writes_a_report_card(t):
+    g=klass(t,n=12);g.evaluate("localStorage.removeItem('nn_sir')");r=g.evaluate("()=>{for(let i=0;i<12;i++)ideal();let n=0;while($('srp').hidden&&n++<600)step(1/60);return{R:SIR.R,t:$('srb').textContent,h:SIR.heard.map(h=>h[0]).slice(-4)}}");R=r['R'];check(g.is_visible('#srp'),'no report card')
+    check(R['n']==12 and R['timing']>85 and R['choice']>75 and R['total']>80,f'a perfect batter got {R}');check(any(k in('endtop','endok') for k in r['h']) and any(k.startswith('f') for k in r['h']),f'he did not sum up {r["h"]}');check('out of 100' in r['t'] and 'One thing to fix' in r['t'],r['t'])
+    g.evaluate("run(1)");check(g.evaluate("G.st")=='hold','the class went on after the report card');g.click('#sra')
+    r=g.evaluate("()=>{ballIs('good');newBall();for(let i=0;i<12;i++)bat(0,-.2);let n=0;while($('srp').hidden&&n++<600)step(1/60);return{R:SIR.R,t:$('srb').textContent}}");check(r['R']['total']<45 and r['R']['fix']=='fearly',f'an early swinger got {r["R"]}');check('Down' in r['t'],'no comparison with last time '+r['t']);g.click('#srq');check(g.evaluate("document.body.className")=='menu','the report card does not lead home')
+@test
+def sharma_sir_level_changes_the_class(t):
+    r=[]
+    for lv in(1,10):g=klass(t,lv=lv,bowl='fast');r.append(g.evaluate("()=>{let s=0;for(let i=0;i<30;i++){newBall();s+=D.kmh}return[s/30,DF().win]}"))
+    check(r[1][0]>r[0][0]*1.2 and r[1][1]<r[0][1],f'level 1 and level 10 are the same class {r}')
+@test
+def sharma_sir_knows_both_languages(t):
+    g=klass(t);r=g.evaluate("""()=>{const a=Object.keys(SIRL.en),b=Object.keys(SIRL.hi),bad=[];for(const k of a){if(!SIRL.hi[k]||SIRL.hi[k].length!=SIRL.en[k].length)bad.push(k);if(!(SIRL.hi[k]||[]).every(x=>/[\u0900-\u097f]/.test(x)))bad.push('hi '+k);if(!SIRL.en[k].every(x=>/^[\x20-\x7e]+$/.test(x)))bad.push('en '+k)}return{n:a.length,m:b.length,bad}}""");check(r['n']==r['m'] and not r['bad'],f'missing lines {r}')
+    r=g.evaluate("""()=>{const said=[],y=window.speechSynthesis;SIR.cfg.snd=true;SIR.cfg.lang='hi';SIR.say('perfect');return new Promise(z=>setTimeout(()=>z({q:SIR.busy(),h:SIR.heard.at(-1)}),300))}""");check(r['h'][0]=='perfect',str(r))
+    for l in('en','hi'):
+        f=os.path.join(ROOT,'voices',f'sir-{l}.bin')
+        if os.path.exists(f):
+            b=open(f,'rb').read();n=int.from_bytes(b[:4],'little');ix=json.loads(b[4:4+n]);k=g.evaluate("l=>Object.keys(SIRL[l]).flatMap(k=>SIRL[l][k].map((_,i)=>k+i))",l);miss=[x for x in k if x not in ix];check(len(miss)<=len(k)*.06,f'{len(miss)} lines were not recorded in {l}: {miss[:8]}');check(all(4+n+a+c<=len(b) for a,c in ix.values()),'the voice file is cut short')
+@test
+def sharma_sir_stays_out_of_matches(t):
+    g=klass(t);g.evaluate("()=>{ideal();$('quit').click();VN.use(0);G.ov=2;MATCH.begin('bat',true);run(3)}");r=g.evaluate("[SIR.on,S.v,MEN.filter(q=>q.on).length,G.mode,!!G.mt,!$('sir').hidden]");check(r[0] is False and r[1]==0 and r[2]>11 and r[4] and not r[5],f'something of the class is still there {r}');check(g.evaluate("(MEN[10].o.pl||{}).name!='SIR'||!dressed(10)"),'Sharma Sir is umpiring the match')
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
 def two(t,ven,team,relays=None,mute=None):

@@ -167,7 +167,7 @@ const CM=(()=>{
     document.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{st.style=b.dataset.k;sync()});document.querySelectorAll('#cla button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.k;sync()});
     el('con').onclick=()=>{st.on=!st.on;sync()};el('fr').onclick=()=>{st.fresh=!st.fresh;sync()};el('cmb').onclick=()=>open(true);el('com2').onclick=()=>open(true);el('cdn').onclick=()=>open(false);
     el('gno').onclick=()=>{quiet=true;sync();gate(false)};
-    el('mute').onclick=()=>{const on=st.on&&!quiet;quiet=false;st.on=!on;sync();if(st.on)restart('start');else stop()};
+    el('mute').onclick=()=>{if(SIR.on){SIR.mute();return}const on=st.on&&!quiet;quiet=false;st.on=!on;sync();if(st.on)restart('start');else stop()};
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('com').hidden){e.preventDefault();open(false)}});
     addEventListener('pointerdown',()=>{if(stuck&&be=='syn'&&live&&st.on&&!paused){stuck=false;hush();ep++;fly=0;pump()}if(needTap&&T){needTap=false;be='tts';ep++;fly=0;pump()}},true);
     if(synth)synth.getVoices();sync();
@@ -176,4 +176,4 @@ const CM=(()=>{
       t.onSound?.(({drawn:d,on})=>{const was=sndOn;drawn=d;sndOn=on;el('mute').hidden=d;if(!d)return;if(on&&!was){st.on=true;quiet=false;fails=0;heard=performance.now();sync();if(live){gate(false);note('');be='tts';if(synth)synth.cancel();ep++;fly=0;Q=[];if(!slot.s){slot.s=1;say('start',true);if(st.fresh)fresh()}else pump()}}else if(!on&&was){be='off';ep++;fly=0;if(synth)synth.cancel()}});slot();
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
-  return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
+  return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
