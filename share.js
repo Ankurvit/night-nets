@@ -50,7 +50,7 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
       if(f.t>=0)once('rel',()=>hitS(700,.35,.10));if(r.hit>=0&&o.i>=r.hit)once('hit',()=>crack([0,.45,.8,1][m.hit]||.4));if(r.brk>=0&&o.i>=r.brk)once('brk',()=>{hitS(1500,1.1,.12);tone(520,.4,.1,260,'triangle')});
       if(r.res>=0&&o.i>=r.res)once('res',()=>{if(o.k=='worst'){roar(.35);tone(220,.2,.5,120,'triangle')}else roar(m.r==6?1:.8)})}
     if(ph=='slow'&&o.i>=c.key)once('slow',()=>{if(r.brk>=0&&m.r=='W')hitS(520,.9,.5);else{tone(150,.6,.5,60);hitS(420,.5,.5,'lowpass')}});if(ph=='end')once('end',()=>o.k=='worst'?tone(300,.16,.9,140,'triangle'):roar(.8))}
-  function frame(o,t){const ph=pictureAt(o,t);render();const x=o.x;x.drawImage(cv,0,0,W,H);letter(x,o,t,ph);return ph}
+  function frame(o,t){const ph=pictureAt(o,t);if(ph!='live'&&star.pl&&star.pl.hand=='l'){const c=S.cam;S.cam={...c,e:[-c.e[0],c.e[1],c.e[2]],c:[-c.c[0],c.c[1],c.c[2]]};if(ph!='slow'){look=S.cam.e;solve(pose,S.base,look,star)}if(S.focus)S.focus=[-S.focus[0],S.focus[1],S.focus[2]]}render();const x=o.x;x.drawImage(cv,0,0,W,H);letter(x,o,t,ph);return ph}
   function tick(dt){const o=on;if(!o)return;o.t+=dt;S.t+=dt;cheer=max(0,cheer-dt*.32);S.flash=0;S.glow=1;if(o.t>=o.c.end){stop(true);return}const ph=frame(o,o.t);cues(o,o.t,ph);
     el('clb').style.width=o.t/o.c.end*100+'%';el('cls').textContent='Filming, '+Math.ceil(o.c.end-o.t)+' s left'}
   // ---------- recording

@@ -92,7 +92,7 @@ uniform vec3 uFc;vec3 morph(vec3 p,vec3 h){if(h.y>.10||h.z<-.13)return p;float s
 uniform float uBd;
 void main(){vM=aP.w*16.;vB=aP.xyz*uSz+uMn;vec3 p=vB+uOff;if(uBd>.5&&!uRigid&&p.y>1.40){vec3 h=p-vec3(0.,1.505,.085);float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));float q=smoothstep(.96,1.25,e)*smoothstep(-.06,.02,h.y);vec3 c=vec3(0.,.030,-.080),r=vec3(.0765,.086,.098),z=(h-c)/r;float l=length(z);if(l<1.)h=mix(h,c+z/l*r,q);p=h+vec3(0.,1.505,.085);}if(!uRigid&&p.y>1.36&&(uFc.x!=0.||uFc.y!=0.||uFc.z!=0.))p=morph(p,p-vec3(0.,1.505,.085));mat4 m=uRigid?uModel:uB[aJ.x]*aW.x+uB[aJ.y]*aW.y+uB[aJ.z]*aW.z+uB[aJ.w]*aW.w;
 vec4 w=m*vec4(p,1.);vW=w.xyz;vN=mat3(m)*aN.xyz;vA=max(aN.w,0.);gl_Position=uVP*w;}`;
-const FS_CHAR=`in vec3 vB,vW,vN;in float vA,vM;out vec4 o;uniform int uMat;uniform sampler2D uFace2;uniform vec3 uKit[5],uSkin;uniform float uBack,uBeard,uPal,uPhoto,uHm;uniform vec3 uHC,uMain;uniform sampler2D uFace,uShirt;`+LIGHT+`
+const FS_CHAR=`in vec3 vB,vW,vN;in float vA,vM;out vec4 o;uniform int uMat;uniform sampler2D uFace2;uniform vec3 uKit[5],uSkin;uniform float uMir,uBack,uBeard,uPal,uPhoto,uHm;uniform vec3 uHC,uMain;uniform sampler2D uFace,uShirt;`+LIGHT+`
 float buzz(vec3 h){float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));return smoothstep(1.,1.07,e)*smoothstep(-.045,-.02,h.y+.25*min(h.z+.06,0.));}
 float dots(vec2 p,float r){vec2 g=p;float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 f=fract(g)-.5;float d=length(f)-r;return 1.-smoothstep(-fwidth(d),fwidth(d),d);}
 void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3 extra=vec3(0.);float sh=shadow(vW,N);
@@ -110,7 +110,7 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   else if(k==4||k==5){a=uKit[3]*(.92+.16*n);r=.5;w=.3;}
   else if(k==2){a=uKit[0];float ax=abs(B.x);vec2 sq=vec2(ax-.162,B.y-1.305);float h=dot(sq,vec2(.643,-.766));a=mix(a,uKit[4],smoothstep(.003,.0,abs(h-.222)-.009)*step(.215,ax));a=mix(a,uKit[4],smoothstep(.004,.002,abs(ax-.135-.02*sin(B.y*9.))-.006)*step(B.y,1.2)*step(ax,.2)*step(uPal,.5));a=mix(a,uKit[4],step(1.352,B.y)*step(ax,.09));
    if(uPal>.5){float dr=.30*smoothstep(1.13,.87,B.y);a=mix(a,uKit[4],dots(B.xy*34.,dr)*smoothstep(.05,.09,dr)*step(ax,.2));a=mix(a,uKit[4],dots(vec2(h,atan(B.z+.015,dot(sq,vec2(.766,.643)))*.0573)*36.,.24)*smoothstep(.20,.205,ax));}
-   if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a);}
+   if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)*uMir/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a);}
    N=bump(N,vW,texture(uNoise,B.xy*60.).g,.0004);r=.72;w=.08;}
   else if(k==3){a=uKit[1];a=mix(a,uKit[4],smoothstep(.010,.008,abs(B.z))*step(.1,abs(B.x)));N=bump(N,vW,texture(uNoise,B.xy*40.).g,.0005);r=.7;w=.08;}
   else if(k==6){a=mix(vec3(.8),uKit[1]*.6+.02,step(B.y,.026));r=.45;}
@@ -124,7 +124,7 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   a=mix(a,uKit[4],d*step(ax,.2));a=mix(a,uKit[4],sd*arm);
   float cuff=smoothstep(.003,.0,abs(dot(vec2(ax-.162,B.y-1.305),vec2(.65,-.76))-.222)-.008);a=mix(a,uKit[4],cuff*step(.215,ax));
   a=mix(a,uKit[1],smoothstep(.0045,.0035,abs(length(vec2(ax-.0,B.z*1.05+.008))-.079)-.0+max(0.,1.355-B.y)*1.));
-  if(ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)/.34,(1.36-B.y)/.34);if(B.z<0.){a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5,u.y)).a);}else a=mix(a,uKit[4],texture(uShirt,vec2(.5+u.x*.5,u.y)).a);}
+  if(ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)*uMir/.34,(1.36-B.y)/.34);if(B.z<0.){a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5,u.y)).a);}else a=mix(a,uKit[4],texture(uShirt,vec2(.5+u.x*.5,u.y)).a);}
   float kn=texture(uNoise,B.xy*vec2(60.,60.)).g;float wv=sin(B.x*2600.)*sin(B.y*2600.);N=bump(N,vW,kn+wv*.06,.0004);r=.72;w=.08;vec3 V=normalize(uEye-vW);extra=a*pow(1.-max(dot(N,V),0.),3.)*.35;}
  else if(uMat==3){a=uKit[1]*1.5;float st=smoothstep(.013,.011,abs(B.z+.0));a=mix(a,uMain,st*step(.1,abs(B.x)-.0));float kn=texture(uNoise,B.xy*40.).g;N=bump(N,vW,kn,.0005);r=.68;w=.08;vec3 V=normalize(uEye-vW);extra=vec3(.03,.035,.06)*pow(1.-max(dot(N,V),0.),3.);}
  else if(uMat==4){a=vec3(.80,.77,.70);float ax=abs(B.x)-.109;float back=step(B.z,-.028);float str=step(abs(fract((B.y-.10)/.17)-.5),.12);

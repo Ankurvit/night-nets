@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.12.0 (2026-12-26)
+
+**Left handers, a proper stance, and some larking about**
+
+- Batters now stand the way real ones do: tall, side on, feet close together, with the bat held back level and the eyes on the bowler.
+- Choose right or left handed for any player, in the team of eleven or for one batter, under Face and look. The field, the leg side rules, swing and spin all turn round for a left hander. Three of Lakeside XI bat left handed too.
+- Fielders, umpires and the bowler get up to things while they wait: disco, bhangra, air guitar, star jumps, the robot and more.
+- A batter who is out reacts in one of nine ways, from a facepalm to a bow.
+- The Menu button takes you back to the main menu from a match, after asking once. A match against the computer is saved, and Resume carries it on.
+
 ## 0.11.0 (2026-12-26)
 
 **Rain, and the Duckworth-Lewis-Stern method**

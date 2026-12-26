@@ -26,12 +26,12 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   function body(r,dt){r.ph+=r.sp/VN.stride()*dt;const mv=r.on?clamp(r.sp/5,.2,1):0;if(r.dive?r.dive.ok||r.dive.t<1.25:r.down&&r.down<3){const up=r.dive?0:ss(1.4,2.2,r.down);return blend(pp({pel:[0,.20,-.05],lean:84,lf:[.12,-.72,0,.75,0],rf:[-.10,-.80,0,.75,.06],grip:[-.16,.20,1.02],lh:[.30,.16,.72],dir:[0,-.10,1],face:[0,1,.1]}),bat(pp({})),up)}
     if(r.on&&!r.more&&(r.dir>0?1-r.s:r.s)<.12)return pp({pel:[0,.66,0],lean:46,lf:[.1,.5,0,0],rf:[-.1,-.45,0,.7],grip:[-.22,.50,.62],dir:[0,-.42,.9],face:[1,0,0]});const q=bat(r.on?pRun(r.ph,mv):pp({}));q.grip=[-.27,.98,.22+.2*sin(r.ph)*mv];return q}
   function running(dt){if(G.st!='field'){A.on=P.on=false;A.sp=P.sp=0}move(A,0,dt);move(P,1,dt);mirror();if(!RN.used)return;const t=(o,a)=>{let d=a-o.yw;d=atan2(sin(d),cos(d));o.yw+=d*(1-exp(-dt*11))};
-    star.z=mix(0,17.35,A.s)+(A.used?.05:0);star.x=mix(0,.62,ss(0,.08,A.s));t(star,A.on?(A.dir>0?0:PI):star.yw);pose=blend(pose,body(A,dt),1-exp(-dt*(A.dive?22:12)));
+    star.z=mix(0,17.35,A.s)+(A.used?.05:0);star.x=mix(0,.62,ss(0,.08,A.s))*G.H;t(star,A.on?(A.dir>0?0:PI):star.yw);pose=blend(pose,body(A,dt),1-exp(-dt*(A.dive?22:12)));
     const q=MEN[PT];q.x=1.35;q.z=mix(17.55,.2,P.s);t(q,P.on?(P.dir>0?PI:0):q.yw);ease(q,body(P,dt),dt,14)}
   // a throw to one end can be sent straight on to the other if nobody is home there
   function again(e,r){if(relay>2||short(1-e).d<=0)return false;relay++;B.end=1-e;B.held=r.i+1;r.st='hold';r.t=0;r.aim=[0,1,B.end?18.9:-1.22];return true}
   // ---------- the computer's bowler. The striker's phone makes the ball up and sends it
-  function ball(){const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v);let px=b.ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(b.ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
+  function ball(){const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v).map(q=>q*G.H),ln=b.ln*G.H;let px=ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
     return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal'}}
   let wait0=0;function tick(dt){if(!on()||!G.aim)return;wait0+=dt;if(striker()&&MP.peerReady()&&wait0>.8){const b=ball();MP.send('ball',b);MATCH.deliver(b)}}
   function ready(){wait0=0;el('wt').textContent=striker()?'You are on strike':'You are at the other end. '+MP.name+' is on strike'}

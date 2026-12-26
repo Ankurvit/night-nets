@@ -100,7 +100,8 @@ const setT=(m,p)=>{m=m.slice();m[12]=p[0];m[13]=p[1];m[14]=p[2];return m};
 // A pose is plain numbers so that any two can be blended
 const POSE=(o)=>Object.assign({pel:[0,.84,0],yaw:-84,lean:24,roll:0,ch:0,lf:[.02,.21,-78,0],rf:[.0,-.20,-88,0],rh:0,grip:[-.30,.80,-.10],dir:[.0,-.98,-.16],face:[-.25,0,1],lh:[0,0,0],free:0,nod:0},o,o&&o.lf?{lf:[...o.lf,0].slice(0,5)}:{lf:[.02,.21,-78,0,0]},o&&o.rf?{rf:[...o.rf,0].slice(0,5)}:{rf:[.0,-.20,-88,0,0]});
 const PS={
- stance:POSE({pel:[0,.835,0],lean:29,grip:[-.27,.735,-.03],dir:[-.03,-.965,-.26],face:[-.2,0,1],nod:0}),
+ // tall and side on, feet close together, bat held back level with the hips and the eyes on the bowler
+ stance:POSE({pel:[0,.885,0],yaw:-88,lean:15,ch:-3,lf:[.02,.13,-84,0],rf:[.0,-.13,-90,0],grip:[-.27,.90,-.06],dir:[.03,.10,-1],face:[-.75,.65,.05],nod:0}),
  lift:POSE({pel:[.0,.855,-.05],yaw:-82,lean:20,ch:-10,grip:[-.25,1.0,-.17],dir:[-.16,.80,-.58],face:[-.75,.35,.5]}),
  down:POSE({pel:[-.04,.83,.12],yaw:-80,lean:24,ch:-2,lf:[-.12,.50,-50,0],grip:[-.33,.98,.05],dir:[.02,-.35,-.93],face:[-.2,-.8,.4]}),
  drive:POSE({pel:[-.10,.78,.30],yaw:-72,lean:30,ch:6,lf:[-.22,.74,-40,0],rf:[.02,-.24,-80,.55],grip:[-.42,.92,.62],dir:[.0,-.985,-.12],face:[0,-.1,1]}),
@@ -120,7 +121,10 @@ const sl=(a,b,t)=>{let d=dot(nrm(a),nrm(b));if(d<-.97)b=add(b,[.35,0,0]);const w
 function blend(a,b,t){const o={};for(const k in a){const x=a[k],y=b[k];o[k]=k=='dir'||k=='face'?sl(x,y,t):Array.isArray(x)?x.map((v,i)=>mix(v,y[i],t)):mix(x,y,t)}return o}
 let star;const OUT=()=>({B:new Float32Array(BN*16),bat:I4(),gl:I4(),gr:I4(),head:I4(),eye:[0,1.5,0],sway:[0,0,0],fwd:[0,0,1]});const R=OUT();star=R;const DG=PI/180;
 // root places and turns a whole person; without it the pose is already in world space
+const MX=SC(-1,1,1);
 function solve(P,base,look,R=star,root=null){
+  // a left hander is the same body seen in a mirror
+  R.mir=!R.nm&&!!R.pl&&R.pl.hand=='l';if(R.mir){look=[-look[0],look[1],look[2]];root=root?mm(root,MX):MX}
   const W=p=>add(p,base),pel=W(P.pel),yaw=P.yaw*DG,le=P.lean*DG,ro=P.roll*DG,ch=P.ch*DG;
   const mP=setT(mm(RY(yaw),RX(le*.45)),pel),MP=mm(mP,T(...mul(JB.pel,-1)));
   const sp=mp(MP,JB.sp),mS=setT(mm(RY(yaw+ch*.45),RX(le*.8),RZ(ro*.5)),sp),MS=mm(mS,T(...mul(JB.sp,-1)));
@@ -151,6 +155,7 @@ function solve(P,base,look,R=star,root=null){
 const TEAL=[.010,.085,.105],GOLD=[.75,.42,.05],SKN=[[.40,.20,.125],[.27,.125,.075],[.17,.075,.045],[.46,.25,.165]];
 const MEN=Array.from({length:14},(_,i)=>{const f=i<10||i==13,u=i==10||i==11;return{i,o:Object.assign(OUT(),{bare:!(i==12||i==1)}),on:true,s:u?1.06:i==12?1:1.07+((i*37)%7-3)*.008,x:0,z:0,yw:0,P:null,lk:[0,1,0],cap:u?'hat':i?'cap':null,bat:i==12,pads:i==12||i==1,gl:i==12||i==1,back:i==0,beard:[.9,0,.8,0,.5,1,0,.7,.3,.9,0,.6,.5,.4][i],
   kit:[...(f?TEAL:u?[.62,.63,.66]:RUST),...(f?[.008,.05,.065]:u?[.012,.012,.016]:NAVY),...(f?[.006,.050,.065]:u?[.75,.74,.70]:RUST),...SKN[(i*3+(i>4?1:0))%4],...(f?GOLD:u?[.03,.03,.05]:CREAM)]}});
+MEN[0].o.nm=1;
 function placeMan(q){solve(q.P,[0,0,0],toLocal(q.lk,q),q.o,mm(T(q.x,q.y||0,q.z),RY(q.yw),SC(q.s,q.s,q.s)))}
 const toLocal=(p,q)=>{const d=sub(p,[q.x,0,q.z]);return mul(md(RY(-q.yw),d),1/(q.s||1))};
 // ---------- renderer
@@ -181,14 +186,14 @@ const NAINY={name:'NAINY GILL',num:'26',sex:'she',hair:'curls',star:1,wear:'shad
 const THEIRS=[TEAL,[.008,.05,.065],[.006,.050,.065],GOLD];
 function sides(ubowl){S.ubowl=ubowl;S.twin0=ubowl||typeof MP!='undefined'&&MP.on&&G.mp&&!G.co;for(const q of MEN){if(!FI(q.i))continue;const k=q.kit,c=ubowl?[...RUST,...NAVY,...RUST]:[...TEAL,...THEIRS[1],...THEIRS[2]];for(let i=0;i<9;i++)k[i]=c[i];const t=ubowl?CREAM:GOLD;for(let i=0;i<3;i++)k[12+i]=t[i]}}
 function drawBody(p,VP,eye,sh,R=star){const u=use(p,VP,eye),P=R.pl||NAINY,bare=R.bare,man=P.sex=='he'||bare,H=P.hair||'short',nohair=H=='bald'||H=='buzz';let B=R.B;if(man&&!bare){B=R.B.slice();for(const i of[15,16]){for(let k=0;k<12;k++)B[i*16+k]=0}}
-  gl.uniformMatrix4fv(u.uB,false,B);if(!sh){bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,P.kit?0:1);gl.uniform1f(u.uBeard,0);gl.uniform1f(u.uBack,1);gl.uniform3fv(u.uKit,P.kit?[...P.kit[0],...P.kit[1],...P.kit[2],...P.skin,...P.kit[3]]:[...RUST,...NAVY,...RUST,...P.skin,...CREAM]);gl.uniform3fv(u.uMain,P.kit?P.kit[0]:RUST);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform1f(u.uHm,H=='bald'?0:H=='buzz'?2:1)}gl.uniform3fv(u.uFc,fcOf(P));gl.uniform1f(u.uBd,nohair?1:0);
+  gl.uniformMatrix4fv(u.uB,false,B);if(!sh){bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,P.kit?0:1);gl.uniform1f(u.uMir,R.mir?-1:1);gl.uniform1f(u.uBeard,0);gl.uniform1f(u.uBack,1);gl.uniform3fv(u.uKit,P.kit?[...P.kit[0],...P.kit[1],...P.kit[2],...P.skin,...P.kit[3]]:[...RUST,...NAVY,...RUST,...P.skin,...CREAM]);gl.uniform3fv(u.uMain,P.kit?P.kit[0]:RUST);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform1f(u.uHm,H=='bald'?0:H=='buzz'?2:1)}gl.uniform3fv(u.uFc,fcOf(P));gl.uniform1f(u.uBd,nohair?1:0);
   const d=(k,m,rig)=>{const s=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,s.mn);gl.uniform3fv(u.uSz,s.sz);gl.uniform3fv(u.uOff,['head','hair','hairS','cap'].includes(k)?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(s)};
   if(man)d('man',20);else{d('head',0);d('jersey',2);d('trou',3);d('arms',1);d('shoes',6)}
   if(H=='curls')d('hair',7);else if(H=='patka')d('hairS',27);else if(!man&&!nohair)d('hairS',7);if(H=='cap')d('cap',27);if(!bare){d('pads',4);d('glove',5,R.gl);d('glove',5,R.gr)}gl.uniform3f(u.uFc,0,0,0);gl.uniform1f(u.uBd,0);if(!sh){gl.uniform1f(u.uPhoto,0);gl.uniform1f(u.uPal,0);gl.uniform1f(u.uHm,1);gl.uniform3f(u.uHC,1,1,1);gl.uniform3fv(u.uMain,RUST)}}
 const fcOf=P=>P.fx?[P.fx.ck||0,P.fx.jw||0,P.fx.nw||0]:[0,0,0];
 // strands on the head: the style, then any beard or moustache
 function drawHair(VP,eye,o){const P=o.pl||NAINY,f=P.fx||{},u=use(P_HR,VP,eye),H=P.hair||'short';gl.uniformMatrix4fv(u.uModel,false,o.head);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform3f(u.uFc,0,0,0);const near=TIER<2||o==star;if(!['bald','buzz','cap','patka'].includes(H)&&near){gl.uniform3fv(u.uSway,['curls','long','pony'].includes(H)?o.sway:[0,0,0]);drawG(LOOK.hairOf(H))}const b=(f.be&&f.be!='stubble'||f.mo)&&near?LOOK.beard(f.be||'',f.mo||''):null;if(b){gl.uniform3f(u.uSway,0,0,0);gl.uniform3fv(u.uFc,fcOf(P));drawG(b);gl.uniform3f(u.uFc,0,0,0)}}
-function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0);if(!sh){gl.uniform1f(u.uHm,1);gl.uniform3f(u.uHC,1,1,1);gl.uniform3fv(u.uMain,S.ubowl?RUST:TEAL);bindT(u.uFace,2,TF);bindT(u.uShirt,3,TS2);bindT(u.uFace2,4,TF2)}const zoom=40/S.cam.f;
+function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0);if(!sh){gl.uniform1f(u.uMir,1);gl.uniform1f(u.uHm,1);gl.uniform3f(u.uHC,1,1,1);gl.uniform3fv(u.uMain,S.ubowl?RUST:TEAL);bindT(u.uFace,2,TF);bindT(u.uShirt,3,TS2);bindT(u.uFace2,4,TF2)}const zoom=40/S.cam.f;
   for(const q of MEN){if(!q.on||!q.P||q.i==12||q.i==0&&S.twin0)continue;const c=[q.x,1,q.z];if(sh){if(abs(q.x)>5||q.z<-3||q.z>20.5)continue}else{const w=VP[3]*c[0]+VP[7]*c[1]+VP[11]*c[2]+VP[15];if(w<-1)continue;const sx=(VP[0]*c[0]+VP[4]*c[1]+VP[8]*c[2]+VP[12]);if(abs(sx)>w*1.1+3.5)continue}
     const hi=!sh&&!far&&TIER<2&&len(sub(c,eye))<13*zoom,s=(k,m,rig,off)=>{const g=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,g.mn);gl.uniform3fv(u.uSz,g.sz);gl.uniform3fv(u.uOff,off?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(g)};
     gl.uniformMatrix4fv(u.uB,false,q.o.B);if(!sh){gl.uniform3fv(u.uKit,q.kit);gl.uniform1f(u.uBack,q.back?1:0);gl.uniform1f(u.uBeard,q.beard)}
@@ -206,8 +211,8 @@ function crowdSheet(ven=0){const W=16*96,H=4*144,t=tex(W,H,null,{f:CF,ty:CT}),f=
   MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(!ven)TCR={t};gl.clearColor(0,0,0,1);return t}
 const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[])];
 let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
-  for(const o of twins()){const P=o.pl||NAINY,w=P.wear||'none';if(!o.bare)g(G_bat,o.bat);if(sh)continue;if(w=='shades')g(G_acc,o.head);else if(w=='glasses'||w=='dark')g(LOOK.gear(w),o.head);if(P.hair=='patka')g(LOOK.gear('knot'),o.head)}
-  for(const b of S.stumps)g(b.k?G_bail:G_stump,b.m);
+  for(const o of twins()){const P=o.pl||NAINY,w=P.wear||'none';gl.frontFace(o.mir?gl.CW:gl.CCW);if(!o.bare)g(G_bat,o.bat);if(sh)continue;if(w=='shades')g(G_acc,o.head);else if(w=='glasses'||w=='dark')g(LOOK.gear(w),o.head);if(P.hair=='patka')g(LOOK.gear('knot'),o.head)}
+  gl.frontFace(gl.CCW);for(const b of S.stumps)g(b.k?G_bail:G_stump,b.m);
   if(S.ball.on)g(G_ball,mm(T(...S.ball.p),RX(-S.ball.r),RY(.35)));
   if(!sh&&S.cover>0){G_cov=G_cov||new Geo().box(5.2,.5,25,T(0,.27,0),[.10,.22,.42],[.35,0,0]).box(5.6,.12,25.4,T(0,.06,0),[.75,.76,.78],[.5,0,0]).build();g(G_cov,T(mix(-34,0,S.cover),0,CZ))}
   if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}}
