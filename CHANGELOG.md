@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.18.0 (2026-12-26)
+
+**Go and get the ball yourself**
+
+- When the ball goes into a house or the naali in Gullu Cricket you choose: fetch it, or continue with another ball. It never changes the score.
+- In the house: jump the fence, look for the ball in the yard while a kid shouts cold, warm or hot, then throw it back over.
+- In the naali: reach in by hand while you hold your breath, bounce the ball dry and throw it back.
+- Skip takes you back to the match at any moment.
+
 ## 0.17.1 (2026-12-26)
 
 **Fetch games in gully cricket, fixed**

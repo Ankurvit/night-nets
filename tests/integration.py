@@ -142,27 +142,49 @@ def gully_house_rules(t):
 def gully_one_tip_one_hand_is_a_setting(t):
     g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>[true,false].map(on=>{GLY.tip=on;let n=0;for(let i=0;i<300;i++){home();const q=MEN[3];q.x=0;q.z=20;B={p:[0,.8,20],v:[2,1,0],t:1,first:9,air:true,th:0,tip:1};G.st='field';W={k:'drive',hit:2,th:0};RND=random;G.wk=0;G.balls=3;take(q,.3);if(B.catch)n++;G.q=[]}return n/300})""");check(.25<r[0]<.75 and r[1]==0,r)
     g.evaluate("$('quit').click()");g.click('#vnb');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(not g.is_visible('#rnr'),'the rain can be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
+FETCH="""window.toFetch=(k,o={})=>{home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};G.st='hold';G.t=0;window.FIN=0;G.q=[FT.trip(k)];G.fin=()=>{FIN=1;next()};let n=0;while(!FT.now&&n++<60)step(1/60)};
+window.fetchPlay=(how,upto,max=70)=>{let n=0,seen=[],taps=0;while(FT.now&&n++<max*60){const m=FT.now;if(seen[seen.length-1]!=m.stage)seen.push(m.stage);if(m.stage==upto)break;if(m.stage=='ask')m.tap();else if(how=='well'){if(m.stage=='search'){m.good&&m.pick()}else if(m.stage=='reach'&&m.dn){m.rel&&m.up()}else if(m.good){m.tap();taps++}}else if(how=='badly'&&n%50==0&&m.stage!='search'&&!m.good){m.tap();m.up();taps++}step(1/60)}return{s:+(n/60).toFixed(1),seen:seen.join(' '),taps,on:!!FT.now,fin:window.FIN}};
+window.clean=()=>[!FT.now,$('gmg').hidden,$('fsk').hidden,!document.body.dataset.mini,document.body.className=='play',G.st=='run',!star.bare,!(star.y>0),!$('fsp')||$('fsp').hidden];0"""
 @test
-def gully_fetch_games_are_decided_by_your_taps(t):
-    g=t.page(2);g.evaluate(GUL)
-    play="""([k,how])=>{B={p:[k=='dry'?-4.8:4.8,.03,12],v:[0,0,0],t:0};home();G.st='hold';G.t=0;let fin=0,n=0,taps=0,top=0;G.q=[GLY[k](1)];G.fin=()=>{fin=1};const btn=()=>document.querySelector('#gmg button'),tap=()=>{taps++;btn().onpointerdown(new PointerEvent('pointerdown'))};while(!fin&&n++<2400){step(1/60);const m=GLY.mg;if(!m)continue;top=max(top,k=='dry'?1-m.wet:m.h);if(how=='well'&&btn().className=='now'&&n%8==0)tap();if(how=='wild'&&n%7==0)tap()}return{s:+(n/60).toFixed(1),taps,top,hid:$('gmg').hidden,fin,body:document.body.className,mini:document.body.dataset.mini||''}}"""
-    for k in('dry','climb'):
-        w,x,z=[g.evaluate(play,[k,how]) for how in('well','wild','idle')];print('   ',k,w,x,z)
-        check(all(r['fin'] and r['hid'] and r['body']=='play' and not r['mini'] for r in(w,x,z)),f'{k} did not end cleanly {w} {x} {z}')
-        check(w['top']>=1 and w['s']<13,f'{k}: playing it well does not win {w}');check(z['top']<.2,f'{k}: it wins without a single tap {z}');check(x['s']>w['s'] and x['top']>.6,f'{k}: wild tapping should be slower, but not hopeless {x} {w}')
+def gully_choose_to_fetch_or_continue(t):
+    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH)
+    for k in('house','naali'):
+        g.evaluate("k=>toFetch(k)",k);check(g.is_visible('#gmg button >> text=Fetch the ball') and g.is_visible('#fco'),'the two choices are not there');s=g.evaluate("[G.runs,G.wk,G.balls].join()");g.click('#fco');g.evaluate("run(.2)");check(all(g.evaluate("clean()")),f'{k}: continue did not go back to the match {g.evaluate("clean()")}');check(g.evaluate("[G.runs,G.wk,G.balls].join()")==s,'continuing changed the score')
 @test
-def gully_fetch_game_by_touch_after_a_real_shot(t):
+def gully_fetch_the_ball_from_start_to_finish(t):
+    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH)
+    for k,want in(('house','ask fence search throw'),('naali','ask reach dry throw')):
+        s=g.evaluate("[G.runs,G.wk,G.balls].join()");r=g.evaluate("k=>{toFetch(k);const r=fetchPlay('well');step(1/60);return r}",k);print('   ',k,r);check(r['seen']==want and r['fin']==1 and r['s']<45,f'{k} {r}');check(all(g.evaluate("clean()")),f'{k}: not back in the match {g.evaluate("clean()")}');check(g.evaluate("[G.runs,G.wk,G.balls].join()")==s,'fetching changed the score')
+        r=g.evaluate("k=>{toFetch(k);const r=fetchPlay('idle');step(1/60);return r}",k);check(r['fin']==1 and 55<r['s']<66,f'{k}: doing nothing should end by itself after a minute {r}')
+        r=g.evaluate("k=>{toFetch(k);return fetchPlay('badly',null,20)}",k);check(r['on'] and 'throw' not in r['seen'],f'{k}: bad taps should not win {r}');g.evaluate("FT.now.skip();run(.1)")
+@test
+def gully_skip_works_at_every_moment(t):
+    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH)
+    for k,st in(('house',['fence','search','throw']),('naali',['reach','dry','throw'])):
+        for s in st:
+            r=g.evaluate("([k,s])=>{toFetch(k);return fetchPlay('well',s)}",[k,s]);check(r['on'],f'never got to {s} {r}');g.evaluate("run(.3);fr=0;render()");check(g.is_visible('#fsk'),f'no Skip button in {s}');b=g.locator('#fsk').bounding_box();check(g.evaluate("([x,y])=>document.elementFromPoint(x,y).id",[b['x']+b['width']/2,b['y']+b['height']/2])=='fsk',f'something lies over Skip in {s}')
+            g.click('#fsk');g.evaluate("run(.2)");c=g.evaluate("clean()");check(all(c),f'{k}, skipped in {s}: {c}');check(g.evaluate("gl.getError()")==0,'drawing error')
+@test
+def gully_kid_tells_the_truth(t):
+    g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH);r=g.evaluate("""()=>{const bad=[];for(let k=0;k<6;k++){toFetch('house');fetchPlay('well','search');step(1/60);const m=FT.now,b=FT.SPOT[m.ball];for(let i=0;i<FT.SPOT.length&&FT.now&&FT.now.stage=='search';i++){m.go(i);let n=0;while(FT.now&&m.busy&&n++<400&&!m.told)step(1/60);const d=hypot(FT.SPOT[i][1]-b[1],FT.SPOT[i][2]-b[2]),h=m.hint;if(i==m.ball?h!='Found it!':(d<2.7)!=/Hot/.test(h)||(d>=4.6)!=/Cold/.test(h))bad.push([i,m.ball,d.toFixed(1),h]);n=0;while(FT.now&&m.busy&&!m.found&&n++<200)step(1/60);if(m.found)break}FT.now.skip();run(.1)}return bad}""");check(not r,f'wrong hints {r}')
+@test
+def gully_fetch_by_touch_after_a_real_shot(t):
     c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
     for trial in(True,False):
-        for k,ev in(('dry','naali'),('climb','house')):
-            g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([k,trial])=>{if(!trial){G.balls=1}while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return'missed';if(k=='dry'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(!GLY.mg&&n++<900)step(1/60);return GLY.mg?'on':'no game, '+$('msg').innerText}""",[k,trial])
+        for k in('naali','house'):
+            g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([k,trial])=>{if(!trial)G.balls=1;while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return'missed';if(k=='naali'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);return FT.now?'on':'no choice, '+$('msg').innerText}""",[k,trial])
             if r=='missed':g.close();continue
-            check(r=='on',f"{ev}, {'first ball' if trial else 'later ball'}: {r}");b=g.locator('#gmg button').bounding_box();x,y=b['x']+b['width']/2,b['y']+b['height']/2;at=lambda:g.evaluate("GLY.mg?(GLY.mg.h??1-GLY.mg.wet):1");check(g.evaluate("([x,y])=>document.elementFromPoint(x,y).tagName",[x,y])=='BUTTON','something lies over the button')
-            a=at()
-            for i in range(26):
-                if g.evaluate("!!GLY.mg&&GLY.mg.good"):g.touchscreen.tap(*((x,y) if i%2 else (195,300))) # the button, or anywhere else on the screen
-                g.evaluate("for(let i=0;i<7;i++)step(1/60)")
-            check(at()>a+.2,f'{ev}: real taps on the screen did nothing, {a} to {at()}');n=g.evaluate("()=>{let n=0;while(G.st!='run'&&n++<2600)step(1/60);return n}");check(n<2600,'the match did not go on after '+ev);g.close()
+            check(r=='on',f"{k}, {'first ball' if trial else 'later ball'}: {r}");w=g.evaluate("G.wk");g.touchscreen.tap(195,560) if False else g.locator('#gmg button').first.tap();check(g.evaluate("FT.now.stage") in('fence','reach'),'tapping Fetch did nothing')
+            if k=='house':
+                for i in range(200):
+                    s=g.evaluate("FT.now&&[FT.now.stage,FT.now.good]")
+                    if s[0]!='fence':break
+                    if s[1]:g.touchscreen.tap(*((195,690) if i%2 else (195,300)))
+                    g.evaluate("run(.06)")
+                g.evaluate("run(.2)");check(g.evaluate("FT.now.stage")=='search','could not jump the fence by touch');b=g.locator('#fsp button').nth(2);b.tap();g.evaluate("run(2)");check(g.evaluate("FT.now.seen.includes(2)||FT.now.stage=='throw'"),'tapping a place did nothing')
+            else:
+                g.evaluate("run(.2)");x=g.locator('#gmg button').first.bounding_box();g.mouse.move(x['x']+50,x['y']+30);g.mouse.down();g.evaluate("run(.6)");check(g.evaluate("!!FT.now.dn"),'holding the button does not reach in');g.evaluate("()=>{let n=0;while(!FT.now.rel&&n++<400&&FT.now.dn)step(1/240)}");g.mouse.up();check(g.evaluate("!!FT.now.got||!FT.now.dn"),'letting go did nothing')
+            g.locator('#fsk').tap();g.evaluate("run(.2)");check(g.evaluate("G.st")=='run' and g.evaluate("G.wk")==w,'the match did not go on');g.close()
 @test
 def gully_visitors_come_and_go(t):
     g=t.page(2);g.evaluate(GUL)

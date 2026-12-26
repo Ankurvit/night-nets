@@ -8,7 +8,7 @@ window.playMatch=(o)=>{const seen={},bad=[];let key='',e=0,lof=0,th=0,last='',n=
     if(G.side=='bat'&&G.st=='run'&&D&&!W){const k=G.balls+'/'+G.mt.inn+'/'+G.runs;if(key!=k){key=k;e=(random()+random()-1)*.08;lof=random()<.35;th=(random()-.5)*(lof?60:150)}if(D.t>tz(D,.56)-LEAD+e){G.loft=lof;swing(th)}}
     if(G.side=='bat'&&G.st=='field')MATCH.bat();
     if((G.st=='hold'||G.st=='scene')&&G.q[0]&&!G.q[0].mini&&G.t>.25&&random()<.5)G.t=99;
-    if(G.q[0]&&G.q[0].mini&&G.t>1)G.t=99;
+    if(FT.now){const n=FT.now;if(n.stage=='ask'){random()<.7?n.tap():n.skip()}else if(random()<.0015)n.skip();else if(n.stage=='search'){if(n.good)n.pick()}else if(n.stage=='reach'&&n.dn){if(n.rel)n.up()}else if(n.good)n.tap()}
     step(1/60);
     if([G.runs,G.wk,G.balls].some(x=>!Number.isFinite(x)))bad.push('score is not a number');
     if(G.st=='hold'&&G.last!=null){const k=G.mt.inn+'/'+G.balls+'/'+G.log.length;if(k!=last){last=k;const m=document.getElementById('msg').firstChild,t=m?m.textContent:'?';seen[t]=(seen[t]||0)+1}}
