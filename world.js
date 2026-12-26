@@ -9,7 +9,7 @@ for(const k in MESH){const m=MESH[k],a=gl.createVertexArray();gl.bindVertexArray
     buf(m.w!=null?new Uint8Array(BIN,m.w,m.n*4):new Uint8Array(m.n*4));gl.enableVertexAttribArray(3);gl.vertexAttribPointer(3,4,gl.UNSIGNED_BYTE,true,0,0)}
   buf(new Uint16Array(BIN,m.i,m.t),gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);SK[k]={a,n:m.t,mn:m.mn,sz:m.sz,t:gl.UNSIGNED_SHORT}}
 const P_SK=prog(VS_SKIN,FS_CHAR,AL),P_SKS=prog(VS_SKIN,FS_SHADOW,AL),P_PR=prog(VS_PROP,FS_PROP,AL),P_PRS=prog(VS_PROP,FS_SHADOW,AL),P_HR=prog(VS_HAIR,FS_HAIR,AL),
-  P_G=prog(VS_GND,FS_GND,AL),P_SKY=prog(VS_FULL,FS_SKY),P_DN=prog(VS_FULL,FS_DOWN),P_CO=prog(VS_FULL,FS_COC),P_UP=prog(VS_FULL,FS_UP),P_PO=prog(VS_FULL,FS_POST),P_CR=prog(VS_CR,FS_CR),P_SP=prog(VS_SPR,FS_SPR,AL);
+  P_G=prog(VS_GND,FS_GND,AL),P_GR=HQ?prog(VS_GR,FS_GR):null,P_SKY=prog(VS_FULL,FS_SKY),P_DN=prog(VS_FULL,FS_DOWN),P_CO=prog(VS_FULL,FS_COC),P_UP=prog(VS_FULL,FS_UP),P_PO=prog(VS_FULL,FS_POST),P_CR=prog(VS_CR,FS_CR),P_SP=prog(VS_SPR,FS_SPR,AL);
 // ---------- textures
 const TN=(()=>{const n=256,d=new Uint8Array(n*n*4);for(let ch=0;ch<4;ch++){const o=new Float32Array(n*n);let A=1;for(let f=[8,8,16,32][ch];f<=128;f*=2){const g=new Float32Array(f*f).map(()=>rnd());
     for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x*f/n,v=y*f/n,i=floor(u),j=floor(v),a=u-i,b=v-j,s=a*a*(3-2*a),t=b*b*(3-2*b),q=(i,j)=>g[(j%f)*f+i%f];o[y*n+x]+=A*mix(mix(q(i,j),q(i+1,j),s),mix(q(i,j+1),q(i+1,j+1),s),t)}A*=.55}
@@ -161,15 +161,15 @@ MEN[0].o.nm=1;
 function placeMan(q){solve(q.P,[0,0,0],toLocal(q.lk,q),q.o,mm(T(q.x,q.y||0,q.z),RY(q.yw),SC(q.s,q.s,q.s)))}
 const toLocal=(p,q)=>{const d=sub(p,[q.x,0,q.z]);return mul(md(RY(-q.yw),d),1/(q.s||1))};
 // ---------- renderer
-let RT=null,DW=0,DH=0,scale=1;const NB=5;
+let RT=null,DW=0,DH=0,scale=1,QG=2;const NB=5;
 function fbo(t,w,h){const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{f,t,w,h}}
 const CF=HDR?gl.RGBA16F:gl.RGBA8,CT=HDR?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
 const shT=tex(SHN,SHN,null,{f:gl.DEPTH_COMPONENT24,fmt:gl.DEPTH_COMPONENT,ty:gl.UNSIGNED_INT});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
 const shF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shT,0);gl.drawBuffers([gl.NONE]);
 const SW=512,SHH=288,scF=fbo(tex(SW,SHH,null,{f:CF,ty:CT}),SW,SHH);{const d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,SW,SHH);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d)}
-function resize(){const dpr=min(window.devicePixelRatio||1,[2.2,2,1.25][TIER]),w=max(2,Math.round(cv.clientWidth*dpr*scale)),h=max(2,Math.round(cv.clientHeight*dpr*scale));if(w==DW&&h==DH)return;DW=cv.width=w;DH=cv.height=h;
+function resize(){const dpr=min(window.devicePixelRatio||1,HQ?2.4:[2.2,2,1.25][TIER]),w=max(2,Math.round(cv.clientWidth*dpr*scale)),h=max(2,Math.round(cv.clientHeight*dpr*scale));if(w==DW&&h==DH)return;DW=cv.width=w;DH=cv.height=h;
   if(RT){gl.deleteFramebuffer(RT.ms);gl.deleteFramebuffer(RT.rs.f);gl.deleteTexture(RT.rs.t);gl.deleteTexture(RT.dt);RT.rb.forEach(r=>gl.deleteRenderbuffer(r));[...RT.dn,...RT.up].forEach(x=>{gl.deleteFramebuffer(x.f);gl.deleteTexture(x.t)})}
-  const S=min([4,2,0][TIER],gl.getInternalformatParameter(gl.RENDERBUFFER,CF,gl.SAMPLES)[0]||1),ms=gl.createFramebuffer(),rb=[gl.createRenderbuffer(),gl.createRenderbuffer()];
+  const S=min(HQ?4:[4,2,0][TIER],gl.getInternalformatParameter(gl.RENDERBUFFER,CF,gl.SAMPLES)[0]||1),ms=gl.createFramebuffer(),rb=[gl.createRenderbuffer(),gl.createRenderbuffer()];
   gl.bindFramebuffer(gl.FRAMEBUFFER,ms);[[CF,gl.COLOR_ATTACHMENT0],[gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]].forEach(([f,a],i)=>{gl.bindRenderbuffer(gl.RENDERBUFFER,rb[i]);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,S,f,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,rb[i])});
   const rs=fbo(tex(w,h,null,{f:CF,ty:CT}),w,h),dt=tex(w,h,null,{f:gl.DEPTH_COMPONENT24,fmt:gl.DEPTH_COMPONENT,ty:gl.UNSIGNED_INT,near:1});gl.bindFramebuffer(gl.FRAMEBUFFER,rs.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,dt,0);
   const dn=[],up=[];let a=w,b=h;for(let i=0;i<NB;i++){a=max(1,a>>1);b=max(1,b>>1);dn.push(fbo(tex(a,b,null,{f:CF,ty:CT}),a,b));up.push(fbo(tex(a,b,null,{f:CF,ty:CT}),a,b))}
@@ -200,10 +200,10 @@ function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0
     const hi=!sh&&!far&&TIER<2&&len(sub(c,eye))<13*zoom,s=(k,m,rig,off)=>{const g=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,g.mn);gl.uniform3fv(u.uSz,g.sz);gl.uniform3fv(u.uOff,off?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(g)};
     gl.uniformMatrix4fv(u.uB,false,q.o.B);if(!sh){gl.uniform3fv(u.uKit,q.kit);gl.uniform1f(u.uBack,q.back?1:0);gl.uniform1f(u.uBeard,q.beard)}
     s(hi?'man':'manL',20);if(q.cap)s(q.cap,17+10,null,1);if(hi||q.bat){if(q.pads)s('pads',4);if(q.gl){s('glove',5,q.o.gl);s('glove',5,q.o.gr)}}}}
-function drawCrowd(VP,eye,b=.78){const u=use(P_CR,VP,eye);const V=S.v?VN.cur:null;b*=1-.4*(S.wet||0);bindT(u.uA,0,V?V.sheet:TCR.t);if(V)b=.86*(1-.4*(S.wet||0));gl.uniform3f(u.uC,0,0,CZ);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uB,b);
+function drawCrowd(VP,eye,b=.56){const u=use(P_CR,VP,eye);const V=S.v?VN.cur:null;b*=1-.4*(S.wet||0);bindT(u.uA,0,V?V.sheet:TCR.t);if(V)b=.76*(1-.4*(S.wet||0));gl.uniform3f(u.uC,0,0,CZ);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uB,b);
   for(const s of V?V.cr:CROWD){let v=0;for(const o of[-1,0,1]){const t=[s.c[0]-(s.c[2]-CZ)*.14*o,s.c[1],s.c[2]+s.c[0]*.14*o],w=VP[3]*t[0]+VP[7]*t[1]+VP[11]*t[2]+VP[15],x=VP[0]*t[0]+VP[4]*t[1]+VP[8]*t[2]+VP[12];if(w>0&&abs(x)<w*1.25+9)v=1}if(v){gl.bindVertexArray(s.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,s.n)}}}
 // the crowd sheet is rendered once from the real body model: 16 people, 4 poses each
-function crowdSheet(ven=0){const cw=[144,128,96][TIER],hh=cw*1.5,W=16*cw,H=4*hh,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+function crowdSheet(ven=0){const cw=HQ?192:[144,128,96][TIER],hh=cw*1.5,W=16*cw,H=4*hh,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const keep=MEN.map(q=>[q.on,q.P]);MEN.forEach(q=>q.on=false);const q={...MEN[2],o:Object.assign(OUT(),{bare:true}),on:true,x:0,z:0,yw:0,s:1};MEN.push(q);const cm=S.cam;S.cam={f:4};
   const C=[RUST,[.33,.03,.022],[.50,.48,.44],[.025,.05,.15],[.42,.045,.03],[.17,.18,.20],[.40,.22,.05],[.015,.10,.12],[.36,.03,.02],[.03,.03,.035],[.06,.11,.07],[.58,.55,.50],[.20,.05,.07],[.44,.05,.03],[.06,.09,.19],[.24,.20,.13]];
   const seat=o=>POSE({pel:[0,.50,0],yaw:0,lean:6,lf:[.13,.42,8,0],rf:[-.13,.42,-8,0],grip:[-.15,.62,.32],lh:[.15,.62,.32],dir:[.3,-.3,.8],free:1,...o}),stand=o=>POSE({pel:[0,.885,0],yaw:0,lean:2,lf:[.13,.05,8,0],rf:[-.13,.0,-8,0],dir:[.2,.9,.2],free:1,...o});
@@ -224,6 +224,7 @@ function scene(VP,eye,noScr){
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
   u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);
   u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(S.v?VN.wide:V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
+  if(HQ&&QG>0&&!noScr&&S.v<4&&eye[1]<7&&!(S.cover>0)){const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});const f=nrm([S.cam.c[0]-eye[0],0,S.cam.c[2]-eye[2]]),n=QG>1?210:140;u=use(P_GR,VP,eye);gl.uniform3fv(u.uMen,m);gl.uniform4f(u.uC,eye[0]+f[0]*n*.021,eye[2]+f[2]*n*.021,0,n);gl.uniform1f(u.uH,.030);gl.bindVertexArray(V_full);gl.drawArraysInstanced(gl.TRIANGLES,0,12,n*n)}
   u=use(P_SKY,VP,eye);gl.uniformMatrix4fv(u.uInv,false,inv(VP));gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS);
   if(!noScr&&TIER<2)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);drawCrowd(VP,eye);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
 }
@@ -244,9 +245,9 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
   gl.disable(gl.DEPTH_TEST);
   const pass=(p,s,d,f)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);const u=use(p);bindT(u.uA,0,s.t);gl.uniform2f(u.uPx,.5/s.w*(p==P_UP?1:2),.5/s.h*(p==P_UP?1:2));f&&f(u);full()};
-  let blur=RT.rs;if(S.dof){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),1)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
+  const FAR=HQ&&S.v!=4?.28:0,HZ=TIER>1?[0,0,0,0]:[[.060,.066,.095,.0035],[.50,.62,.74,.0011],[.50,.60,.74,.0012],[.95,.62,.36,.0011],[.55,.24,.12,.0020]][S.v];let blur=RT.rs;if(S.dof||FAR){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof?1:0);gl.uniform1f(u.uFar,FAR)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.dn[0].f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.up[0].f);const a=RT.up[0];gl.blitFramebuffer(0,0,a.w,a.h,0,0,a.w,a.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);blur=RT.up[0]}
   for(let i=0;i<NB;i++)pass(P_DN,i?RT.dn[i-1]:RT.rs,RT.dn[i],u=>gl.uniform1f(u.uTh,i?0:1.0));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }

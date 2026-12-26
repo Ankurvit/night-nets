@@ -218,7 +218,7 @@ function field(dt){const st=4,h=dt/st;B.t+=dt;if(B.re&&B.t>B.re){B.re=0;if(!B.he
   else if(q&&q.st=='hold'&&q.t>.24){q.st='throw';q.t=0}
   else if(q&&q.st=='throw'&&q.t>.14){const e=B.end,a=q.o.gr.slice(12,15),b=[0,.72,e?18.9:-1.22],d=len(sub(b,a)),r=recvAt(e);if(r!=q&&r.st!='recv'){r.st='go';r.tx=e?-.3:.3;r.tz=e?19.45:-1.8;r.sp=7}B.held=0;B.fly={a,b,t:0,T:max(.12,d/24),h:d*d*.0021,e};B.p=a;q.st='idle';hitS(1100,.2,.12)}
   if(B.dead){B.dead+=dt;if(!RN.on&&B.dead>.35)settle()}}
-function take(q,dd){const p=B.p,c=!B.first;if(c&&p[1]>.12){const hard=dd>.85||(near(q)&&len(B.v)>19);if(RND()<min(.98,(hard?.55:.88)*DF().hands)){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;const low=p[1]<.42;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});B.catch=1;
+function take(q,dd){const p=B.p,c=!B.first;if(c&&p[1]>.12){const hard=dd>.85||(near(q)&&len(B.v)>19);if(RND()<min(.985,(hard?.82:.97)*(DF().hands<1?1-(1-DF().hands)*.45:DF().hands))){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;const low=p[1]<.42;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});B.catch=1;
       const who=q.i==1?'caught behind':q.i>1&&q.x*G.H<0&&q.z<-5&&hypot(q.x,q.z)<16?'caught at slip':q.i==0?'caught and bowled':region()=='straight'?'caught down the ground':'caught at '+region();G.st='hold';if(low&&RND()<.75){msg('Is it clean?','umpires want a look','',1500);G.q=[wait(1.3),card('Checking the catch'),replayTape(1.5,'catch',q)];const ok=RND()<.82;G.fin=()=>verdict(ok,()=>ok?result('W','CAUGHT',who,'out',1):result(0,'NOT OUT','it touched the grass','',1))}else result('W','CAUGHT',who,'out');return}
     msg('Dropped','','out',1100);CM.say('drop',true);roar(.5);B.first=1;B.v=[(RND()-.5)*3,1.5,(RND()-.5)*3];B.air=true;B.live=false;B.re=B.t+.28;q.st='pick';q.t=-.3;return}
   B.first=B.first||1;B.held=q.i+1;q.st='pick';q.t=0;q.dv=dd>.9&&len(B.v)>9;hitS(400,.3,.08)}
@@ -370,7 +370,7 @@ let last=0,acc=[],frozen=0,up=0,calmF=0,tries=0;function loop(n){const r=(n-last
   if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else step(dt)}render()}}catch(e){bootFail(e);return}
     // drop resolution quickly when frames are slow, very slow ones above all
     // and give it back once they are quick again. The first seconds do not count: the phone is still busy loading
-    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&scale>.5){scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
+    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&HQ&&QG>0){QG=a>.045?0:QG-1;calmF=0;}else if(a>.024&&scale>.5){if(HQ&&scale<.75)try{localStorage.setItem('nn_hq','0')}catch{}scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
   if(++up==40)bootOK();requestAnimationFrame(loop)}
 let booted=0;async function boot(d){if(booted++)return;try{
   if(d&&d.name){$('fn').value=d.name;$('fnum').value=d.num;G.lvl=d.lvl||1;G.kmh=d.kmh||PRE[d.pace??1];G.len=d.len||'mix';G.mov=d.mov||'mix';syncBowl()}
@@ -380,6 +380,6 @@ let booted=0;async function boot(d){if(booted++)return;try{
   await paint('Letting the crowd in');MEN.forEach((q,i)=>{q.P=pp({})});home();MEN.forEach(placeMan);crowdSheet();
   CLIP.init();DUEL.init();MATCH.init();MP.init();NEWS.init();VN.init();RAIN.init();await paint('Players walking out');step(.016);render();$('load').remove();requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
 CM.init();
-$('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot')}catch{}location.reload()};
+$('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));

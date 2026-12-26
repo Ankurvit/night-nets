@@ -25,7 +25,7 @@ CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.ball
 ok=False
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns'])
-    g=b.new_page(viewport={'width':390,'height':740});g.add_init_script(('window.WALL=2;' if path=='direct' else '')+('window.WALL=1;' if path=='wall' and role=='guest' else '')+('window.LAG=300;' if path=='far' else '')+PRE)
+    g=b.new_page(viewport={'width':390,'height':740});g.add_init_script(('window.WALL=2;' if path=='direct' else '')+('window.WALL=1;' if path=='hotel' or path=='wall' and role=='guest' else '')+('window.LAG=300;' if path=='far' else '')+PRE)
     if path not in('any','direct'):g.route('**/unpkg.com/**',lambda r:r.abort())
     g.on('pageerror',lambda e:R['errors'].append(str(e)[:400]))
     try:

@@ -1,7 +1,5 @@
 # Night Nets
 
-A mobile cricket fun game. Play it at https://ankurvit.github.io/night-nets/
-
 A 3D cricket batting game that runs in a phone browser. Plain JavaScript and WebGL 2, with no build step. Live matches load one library, PeerJS, to connect the two phones.
 
 - Toss the coin, then bat and bowl a full match of 2 to 50 overs, on easy, medium or hard
@@ -23,7 +21,7 @@ Then open http://localhost:8000.
 
 ## Put it on the web
 
-In the repository, open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save. The game appears at `https://ankurvit.github.io/night-nets/` a minute or two later.
+In the repository, open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save. The game appears at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/` a minute or two later.
 
 ## Files
 

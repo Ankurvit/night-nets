@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.14.0 (2026-12-26)
+
+**A big step up in graphics, most of all on newer phones**
+
+- Newer phones and computers now draw real blades of grass around the players, softer shadows, a larger picture and smoother edges. If a phone cannot keep up, the game turns these down by itself.
+- Night matches look like night: a bright ground under the lights, darker stands and a little haze.
+- The outfield is a truer green with clearer mowing stripes.
+- Shirts and trousers crease like cloth. Pads have canvas, stitching and scuffs.
+- Hotel, office and college Wi-Fi works again for live matches. The game now has four separate relays that such networks let through, instead of one.
+- Fielders hold on to far more of their catches.
+- Friend is now called Multiplayer on the menu, and Voices is now called Commentary.
+
 ## 0.13.1 (2026-12-26)
 
 **Says so when Wi-Fi blocks a live match**
