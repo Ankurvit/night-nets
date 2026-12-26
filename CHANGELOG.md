@@ -2,6 +2,17 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.24.0 (2026-12-26)
+
+**Commentary that sounds natural**
+
+- Mars feels like Mars again: everybody bounds higher, floats longer and takes slow, long strides, in challenges too.
+- Maya and Raja were recorded again in Hindi and English, a whole line at a time and with much more feeling. Nothing is joined together from pieces any more.
+- They are faster, and the pauses between them are almost gone.
+- They say a player's name only at the big moments: fours, sixes and wickets.
+- When a ball interrupts a story, they carry on from the very next line.
+- Fixed: when you set your own field, the fielder you placed stays where you put him. If there are too many outside the circle, somebody else moves in, and the game tells you who.
+
 ## 0.23.0 (2026-12-26)
 
 **Bright grounds, full stands and your real face**

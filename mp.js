@@ -101,4 +101,4 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
     // back from another app: phones cut the line while the game is hidden
     let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=performance.now();return}seen=performance.now();if(raw&&raw.wake)raw.wake(performance.now()-hid>4000);if(them)for(const p of out)p.t=0})}
   return{myOver,fresh,due,readyUp,peerReady,pair,get role(){return role},get co(){return co},get joint(){return joint},init,open,host,join,toss,send:(k,d)=>send(k,k=='ball'?{...d,k:k,b:d.k}:d),live,input,steps,settleUp,leave,share:shareSet,lost,id:()=>++ids+(role=='host'?0:5e8),get on(){return on},get name(){return name},get team(){return team},get bwl(){return bwl},set bwl(v){bwl=v},get L(){return L},get code(){return code},get key(){let h=7;for(const c of code||'x')h=(h*31+c.charCodeAt(0))%99991;return h+matchNo*13},take:()=>wait_.shift(),pauseSay:p=>on&&send('pz',{on:p?1:0})}})();
-//@0.23.0
+//@0.24.0
