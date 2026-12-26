@@ -1,0 +1,1650 @@
+[
+[
+"en",
+"hello0",
+1.0,
+5.36,
+"Good morning. I am Sharma Sir. Bat, pads, and both eyes open. Let us begin.",
+" Good morning, I am Sharma sir, bat, pads and both eyes open. Let us begin."
+],
+[
+"en",
+"hello1",
+0.974,
+4.4,
+"Six in the morning, and you came. That is already better than half the class.",
+" 6 in the morning and you came. That is already better than half the class."
+],
+[
+"en",
+"hello2",
+1.0,
+5.34,
+"Welcome back. Take guard, watch the ball, and leave the big shots at home for now.",
+" Welcome back, take guard, watch the ball and leave the big shots at home for now."
+],
+[
+"en",
+"perfect0",
+1.0,
+3.03,
+"That is the one. Same timing, every time.",
+" That is the one.  Same timing every time."
+],
+[
+"en",
+"perfect1",
+1.0,
+2.07,
+"Perfect. Hold on to that feeling.",
+" Perfect. Hold on to that feeling."
+],
+[
+"en",
+"perfect2",
+1.0,
+5.06,
+"Beautiful contact. I have nothing to add, and I always have something to add.",
+" beautiful contact. I have nothing to add and I always have something to add."
+],
+[
+"en",
+"perfect3",
+1.0,
+2.91,
+"Right off the middle. The ball did not even hurt.",
+" right off the middle. The ball did not even hurt."
+],
+[
+"en",
+"perfect4",
+1.0,
+3.11,
+"Lovely. That is what the early mornings are for.",
+" Lovely, that is what the early mornings are for."
+],
+[
+"en",
+"good0",
+0.933,
+2.93,
+"Good. A touch closer and it is perfect.",
+" Good. Attach closer and it is perfect."
+],
+[
+"en",
+"good1",
+1.0,
+3.22,
+"Nicely done. Small adjustment, big difference.",
+" Nicely done, small adjustment, big difference."
+],
+[
+"en",
+"good2",
+1.0,
+3.32,
+"That will do. Keep the head still and it will get better.",
+" that will do. Keep the head still and it will get better."
+],
+[
+"en",
+"good3",
+1.0,
+2.06,
+"Good contact. Now do it again.",
+" Good contact. Now do it again."
+],
+[
+"en",
+"good4",
+1.0,
+4.22,
+"Solid. I would pay to watch that. Not a lot, but I would pay.",
+" solid. I would pay to watch that. Not a lot but I would pay."
+],
+[
+"en",
+"early0",
+1.0,
+2.72,
+"A little early. Let the ball come to you.",
+" a little early. Let the ball come to you."
+],
+[
+"en",
+"early1",
+1.0,
+2.81,
+"You are through the shot too soon. Wait for it.",
+" You are through the shot too soon.  Wait for it."
+],
+[
+"en",
+"early2",
+1.0,
+3.26,
+"Slightly early. The ball is coming, I promise.",
+" Slightly early. The ball is coming. I promise."
+],
+[
+"en",
+"early3",
+1.0,
+3.58,
+"Early by a fraction. Count one more beat, then swing.",
+" early by a fraction. Count one more beat then swing."
+],
+[
+"en",
+"early20",
+1.0,
+4.05,
+"Much too early. The ball had not even left home.",
+" much too early. The ball had not even left home."
+],
+[
+"en",
+"early21",
+0.966,
+3.99,
+"Way too soon. Watch it right out of the hand, then decide.",
+" Wait too soon. Watch it right out of the hand then decide."
+],
+[
+"en",
+"early22",
+0.979,
+3.37,
+"You finished the shot before the ball arrived. Slow down.",
+" You've finished the shot before the ball arrived.  Slow down."
+],
+[
+"en",
+"late0",
+1.0,
+2.78,
+"A little late. Start the bat down sooner.",
+" a little late. Start the bat down sooner."
+],
+[
+"en",
+"late1",
+1.0,
+2.36,
+"Just behind it. Pick the bat up earlier.",
+" Just behind it.  Pick the bat up earlier."
+],
+[
+"en",
+"late2",
+1.0,
+3.77,
+"Slightly late. Get the hands moving as the ball pitches.",
+" slightly late. Get the hands moving as the ball pitches."
+],
+[
+"en",
+"late3",
+1.0,
+3.23,
+"Late by a fraction. Be ready before the bowler lets go.",
+" late by a fraction. Be ready before the bowler lets go."
+],
+[
+"en",
+"late20",
+1.0,
+3.29,
+"Very late. The ball has gone for breakfast already.",
+" Very late. The ball has gone for breakfast already."
+],
+[
+"en",
+"late21",
+1.0,
+3.8,
+"Too late. Lift the bat before the ball is bowled, not after.",
+" Too late. Lift the bat before the ball is bowled, not after."
+],
+[
+"en",
+"late22",
+0.968,
+3.63,
+"That one beat you for time. Shorter backlift, quicker hands.",
+" that one beat you for time. Short a back lift, quicker hands."
+],
+[
+"en",
+"early30",
+0.985,
+6.52,
+"That is three early in a row. Breathe out as the ball is bowled. It slows everybody down.",
+" that is three early in a row.  Breathe out as the ball is bold.  It slows everybody down."
+],
+[
+"en",
+"early31",
+1.0,
+4.58,
+"You keep going early. Say the word wait to yourself, then swing.",
+" you keep going early. Say the word, wait to yourself, then swing."
+],
+[
+"en",
+"late30",
+0.972,
+4.46,
+"Late three times now. Bat up as the bowler jumps. Give yourself time.",
+" Lay three times now.  Bat up as the bowler jumps.  Give yourself time."
+],
+[
+"en",
+"late31",
+1.0,
+3.56,
+"Still late. Forget the power, just meet the ball on time.",
+" Still late. Forget the power. Just meet the ball on time."
+],
+[
+"en",
+"better0",
+1.0,
+2.67,
+"Better. Much closer than the last one.",
+" Better much closer than the last one."
+],
+[
+"en",
+"better1",
+0.963,
+2.71,
+"You see? You listened, and it worked.",
+" You see, you listen and it worked."
+],
+[
+"en",
+"better2",
+1.0,
+3.17,
+"That is an improvement. Keep going the same way.",
+" That is an improvement. Keep going the same way."
+],
+[
+"en",
+"better3",
+1.0,
+2.37,
+"Good correction. That is how you learn.",
+" Good correction. That is how you learn."
+],
+[
+"en",
+"leavegood0",
+1.0,
+2.66,
+"Good leave. Not every ball deserves you.",
+" Good leave. Not every ball deserves you."
+],
+[
+"en",
+"leavegood1",
+1.0,
+3.54,
+"Well left. That was never going to hit the stumps.",
+" well left. That was never going to hit the stumps."
+],
+[
+"en",
+"leavegood2",
+0.99,
+3.55,
+"Excellent judgement. The bravest shot is sometimes no shot.",
+" Excellent judgment. The bravest shot is sometimes no shot."
+],
+[
+"en",
+"leavebad0",
+1.0,
+2.85,
+"You have to play that one. It was on the stumps.",
+" You have to play that one.  It was on the stumps."
+],
+[
+"en",
+"leavebad1",
+1.0,
+5.33,
+"No, no. That needed a bat. Straight balls must be played.",
+" No, no. That needed a bat. Straight balls must be played."
+],
+[
+"en",
+"bowled0",
+0.935,
+3.59,
+"Bowled. Straight bat for straight balls, always.",
+" BOLD! Straight back for straight balls always!"
+],
+[
+"en",
+"bowled1",
+1.0,
+3.85,
+"That has gone through you. Bat and pad closer together.",
+" that has gone through you, bat and pad closer together."
+],
+[
+"en",
+"bowled2",
+1.0,
+3.69,
+"Stumps gone. We will put them back. Play the next one straighter.",
+" Stumps gone. We will put them back. Play the next one straighter."
+],
+[
+"en",
+"block0",
+0.917,
+3.46,
+"Good defence. Soft hands, bat close to the pad.",
+" Good defense. Soft hands, bat close to the bat."
+],
+[
+"en",
+"block1",
+1.0,
+3.4,
+"Well blocked. Nobody claps for it, but I noticed.",
+" Well blocked. Nobody claps for it, but I noticed."
+],
+[
+"en",
+"block2",
+0.978,
+3.83,
+"Solid defence. That ball would have got many people out.",
+" solid defense. That ball would have got many people out."
+],
+[
+"en",
+"driveshort0",
+1.0,
+4.08,
+"That was short. Do not drive it. Go back, and pull or cut.",
+" that was short. Do not drive it. Go back and pull or cut."
+],
+[
+"en",
+"driveshort1",
+1.0,
+3.0,
+"Short ball, back foot. You went forward to it.",
+" short ball, back foot, you went forward to it."
+],
+[
+"en",
+"pullfull0",
+1.0,
+3.98,
+"Too full for a cross bat. Come forward and drive it straight.",
+" too full for a cross bat. Come forward and drive it straight."
+],
+[
+"en",
+"pullfull1",
+1.0,
+3.55,
+"Do not pull a full ball. Show it the full face of the bat.",
+" Do not pull a full ball.  Show it the full face of the bat."
+],
+[
+"en",
+"cutclose0",
+1.0,
+3.33,
+"Too close to cut. You need room for that shot.",
+" too close to cut. You need room for that shot."
+],
+[
+"en",
+"cutclose1",
+0.989,
+4.3,
+"No width there. Leave the cut alone, and play it straight.",
+" No with there.  Leave the cut alone and play it straight."
+],
+[
+"en",
+"wrongside0",
+1.0,
+4.84,
+"That was outside off, and you dragged it to leg. Play it where it wants to go.",
+" That was outside off and you dragged it to leg.  Play it where it wants to go."
+],
+[
+"en",
+"wrongside1",
+1.0,
+5.78,
+"On your legs, and you hit it to the off side. Use your wrists and work it to leg.",
+" on your legs and you hit it to the off side. Use your wrists and work it to leg."
+],
+[
+"en",
+"yorkswing0",
+0.926,
+3.94,
+"That was a yorker. Do not swing. Dig it out, and take the single.",
+" that was a yawka. Do not swing. Dig it out and take the single."
+],
+[
+"en",
+"yorkswing1",
+0.961,
+3.5,
+"At your toes. Bat down early, forget the big shot.",
+" at your toes, back down early, forget the big shot."
+],
+[
+"en",
+"loft0",
+0.914,
+3.83,
+"In the air, and not middled. That is a catch in a match.",
+" in the air and not mid-out. That is a catch in a match."
+],
+[
+"en",
+"loft1",
+1.0,
+3.41,
+"Keep it down until the timing is right. Then you may fly.",
+" Keep it down until the timing is right then you may fly."
+],
+[
+"en",
+"loftgood0",
+1.0,
+4.1,
+"High, clean, and gone. Somebody please fetch that ball.",
+" High, clean and gone.  Somebody please fetch that ball."
+],
+[
+"en",
+"loftgood1",
+1.0,
+3.64,
+"That is how you hit in the air. Straight, and from the middle.",
+" That is how you hit in the air, straight and from the middle."
+],
+[
+"en",
+"edge0",
+1.0,
+4.13,
+"Edged. You reached for it. Get closer to the ball first.",
+" edged. You reached for it. Get closer to the ball first."
+],
+[
+"en",
+"edge1",
+1.0,
+3.28,
+"That took the edge. Head over the ball, then hands.",
+" that took the edge, head over the ball, then hands."
+],
+[
+"en",
+"outswing0",
+1.0,
+3.77,
+"It was swinging away, and you chased it. Let that one go.",
+" It was swinging away and you chased it.  Let that one go."
+],
+[
+"en",
+"outswing1",
+1.0,
+3.96,
+"Outswinger. Play it late, or do not play it at all.",
+" out swinger. Play it late or do not play it at all."
+],
+[
+"en",
+"spinmiss0",
+0.985,
+2.84,
+"Spin. Watch the hand, then wait for the turn.",
+" pin, watch the hand then wait for the turn."
+],
+[
+"en",
+"spinmiss1",
+0.982,
+4.41,
+"You played for a straight one. It turned. Go right forward, or right back.",
+" You played for a straight one.  It turned.  Go right forward or light back."
+],
+[
+"en",
+"weakyork0",
+0.94,
+3.23,
+"Yorkers are troubling you. Good. Here come some more.",
+" Yokas are troubling you. Good. Here comes some more."
+],
+[
+"en",
+"weakfull0",
+1.0,
+3.52,
+"Full balls are your weak spot today. We will stay with them.",
+" Full balls are your weak spot today.  We will stay with them."
+],
+[
+"en",
+"weakgood0",
+0.979,
+4.09,
+"Good length is asking you questions. Let us find the answers.",
+" Good Lent is asking you questions. Let us find the answers."
+],
+[
+"en",
+"weakshort0",
+0.989,
+3.48,
+"The short ball worries you. So that is what you will get.",
+" the shot ball worries you. So that is what you will get."
+],
+[
+"en",
+"weakspin0",
+1.0,
+4.62,
+"Spin is your problem today. We will fix it slowly, like spin.",
+" Spin is your problem today.  We will fix it slowly like spin."
+],
+[
+"en",
+"weakswing0",
+1.0,
+4.04,
+"The moving ball is beating you. Let me send a few more.",
+" The moving ball is beating you.  Let me send a few more."
+],
+[
+"en",
+"weakdone0",
+1.0,
+3.14,
+"That weakness is getting smaller. Well worked.",
+" that weakness is getting smaller.  Well worked."
+],
+[
+"en",
+"weakdone1",
+1.0,
+3.48,
+"You have sorted that out. Now we can move on.",
+" You have sorted that out.  Now we can move on."
+],
+[
+"en",
+"dstraight0",
+1.0,
+3.94,
+"First drill. Three straight drives, along the ground. No heroes.",
+" First drill, three straight drives along the ground, no heroes."
+],
+[
+"en",
+"dblock0",
+0.928,
+4.43,
+"Next drill. Defend three in a row. Tap, do not hit.",
+" Next drill, defend 3 in a row, tap, do not hit."
+],
+[
+"en",
+"dleave0",
+1.0,
+4.12,
+"A drill for the head. Leave the wide ones, and play the straight ones.",
+" A drill for the head.  Leave the wide ones and play the straight ones."
+],
+[
+"en",
+"dpull0",
+1.0,
+3.41,
+"Short balls now. Go back, and pull or cut three of them.",
+" Short balls now. Go back and pull or cut three of them."
+],
+[
+"en",
+"dspin0",
+1.0,
+2.89,
+"Slow bowling now. Play three spinners, with good timing.",
+" Slow bowling now. Play three spinners with good timing."
+],
+[
+"en",
+"dloft0",
+0.972,
+4.3,
+"You have earned this one. Hit two in the air, straight, from the middle.",
+" You have earned this one. Hit 2 in the air, straight from the middle."
+],
+[
+"en",
+"dyork0",
+0.947,
+4.55,
+"Yorkers. Keep three of them out. Any way you like, except with your toes.",
+" Your curse, keep three of them out, any way you like except with your toes."
+],
+[
+"en",
+"dok0",
+1.0,
+1.6,
+"Drill done. Very good.",
+" Drill done. Very good."
+],
+[
+"en",
+"dok1",
+1.0,
+3.21,
+"That is the drill finished. Take a sip of water.",
+" That is the drill finished.  Take a sip of water."
+],
+[
+"en",
+"dok2",
+0.9,
+3.06,
+"Done. You make it look easier than I do.",
+" Chan, you make it look easier than I do."
+],
+[
+"en",
+"dfail0",
+1.0,
+3.01,
+"Not this time. We will come back to that drill.",
+" Not this time. We will come back to that drill."
+],
+[
+"en",
+"dfail1",
+1.0,
+4.27,
+"That drill has beaten you for today. It happens. Next one.",
+" That drill has beaten you for today.  It happens.  Next one."
+],
+[
+"en",
+"up0",
+1.0,
+3.88,
+"This is too easy for you. Next time, take the level up by one.",
+" This is too easy for you.  Next time, take the level up by one."
+],
+[
+"en",
+"down0",
+1.0,
+4.63,
+"There is no shame in a lower level. Get the timing first, then climb.",
+" There is no shame. In a lower level get the timing first then climb."
+],
+[
+"en",
+"endtop0",
+0.882,
+5.09,
+"Class is over. That was excellent. Do not tell the others I said so.",
+" That was excellent. Do not tell the others I said so."
+],
+[
+"en",
+"endok0",
+1.0,
+3.88,
+"Class is over. Good work. I can see the progress.",
+" Class is over.  Good work.  I can see the progress."
+],
+[
+"en",
+"endlow0",
+0.968,
+3.96,
+"Class is over. A hard morning, but you stayed. That counts.",
+" The class is over. A hard morning, but you stayed. That counts."
+],
+[
+"en",
+"fearly0",
+1.0,
+4.33,
+"One thing to fix. You are early. Let the ball come to you.",
+" One thing to fix.  You are early.  Let the ball come to you."
+],
+[
+"en",
+"flate0",
+1.0,
+4.46,
+"One thing to fix. You are late. Get the bat up sooner.",
+" One thing to fix. You are late. Get the bat up sooner."
+],
+[
+"en",
+"fshot0",
+1.0,
+4.69,
+"One thing to fix. Shot selection. Match the shot to the length of the ball.",
+" One thing to fix, shot selection, match the shot to the length of the ball."
+],
+[
+"en",
+"ffoot0",
+1.0,
+5.06,
+"One thing to fix. Your feet. Forward to the full ones, back to the short ones.",
+" One thing to fix, your feet forward to the full ones, back to the short ones."
+],
+[
+"en",
+"fleave0",
+1.0,
+5.91,
+"One thing to fix. Know your off stump. Leave what is wide, and play what is straight.",
+" One thing to fix. Know your off stump. Leave what is wide and play what is straight."
+],
+[
+"en",
+"fnone0",
+1.0,
+3.86,
+"Nothing big to fix today. Come again tomorrow, and do the same.",
+" Nothing big to fix today. Come again tomorrow and do the same."
+],
+[
+"en",
+"best0",
+1.0,
+2.5,
+"And that is your best report card so far.",
+" and that is your best report card so far."
+],
+[
+"en",
+"joke0",
+1.0,
+4.47,
+"When I was your age, the nets had no net. We just ran a lot.",
+" When I was your age, the nets had no net.  We just ran a lot."
+],
+[
+"en",
+"joke1",
+1.0,
+3.79,
+"The tea here is terrible. I drink it for discipline.",
+" The tea here is terrible. I drink it for discipline."
+],
+[
+"en",
+"joke2",
+1.0,
+4.28,
+"That dog comes every morning. Better attendance than the captain.",
+" that dog comes every morning. Better attendance than the captain."
+],
+[
+"en",
+"joke3",
+1.0,
+4.78,
+"I once hit a six on this ground. The ball is still in the principal's office.",
+" I once hit a six on this ground.  The ball is still in the principal's office."
+],
+[
+"en",
+"joke4",
+1.0,
+4.52,
+"Remember, the bat is not a broom. Although this ground could use one.",
+" Remember the bat is not a broom although this ground could use one."
+],
+[
+"hi",
+"hello0",
+0.969,
+6.57,
+"सुप्रभात। मैं शर्मा सर। बल्ला, पैड, और दोनों आँखें खुली रखो। शुरू करते हैं।",
+" सुप्रभात, मैं शर्मासर, बल्ला पैड और दोनो आखे खूली रको, शूरूक रते है."
+],
+[
+"hi",
+"hello1",
+0.885,
+5.07,
+"सुबह के छह बजे, और तुम आ गए। आधी क्लास से तो यहीं आगे हो।",
+" सुबह के 6 बजे और तुम आगय, आदी कलास से तो यही आगे हो"
+],
+[
+"hi",
+"hello2",
+0.889,
+5.43,
+"फिर से स्वागत है। गार्ड लो, गेंद देखो, और बड़े शॉट अभी घर पर रहने दो।",
+" फिर से स्वागत है, गाडलो, गेन देको, और बड़े शोट अभी गर पर रहने दो."
+],
+[
+"hi",
+"perfect0",
+0.882,
+3.49,
+"बस, यही चाहिए। हर बार यही टाइमिंग।",
+" बस यही चहीए, हर भार यही ताइमिंग."
+],
+[
+"hi",
+"perfect1",
+0.889,
+2.64,
+"बिलकुल सही। इस एहसास को याद रखना।",
+" भिलकुल सही इस अहसास को याद रखना"
+],
+[
+"hi",
+"perfect2",
+1.0,
+5.13,
+"शानदार। कहने को कुछ नहीं है, और मेरे पास हमेशा कुछ होता है।",
+" शान्दार कहने को कुछ नहीं है, और मेरे पास हमेशा कुछ होता है"
+],
+[
+"hi",
+"perfect3",
+0.727,
+3.09,
+"सीधे बल्ले के बीच से। गेंद को भी मज़ा आया।",
+" सीदे बल्लेके भीज़ से गेंगो भी मजा आया"
+],
+[
+"hi",
+"perfect4",
+0.905,
+3.59,
+"बहुत ख़ूब। सुबह जल्दी उठने का यही फ़ायदा है।",
+" बहुत खुब, सुबव जल्दी उठने का यही फाएदा है"
+],
+[
+"hi",
+"good0",
+0.857,
+3.54,
+"अच्छा है। बस ज़रा सा और, फिर एकदम सही।",
+" बस जरासा और फिर एक दम सहीज"
+],
+[
+"hi",
+"good1",
+0.714,
+2.84,
+"बढ़िया। छोटा सा सुधार, बड़ा फ़र्क।",
+" बड़िया, चोता सा सुदार बड़ा फरक"
+],
+[
+"hi",
+"good2",
+0.889,
+3.04,
+"ठीक है। सिर स्थिर रखो, और बेहतर होगा।",
+" तीक है, सिर्स तेर रखो और बहतर होगा"
+],
+[
+"hi",
+"good3",
+0.947,
+3.07,
+"अच्छा लगा बल्ले पर। अब यही फिर से करो।",
+" अच्छा लगा बल्ले पर, अभी यही फिर से करो."
+],
+[
+"hi",
+"good4",
+0.885,
+4.4,
+"मज़बूत शॉट। इसे देखने के लिए मैं टिकट भी ले लूँ। सस्ता वाला।",
+" मस्बुछ शोट  इसे देखने के लिए  मैं टिकट भी लेलू  सस्था वाला"
+],
+[
+"hi",
+"early0",
+1.0,
+2.95,
+"ज़रा जल्दी। गेंद को अपने पास आने दो।",
+" ज़रा जल्दी गेंद को अपने पास आने दो"
+],
+[
+"hi",
+"early1",
+0.786,
+2.34,
+"शॉट पहले निकल गया। थोड़ा रुको।",
+" शोड पहले निकल गया. तोला रुको."
+],
+[
+"hi",
+"early2",
+0.839,
+3.37,
+"हल्का सा जल्दी। गेंद आ रही है, वादा है।",
+" रखा सा जल्दी गेंद आरही है, वादा है"
+],
+[
+"hi",
+"early3",
+0.905,
+3.69,
+"बस एक पल जल्दी। मन में एक गिनो, फिर घुमाओ।",
+" बस एक पल जल्डी  मन में एक गिनो फिर खुमाओ"
+],
+[
+"hi",
+"early20",
+0.732,
+3.5,
+"बहुत जल्दी। गेंद तो अभी घर से निकली भी नहीं थी।",
+" बहुत ज़डी, गें तो अभी गर से निक्री भी नहीं फीग."
+],
+[
+"hi",
+"early21",
+0.815,
+4.05,
+"बहुत पहले घुमा दिया। हाथ से निकलती गेंद देखो, फिर तय करो।",
+" बहुत पहले गूमा डिया, हाज से निकलती गेन देखो, फिर तैए करो."
+],
+[
+"hi",
+"early22",
+1.0,
+3.87,
+"गेंद के आने से पहले ही शॉट पूरा हो गया। आराम से।",
+" गेंद के आने से पहले ही शोट पुरा हो गया  आराम से"
+],
+[
+"hi",
+"late0",
+0.872,
+3.17,
+"ज़रा देर हो गई। बल्ला थोड़ा पहले नीचे लाओ।",
+" जरा देर होगगग, बल्ला फोडा पहले नीचे लाओ."
+],
+[
+"hi",
+"late1",
+0.941,
+2.64,
+"बस पीछे रह गए। बल्ला पहले उठाओ।",
+" बस पीछे रहे गय, बल्ला पहले उठाओ."
+],
+[
+"hi",
+"late2",
+0.744,
+4.38,
+"हल्की सी देर। गेंद टप्पा खाए, तब तक हाथ चल पड़ें।",
+" रखी सी देर गें तपा खाए तब तक हाज चल पडे"
+],
+[
+"hi",
+"late3",
+0.898,
+4.51,
+"एक पल की देर। गेंदबाज़ के छोड़ने से पहले तैयार रहो।",
+" एक पल की देल गेंदबाज के चोडने से पहले तटयार रहो"
+],
+[
+"hi",
+"late20",
+0.757,
+3.1,
+"बहुत देर। गेंद तो नाश्ता करने निकल गई।",
+" बहुद देर गें तो नाश्टा कर में निकल गगी"
+],
+[
+"hi",
+"late21",
+0.958,
+3.74,
+"देर हो गई। बल्ला गेंद डलने से पहले उठाओ, बाद में नहीं।",
+" देर होगे, बल्ला गें डलने से पहले उठाओ, बाद में नहीं"
+],
+[
+"hi",
+"late22",
+0.87,
+4.14,
+"इस गेंद ने समय से हरा दिया। छोटी बैकलिफ़्ट, तेज़ हाथ।",
+" इस गेन ने समें से हरा दिया  चोटी बैक्लिट तेज हाथ"
+],
+[
+"hi",
+"early30",
+0.862,
+4.88,
+"तीन बार लगातार जल्दी। गेंद डलते ही साँस छोड़ो। सब धीमा हो जाएगा।",
+" तीन भार लगातार जल्दी गेंद डलते ही सांस चोलो, सब दीमा हो जाएगा"
+],
+[
+"hi",
+"early31",
+0.913,
+4.35,
+"बार बार जल्दी हो रही है। मन में बोलो रुको, फिर घुमाओ।",
+" बार बार जल्दी हो रही है, वन में बोलो रुको फिर गूमाओ."
+],
+[
+"hi",
+"late30",
+0.915,
+4.62,
+"तीसरी बार देर। गेंदबाज़ उछले, तभी बल्ला उठाओ। अपने को समय दो।",
+" तीस्री बार देर, गेन बाज उच्ले, तभी बल्ला उठाओ, अपने को समेदो."
+],
+[
+"hi",
+"late31",
+0.894,
+3.93,
+"अब भी देर। ताक़त भूल जाओ, बस समय पर गेंद से मिलो।",
+" अब भी देर ताकत बूल जाँ, बस समय पर गेंज से मिलो."
+],
+[
+"hi",
+"better0",
+0.929,
+2.02,
+"बेहतर। पिछली से बहुत क़रीब।",
+" बहेतर पिछली से बहुत करीम"
+],
+[
+"hi",
+"better1",
+1.0,
+2.5,
+"देखा? बात मानी, और काम बन गया।",
+" देखा बात्मानी और काम बन गया"
+],
+[
+"hi",
+"better2",
+0.727,
+2.9,
+"सुधार दिख रहा है। ऐसे ही चलते रहो।",
+" सुदहार दिक्रहा है, आजे ही चलते रहो."
+],
+[
+"hi",
+"better3",
+0.875,
+2.8,
+"अच्छा सुधार। सीखना इसी को कहते हैं।",
+" अच्छा सुदार, सीक्ना इसी को कहते हैं"
+],
+[
+"hi",
+"leavegood0",
+0.9,
+3.31,
+"अच्छा छोड़ा। हर गेंद तुम्हारे लायक नहीं होती।",
+" अच्छा चोला, हर गेंद तुमहरे लायक नहीं होती."
+],
+[
+"hi",
+"leavegood1",
+0.75,
+3.54,
+"बहुत बढ़िया। वो विकेट पर आने वाली थी ही नहीं।",
+" बग़ई बड़िया वो विकेट पर आने बाली ती ही नहीं"
+],
+[
+"hi",
+"leavegood2",
+0.963,
+5.04,
+"शानदार समझ। कभी कभी सबसे बहादुर शॉट, शॉट न खेलना है।",
+" शान्दार समज कभी-कभी सबसे बहादुर शोट शोट ना खेलना है"
+],
+[
+"hi",
+"leavebad0",
+0.857,
+2.8,
+"इसे खेलना था। गेंद विकेट पर थी।",
+" इसे खेलना ता गेंद रिकेट पर थी"
+],
+[
+"hi",
+"leavebad1",
+0.829,
+4.85,
+"नहीं, नहीं। यहाँ बल्ला चाहिए था। सीधी गेंद हमेशा खेलो।",
+" नहीं, नहीं  यहां बला च़े था  सीटी गेन हमेशा खेलो"
+],
+[
+"hi",
+"bowled0",
+0.824,
+3.01,
+"बोल्ड। सीधी गेंद पर हमेशा सीधा बल्ला।",
+" बोल्ड सीदी गेन पर हमेशा सीदा बल्ला"
+],
+[
+"hi",
+"bowled1",
+0.791,
+3.5,
+"गेंद बीच से निकल गई। बल्ला और पैड पास रखो।",
+" गेंद भीज से निकल गए, बल्ला और पैद पास रख हो."
+],
+[
+"hi",
+"bowled2",
+0.885,
+4.15,
+"विकेट गया। कोई बात नहीं, फिर लगा देंगे। अगली सीधे बल्ले से।",
+" विकेट गया, कोई भात नहीं, फिर लगा देंगे अगरी सीथे बल्ले से"
+],
+[
+"hi",
+"block0",
+0.811,
+3.23,
+"अच्छा बचाव। नरम हाथ, बल्ला पैड के पास।",
+" अच्छा बचाओ नरम हात बला पैद के पास"
+],
+[
+"hi",
+"block1",
+0.957,
+3.92,
+"बढ़िया रोका। ताली कोई नहीं बजाएगा, पर मैंने देख लिया।",
+" बड़िया रोका ताली कोई नहीं बजाएगा, पर मैंने देख लिया"
+],
+[
+"hi",
+"block2",
+0.727,
+3.32,
+"मज़बूत बचाव। इस गेंद पर कई लोग आउट होते।",
+" मस्बुद बचाओ, इस गेन पर कई लोग अव्ट होते."
+],
+[
+"hi",
+"driveshort0",
+0.816,
+4.94,
+"ये छोटी गेंद थी। ड्राइव मत करो। पीछे जाओ, पुल या कट खेलो।",
+" ये चोटी गेन फी, द्राई मत करो, पीछे जाओ पूल या कट खेलो"
+],
+[
+"hi",
+"driveshort1",
+0.848,
+3.09,
+"छोटी गेंद, पिछला पैर। तुम आगे चले गए।",
+" जोटी गेन पिछला पैर तुम आगे चलेगे"
+],
+[
+"hi",
+"pullfull0",
+0.877,
+5.02,
+"इतनी आगे की गेंद पर आड़ा बल्ला नहीं। आगे आओ, सीधा ड्राइव करो।",
+" इतने आगे के गेन पर आडा बल्ला नहीं  आगे आव, सीडा ड़ाइव करो"
+],
+[
+"hi",
+"pullfull1",
+0.957,
+3.83,
+"फ़ुल गेंद को पुल मत करो। बल्ले का पूरा चेहरा दिखाओ।",
+" फूल गेन को पूल मत करो, बल्ले का पूरा चिहरा दिखाओ."
+],
+[
+"hi",
+"cutclose0",
+0.979,
+3.65,
+"कट के लिए गेंद बहुत पास थी। इस शॉट को जगह चाहिए।",
+" कट के लिए गेंद बहुत पास थी  इस शोट को जग़ चाहीए"
+],
+[
+"hi",
+"cutclose1",
+0.812,
+3.15,
+"जगह नहीं थी। कट रहने दो, सीधा खेलो।",
+" जगग नहीं ती कट रहने दो सीथा खेलो"
+],
+[
+"hi",
+"wrongside0",
+0.871,
+5.49,
+"गेंद ऑफ़ के बाहर थी, और तुमने लेग पर खींच दी। जहाँ जाना चाहे, वहीं खेलो।",
+" गेंद अपके बहार थी और तुमने लेक पर खिझ दी  जहाँ जाना चाहे वही खेलो"
+],
+[
+"hi",
+"wrongside1",
+0.852,
+5.19,
+"गेंद पैरों पर थी, और शॉट ऑफ़ में गया। कलाई घुमाओ, लेग पर खेलो।",
+" गेन पैरो पर ती और शोट्फ में गया  कलाई गुमाो लेग पर खेलो"
+],
+[
+"hi",
+"yorkswing0",
+0.958,
+5.04,
+"ये यॉर्कर थी। घुमाओ मत। नीचे से रोको, और एक रन ले लो।",
+" ये योरकर थी, गूमाओ मत, नीचे से रोको और एक रन लेलो."
+],
+[
+"hi",
+"yorkswing1",
+0.826,
+4.2,
+"गेंद पंजों पर थी। बल्ला जल्दी नीचे, बड़ा शॉट भूल जाओ।",
+" गें पन्जोपर ती बल्ला जल्दी निचे बड़ा शोट बूर जाओ"
+],
+[
+"hi",
+"loft0",
+0.727,
+3.63,
+"हवा में, और बीच से नहीं। मैच में ये कैच है।",
+" वावे और भीछ से नहीं, मैज में ये कैच है"
+],
+[
+"hi",
+"loft1",
+0.933,
+3.73,
+"टाइमिंग आने तक ज़मीन पर खेलो। उसके बाद उड़ना।",
+" तामिंग आने तक जमीन पर खेलो, उसके बाद उडना"
+],
+[
+"hi",
+"loftgood0",
+0.833,
+3.4,
+"ऊँची, साफ़, और ग़ायब। कोई गेंद ले आओ भाई।",
+" उची साफ और गायब, कुई गेन ले आव भाई"
+],
+[
+"hi",
+"loftgood1",
+0.732,
+3.72,
+"हवा में ऐसे ही मारते हैं। सीधा, और बल्ले के बीच से।",
+" आवा में आजे ही मारते है, सीदा और बले के बीट से"
+],
+[
+"hi",
+"edge0",
+0.837,
+3.95,
+"किनारा लगा। गेंद तक हाथ खींच दिए। पहले पास जाओ।",
+" किनारा लगा गें तक हाद खीज दिये पहले पास जाओ"
+],
+[
+"hi",
+"edge1",
+0.75,
+3.27,
+"किनारा। पहले सिर गेंद के ऊपर, फिर हाथ।",
+" पहले सिर गें के उपर फिर हाँट"
+],
+[
+"hi",
+"outswing0",
+0.909,
+4.11,
+"गेंद बाहर जा रही थी, और तुम पीछे भागे। उसे जाने दो।",
+" गेन बाहर जारे ही ती और तुम पिछे भागे उसे जाने दो"
+],
+[
+"hi",
+"outswing1",
+0.812,
+3.35,
+"आउटस्विंग थी। देर से खेलो, या मत खेलो।",
+" अट्स्विंटी, देर से खेलो, या मत खेलो"
+],
+[
+"hi",
+"spinmiss0",
+0.75,
+3.94,
+"स्पिन है। हाथ देखो, फिर टर्न का इंतज़ार करो।",
+" स्पीन है!  लाह देखो!  फिर तर्म का अंतदार करो!"
+],
+[
+"hi",
+"spinmiss1",
+0.766,
+4.62,
+"तुमने सीधी समझी, वो घूम गई। पूरा आगे जाओ, या पूरा पीछे।",
+" तुमने सीदी समजी वो गूंगग, पुरा आगे जाओ या पुरा पीचे."
+],
+[
+"hi",
+"weakyork0",
+1.0,
+3.85,
+"यॉर्कर परेशान कर रही है। अच्छा है। अब और आएँगी।",
+" योरकर परिशान कर रही है, अच्छा है, अब और आएंगी."
+],
+[
+"hi",
+"weakfull0",
+0.9,
+3.44,
+"आज फ़ुल गेंद कमज़ोरी है। इसी पर टिके रहेंगे।",
+" आज फुई गेंद कमजोरी है, इसी पर तिके रहेंगे."
+],
+[
+"hi",
+"weakgood0",
+0.878,
+3.85,
+"गुड लेंथ सवाल पूछ रही है। चलो, जवाब ढूँढते हैं।",
+" गुड लेंज सवाल पूछ रही है  चलो जवाब दूंते है"
+],
+[
+"hi",
+"weakshort0",
+0.811,
+3.62,
+"छोटी गेंद से घबराहट है। तो अब वही मिलेगी।",
+" चोटी गें से गब्राहत है, तो अब वही मीलेगी."
+],
+[
+"hi",
+"weakspin0",
+0.863,
+4.45,
+"आज स्पिन मुश्किल है। धीरे धीरे ठीक करेंगे, स्पिन की तरह।",
+" आज स्पिन मुषकिल है, दिरे दिरे ठीक करेंगे स्पिन की तरा"
+],
+[
+"hi",
+"weakswing0",
+0.778,
+3.23,
+"घूमती गेंद हरा रही है। कुछ और भेजता हूँ।",
+" गूमति गेन हरा रही है, कुछ और बेच्ता हूं"
+],
+[
+"hi",
+"weakdone0",
+0.941,
+2.69,
+"कमज़ोरी छोटी हो रही है। अच्छी मेहनत।",
+" कमजोरी चोटी हो रही है, अच्छी महनत."
+],
+[
+"hi",
+"weakdone1",
+0.867,
+2.81,
+"ये तो सुलझ गया। अब आगे बढ़ते हैं।",
+" ये तो सुलज गया, अब आगे बरते हैं"
+],
+[
+"hi",
+"dstraight0",
+0.815,
+4.99,
+"पहला अभ्यास। तीन सीधे ड्राइव, ज़मीन के साथ। हीरो मत बनना।",
+" बेला अभ्यास तीन सीदे ड़ाईव जमीन के साथ हीरो मद बनना"
+],
+[
+"hi",
+"dblock0",
+0.923,
+4.87,
+"अगला अभ्यास। तीन गेंदें लगातार रोको। बस छूना है, मारना नहीं।",
+" अगला भ्यास, तीं गेंदे लगातार रोको, बस चूना है मारना नहीं"
+],
+[
+"hi",
+"dleave0",
+0.75,
+5.79,
+"ये दिमाग़ का अभ्यास है। बाहर की गेंद छोड़ो, सीधी गेंद खेलो।",
+" ये दिमाक का अब्यास है  बाहर की गेंट चोडो  सीदी गेंट खेलो"
+],
+[
+"hi",
+"dpull0",
+0.913,
+4.3,
+"अब छोटी गेंदें। पीछे जाओ, और तीन बार पुल या कट खेलो।",
+" अब जोटी गेंदे पीछे जाओ और तीम बार पुल्या कटखेलो"
+],
+[
+"hi",
+"dspin0",
+0.8,
+3.74,
+"अब धीमी गेंदबाज़ी। तीन स्पिन गेंदें, अच्छी टाइमिंग के साथ।",
+" अब दिमी गेन बाजी, दीन स्पिन गेन दे अच्छी ताइमिंके साथ"
+],
+[
+"hi",
+"dloft0",
+0.8,
+4.61,
+"ये तुमने कमाया है। दो गेंदें हवा में, सीधी, बल्ले के बीच से।",
+" ये तुम ने कमाया है, तो गेंदे हवाँ में सीथी बले के भीट से"
+],
+[
+"hi",
+"dyork0",
+0.894,
+4.97,
+"यॉर्कर। तीन रोकनी हैं। जैसे चाहो रोको, बस पंजों से नहीं।",
+" यारकल पीन रोकनी है  जैसे चाहो रोको बस पनजो से नहीं"
+],
+[
+"hi",
+"dok0",
+1.0,
+2.04,
+"अभ्यास पूरा। बहुत अच्छे।",
+" अभ्यास पूरा बहुत अच्छे"
+],
+[
+"hi",
+"dok1",
+0.909,
+3.29,
+"ये अभ्यास हो गया। एक घूँट पानी पी लो।",
+" ये अभ्व्यास होगया  एक गूट पानी पीलो"
+],
+[
+"hi",
+"dok2",
+0.929,
+2.68,
+"हो गया। मुझसे भी आसान बना दिया।",
+" हो गया मुछ से भी आसान बना दिया"
+],
+[
+"hi",
+"dfail0",
+0.905,
+3.07,
+"इस बार नहीं हुआ। इस अभ्यास पर फिर लौटेंगे।",
+" इस भार नहीं हुए, इस अभ्यास पर फिर लोटेंगे"
+],
+[
+"hi",
+"dfail1",
+1.0,
+4.03,
+"आज ये अभ्यास जीत गया। होता है। अगला करते हैं।",
+" आज ये अभ्यास जीत गया होता है, अगला करते हैं"
+],
+[
+"hi",
+"up0",
+0.96,
+4.79,
+"ये तुम्हारे लिए आसान है। अगली बार लेवल एक बढ़ा लेना।",
+" ये तुमहारे लिए आसान है  अगली बार लेवल एक बड़ा लेना"
+],
+[
+"hi",
+"down0",
+0.903,
+5.5,
+"लेवल कम करने में कोई शर्म नहीं। पहले टाइमिंग, फिर ऊपर चढ़ेंगे।",
+" लेवल कम करने में कोई शर्म नहीं  पहले ताइमिंग फिर उपर चडेंगे"
+],
+[
+"hi",
+"endtop0",
+0.8,
+4.88,
+"क्लास ख़त्म। आज का खेल शानदार था। बाक़ी बच्चों को मत बताना कि मैंने कहा।",
+" त्लास कहत्म आजका केर शान्दार था, बाखी बच्छो को मत बताना की मैंने कहा."
+],
+[
+"hi",
+"endok0",
+0.844,
+3.53,
+"क्लास ख़त्म। अच्छा काम किया। तरक़्क़ी दिख रही है।",
+" अगलास कत्म अच्छा काम किया तरक्कि दिक्रही है"
+],
+[
+"hi",
+"endlow0",
+0.786,
+5.06,
+"क्लास ख़त्म। मुश्किल सुबह थी, पर तुम डटे रहे। यही बड़ी बात है।",
+" ख्लास कतम मुष्किसुबाति, पर तुम दटे रहे, यही बडी बात है."
+],
+[
+"hi",
+"fearly0",
+0.864,
+3.75,
+"एक चीज़ सुधारनी है। जल्दी मत करो। गेंद को आने दो।",
+" एक चीज शुदारनी है  जल्दी मत करो  गेन को आने दो"
+],
+[
+"hi",
+"flate0",
+0.894,
+3.85,
+"एक चीज़ सुधारनी है। देर हो रही है। बल्ला पहले उठाओ।",
+" एच चीज सुदारनी है, देर हो रही है, बला पहले उठाओ."
+],
+[
+"hi",
+"fshot0",
+0.8,
+4.95,
+"एक चीज़ सुधारनी है। शॉट का चुनाव। गेंद की लेंथ देखकर शॉट खेलो।",
+" एच ची सुदार्मी है  शोट का चुनाव  गेंद की लेंठ देक्कर शोट खेलो"
+],
+[
+"hi",
+"ffoot0",
+0.786,
+5.93,
+"एक चीज़ सुधारनी है। पैर। आगे की गेंद पर आगे, छोटी गेंद पर पीछे।",
+" एक चीज शुदारनी है  पैर, आगे की गेन पर आगे  चोटी गेन पर पीचे"
+],
+[
+"hi",
+"fleave0",
+0.742,
+5.54,
+"एक चीज़ सुधारनी है। अपना ऑफ़ स्टंप पहचानो। बाहर की छोड़ो, सीधी खेलो।",
+" एक चीज शुदारनी है, अपना अफस्तम पहचानो, बाहर की चोलो, सीदी खेलो."
+],
+[
+"hi",
+"fnone0",
+0.962,
+4.56,
+"आज सुधारने को कुछ ख़ास नहीं। कल फिर आना, और यही करना।",
+" आज सुदारने को कुछ खास नहीं  कल फिर आना  और यही करना"
+],
+[
+"hi",
+"best0",
+0.863,
+3.68,
+"और ये तुम्हारा अब तक का सबसे अच्छा रिपोर्ट कार्ड है।",
+" और ये तुम्हारा अप दक का सब से अच्छा रिपोट काएड है"
+],
+[
+"hi",
+"joke0",
+0.769,
+4.48,
+"मेरे ज़माने में नेट में नेट ही नहीं था। हम बस बहुत दौड़ते थे।",
+" मेरे जमाने में नेट में नेट ही नहीं ता, हम बस भवुड दोरते ते."
+],
+[
+"hi",
+"joke1",
+0.958,
+4.3,
+"यहाँ की चाय बहुत ख़राब है। मैं अनुशासन के लिए पीता हूँ।",
+" यहां के चाए बहुत खराब है  मैं अनुशासन के लिए पीता हूं"
+],
+[
+"hi",
+"joke2",
+0.87,
+3.94,
+"वो कुत्ता रोज़ सुबह आता है। कप्तान से अच्छी हाज़िरी है।",
+" वो कुत्ता रो सुबड आता है, कबतान से अची हाजरी है"
+],
+[
+"hi",
+"joke3",
+0.896,
+5.72,
+"मैंने इसी मैदान पर एक छक्का मारा था। गेंद आज भी प्रिंसिपल के कमरे में है।",
+" मैंने इसी मैदान पर एक चखा मारा था, गेईद आज़ भी प्रन्सिपल के कमरे में है."
+],
+[
+"hi",
+"joke4",
+0.912,
+5.01,
+"याद रखो, बल्ला झाड़ू नहीं है। वैसे इस मैदान को झाड़ू की ज़रूरत है।",
+" याद रख हो बल्ला जाडू नहीं है  वैसे इस मेदान को जाडू की जरूरत है"
+]
+]
