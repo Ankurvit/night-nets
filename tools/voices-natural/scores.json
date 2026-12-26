@@ -1,0 +1,2792 @@
+[
+[
+"take-en",
+1,
+1.0,
+"Wow! That has gone all the way! All the way!",
+" Wow! That has gone all the way, all the way.",
+3.6
+],
+[
+"take-en",
+1,
+1.0,
+"That is out of here! What a hit!",
+" That is out of here.  What a hit.",
+1.97
+],
+[
+"take-en",
+1,
+1.0,
+"Ha ha! Nobody is getting that one back!",
+" Haha! Nobody is getting that one back.",
+2.11
+],
+[
+"take-en",
+1,
+0.957,
+"Oh yes! Right through the gap!",
+" Oh yes, light through the gap.",
+1.39
+],
+[
+"take-en",
+1,
+1.0,
+"They wanted that one, and they got it.",
+" They wanted that one and they got it.",
+1.73
+],
+[
+"take-en",
+1,
+1.0,
+"Hmm. Tight bowling, this.",
+" Hmm, tight bowling this.",
+1.39
+],
+[
+"take-en",
+1,
+1.0,
+"He liked that one, the bowler.",
+" He liked that one.  The bowler.",
+1.5
+],
+[
+"take-en",
+1,
+1.0,
+"Out! Look at them celebrate!",
+" Out, look at them celebrate.",
+1.8
+],
+[
+"take-en",
+1,
+1.0,
+"Timber! Middle stump is gone!",
+" Timber, middle stump is gone.",
+1.73
+],
+[
+"take-en",
+1,
+0.947,
+"Clean bowled! What a ball!",
+" Clean bold. What a ball.",
+1.9
+],
+[
+"take-en",
+1,
+1.0,
+"No! He says no!",
+" No.  He says no.",
+1.67
+],
+[
+"take-en",
+1,
+1.0,
+"Not given! Look at the bowler's face!",
+" not given. Look at the bowler's face.",
+2.04
+],
+[
+"take-en",
+1,
+0.93,
+"Ooh, let us have a look at this.",
+" Let us have a look at this.",
+1.96
+],
+[
+"take-en",
+1,
+0.967,
+"Butterfingers! How did he drop that?",
+" but their fingers. How did he drop that?",
+2.32
+],
+[
+"take-en",
+1,
+1.0,
+"Is he in? Is he in? I cannot tell!",
+" Is he in?  Is he in?  I cannot tell.",
+2.71
+],
+[
+"take-en",
+1,
+1.0,
+"That has gone high! Very high!",
+" that has gone high, very high.",
+1.69
+],
+[
+"take-en",
+1,
+1.0,
+"Over done. Time for a quick sip of tea.",
+" Over done. Time for a quick sip of tea.",
+2.0
+],
+[
+"take-en",
+1,
+1.0,
+"That is a half century! Oh, wonderful!",
+" That is a half century. Oh wonderful!",
+2.3
+],
+[
+"take-en",
+1,
+1.0,
+"Yes! That is the match! What a night!",
+" Yes, that is the match. What a night!",
+2.4
+],
+[
+"take-en-names",
+1,
+0.93,
+"That is massive from Nainy!",
+" That is massive from Nini.",
+1.4
+],
+[
+"take-en-names",
+1,
+0.864,
+"That is massive from Aarav!",
+" That is massive from AeroF.",
+1.54
+],
+[
+"take-en-names",
+1,
+0.978,
+"That is massive from Ishaan!",
+" that is massive from Ishan.",
+1.51
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Tara!",
+" that is massive from TARA.",
+1.23
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Nikhil!",
+" That is massive from Nikhil.",
+1.71
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Zoya!",
+" that is massive from Zoya.",
+1.52
+],
+[
+"take-en-names",
+1,
+0.905,
+"That is massive from Rohan!",
+" That is Masif from Rohan.",
+1.41
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Anika!",
+" that is massive from Anika.",
+1.62
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Vivaan!",
+" that is massive from Vivaan.",
+1.68
+],
+[
+"take-en-names",
+1,
+0.909,
+"That is massive from Dhruv!",
+" that is massive from drugs.",
+1.43
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Harsh!",
+" that is massive from harsh.",
+1.44
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Sahil!",
+" that is massive from Sahil.",
+1.5
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Aman!",
+" That is massive from Aman.",
+1.71
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Kabir!",
+" That is massive from Kabir.",
+1.5
+],
+[
+"take-en-names",
+1,
+0.905,
+"That is massive from Dev!",
+" That is massive from death.",
+1.07
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is massive from Imran!",
+" that is massive from Imran.",
+1.9
+],
+[
+"take-en-names",
+1,
+0.923,
+"Oh, Aarav, you beauty! Four!",
+" Oh, Arav, your beauty, for...",
+2.05
+],
+[
+"take-en-names",
+1,
+0.944,
+"Oh, Riya, you beauty! Four!",
+" Oh, Ria, you beauty, for",
+2.54
+],
+[
+"take-en-names",
+1,
+0.833,
+"Oh, Kartik, you beauty! Four!",
+" Okartikyu Beauty 4",
+1.76
+],
+[
+"take-en-names",
+1,
+0.9,
+"Oh, Meher, you beauty! Four!",
+" Oh, Mehair, you beauty, for...",
+2.09
+],
+[
+"take-en-names",
+1,
+0.95,
+"Oh, Ishaan, you beauty! Four!",
+" Oh, Ishan, you beauty for...",
+2.38
+],
+[
+"take-en-names",
+1,
+0.919,
+"Oh, Tara, you beauty! Four!",
+" Oh Tara, you beauty foo!",
+1.87
+],
+[
+"take-en-names",
+1,
+1.0,
+"Oh, Nikhil, you beauty! Four!",
+" Oh, Nikhil, you beauty.  Four.",
+2.55
+],
+[
+"take-en-names",
+1,
+0.833,
+"Oh, Vivaan, you beauty! Four!",
+" Oh V1, you beauty, for",
+2.27
+],
+[
+"take-en-names",
+1,
+0.905,
+"Oh, Rehan, you beauty! Four!",
+" Oh, Rihanna, you beauty.  Four.",
+2.51
+],
+[
+"take-en-names",
+1,
+0.947,
+"Oh, Nakul, you beauty! Four!",
+" O Nakul, You Beauty, For",
+1.86
+],
+[
+"take-en-names",
+1,
+0.895,
+"Oh, Faiz, you beauty! Four!",
+" Oh Fies, you beauty!  Four!",
+1.73
+],
+[
+"take-en-names",
+1,
+0.842,
+"Oh, Dhruv, you beauty! Four!",
+" Oh, Drew, you beauty, for.",
+2.26
+],
+[
+"take-en-names",
+1,
+0.974,
+"Oh, Harsh, you beauty! Four!",
+" Oh harsh you beauty for",
+2.13
+],
+[
+"take-en-names",
+1,
+0.95,
+"Oh, Sahil, you beauty! Four!",
+" Oh Sahil, you beauty form.",
+3.06
+],
+[
+"take-en-names",
+1,
+0.976,
+"Oh, Imran, you beauty! Four!",
+" Oh Imran, your beauty.  Four.",
+2.03
+],
+[
+"take-en-names",
+1,
+0.881,
+"That is the end of Nainy! What a wicket!",
+" That is the end of Nene.  What a wicked.",
+2.36
+],
+[
+"take-en-names",
+1,
+0.915,
+"That is the end of Aarav! What a wicket!",
+" That is the end of A-ROW. What a wicket.",
+2.52
+],
+[
+"take-en-names",
+1,
+0.931,
+"That is the end of Riya! What a wicket!",
+" That is the end of Rhea.  What a wicket!",
+2.34
+],
+[
+"take-en-names",
+1,
+0.857,
+"That is the end of Kartik! What a wicket!",
+" That is the end of Cartic.  What a wreck it.",
+2.19
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Nikhil! What a wicket!",
+" That is the end of Nikhil.  What a wicket!",
+2.37
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Zoya! What a wicket!",
+" That is the end of Zoya.  What a wicket.",
+2.58
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Rohan! What a wicket!",
+" That is the end of Rohan. What a wicket!",
+2.27
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Anika! What a wicket!",
+" That is the end of a Nika. What a wicket!",
+2.32
+],
+[
+"take-en-names",
+1,
+0.912,
+"That is the end of Vivaan! What a wicket!",
+" That is the end of V1.  What a wicket.",
+2.36
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Rehan! What a wicket!",
+" That is the end of Rehan. What a wicket!",
+2.61
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Nakul! What a wicket!",
+" That is the end of Nakul. What a wicket!",
+2.36
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Sahil! What a wicket!",
+" That is the end of Sahil. What a wicket!",
+2.32
+],
+[
+"take-en-names",
+1,
+1.0,
+"That is the end of Aman! What a wicket!",
+" That is the end of Aman, what a wicket!",
+2.31
+],
+[
+"take-en-names",
+1,
+0.967,
+"That is the end of Kabir! What a wicket!",
+" That is the end of Kabir.  What a ricket!",
+2.58
+],
+[
+"take-en-names",
+1,
+0.964,
+"That is the end of Dev! What a wicket!",
+" That is the end of dev, what a wicked.",
+2.27
+],
+[
+"take-en-names",
+1,
+0.871,
+"That is the end of Imran! What a wicket!",
+" That is the end of Imran.  What have we get?",
+2.26
+],
+[
+"take-en-funny",
+1,
+1.0,
+"That ball has better places to be. So do I, honestly.",
+" that ball has better places to be.  So do I honestly?",
+2.81
+],
+[
+"take-en-funny",
+1,
+0.946,
+"The four most expensive words in cricket, those.",
+" the 4 most expensive words in cricket.  Those.",
+2.83
+],
+[
+"take-en-funny",
+1,
+0.894,
+"Longest seventy metres in sport, and there is never a bus.",
+" longest 70 meters in sport and there is never a bus.",
+3.32
+],
+[
+"take-en-funny",
+1,
+1.0,
+"The umpire is thinking. I can hear the fan running from here.",
+" The umpire is thinking.  I can hear the fan running from here.",
+3.11
+],
+[
+"take-en-funny",
+1,
+0.986,
+"She has done it! Chased down! Somebody hug me!",
+" She has done it. Chase down. Somebody hug me.",
+2.78
+],
+[
+"take-en-funny",
+1,
+0.985,
+"He has done it! Chased down! Somebody hug me!",
+" He has done it. Chase down. Somebody hug me.",
+2.52
+],
+[
+"take-en-funny",
+1,
+1.0,
+"That is not a goat. That is Kevin.",
+" That is not a goat. That is Kevin.",
+2.62
+],
+[
+"take-en-funny",
+1,
+1.0,
+"Everybody knows Kevin. He has a season ticket.",
+" Everybody knows Kevin. He has a season ticket.",
+2.32
+],
+[
+"take-en-funny",
+1,
+1.0,
+"He ate mine. So technically, it is inside him.",
+" he ate mine. So technically it is inside him.",
+3.3
+],
+[
+"take-en-funny",
+1,
+1.0,
+"He is doing better than the committee. He came to every meeting.",
+" He is doing better than the committee.  He came to every meeting.",
+3.09
+],
+[
+"take-en-funny",
+1,
+1.0,
+"He is guarding my car.",
+" He is guarding my car.",
+1.22
+],
+[
+"take-en-funny",
+1,
+1.0,
+"From me. He thinks it is his. He has eaten the keys as well.",
+" from me. He thinks it is his. He has eaten the keys as well.",
+3.73
+],
+[
+"take-en-funny",
+1,
+1.0,
+"So the more it rains, the more you eat?",
+" So the more it rains, the more you eat.",
+1.99
+],
+[
+"take-en-funny",
+1,
+0.983,
+"Four dinners! And is the diet working?",
+" for dinners and is the diet working?",
+2.14
+],
+[
+"take-en-funny",
+1,
+1.0,
+"What does your doctor say about it?",
+" What does your doctor say about it?",
+1.37
+],
+[
+"take-en-funny",
+1,
+1.0,
+"Then please put me on the same diet, and give me his number.",
+" then please put me on the same diet and give me his number.",
+2.76
+],
+[
+"take-en-funny",
+1,
+1.0,
+"We do work for the television.",
+" We do work for the television.",
+1.32
+],
+[
+"take-en-funny",
+1,
+0.976,
+"How old is this neighbour?",
+" How old is this neighbor?",
+1.26
+],
+[
+"take-en-funny",
+1,
+1.0,
+"That is because she bought a smaller television!",
+" That is because she bought a smaller television.",
+2.12
+],
+[
+"take-en-funny",
+1,
+1.0,
+"You told her I was ill?",
+" You told her I was ill.",
+1.37
+],
+[
+"take-en-funny",
+1,
+1.0,
+"What kind of soup?",
+" What kind of soup?",
+0.86
+],
+[
+"take-en-funny",
+1,
+1.0,
+"That ball had an appointment, and it was not going to be late.",
+" that ball had an appointment and it was not going to be late.",
+2.93
+],
+[
+"take-en-funny",
+1,
+1.0,
+"He has gone. He forgot his gloves, his dignity and possibly his lunch.",
+" He has gone.  He forgot his gloves, his dignity and possibly his lunch.",
+4.05
+],
+[
+"take-en-funny",
+1,
+0.844,
+"Butter is sixty rupees a packet, and he is wearing three packets.",
+" Butter is Rs 60 a packet and he is wearing 3 packets.",
+3.23
+],
+[
+"take-en-serious",
+1,
+1.0,
+"Timing beats muscle. The fielder had no chance once it passed the ring.",
+" timing beats muscle. The fielder had no chance once it passed the ring.",
+4.13
+],
+[
+"take-en-serious",
+1,
+1.0,
+"He hit the length he wanted and gave him nothing to free the arms.",
+" He hit the length he wanted and gave him nothing to free the arms.",
+3.95
+],
+[
+"take-en-serious",
+1,
+0.913,
+"Everything around those twenty two yards is different, but not that.",
+" Everything around those 22 yards is different but not that.",
+3.37
+],
+[
+"take-en-serious",
+1,
+1.0,
+"Then you rely on cutters, changes of pace, and a very good length.",
+" Then you rely on cutters, changes of pace and a very good length.",
+3.71
+],
+[
+"take-en-serious",
+1,
+1.0,
+"Because the visiting team had a ship to catch.",
+" because the visiting team had a ship to catch.",
+2.6
+],
+[
+"take-en-serious",
+1,
+1.0,
+"Head position. If the head is still, most other faults can be repaired.",
+" head position. If the head is still, most other faults can be repaired.",
+3.61
+],
+[
+"take-en-serious",
+1,
+1.0,
+"Completely. You run on the fielder now, not on the ball.",
+" completely, you run on the fielder now, not on the ball.",
+3.21
+],
+[
+"take-en-boring",
+1,
+1.0,
+"Let me know how that goes.",
+" Let me know how that goes.",
+1.77
+],
+[
+"take-en-boring",
+0,
+0.0,
+"Forty one.",
+" 41."
+],
+[
+"take-en-argue",
+1,
+1.0,
+"And I am Raja, here to repair them. You are wrong about the pitch already, by the way.",
+" And I am Raja here to repair them.  You are wrong about the pitch already by the way.",
+4.79
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Technique? That was pure arm! Did you even watch it, or were you polishing your glasses?",
+" technique that was pure arm. Did you even watch it or were you polishing your glasses?",
+4.83
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Terrible? It was a good ball and a better shot! Give her some credit for once!",
+" terrible? It was a good ball and a better shot. Give her some credit for once.",
+3.69
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Terrible? It was a good ball and a better shot! Give him some credit for once!",
+" terrible. It was a good ball and a better shot. Give him some credit for once.",
+4.35
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It was a misfield in slow motion! My grandmother stops that with her handbag!",
+" It was a misfield in slow motion.  My grandmother stops that with her handbag.",
+3.99
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It is a chase! What should they do, send a letter first?",
+" It is a chase.  What should they do?  Send a letter first.",
+3.18
+],
+[
+"take-en-argue",
+1,
+0.985,
+"Nothing? There was an entire empty side of the field! Are we watching the same game?",
+" Nothing? There was an entire empty site of the field. Are we watching the same game?",
+4.53
+],
+[
+"take-en-argue",
+1,
+1.0,
+"She has to respect the ball there! This is why nobody lets you coach!",
+" She has to respect the ball there.  This is why nobody lets you coach.",
+3.28
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It was the right shot, wrong execution! There is a difference! I have explained this to you for years!",
+" It was the right shot.  Wrong execution.  There is a difference.  I have explained this to you for years.",
+5.18
+],
+[
+"take-en-argue",
+1,
+0.982,
+"You say everything will happen! Eventually you are right by accident!",
+" you say everything will happen.  Eventually you are light by accident.",
+3.83
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It moved off the seam! Clean your spectacles, Maya, it moved a mile!",
+" It moved off the seam.  Clean your spectacles, Maya.  It moved a mile.",
+3.59
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Going down the leg side! It is missing by a bus! Sit down!",
+" Going down the leg side, it is missing by a bus.  Sit down.",
+3.37
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It is a brilliant review! That is literally what they are for!",
+" It is a brilliant review.  That is literally what they are for.",
+2.77
+],
+[
+"take-en-argue",
+1,
+1.0,
+"The lights were in his eyes! You try it! You dropped the biscuits this morning!",
+" The lights were in his eyes.  You try it.  You dropped the biscuits this morning.",
+4.14
+],
+[
+"take-en-argue",
+1,
+1.0,
+"She is in! She has had time to unpack! Look at the replay!",
+" She is in.  She has had time to unpack.  Look at the replay.",
+4.06
+],
+[
+"take-en-argue",
+1,
+1.0,
+"He is in! He has had time to unpack! Look at the replay!",
+" He is in. He has had time to unpack. Look at the replay.",
+3.36
+],
+[
+"take-en-argue",
+1,
+1.0,
+"You said the opposite! You said it with a chart! There was a chart!",
+" You said the opposite.  You said it with a chart.  There was a chart.",
+3.52
+],
+[
+"take-en-argue",
+1,
+1.0,
+"If she had listened to you, it would have been over in one ball!",
+" If she had listened to you, it would have been over in one ball.",
+2.98
+],
+[
+"take-en-argue",
+1,
+1.0,
+"If he had listened to you, it would have been over in one ball!",
+" If he had listened to you, it would have been over in one ball.",
+2.92
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I was not late. You were early!",
+" I was not late. You were early.",
+2.03
+],
+[
+"take-en-argue",
+1,
+1.0,
+"The toss is not the match! Nobody scores runs in a toss!",
+" The toss is not the match.  Nobody scores runs in a toss.",
+3.02
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I was being polite! You should try it!",
+" I was being polite.  You should try it.",
+1.82
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Your chair? Does it have your name on it?",
+" your chair, does it have your name on it?",
+1.77
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I thought that was the name of the company!",
+" I thought that was the name of the company.",
+2.01
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I admit nothing! And this chair is not even comfortable!",
+" I admit nothing and this chair is not even comfortable.",
+3.43
+],
+[
+"take-en-argue",
+1,
+0.933,
+"Always? There is no always in cricket!",
+" Always there is no always in click it.",
+2.15
+],
+[
+"take-en-argue",
+1,
+1.0,
+"If it is so simple, why do teams choose to chase?",
+" If it is so simple, why do teams choose to chase?",
+2.68
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Good! Then finally somebody listens to me!",
+" good. Then finally somebody listens to me.",
+2.22
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Exactly! And nobody lost! That is my point!",
+" Exactly and nobody lost. That is my point.",
+3.07
+],
+[
+"take-en-argue",
+1,
+0.952,
+"You cannot separate cricket from the weather, Maya!",
+" You cannot separate click it from the weather Maya.",
+2.25
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I said it would rain! Did it rain or not?",
+" I said it would rain.  Did it rain or not?",
+2.33
+],
+[
+"take-en-argue",
+1,
+1.0,
+"And one day I was right! You are welcome!",
+" And one day I was right, you are welcome.",
+2.85
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I will give it back, when I have finished with it!",
+" I will give it back when I have finished with it.",
+2.37
+],
+[
+"take-en-argue",
+1,
+1.0,
+"I write slowly! I am careful!",
+" I write slowly. I am careful.",
+1.72
+],
+[
+"take-en-argue",
+1,
+1.0,
+"It is an important word! It has a time next to it!",
+" It is an important word.  It has a time next to it.",
+2.47
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Then your sister should buy better pens. It leaks!",
+" then your sister should buy better pens.  It leaks.",
+2.44
+],
+[
+"take-en-argue",
+1,
+1.0,
+"That is a reflection! From the sky!",
+" That is a reflection from the sky.",
+1.81
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Then it is a very bright night! Here, take your pen!",
+" then it is a very bright night. Here take your pen.",
+3.29
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Do not say good shot! I was going to say good shot!",
+" Do not say good shot. I was going to say good shot.",
+2.48
+],
+[
+"take-en-argue",
+1,
+1.0,
+"He should have stopped it! And no, I will not calm down!",
+" He should have stopped it and no, I will not calm down.",
+2.73
+],
+[
+"take-en-argue",
+1,
+1.0,
+"My grandmother catches that, and she does not even like cricket!",
+" My grandmother catches that and she does not even like cricket.",
+3.08
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Lazy running! And do not defend them again!",
+" lazy running and do not defend them again.",
+2.02
+],
+[
+"take-en-argue",
+1,
+1.0,
+"Nothing happened, and you still managed to be wrong about it!",
+" Nothing happened and you still managed to be wrong about it.",
+2.54
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"I bloody did. What is wrong with it?",
+" I bloody did.  What is wrong with it?",
+2.09
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"At least the bastard was polite!",
+" At least the bastard was polite.",
+1.75
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"That is good for your back!",
+" that is good for your back.",
+1.06
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"You think you had it bad? I had a sodding frog in my room!",
+" You think you had it bad?  I had a sodding frog in my room.",
+2.95
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"I gave the little bastard the bed. He looked settled.",
+" I gave the little bastard the bed.  He looked settled.",
+2.5
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Tomorrow we swap. You can have the door and the bloody frog.",
+" Tomorrow we swap.  You can have the door and the bloody frog.",
+3.35
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Did you hit the damn thing?",
+" Did you hit the damn thing?",
+1.27
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"And what did you get?",
+" And what did you get?",
+0.99
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"It is not even supposed to have soup!",
+" it is not even supposed to have soup.",
+2.04
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"And you drank it, did not you?",
+" and you drank it.  Did not you?",
+2.05
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"That explains the noises you have been making since the toss.",
+" that explains the noises you have been making since the toss.",
+2.86
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Well, tell it to shut the hell up, we are on air!",
+" Well, tell it to shut the hell up.  We are on air.",
+2.43
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Then give the poor bastard its own microphone!",
+" then give the poor bastard its own microphone.",
+2.56
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Blue, you say. With a dent in the door?",
+" blue you say, with a dent in the door.",
+2.27
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"The fool was avoiding a cow, actually.",
+" the fool was avoiding a cow actually.",
+2.03
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Because it is my bloody car, Maya!",
+" because it is my bloody car, Maya.",
+2.04
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"There were no damn spaces! I thought it was a skip!",
+" There were no damn spaces.  I thought it was a skip.",
+2.69
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Well, it is a hell of a good place for a cup.",
+" Well, it is a hell of a good place for a cup.",
+2.34
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Fine. But first somebody has to move that ugly blue thing.",
+" fine. But first somebody has to move that ugly blue thing.",
+2.68
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Holy crap, what a hit! Somebody check on that poor bloody ball!",
+" Holy crap, what a hit, somebody check on that poor bloody ball.",
+3.37
+],
+[
+"take-en-cuss",
+1,
+0.929,
+"That fielder runs like his arse is on fire, and he is still late!",
+" That freeler runs like his ass is on fire and he is still late.",
+3.22
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Are you bloody joking? It was in his damn hands!",
+" Are you bloody joking? It was in his damn hands.",
+2.9
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Damn good running. I got tired just watching that crap.",
+" Damn good running. I got tired just watching that crap.",
+2.54
+],
+[
+"take-en-cuss",
+1,
+1.0,
+"Hit the damn thing! It is not going to hit itself!",
+" Hit the damn thing. It is not going to hit itself.",
+2.68
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Not a fielder in sight.",
+" not a fielder in sight.",
+2.0
+],
+[
+"take-en-romance",
+1,
+1.0,
+"You are holding my sleeve, Maya.",
+" You are holding my sleeve Maya.",
+1.85
+],
+[
+"take-en-romance",
+1,
+1.0,
+"On air? In front of everybody?",
+" on air in front of everybody.",
+2.47
+],
+[
+"take-en-romance",
+1,
+1.0,
+"I bring you tea every day.",
+" I bring you tea every day.",
+1.56
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Maya, I notice everything. It is a professional habit.",
+" Maya, I notice everything. It is a professional habit.",
+3.25
+],
+[
+"take-en-romance",
+1,
+1.0,
+"For your biscuit. There is a difference.",
+" for your biscuit, there is a difference.",
+2.17
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Maya, that is the best plan I have heard all season.",
+" Maya. That is the best plan I have heard all season.",
+3.51
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Not about the cricket match.",
+" not about the cricket match.",
+1.97
+],
+[
+"take-en-romance",
+1,
+1.0,
+"I still hear it, you know. Every time I sit down here.",
+" I still hear it, you know, every time I sit down here.",
+3.08
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Then never lose it, Maya. Promise me.",
+" Then never lose it Maya, promise me.",
+2.18
+],
+[
+"take-en-romance",
+1,
+1.0,
+"And what did you tell them?",
+" And what did you tell them?",
+1.39
+],
+[
+"take-en-romance",
+1,
+1.0,
+"I can make one dish. It is rice.",
+" I can make one dish. It is rice.",
+2.52
+],
+[
+"take-en-romance",
+1,
+1.0,
+"I was waiting for somebody to write in and ask.",
+" I was waiting for somebody to write in and ask.",
+3.0
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Smooth and gentle. That is how things should be done.",
+" smooth and gentle. That is how things should be done.",
+3.07
+],
+[
+"take-en-romance",
+1,
+1.0,
+"Some people only get one chance, Maya. Hold on to it.",
+" Some people only get one chance, Maya.  Hold on to it.",
+3.66
+],
+[
+"take-hi",
+1,
+0.875,
+"स्वागत है! मैं राजा, एक हाथ में चाय, एक हाथ में माइक। चलिए, शुरू करते हैं!",
+" स्वागत है! मैं राजा! एक हाथ में चाए! एक हाथ में मैएक! चलिये, शुलू करते है!",
+5.04
+],
+[
+"take-hi",
+1,
+0.833,
+"अरे, ये शोर तो सुनिए! आज मज़ा आने वाला है!",
+" और ये शोड तो सूनिये आज मजा आने वाला है",
+2.77
+],
+[
+"take-hi",
+1,
+0.696,
+"ओ हो हो! गई! सीधे बाहर गई!",
+" अग़़़़़ गई, सीदे बहार गई",
+1.99
+],
+[
+"take-hi",
+1,
+0.75,
+"धड़ाम! चौका! फ़ील्डर देखता रह गया!",
+" द़ाँम, चाएका, फिल्टर देक तरहे गया",
+2.51
+],
+[
+"take-hi",
+1,
+0.828,
+"भाग रहा है, भाग रहा है, नहीं! चौका!",
+" बाग रहा है, बाग रहा है, नहीं, च्योका",
+2.8
+],
+[
+"take-hi",
+1,
+0.952,
+"हाँ! बीच में से निकल गई!",
+" रहा, बीच में से निकल गई",
+1.54
+],
+[
+"take-hi",
+1,
+0.917,
+"आराम से। दोनों सही सलामत।",
+" आराम से दोनो सही सलामग",
+1.74
+],
+[
+"take-hi",
+1,
+0.87,
+"हम्म। कसी हुई गेंदबाज़ी है।",
+" हम कसी हुई गेन बाजी है",
+1.89
+],
+[
+"take-hi",
+1,
+0.842,
+"ले लिया! विकेट ले लिया!",
+" लेलिया, विक्यत लेलिया",
+1.64
+],
+[
+"take-hi",
+1,
+1.0,
+"हो गया काम! आउट!",
+" हो गया काम. आउट!",
+1.33
+],
+[
+"take-hi",
+1,
+0.839,
+"आउट! देखिए कैसे उछल रहे हैं सब!",
+" आउत देखी कैसे उचल रहे हैं?  साब",
+2.27
+],
+[
+"take-hi",
+1,
+0.963,
+"कैसा है? कैसा है? सब चिल्ला रहे हैं!",
+" कैसा है? कैसा है? सब चिला रहे है",
+2.43
+],
+[
+"take-hi",
+1,
+0.857,
+"बड़ी अपील! अंपायर क्या कहेंगे?",
+" बडी अपील, आमपार क्या कहेंगे?",
+1.89
+],
+[
+"take-hi",
+1,
+1.0,
+"नहीं! मना कर दिया!",
+" नहीं मनाकर दिया",
+1.36
+],
+[
+"take-hi",
+1,
+0.857,
+"नहीं! गिर गई! घास पर गिर गई!",
+" नहीं, गिर गजास पर गिर गजाई",
+2.43
+],
+[
+"take-hi",
+1,
+0.957,
+"मक्खन लगा है क्या हाथों में?",
+" मकھन लगा है क्या हाथो में?",
+1.41
+],
+[
+"take-hi",
+1,
+0.944,
+"पहुँचे क्या? पहुँचे क्या? पता नहीं चल रहा!",
+" पहुचे क्या? पहुचे क्या? पता नहीं जल रहा.",
+2.72
+],
+[
+"take-hi",
+1,
+0.8,
+"ओवर हो गया। एक घूँट चाय हो जाए।",
+" अवर होगया, एक गूंट चाई होजाए",
+2.37
+],
+[
+"take-hi",
+1,
+0.933,
+"अर्धशतक! वाह, कमाल कर दिया!",
+" अर्दशतक, वाह कमाल कर दिया",
+2.21
+],
+[
+"take-hi",
+1,
+0.87,
+"सौ रन! मेरी तो आँखें भर आईं!",
+" सोरन, मेरी तो आखे बराईं",
+1.96
+],
+[
+"take-hi",
+1,
+0.846,
+"हाँ! जीत लिया मैच! क्या रात है!",
+" रह, जीतली आ मैच, क्या रहत है?",
+2.21
+],
+[
+"take-hi-names",
+1,
+0.889,
+"क्या मारा है आरव ने!",
+" क्या मारा है? आरा उने",
+1.31
+],
+[
+"take-hi-names",
+1,
+0.875,
+"क्या मारा है रिया ने!",
+" क्या मारा हे लियाने?",
+1.15
+],
+[
+"take-hi-names",
+1,
+0.9,
+"क्या मारा है कार्तिक ने!",
+" क्या मारा है कार्टिकने?",
+1.16
+],
+[
+"take-hi-names",
+1,
+0.889,
+"क्या मारा है मेहर ने!",
+" क्या मारा है महर में",
+1.04
+],
+[
+"take-hi-names",
+1,
+0.889,
+"क्या मारा है ईशान ने!",
+" क्या मारा है? इशान ने?",
+1.32
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है तारा ने!",
+" क्या मारा है? तारानें",
+1.36
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है निखिल ने!",
+" क्या मारा है निखिलने",
+1.16
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है विवान ने!",
+" क्या मारा है विवानने?",
+1.15
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है रेहान ने!",
+" क्या मारहे रेहानने?",
+1.72
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है नकुल ने!",
+" क्या मारा है नकुलने?",
+1.14
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है फ़ैज़ ने!",
+" क्या मारा है फैजने?",
+1.11
+],
+[
+"take-hi-names",
+1,
+0.824,
+"क्या मारा है ध्रुव ने!",
+" क्या मारा है? द्रूने",
+1.54
+],
+[
+"take-hi-names",
+1,
+0.824,
+"क्या मारा है हर्ष ने!",
+" क्या मारा है हशने?",
+0.92
+],
+[
+"take-hi-names",
+1,
+1.0,
+"क्या मारा है साहिल ने!",
+" क्या मारा है साहिलने?",
+1.19
+],
+[
+"take-hi-names",
+1,
+0.9,
+"क्या मारा है इमरान ने!",
+" क्या मारा हे इम्रान ले?",
+1.33
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह नैनी, वाह! चौका!",
+" वाहनेनी, वाह, चोका",
+2.18
+],
+[
+"take-hi-names",
+1,
+0.889,
+"वाह आरव, वाह! चौका!",
+" वाह आराउ, वाह, चोका",
+2.2
+],
+[
+"take-hi-names",
+1,
+0.933,
+"वाह रिया, वाह! चौका!",
+" वारिया, वाह, चोका",
+2.4
+],
+[
+"take-hi-names",
+1,
+0.9,
+"वाह कार्तिक, वाह! चौका!",
+" वाह कार्टिक, वाह चोका",
+1.77
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह निखिल, वाह! चौका!",
+" वाह निखिल, वाह चोका",
+2.18
+],
+[
+"take-hi-names",
+1,
+0.875,
+"वाह ज़ोया, वाह! चौका!",
+" वाह जोया  वाह  जोका",
+2.26
+],
+[
+"take-hi-names",
+1,
+0.947,
+"वाह रोहन, वाह! चौका!",
+" वहरोहन, वहर चोका",
+1.54
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह अनिका, वाह! चौका!",
+" वाह, अनिका, वाह, चोका",
+2.65
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह विवान, वाह! चौका!",
+" वाह विवान, वाह चोका",
+1.99
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह रेहान, वाह! चौका!",
+" वाह रेहान, वाह चोका",
+2.05
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह नकुल, वाह! चौका!",
+" वाह नकुल, वाह चोका",
+1.88
+],
+[
+"take-hi-names",
+1,
+1.0,
+"वाह साहिल, वाह! चौका!",
+" वाह साहिल, वाह चोका",
+2.2
+],
+[
+"take-hi-names",
+1,
+0.889,
+"वाह अमन, वाह! चौका!",
+" वाह आमन, वाह, चोका",
+2.12
+],
+[
+"take-hi-names",
+1,
+0.889,
+"वाह कबीर, वाह! चौका!",
+" वाह कभीर, वाह चोका",
+2.02
+],
+[
+"take-hi-names",
+1,
+0.857,
+"वाह देव, वाह! चौका!",
+" वा देव वा चोका",
+1.7
+],
+[
+"take-hi-names",
+1,
+0.889,
+"वाह इमरान, वाह! चौका!",
+" वा हिम्रान, वा चोका",
+1.82
+],
+[
+"take-hi-names",
+1,
+0.938,
+"कार्तिक की पारी ख़त्म! क्या विकेट है!",
+" कार्तिक் की पारी कतम क्या विकेट है?",
+2.22
+],
+[
+"take-hi-names",
+1,
+0.867,
+"मेहर की पारी ख़त्म! क्या विकेट है!",
+" महर की पारी कद्म क्या विकेट है?",
+2.24
+],
+[
+"take-hi-names",
+1,
+0.867,
+"ईशान की पारी ख़त्म! क्या विकेट है!",
+" इशान की पारी कतम, क्या विकेट है?",
+1.82
+],
+[
+"take-hi-names",
+1,
+0.857,
+"तारा की पारी ख़त्म! क्या विकेट है!",
+" तारा की पारी कतम, क्या विगेट है?",
+2.15
+],
+[
+"take-hi-names",
+1,
+0.867,
+"निखिल की पारी ख़त्म! क्या विकेट है!",
+" निखिल की पारी कदम क्या विकेट है?",
+1.96
+],
+[
+"take-hi-names",
+1,
+0.897,
+"ज़ोया की पारी ख़त्म! क्या विकेट है!",
+" जोया की पारी कहतम क्या विकेट है?",
+2.13
+],
+[
+"take-hi-names",
+1,
+0.867,
+"रोहन की पारी ख़त्म! क्या विकेट है!",
+" रोहन की पारी कद्म क्या विकेट है?",
+2.22
+],
+[
+"take-hi-names",
+1,
+0.867,
+"अनिका की पारी ख़त्म! क्या विकेट है!",
+" अनिका की पारी कद्म क्या विकेट है?",
+2.21
+],
+[
+"take-hi-names",
+1,
+0.903,
+"नकुल की पारी ख़त्म! क्या विकेट है!",
+" नकुल की पारी कहतम, क्या विकेट है?",
+2.08
+],
+[
+"take-hi-names",
+1,
+0.828,
+"फ़ैज़ की पारी ख़त्म! क्या विकेट है!",
+" फैस की पारी कहतम क्या विकेट है?",
+2.19
+],
+[
+"take-hi-names",
+1,
+0.839,
+"ध्रुव की पारी ख़त्म! क्या विकेट है!",
+" द्रूव की पारी कहतम क्या विकेट है?",
+2.08
+],
+[
+"take-hi-names",
+1,
+0.759,
+"हर्ष की पारी ख़त्म! क्या विकेट है!",
+" रश की पारी कद्म क्या विकेट है?",
+2.04
+],
+[
+"take-hi-names",
+1,
+0.933,
+"साहिल की पारी ख़त्म! क्या विकेट है!",
+" साहिर की पारी खतम, क्या विकेट है?",
+2.21
+],
+[
+"take-hi-names",
+1,
+0.867,
+"अमन की पारी ख़त्म! क्या विकेट है!",
+" आमन की पारी कतम क्या विकेट है?",
+1.97
+],
+[
+"take-hi-names",
+1,
+0.839,
+"कबीर की पारी ख़त्म! क्या विकेट है!",
+" गबीर की पारी कहत्म क्या विकेट है?",
+2.0
+],
+[
+"take-hi-names",
+1,
+0.929,
+"देव की पारी ख़त्म! क्या विकेट है!",
+" देव की पारी कतम क्या विकेट है?",
+1.93
+],
+[
+"take-hi-funny",
+1,
+0.821,
+"गेंद को बाउंड्री पर ज़रूरी काम था, रुकती कैसे।",
+" गेंद को बावण्डी पर ज़ोरी काम ता, रुक्ती कैसे?",
+2.84
+],
+[
+"take-hi-funny",
+1,
+0.87,
+"इतनी तेज़ी से तो शादी में लोग पनीर की तरफ़ भागते हैं।",
+" इतनी तेजी से तो शादी में लोग पनीर की तरब बाखते है",
+3.13
+],
+[
+"take-hi-funny",
+1,
+0.842,
+"विकेट नहीं रहा भाई, अब ये जलाऊ लकड़ी है।",
+" विकित नहीं रहा भाई, अब ये जलाउ लकरी है",
+2.47
+],
+[
+"take-hi-funny",
+1,
+0.949,
+"अंपायर साहब सोच रहे हैं। इतना तो मैं शादी से पहले भी नहीं सोचा था।",
+" आमपायर सहाब सोच रहे है, इतना तो मैं शादी से पहले भी नहीं सोचा था",
+3.85
+],
+[
+"take-hi-funny",
+1,
+0.851,
+"मेरी तो आँखें बंद थीं। क्या हुआ? मत बताओ। अच्छा बताओ।",
+" मेरी तो आखे बन्द थी  क्या हूँआ?  मद बताउ  अच्छा बताउ",
+3.87
+],
+[
+"take-hi-funny",
+1,
+0.941,
+"जीत गए! कर दिखाया! कोई गले लगाओ मुझे!",
+" जीगे कर दिखाया कोई गले लगाओ मुझे",
+2.44
+],
+[
+"take-hi-funny",
+1,
+0.909,
+"वो बकरा नहीं है। वो पप्पू है।",
+" वो बक्रा नहीं, वो पपू है.",
+1.77
+],
+[
+"take-hi-funny",
+1,
+0.865,
+"मेरा खा गया। तो टिकट अब उसके अंदर है।",
+" मेरा का गा गया  तो तिक्ट अब उसके अंदर है",
+2.52
+],
+[
+"take-hi-funny",
+1,
+1.0,
+"पक्का मेंबर। सालाना मीटिंग में वोट भी डालता है।",
+" पक्का मिंबर, सालाना मीटिंग में वोट भी डालता है",
+2.76
+],
+[
+"take-hi-funny",
+1,
+0.95,
+"पप्पू उनसे अच्छा है। हर मीटिंग में आता तो है।",
+" पप्पू उन्फे अच्छा है, हर मीटिंग में आता तो है",
+2.68
+],
+[
+"take-hi-funny",
+1,
+0.864,
+"मुझसे। उसे लगता है गाड़ी उसकी है। चाबी भी खा गया है।",
+" मुज से उसे लकता है गाडी उसकी है  चाभी भी खागया है",
+3.39
+],
+[
+"take-hi-funny",
+1,
+0.774,
+"बहुत बढ़िया। क्या खा सकती हैं आप?",
+" बहुद बड़िया, क्या कहाँ सकती है आप?",
+1.78
+],
+[
+"take-hi-funny",
+1,
+1.0,
+"जितनी बारिश, उतना खाना?",
+" जितनी बारिश उतना खाना",
+1.64
+],
+[
+"take-hi-funny",
+1,
+0.8,
+"डॉक्टर क्या कहते हैं?",
+" दोक्तर क्या कहते है?",
+1.22
+],
+[
+"take-hi-funny",
+1,
+0.833,
+"तो लगाई दौड़?",
+" तो लगाई दोर",
+0.71
+],
+[
+"take-hi-funny",
+1,
+0.9,
+"मुझे भी यही डाइट चाहिए। और उसका नंबर भी।",
+" मुजे भी यही डाइट चाहीे  और उसका नमबर भी",
+2.8
+],
+[
+"take-hi-funny",
+1,
+0.889,
+"टीवी में ही तो करते हैं।",
+" तीवी मेही तो करते है",
+1.25
+],
+[
+"take-hi-funny",
+1,
+1.0,
+"उम्र क्या है उनकी?",
+" उम्र क्या है उनकी",
+1.16
+],
+[
+"take-hi-funny",
+1,
+1.0,
+"कितनी तमीज़ वाली हैं। मेरे लिए कोई दस्तक नहीं देता।",
+" कितनी तमीज वाली है, मेरे लिए कोई दस्तक नहीं देता.",
+2.93
+],
+[
+"take-hi-funny",
+1,
+0.786,
+"अरे, उन्होंने छोटा टीवी ले लिया है!",
+" औरे उन्हो ने चोटा तीवी लेलिया है",
+2.0
+],
+[
+"take-hi-funny",
+1,
+0.833,
+"आपने मुझे बीमार बता दिया?",
+" आपने मुछे भीमार बतादिया",
+1.52
+],
+[
+"take-hi-funny",
+1,
+0.889,
+"कौन सा सूप?",
+" कोंसा सुप",
+0.73
+],
+[
+"take-hi-funny",
+1,
+0.877,
+"तो मेरा सूप वहाँ जा रहा था! उनसे कहिए तबीयत और बिगड़ गई है।",
+" तो मेरा सुप वहा जा रहा था  उनसे कहीए तबियत और भिगर गये",
+3.4
+],
+[
+"take-hi-funny",
+1,
+0.864,
+"गेंद को कहीं पहुँचना था, और वो लेट नहीं होने वाली थी।",
+" गेंद को कही पहुचना ता, और वो लेप नहीं होने वाली ती",
+3.18
+],
+[
+"take-hi-funny",
+1,
+0.783,
+"गए। दस्ताने, इज़्ज़त और शायद लंच भी यहीं भूल गए।",
+" गई, दस्ताने, इजध और शायद लंच भी यही बुर गे",
+3.96
+],
+[
+"take-hi-funny",
+1,
+0.927,
+"हाथों में मक्खन लगाकर आया है, वो भी तीन पैकेट।",
+" हातो में मकھन लगाकर आया है, वो भी तीन पैकेट.",
+3.15
+],
+[
+"take-hi-funny",
+1,
+0.757,
+"ऐसे भागे जैसे किसी ने कहा हो, समोसे फ़्री हैं।",
+" आजे बहागे जेसे किसीने कहा हो, समोषे फ्री है",
+2.93
+],
+[
+"take-hi-boring",
+1,
+0.933,
+"मैं पेंसिल ले आऊँगा।",
+" मैं पेंसिल ले आँगा",
+2.06
+],
+[
+"take-hi-boring",
+1,
+0.96,
+"ये तो लगभग एक महीना हुआ।",
+" ये तो लगभग एक महीना हूँँ",
+2.27
+],
+[
+"take-hi-boring",
+1,
+0.895,
+"रस्सी को छू गई। रस्सी क़रीब दो इंच मोटी है।",
+" रसी को चूछ हूँगाई  रसी करीब दो इंच मोटी है",
+3.79
+],
+[
+"take-hi-argue",
+1,
+0.909,
+"और उन्हें ठीक करेंगे राजा! पिच के बारे में तो आप अभी से ग़लत हैं!",
+" और उने तीक करेंगे राजा  पिचके बारे में तो आप अबी से गलत है",
+3.72
+],
+[
+"take-hi-argue",
+1,
+0.833,
+"झूठ! आपने बोला था ब्लॉक करेंगी! रिकॉर्डिंग है मेरे पास!",
+" जूट आपने बोला ता ब्लोक करेंगी  रिकोर्टिंग है मेरे पास",
+3.3
+],
+[
+"take-hi-argue",
+1,
+0.833,
+"टेक्नीक? पूरा हाथ का ज़ोर था! मैच देख रहे हो या चश्मा साफ़ कर रहे हो?",
+" तेकनीक पुरा हाद का जोर ता  मैज देक रहे हो  या चश्मा साफ कर रहे हो",
+4.83
+],
+[
+"take-hi-argue",
+1,
+0.846,
+"ख़राब? अच्छी गेंद थी, शॉट उससे भी अच्छा था! कभी तो तारीफ़ करो!",
+" खराब, अच्छी गें ती, शोट उसे भी अच्छा ता, कभी तो तारीव करो.",
+4.02
+],
+[
+"take-hi-argue",
+1,
+0.778,
+"वो मिसफ़ील्ड थी! मेरी दादी थैले से रोक लेतीं!",
+" वो मिस्पिल ती, मेरी दादी ठहले से रोक लेती.",
+2.71
+],
+[
+"take-hi-argue",
+1,
+0.923,
+"एक रन और था वहाँ! आप तो इन्हें सब्ज़ी लेने पैदल भेजोगे!",
+" एक रन और था वहां  आप तो इने सबजी लेने पेदल बहीजोगे",
+3.43
+],
+[
+"take-hi-argue",
+1,
+0.902,
+"यहाँ रुकना चाहिए था! इसीलिए आपको कोई कोच नहीं बनाता!",
+" यहा रुकना चाहीए ता  इसली आपको कोई कोई खोच नहीं बनाता",
+3.42
+],
+[
+"take-hi-argue",
+1,
+0.76,
+"शॉट सही था, टाइमिंग ग़लत थी! सालों से समझा रहे हैं आपको!",
+" शाड़ सही ता, ताईमिंग गलत फी, सालो से समजा रहे है आपको.",
+3.68
+],
+[
+"take-hi-argue",
+1,
+0.84,
+"आप तो हर चीज़ बोलते हो! कभी न कभी तुक्का लग ही जाता है!",
+" आप तो रर चीस बोलते हो, कमहीन कभी तुक्का लगी जाता है",
+2.92
+],
+[
+"take-hi-argue",
+1,
+0.875,
+"गेंद अंदर आई थी! चश्मा बदलो माया, इतनी घूमी है गेंद!",
+" गेंद अंदर आइती  चश्मा बदलो माया  इतनी गूमी है गेंद",
+4.09
+],
+[
+"take-hi-argue",
+1,
+0.957,
+"नॉट आउट? ये मंज़ूर नहीं!",
+" नोट आउट ये मज्वुर नहीं",
+1.72
+],
+[
+"take-hi-argue",
+1,
+0.789,
+"रिव्यू होता किसलिए है? अचार डालने के लिए?",
+" रिविव होता किस लिये है, आचार डालने के लिये",
+2.4
+],
+[
+"take-hi-argue",
+1,
+0.766,
+"आँखों में लाइट थी! आपसे तो सुबह बिस्कुट भी छूट गया था!",
+" आखो में लाइट ती आप से तो सुभः भिस्कृद भी चूछ गया था",
+3.22
+],
+[
+"take-hi-argue",
+1,
+0.952,
+"अंदर है! आराम से अंदर है! रिप्ले देखो पहले!",
+" अन्दर है, आराम से अन्दर है, रिपले देखो पहले.",
+2.72
+],
+[
+"take-hi-argue",
+1,
+0.773,
+"उल्टा कहा था! चार्ट बनाकर कहा था! चार्ट था हाथ में!",
+" उल्टा कहाता, चाट बनाकर कहाता, चाट ठा हात में",
+3.19
+],
+[
+"take-hi-argue",
+1,
+0.791,
+"आपकी सुनी होती तो पहली गेंद पर मैच ख़त्म था!",
+" अपकी सुनी होती तो पहली गेंड पर मैज कहतम था",
+2.63
+],
+[
+"take-hi-argue",
+1,
+0.914,
+"मैं देर से नहीं आया! आप जल्दी आ गई थीं!",
+" मैं देर से नहीं आया, आप जल्दी आगाई तहीं",
+2.3
+],
+[
+"take-hi-argue",
+1,
+0.81,
+"होने वाला था मतलब हुआ नहीं था! तो देर कहाँ हुई?",
+" खोणेवाला था, मतलब हुए नहीं ता, तो देर कहा होई.",
+3.34
+],
+[
+"take-hi-argue",
+1,
+0.897,
+"तमीज़ है मुझमें! आप भी सीख लीजिए!",
+" तमीज है मुझ में, आप भी सीक लिजे.",
+1.98
+],
+[
+"take-hi-argue",
+1,
+0.933,
+"आपकी कुर्सी? नाम लिखा है उस पर?",
+" अपकी कुर्सी नाम लिखा है उस पर",
+1.78
+],
+[
+"take-hi-argue",
+1,
+0.96,
+"मुझे लगा वो कंपनी का नाम है!",
+" मुझे लगा वो कमपनी का नाम है",
+1.62
+],
+[
+"take-hi-argue",
+1,
+0.889,
+"कुर्सी की कंपनी! मुझे क्या पता!",
+" कुर्षी की कमपनी, मुझे क्या पता?",
+1.77
+],
+[
+"take-hi-argue",
+1,
+0.941,
+"हमेशा? क्रिकेट में हमेशा कुछ नहीं होता!",
+" अमेशा क्रिकेट में हमेशा कुछ नहीं होता",
+2.48
+],
+[
+"take-hi-argue",
+1,
+0.824,
+"इतनी सीधी है तो लोग पीछा क्यों करते हैं?",
+" इतनी सीदी है, तो लोप पीचा क्यो करते है?",
+2.55
+],
+[
+"take-hi-argue",
+1,
+1.0,
+"चलो, कोई तो सुनता है मेरी!",
+" चलो कोई तो सुन्ता है मेरी",
+1.56
+],
+[
+"take-hi-argue",
+1,
+0.875,
+"पिछला मंगलवार!",
+" पिच्ला मंगलवार",
+0.89
+],
+[
+"take-hi-argue",
+1,
+0.839,
+"क्रिकेट और मौसम अलग नहीं होते!",
+" करिकेट अर वासम ँलग नहीं होते,",
+1.76
+],
+[
+"take-hi-argue",
+1,
+0.8,
+"मैंने कहा था बारिश होगी! हुई कि नहीं?",
+" मैं इंकाद ता बारिश होगे  होई की नहीं?",
+2.08
+],
+[
+"take-hi-argue",
+1,
+1.0,
+"और एक दिन सही निकला! शुक्रिया कहिए!",
+" और एक दिन सही निकला, शुक्रिया कहीए",
+2.16
+],
+[
+"take-hi-argue",
+1,
+0.917,
+"उधार लिया है। फ़र्क़ होता है।",
+" उदार लिया है, फर्क होता है",
+1.59
+],
+[
+"take-hi-argue",
+1,
+0.727,
+"मैं धीरे लिखता हूँ! ध्यान से!",
+" मैं दीरे लिकता हूं  दियान से",
+1.77
+],
+[
+"take-hi-argue",
+1,
+0.824,
+"ज़रूरी शब्द है! साथ में टाइम भी लिखा है!",
+" ज़रूरी शब्द है, सात में ताईम भी लिखा है",
+2.53
+],
+[
+"take-hi-argue",
+1,
+0.936,
+"तो बहन से कहिए अच्छा पेन दिया करे! ये लीक करता है!",
+" तो बहन से कही एं अच्छा पेंडिया करे, ये लीक करता है",
+3.34
+],
+[
+"take-hi-argue",
+1,
+0.875,
+"मैं पेन नहीं चबाता!",
+" मैं पेण नहीं चबाता",
+0.96
+],
+[
+"take-hi-argue",
+1,
+0.788,
+"तो रात बहुत साफ़ है! लीजिए अपना पेन!",
+" तो राज बहुत साव है, लीजे आपना पेन",
+2.83
+],
+[
+"take-hi-argue",
+1,
+1.0,
+"ख़बरदार जो अच्छा शॉट बोला! वो मैं बोलने वाला था!",
+" खबर्दार जो अच्छा शोट बोला वो में बोलने वाला था",
+2.95
+],
+[
+"take-hi-argue",
+1,
+0.905,
+"रोकनी चाहिए थी उसे! और नहीं, मैं शांत नहीं होऊँगा!",
+" रोकनी चाही एठी उसे  और नहीं, मैं शान्त नहीं होंगा",
+3.21
+],
+[
+"take-hi-argue",
+1,
+0.9,
+"ग़लत शॉट था! और आपको भी पता है कि ग़लत था!",
+" गलत शोट ठा  और आपको भी पता है  कि गलत ठा",
+3.44
+],
+[
+"take-hi-argue",
+1,
+0.905,
+"सुस्त दौड़े हैं! और फिर से बचाव मत कीजिए इनका!",
+" सुस्त दोडे हैं  और फीर से बचाओ मत कीजी इंका",
+3.08
+],
+[
+"take-hi-argue",
+1,
+0.811,
+"कुछ हुआ भी नहीं, और आप फिर भी ग़लत हैं!",
+" उच्छ हुई बी नहीं और आप फिर भी गलत हैं",
+2.17
+],
+[
+"take-hi-cuss",
+1,
+0.889,
+"मैंने किया था साला। क्या दिक़्क़त है?",
+" मैंने की आथा साला, क्या दिकत है?",
+1.99
+],
+[
+"take-hi-cuss",
+1,
+0.895,
+"मॉडर्न है यार! ओपन प्लान कहते हैं इसे!",
+" मोडन है यार  अपन प्लान कहते है ये इसे",
+2.66
+],
+[
+"take-hi-cuss",
+1,
+1.0,
+"कमर के लिए अच्छा होता है!",
+" कमर के लिए अच्छा होता है",
+1.44
+],
+[
+"take-hi-cuss",
+1,
+0.839,
+"मेरी सुनो! मेरे कमरे में साला मेंढक था!",
+" मेरी सूनो, मेरे कमरे में साला मेंचा ता",
+2.42
+],
+[
+"take-hi-cuss",
+1,
+0.857,
+"बिस्तर दे दिया कमीने को। बड़े आराम से बैठा था, बहनचोद।",
+" बिस्तर देदिया कमीने को बड़ आराम से बटा ता बहुंचोड.",
+3.28
+],
+[
+"take-hi-cuss",
+1,
+0.667,
+"बाथटब में। वहाँ दरवाज़ा तो था!",
+" बाठधव में, वहाद दरवाजा तो ठा.",
+2.04
+],
+[
+"take-hi-cuss",
+1,
+0.857,
+"लात मारी उसको?",
+" लाद मरी उसको",
+0.83
+],
+[
+"take-hi-cuss",
+1,
+1.0,
+"फिर क्या निकला?",
+" फिर क्या निकला?",
+0.74
+],
+[
+"take-hi-cuss",
+1,
+1.0,
+"उसमें तो सूप होता ही नहीं है!",
+" उसमे तो सुप होता ही नहीं है",
+1.48
+],
+[
+"take-hi-cuss",
+1,
+0.875,
+"किस चीज़ का सूप था?",
+" किस चीज़ का सुप ता?",
+1.04
+],
+[
+"take-hi-cuss",
+1,
+0.811,
+"तभी टॉस से अजीब अजीब आवाज़ें आ रही हैं।",
+" तब ये तोस थे अजीब अजीब आवाजे आरही है",
+2.66
+],
+[
+"take-hi-cuss",
+1,
+0.914,
+"तो उसको बोलो चुप कर साले, लाइव हैं हम!",
+" तो उसको बोलु चुपका साले  लाईव है हम",
+2.3
+],
+[
+"take-hi-cuss",
+1,
+0.938,
+"तो बेचारे कमीने को अपना माइक दे दो!",
+" तो बेचारे कमीने को अपना माएक देदो",
+2.09
+],
+[
+"take-hi-cuss",
+1,
+0.909,
+"कैसी गाड़ी है?",
+" कैसी गार्डी है?",
+0.72
+],
+[
+"take-hi-cuss",
+1,
+0.917,
+"वो कमीना गाय को बचा रहा था।",
+" वो कमीना गाए को बचारहा था",
+1.91
+],
+[
+"take-hi-cuss",
+1,
+0.929,
+"क्योंकि बहनचोद वो मेरी गाड़ी है!",
+" क्योंके बहन चोद वो मेरी गारी है",
+2.15
+],
+[
+"take-hi-cuss",
+1,
+0.865,
+"जगह ही नहीं थी यार! मुझे लगा वो कूड़ेदान है!",
+" जगही नहीं ती यार, मुझे लगा वो कुरे दान है",
+2.65
+],
+[
+"take-hi-cuss",
+1,
+0.864,
+"अंदर कचरा भरा था! मैंने अपना कप भी डाल दिया!",
+" अन्दर कच्रा बहरा था  मैंने अपना कभ भी डाल दिया",
+2.52
+],
+[
+"take-hi-cuss",
+1,
+0.955,
+"कर दूँगा यार। पर पहले वो साली नीली गाड़ी तो हटाओ।",
+" कर दूंगा यार  पर पहले वो साली निली गाडी तो हताओ",
+2.98
+],
+[
+"take-hi-cuss",
+1,
+0.808,
+"बहनचोद क्या मारा है! कोई जाकर उस बेचारी गेंद को सँभालो!",
+" बहुंचोट क्या मारा है? कोई जाकर उस भेचारी गेन को समहलो?",
+3.42
+],
+[
+"take-hi-cuss",
+1,
+0.889,
+"पीछे आग लगी हो ऐसे भागा, फिर भी लेट हो गया निकम्मा!",
+" पीछे आग लगी हो एसे भागा  फिर भी लेप होगया निकमा",
+3.37
+],
+[
+"take-hi-cuss",
+1,
+0.952,
+"सत्यानाश! इतनी मेहनत, और फिर ये बकवास!",
+" सत्यानाश, इतनी महनत और फिर ये बक्वाज",
+2.68
+],
+[
+"take-hi-cuss",
+1,
+0.947,
+"क्या दौड़े हैं यार। मेरी तो देखकर ही फट गई।",
+" क्या दोडे है यार?  मेरी तो देककर ही फट गई",
+2.73
+],
+[
+"take-hi-cuss",
+1,
+0.909,
+"अबे मार उसको! गेंद ख़ुद थोड़ी मारेगी अपने आप को!",
+" अबे मार उसको गेंद खुड खोडी मारेगी अपने आपको",
+3.0
+],
+[
+"take-hi-romance",
+1,
+0.905,
+"टाइमिंग ही सब कुछ है माया। हम बारिश में मिले थे।",
+" ताईमिंग ही सब कुछ है माया  हम बारिश में मिले थे",
+2.93
+],
+[
+"take-hi-romance",
+1,
+1.0,
+"अच्छा है।",
+" अच्छा है",
+0.54
+],
+[
+"take-hi-romance",
+0,
+0.333,
+"छोड़ दूँ?",
+" चोर्दूं"
+],
+[
+"take-hi-romance",
+1,
+0.839,
+"फिर उसे कभी मत खोना। वादा कीजिए।",
+" तफिल उसे कभी मत खोना वादा की जिये",
+2.6
+],
+[
+"take-hi-romance",
+1,
+0.929,
+"एक ही चीज़ बनानी आती है। चावल।",
+" एक ही जीज बनानी आती है  चावल",
+2.54
+],
+[
+"take-hi-romance",
+1,
+0.9,
+"आराम से, प्यार से। हर काम ऐसे ही होना चाहिए।",
+" आराम से प्यार से हर काम एसे ही होना जाहीए",
+3.32
+]
+]
