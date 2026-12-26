@@ -1,0 +1,59 @@
+# One of two players. The other runs on a different computer; they only meet through the live site.
+# play.py host|guest against|team relay|any cut|steady <number for the code>
+import sys,time,json,urllib.request
+from playwright.sync_api import sync_playwright
+role,mode,path,cut,seed=sys.argv[1:6];seed=int(seed);SITE='https://ankurvit.github.io/night-nets/'
+A='abcdefghjkmnpqrstuvwxyz23456789';ch=seed%len(A);code=A[ch]*6
+R={'role':role,'mode':mode,'path':path,'errors':[]};T0=time.time()
+def log(*a):print('%5.0fs'%(time.time()-T0),*a,flush=True)
+try:
+    w=json.load(urllib.request.urlopen('https://ipinfo.io/json',timeout=10));R['place']=f"{w.get('city')}, {w.get('region')}, {w.get('country')}"
+except Exception as e:R['place']='unknown'
+log('this computer is in',R['place'])
+PRE="""(()=>{const r=Math.random;window.FIX=null;Math.random=()=>window.FIX??r();
+window.NET={ws:0,dc:0,opens:0};let until=0;const S=new Set(),W=WebSocket;window.WebSocket=class extends W{constructor(u,p){super(Date.now()<until?'wss://127.0.0.1:9/':u,p);S.add(this);this.addEventListener('open',()=>NET.opens++);this.addEventListener('message',()=>NET.ws++)}};
+window.CUT=ms=>{until=Date.now()+ms;for(const s of S)try{s.close()}catch{}S.clear()};
+if(window.RTCPeerConnection){const f=RTCPeerConnection.prototype.createDataChannel;RTCPeerConnection.prototype.createDataChannel=function(...a){const c=f.apply(this,a);c.addEventListener('message',()=>NET.dc++);return c};const O=RTCPeerConnection;O.prototype.addEventListener&&(window.RTCPeerConnection=class extends O{constructor(...a){super(...a);this.addEventListener('datachannel',e=>e.channel.addEventListener('message',()=>NET.dc++))}})}})()"""
+GO="""()=>{let l=performance.now(),c=0;window.STALL={ms:0,max:0,run:0,balls:0};setInterval(()=>{const t=performance.now(),d=t-l;l=t;if(document.body.className!='play')return;const L=MP.L,st=L.on&&!L.lead&&L.n>=L.last&&L.last<1e8;if(st){STALL.ms+=d;STALL.run+=d;STALL.max=Math.max(STALL.max,STALL.run)}else STALL.run=0;drive(Math.max(1,Math.min(7,Math.round(d*.06))))},16)}"""
+CARD="JSON.stringify([G.mt.c1,G.card].map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
+ok=False
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    g=b.new_page(viewport={'width':390,'height':740});g.add_init_script(PRE)
+    if path=='relay':g.route('**/unpkg.com/**',lambda r:r.abort())
+    g.on('pageerror',lambda e:R['errors'].append(str(e)[:400]))
+    try:
+        g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
+        R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
+        g.evaluate("frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
+        g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
+        if role=='host':
+            g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
+            g.wait_for_selector('#mpd:not([hidden])',timeout=900000)
+        else:
+            for k in range(6):
+                g.fill('#mpi',code);g.click('#mpj')
+                try:g.wait_for_selector('#mpd:not([hidden])',timeout=250000);break
+                except Exception:log('not there yet:',g.text_content('#mpm'))
+        log('met:',g.text_content('#mpw2'))
+        if role=='host':
+            g.evaluate("G.ov=2;menuUI()")
+            if mode=='team':g.click('#mpv2')
+            g.wait_for_timeout(1500);g.click('#mpg')
+        g.wait_for_selector('#ts:not([hidden])',timeout=60000);t=time.time()
+        while g.evaluate("document.body.className")!='play' and time.time()-t<60:
+            g.evaluate("()=>{const c=$('tsc');if(!$('ts').hidden&&c.firstChild)c.firstChild.click()}");g.wait_for_timeout(500)
+        log('match on:',g.evaluate("[G.side,G.ov,G.co].join()"));g.evaluate(GO);t=time.time();done=False;last=-1
+        while time.time()-t<1000:
+            g.wait_for_timeout(1000);s=g.evaluate("[document.body.className,G.balls,G.card&&G.card.runs+'/'+G.card.wk,G.mt&&G.mt.inn,$('lost').hidden]")
+            if (s[1],s[3])!=last:last=(s[1],s[3]);log('innings',s[3],'ball',s[1],'score',s[2])
+            if cut=='cut' and role=='guest' and not done and s[1]>=4:done=True;g.evaluate("CUT(20000)");log('internet cut for 20 seconds')
+            if not s[4]:log('LOST:',g.text_content('#lsm'));break
+            if s[0]=='menu end':ok=True;break
+        g.wait_for_timeout(8000)
+        R.update(finished=ok,cut=done,minutes=round((time.time()-t)/60,1),title=g.evaluate("$('ttl').textContent+' | '+$('sub').textContent"),card=g.evaluate(CARD),stall=g.evaluate("STALL"),net=g.evaluate("NET"))
+        L=g.evaluate("LOG");R['copied']=len(L);R['different']=[x for x in L if x.startswith('DIFF')]
+    except Exception as e:R['errors'].append(repr(e)[:600]);R['screen']=g.evaluate("document.body.innerText").strip()[:400]
+    b.close()
+print(json.dumps(R,indent=1,ensure_ascii=False));json.dump(R,open('result.json','w'))
+sys.exit(0 if ok and not R['errors'] else 1)

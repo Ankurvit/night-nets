@@ -1,0 +1,44 @@
+# Two separate computers open the live site, meet with a match code and play whole matches over the internet
+name: Real match over the internet
+on:
+  push:
+    branches: [internet-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [host, guest]
+        kind: [phones, team, plain]
+        include:
+          - {kind: phones, args: 'against relay cut', n: 0}
+          - {kind: team, args: 'team relay steady', n: 1}
+          - {kind: plain, args: 'against any steady', n: 2}
+          - {role: guest, os: macos-latest}
+    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 3 + ${{ matrix.n }} ))
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: ${{ matrix.role }}-${{ matrix.kind }}
+          path: result.json
+  compare:
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          path: r
+      - run: python3 tools/internet-match/compare.py
