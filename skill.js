@@ -15,4 +15,4 @@ const STARS=(()=>{const LIMIT=40,TYPE_={fast:'Fast',medium:'Medium',off:'Off spi
   function set(L,i,k,v){const p=L[i],was=p[k];p[k]=half(v);if(p[k]>was&&total(L)>LIMIT){p[k]=was;return false}return true}
   function glove(L,i){L.forEach((p,k)=>p.kp=k==i)}
   return{LIMIT,TYPE:TYPE_,base,half,cost,weight,total,tidy,has,win,power,legs,sweep,pace,bend,sting,gloves,balls,keeper,say,set,glove}})();
-//@0.23.0
+//@0.26.0

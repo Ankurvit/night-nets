@@ -51,4 +51,4 @@ const FUN=(()=>{let ev=null,PR={},dark=0,dr=null;const live=()=>G.mt&&G.seed==nu
   function umpire(){if(S.v!=1)return null;if(!BU.skin)TEAM.dress(BU);return BU}
   const reset=()=>{ev=null;dr=null;was=0;dark=0;S.dark=0};
   return{after,interval,tick,torches,launch,field,draw,umpire,EV,reset,out,get dr(){return dr}}})();
-//@0.23.0
+//@0.26.0

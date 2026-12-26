@@ -15,4 +15,4 @@ const BD=(()=>{const M={};gl.useProgram(P_SK.p);gl.uniform1i(P_SK.u.uBody,9);
   // where the ball sits in the bowling hand: in the curled fingers of the new bodies, or where it always was
   const ball=(o,own)=>{const h=o.gr,P=own&&o.pl,b=P?of(P,1):S.men&&TIER<2?live('mbowl'):null;return b&&b.palm?mp(o.hb,b.palm):[h[12],h[13]+.03,h[14]]};
   return{M,of,live,ready,ball}})();
-//@0.23.0
+//@0.26.0

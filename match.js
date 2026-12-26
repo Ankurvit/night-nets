@@ -12,7 +12,7 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   const bowlerName=()=>G.side=='bowl'||G.mp&&!G.co?nice(bowler().name):BOWL[G.bw].n;
   function row(c,i){const p=G.ro[i];return c.bat[i]||(c.bat[i]={n:p?nice(p.name)+(G.side!='bowl'&&!G.team&&!G.mt?.co&&!G.mp&&i?' '+(i+1):''):'',r:0,b:0,f:0,s:0,how:''})}
   function note(r,txt,ran){const c=G.card;if(!c)return;const w=r=='W',a=row(c,G.on[0]);if(G.on[1]<G.ro.length)row(c,G.on[1]);const got=w?ran:r;a.b++;a.r+=got;if(!RN.used&&r===4)a.f++;if(r===6)a.s++;c.balls++;c.runs+=got;c.ov.push(w?'W':r);if(c.ov.length>9)c.ov.shift();
-    const b=c.bowl[bowlerName()]||(c.bowl[bowlerName()]={b:0,r:0,w:0});b.b++;b.r+=got;if(w){c.wk++;const o=row(c,G.on[G.pout?1:0]),k=bowlerName().split(' ').pop();o.how=txt=='RUN OUT'?'run out':txt=='BOWLED'?'b '+k:txt=='LBW'?'lbw b '+k:txt=='IN THE HOUSE'?'hit it into a house':txt=='BROKEN GLASS'?'broke the glass':'c, b '+k;if(txt!='RUN OUT')b.w++}}
+    const b=c.bowl[bowlerName()]||(c.bowl[bowlerName()]={b:0,r:0,w:0});b.b++;b.r+=got;if(w){c.wk++;const o=row(c,G.on[G.pout?1:0]),k=bowlerName().split(' ').pop();o.how=txt=='RUN OUT'?'run out':txt=='BOWLED'?'b '+k:txt=='STUMPED'?'st, b '+k:txt=='LBW'?'lbw b '+k:txt=='IN THE HOUSE'?'hit it into a house':txt=='BROKEN GLASS'?'broke the glass':'c, b '+k;if(txt!='RUN OUT')b.w++}}
   const ovs=b=>floor(b/6)+'.'+b%6,rate=(r,b,d=2)=>b?(r/b*6).toFixed(d):'0.00';
   function table(c){const d=mk('div','card'),h=mk('div','ch1');h.append(mk('b','',c.who),mk('strong','',c.runs+'/'+c.wk),mk('span','',ovs(c.balls)+' ov, rate '+rate(c.runs,c.balls)));d.append(h);
     const t=(heads,rows)=>{const e=mk('table'),tr=mk('tr');heads.forEach(x=>tr.append(mk('th','',x)));e.append(tr);for(const r of rows){const q=mk('tr',r.on?'on':'');r.c.forEach((x,i)=>{const z=mk('td','',x);if(!i&&r.sub)z.append(mk('small','',r.sub));q.append(z)});e.append(q)}return e};
@@ -114,4 +114,4 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   const gloveman=()=>G.mode=='nets'||G.co?null:STARS.keeper((G.side=='bowl'?many()?squad():[]:theirs())||[]);
   return{init,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,mine,hero,dots,ui,toss1:null,get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-//@0.23.0
+//@0.26.0

@@ -32,4 +32,4 @@ const{BIN,MESH}=(()=>{
     for(let a=0;a<3;a++){const s=m.sh[a];if(s)for(let v=0;v<n;v++)P[v*4+a]=(P[v*4+a]<<s)+(1<<s-1)}}
   function max0(v){return v<0?0:v}
   return{BIN:buf,MESH:M}})();
-//@0.23.0
+//@0.26.0

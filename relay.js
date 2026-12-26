@@ -69,4 +69,4 @@ const RELAY=(()=>{
     function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{// every parcel says when we last heard the other phone, and on which relay, so that they answer where it gets through. A relay can drop one side and say nothing, so while they are not hearing us, use every relay there is
       const s=id+'.'+to+'.'+await seal(q.k,[{rl:q.t?Math.min(99999,Date.now()-q.t):99999,on:links.indexOf(q.l)},...o]),w=way(q);if(w)w.send(s);else all(s)}).catch(()=>{})}}}
   return{open}})();
-//@0.23.0
+//@0.26.0

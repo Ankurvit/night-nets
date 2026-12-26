@@ -116,4 +116,4 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
   const small=p=>{if(!p.img||p.img.width<=N)return p.face;const c=mk(N),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(p.img,0,0,N,N);return c.toDataURL('image/jpeg',.86)};
   return{small,shape,shapeOf,fromPhoto,dress,thumb,on:!!load('nn_teamon'),init:async()=>{await init();wire();sync()},sync,roster:()=>TEAM.on?list:Array(12).fill(solo1()),get list(){return list},get who(){return who},choose,typed,
     /* the batter first, then the rest of the eleven without a second copy */mine:()=>TEAM.on?list:who<0?[solo1(),...list.slice(1)]:[list[who],...list.filter((_,i)=>i!=who)],fromPhoto,edit,_pick:c=>{photo=c;zoom(1)},_pts:p=>{pts=p;apply()},open,close}})();
-//@0.23.0
+//@0.26.0

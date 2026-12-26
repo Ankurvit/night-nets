@@ -67,4 +67,4 @@ const LOOK=(()=>{
       if(dark){const c=mp(H,[C[0],0,-.003]);g.grid(28,1,(u,v)=>[v?R[Math.round(u*28)%29]:c,nrm(md(H,[(u-.5)*.1,.1,1])),[.010,.010,.012],[.06,0,0],[u,v]])}g.tube([mp(H,[s*.0565,.006,-.009]),mp(H,[s*.0735,.006,-.036]),[s*.0755,.002,-.075]],.0015,6,fr,[.3,.3,0])}g.tube([mp(H,[-.007,.003,0]),mp(H,[0,.006,.002]),mp(H,[.007,.003,0])],.0015,6,fr,[.25,.3,0]);return g.build()};
   const gear=k=>{const c='g'+k;if(cache[c])return cache[c];return cache[c]=k=='glasses'?specs(0):k=='dark'?specs(1):k=='knot'?new Geo().lathe(Array.from({length:13},(_,i)=>[.021*sin(i/12*PI),-.017*cos(i/12*PI)]),20,T(0,.130,-.080),RUST,[.75,0,0]).build():null};
   return{HAIRC,TONES,IRIS,LIPC,STYLES,paint,plain,hairOf,beard,gear,hc:p=>HAIRC[p.fx&&p.fx.hc]||HAIRC.black}})();
-//@0.23.0
+//@0.26.0
