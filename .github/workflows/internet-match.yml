@@ -4,9 +4,19 @@ on:
   push:
     branches: [internet-test]
   workflow_dispatch:
+    inputs:
+      site: {description: 'live or branch', default: live}
 permissions:
   contents: read
 jobs:
+  relays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 22}
+      - run: node tools/relay-check/check.js
   play:
     strategy:
       fail-fast: false
@@ -14,19 +24,22 @@ jobs:
         role: [host, guest]
         kind: [phones, team, plain]
         include:
-          - {kind: phones, args: 'against relay cut', n: 0}
-          - {kind: team, args: 'team relay steady', n: 1}
+          - {kind: phones, args: 'against far cut', n: 0}
+          - {kind: team, args: 'team wall steady', n: 1}
           - {kind: plain, args: 'against any steady', n: 2}
-          - {role: guest, os: macos-latest}
+          - {role: guest, os: windows-latest}
+          - {role: guest, kind: plain, os: macos-latest}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 40
+    env: {PYTHONUTF8: "1"}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: pip install -q playwright && python -m playwright install --with-deps chromium
-      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 3 + ${{ matrix.n }} ))
+      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 3 + ${{ matrix.n }} )) ${{ github.event.inputs.site || 'branch' }}
+        shell: bash
       - if: always()
         uses: actions/upload-artifact@v5
         with:

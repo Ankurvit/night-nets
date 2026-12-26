@@ -2,14 +2,14 @@
 // Carries a live match when two phones cannot reach each other directly, which is common on mobile data.
 // Messages pass through free public MQTT relays. Anyone can listen there, so everything is encrypted: the room comes from the code, and each match makes its own keys
 const RELAY=(()=>{
-  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
+  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://public.cloud.shiftr.io/ public public'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
   const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   // ---------- just enough MQTT 3.1.1: connect, subscribe to one topic, publish, ping
-  function link(url,topic,onmsg,onup){let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0;
+  function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' ');let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0;
     const str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n&127;n>>=7;if(n)d|=128;l.push(d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
     function open(){if(dead)return;clearTimeout(T);try{ws=new WebSocket(url,'mqtt')}catch{retry();return}const me=ws;ws.binaryType='arraybuffer';buf=new Uint8Array(0);
       const slow=setTimeout(()=>{if(!up&&me==ws)try{me.close()}catch{}},9000);
-      ws.onopen=()=>{if(me==ws)me.send(pkt(0x10,[...str('MQTT'),4,2,0,40,...str('nn'+Math.random().toString(36).slice(2,14))]))};
+      ws.onopen=()=>{if(me==ws)me.send(pkt(0x10,[...str('MQTT'),4,user?0xC2:2,0,40,...str('nn'+Math.random().toString(36).slice(2,14)),...user?[...str(user),...str(pass)]:[]]))};
       ws.onmessage=e=>{if(me!=ws)return;const a=new Uint8Array(e.data),n=new Uint8Array(buf.length+a.length);n.set(buf);n.set(a,buf.length);buf=n;for(;;){if(buf.length<2)return;let l=0,i=1,m=0,b;do{if(i>=buf.length)return;b=buf[i++];l|=(b&127)<<m;m+=7}while(b&128);if(buf.length<i+l)return;const h=buf[0]>>4,p=buf.slice(i,i+l);buf=buf.slice(i+l);
         if(h==2){if(p[1]){me.close();return}me.send(pkt(0x82,[0,1,...str(topic),0]))}
         else if(h==9){clearTimeout(slow);up=true;back=500;clearInterval(ping);ping=setInterval(()=>{try{me.send(new Uint8Array([0xC0,0]))}catch{}},25000);onup()}

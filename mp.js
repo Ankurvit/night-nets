@@ -26,7 +26,7 @@ const MP=(()=>{const el=i=>document.getElementById(i),SITE='https://ankurvit.git
     return{send:o=>{if(near)near.send(o);if(R&&!(near&&performance.now()-nearT<4000))R.send(o)},wake:f=>{R&&R.wake(f)},close:()=>{shut=true;R&&R.close();near&&near.close()}}}
   async function direct(heard){await lib();return new Promise((ok,no)=>{let c=null,done=0;const p=role=='host'?new Peer('nightnets-'+code):new Peer(),L=new Set(),api={send:o=>{const m=JSON.stringify(o);for(const q of L)if(q.open)q.send(m)},close:()=>p.destroy()},T=setTimeout(()=>{if(!done){done=1;p.destroy();no(new Error('time'))}},45000),fin=()=>{if(!done){done=1;clearTimeout(T);ok(api)}};
       const use=q=>{q.on('open',()=>{L.add(q);if(role=='guest')fin()});q.on('data',m=>{let o=null;try{o=JSON.parse(m)}catch{}q.nn=o&&o.f;heard(o)});q.on('close',()=>L.delete(q));q.on('error',()=>L.delete(q))};
-      p.on('open',()=>{if(role=='host')fin();else use(p.connect('nightnets-'+code,{reliable:true,serialization:'none'}))});p.on('connection',use);p.on('disconnected',()=>{if(role=='host'&&!them)try{p.reconnect()}catch{}});p.on('error',e=>{if(!done){done=1;clearTimeout(T);p.destroy();no(new Error(e.type||'peer'))}})})}
+      p.on('open',()=>{if(role=='host')fin();else use(p.connect('nightnets-'+code,{reliable:true,serialization:'raw'}))});p.on('connection',use);p.on('disconnected',()=>{if(role=='host'&&!them)try{p.reconnect()}catch{}});p.on('error',e=>{if(!done){done=1;clearTimeout(T);p.destroy();no(new Error(e.type||'peer'))}})})}
   // ---------- meeting up
   const myName=()=>(el('mpn').value.trim()||nice(TEAM.roster()[0].name.split(' ')[0])).slice(0,12),say=s=>{el('mpm').textContent=s};
   const page=k=>{for(const[i,q]of[['a','mpa'],['b','mpb'],['c','mpd']])el(q).hidden=i!=k};

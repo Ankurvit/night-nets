@@ -1,8 +1,13 @@
 # One of two players. The other runs on a different computer; they only meet through the live site.
 # play.py host|guest against|team relay|any cut|steady <number for the code>
-import sys,time,json,urllib.request
+import sys,time,json,urllib.request,threading,functools,http.server
 from playwright.sync_api import sync_playwright
 role,mode,path,cut,seed=sys.argv[1:6];seed=int(seed);SITE='https://ankurvit.github.io/night-nets/'
+if sys.argv[6]=='branch': # play the code in this checkout, before it goes live
+    class H(http.server.SimpleHTTPRequestHandler):
+        extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript'}
+        def log_message(self,*a):pass
+    threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',8219),H).serve_forever,daemon=True).start();SITE='http://127.0.0.1:8219/'
 A='abcdefghjkmnpqrstuvwxyz23456789';ch=seed%len(A);code=A[ch]*6
 R={'role':role,'mode':mode,'path':path,'errors':[]};T0=time.time()
 def log(*a):print('%5.0fs'%(time.time()-T0),*a,flush=True)
@@ -11,7 +16,7 @@ try:
 except Exception as e:R['place']='unknown'
 log('this computer is in',R['place'])
 PRE="""(()=>{const r=Math.random;window.FIX=null;Math.random=()=>window.FIX??r();
-window.NET={ws:0,dc:0,opens:0};let until=0;const S=new Set(),W=WebSocket;window.WebSocket=class extends W{constructor(u,p){super(Date.now()<until?'wss://127.0.0.1:9/':u,p);S.add(this);this.addEventListener('open',()=>NET.opens++);this.addEventListener('message',()=>NET.ws++)}};
+window.NET={ws:0,dc:0,opens:0,hosts:{}};let until=0;const S=new Set(),W=WebSocket;window.WebSocket=class extends W{constructor(u,p){const t=String(u);super(Date.now()<until||(window.WALL&&/:(8084|8884)/.test(t))?'wss://127.0.0.1:9/':u,p);if(/mqtt/.test(p))this.relay=1;this.addEventListener('open',()=>{const h=new URL(t).host;NET.hosts[h]=(NET.hosts[h]||0)+1});S.add(this);this.addEventListener('open',()=>NET.opens++);this.addEventListener('message',()=>NET.ws++)}send(d){if(window.LAG&&this.relay)setTimeout(()=>{try{super.send(d)}catch{}},LAG);else super.send(d)}};
 window.CUT=ms=>{until=Date.now()+ms;for(const s of S)try{s.close()}catch{}S.clear()};
 if(window.RTCPeerConnection){const f=RTCPeerConnection.prototype.createDataChannel;RTCPeerConnection.prototype.createDataChannel=function(...a){const c=f.apply(this,a);c.addEventListener('message',()=>NET.dc++);return c};const O=RTCPeerConnection;O.prototype.addEventListener&&(window.RTCPeerConnection=class extends O{constructor(...a){super(...a);this.addEventListener('datachannel',e=>e.channel.addEventListener('message',()=>NET.dc++))}})}})()"""
 GO="""()=>{let l=performance.now(),c=0;window.STALL={ms:0,max:0,run:0,balls:0};setInterval(()=>{const t=performance.now(),d=t-l;l=t;if(document.body.className!='play')return;const L=MP.L,st=L.on&&!L.lead&&L.n>=L.last&&L.last<1e8;if(st){STALL.ms+=d;STALL.run+=d;STALL.max=Math.max(STALL.max,STALL.run)}else STALL.run=0;drive(Math.max(1,Math.min(7,Math.round(d*.06))))},16)}"""
@@ -19,13 +24,13 @@ CARD="JSON.stringify([G.mt.c1,G.card].map(c=>[c.runs,c.wk,c.balls,c.ex,Object.va
 ok=False
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    g=b.new_page(viewport={'width':390,'height':740});g.add_init_script(PRE)
-    if path=='relay':g.route('**/unpkg.com/**',lambda r:r.abort())
+    g=b.new_page(viewport={'width':390,'height':740});g.add_init_script(('window.WALL=1;' if path=='wall' and role=='guest' else '')+('window.LAG=300;' if path=='far' else '')+PRE)
+    if path!='any':g.route('**/unpkg.com/**',lambda r:r.abort())
     g.on('pageerror',lambda e:R['errors'].append(str(e)[:400]))
     try:
         g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
         R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
-        g.evaluate("frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
+        g.evaluate("bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
@@ -33,14 +38,14 @@ with sync_playwright() as p:
         else:
             for k in range(6):
                 g.fill('#mpi',code);g.click('#mpj')
-                try:g.wait_for_selector('#mpd:not([hidden])',timeout=250000);break
+                try:g.wait_for_function("!$('mpd').hidden||!$('ts').hidden||document.body.className=='play'",timeout=250000);break
                 except Exception:log('not there yet:',g.text_content('#mpm'))
         log('met:',g.text_content('#mpw2'))
         if role=='host':
             g.evaluate("G.ov=2;menuUI()")
             if mode=='team':g.click('#mpv2')
             g.wait_for_timeout(1500);g.click('#mpg')
-        g.wait_for_selector('#ts:not([hidden])',timeout=60000);t=time.time()
+        g.wait_for_function("!$('ts').hidden||document.body.className=='play'",timeout=60000);t=time.time()
         while g.evaluate("document.body.className")!='play' and time.time()-t<60:
             g.evaluate("()=>{const c=$('tsc');if(!$('ts').hidden&&c.firstChild)c.firstChild.click()}");g.wait_for_timeout(500)
         log('match on:',g.evaluate("[G.side,G.ov,G.co].join()"));g.evaluate(GO);t=time.time();done=False;last=-1
