@@ -17,6 +17,22 @@ jobs:
       - uses: actions/setup-node@v5
         with: {node-version: 22}
       - run: node tools/relay-check/check.js
+  # the direct link alone, with every relay blocked. Both players are on one machine, because GitHub's machines cannot reach each other
+  direct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - run: |
+          N=$(( ${{ github.run_number }} * 3 + 15 )); S=${{ github.event.inputs.site || 'branch' }}
+          RESULT=h.json python tools/internet-match/play.py host against direct steady $N $S > h.txt 2>&1 & H=$!
+          RESULT=g.json python tools/internet-match/play.py guest against direct steady $N $S > g.txt 2>&1; A=$?
+          wait $H; B=$?; tail -40 h.txt; tail -40 g.txt
+          python3 -c "import json;a,b=[json.load(open(f)) for f in('h.json','g.json')];assert a['card']==b['card'] and a['net']['dc']+b['net']['dc']>100;print('DIRECT LINK: SAME SCORECARD')"
+          exit $((A+B))
   play:
     strategy:
       fail-fast: false
