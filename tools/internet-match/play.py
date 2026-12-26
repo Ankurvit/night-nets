@@ -20,7 +20,7 @@ window.NET={ws:0,dc:0,opens:0,hosts:{}};let until=0;const S=new Set(),W=WebSocke
 window.CUT=ms=>{until=Date.now()+ms;for(const s of S)try{s.close()}catch{}S.clear()};
 if(window.RTCPeerConnection){const f=RTCPeerConnection.prototype.createDataChannel;RTCPeerConnection.prototype.createDataChannel=function(...a){const c=f.apply(this,a);c.addEventListener('message',()=>NET.dc++);return c};const O=RTCPeerConnection;O.prototype.addEventListener&&(window.RTCPeerConnection=class extends O{constructor(...a){super(...a);this.addEventListener('datachannel',e=>e.channel.addEventListener('message',()=>NET.dc++))}})}})()"""
 GO="""()=>{let l=performance.now(),c=0;window.STALL={ms:0,max:0,run:0,balls:0};setInterval(()=>{const t=performance.now(),d=t-l;l=t;if(document.body.className!='play')return;const L=MP.L,st=L.on&&!L.lead&&L.n>=L.last&&L.last<1e8;if(st){STALL.ms+=d;STALL.run+=d;STALL.max=Math.max(STALL.max,STALL.run)}else STALL.run=0;drive(Math.max(1,Math.min(7,Math.round(d*.06))))},16)}"""
-CARD="JSON.stringify([G.mt.c1,G.card].map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
+CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
 ok=False
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns'])
@@ -30,7 +30,7 @@ with sync_playwright() as p:
     try:
         g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
         R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
-        g.evaluate("bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
+        g.evaluate("window.bootOK&&bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
