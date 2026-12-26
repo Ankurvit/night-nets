@@ -1,0 +1,35 @@
+# Laughs, gasps and sighs for the commentators. The result goes to the voices-fx-out branch to be checked first.
+name: Record human sounds
+on:
+  push:
+    branches: [voices-fx]
+permissions:
+  contents: write
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q "git+https://github.com/resemble-ai/chatterbox.git" faster-whisper soundfile "setuptools<81"
+          python tools/voices-fx/fx.py ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'fx-${{ matrix.n }}', path: 'fx/*', retention-days: 5}
+  save:
+    needs: say
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {path: fx, merge-multiple: true}
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan voices-fx-out; git rm -rfq --cached .; git add -f fx; git commit -qm "Human sounds"; git push -f origin voices-fx-out
