@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [en-argue, en-funny, hi-funny, hi-argue, hi-romance]
+        n: [hi-bhojpuri, hi-punjabi, hi-haryanvi]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
