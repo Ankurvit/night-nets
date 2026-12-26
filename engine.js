@@ -183,7 +183,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
  float cl=0.;cl=max(cl,ln(p.y,.025)*step(abs(p.x),1.83));cl=max(cl,ln(p.y+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(p.y,.0)*step(-2.44,p.y));
  float q=17.68-p.y;cl=max(cl,ln(q,.025)*step(abs(p.x),1.83));cl=max(cl,ln(q+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(q,0.)*step(-2.44,q));
  g=mix(g,vec3(.80,.79,.75),cl*wear);
- float an=atan(c.x,c.y);float cc=smoothstep(.13,.10,length(vec2((fract(an*R/4.5)-.5)*4.5,R-27.4)));g=mix(g,vec3(.8),cc);
+ float rd=length(vec2(p.x,p.y-clamp(p.y,-1.22,18.9)))-27.43;g=mix(g,vec3(.82),ln(rd,.055)*.92);
  g=mix(g,g*vec3(.62,.66,.7),smoothstep(66.,66.6,R));
  N=bump(N,vW,h,mix(.2,1.,det)*.9);
  float sh=shadow(vW,vec3(0.,1.,0.));

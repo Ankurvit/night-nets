@@ -149,7 +149,7 @@ function solve(P,base,look,R=star,root=null){
   bones.forEach((b,i)=>R.B.set(b,i*16));R.head=mm(bones[4],T(...HO));R.eye=mp(R.head,[0,-.01,.0]);R.fwd=nrm(md(root?mm(root,RH):RH,[0,0,1]))}
 // ---------- the other people: kit is shirt, trousers, cap, skin, trim
 const TEAL=[.010,.085,.105],GOLD=[.75,.42,.05],SKN=[[.40,.20,.125],[.27,.125,.075],[.17,.075,.045],[.46,.25,.165]];
-const MEN=Array.from({length:13},(_,i)=>{const f=i<10,u=i==10||i==11;return{i,o:Object.assign(OUT(),{bare:!(i==12||i==1)}),on:true,s:u?1.06:i==12?1:1.07+((i*37)%7-3)*.008,x:0,z:0,yw:0,P:null,lk:[0,1,0],cap:u?'hat':i?'cap':null,bat:i==12,pads:i==12||i==1,gl:i==12||i==1,back:i==0,beard:[.9,0,.8,0,.5,1,0,.7,.3,.9,0,.6,.5][i],
+const MEN=Array.from({length:14},(_,i)=>{const f=i<10||i==13,u=i==10||i==11;return{i,o:Object.assign(OUT(),{bare:!(i==12||i==1)}),on:true,s:u?1.06:i==12?1:1.07+((i*37)%7-3)*.008,x:0,z:0,yw:0,P:null,lk:[0,1,0],cap:u?'hat':i?'cap':null,bat:i==12,pads:i==12||i==1,gl:i==12||i==1,back:i==0,beard:[.9,0,.8,0,.5,1,0,.7,.3,.9,0,.6,.5,.4][i],
   kit:[...(f?TEAL:u?[.62,.63,.66]:RUST),...(f?[.008,.05,.065]:u?[.012,.012,.016]:NAVY),...(f?[.006,.050,.065]:u?[.75,.74,.70]:RUST),...SKN[(i*3+(i>4?1:0))%4],...(f?GOLD:u?[.03,.03,.05]:CREAM)]}});
 function placeMan(q){solve(q.P,[0,0,0],toLocal(q.lk,q),q.o,mm(T(q.x,q.y||0,q.z),RY(q.yw),SC(q.s,q.s,q.s)))}
 const toLocal=(p,q)=>{const d=sub(p,[q.x,0,q.z]);return mul(md(RY(-q.yw),d),1/(q.s||1))};
@@ -179,7 +179,7 @@ function playerFace(P){if(P.star)return TF;if(P.tex)return P.tex;if(P.cv){P.tex=
 const NAINY={name:'NAINY GILL',num:'26',sex:'she',hair:'curls',star:1,wear:'shades',skin:SKIN0};
 // your side wears rust, theirs wears teal, whoever is batting
 const THEIRS=[TEAL,[.008,.05,.065],[.006,.050,.065],GOLD];
-function sides(ubowl){S.ubowl=ubowl;S.twin0=ubowl||typeof MP!='undefined'&&MP.on&&G.mp&&!G.co;for(const q of MEN){if(q.i>9)continue;const k=q.kit,c=ubowl?[...RUST,...NAVY,...RUST]:[...TEAL,...THEIRS[1],...THEIRS[2]];for(let i=0;i<9;i++)k[i]=c[i];const t=ubowl?CREAM:GOLD;for(let i=0;i<3;i++)k[12+i]=t[i]}}
+function sides(ubowl){S.ubowl=ubowl;S.twin0=ubowl||typeof MP!='undefined'&&MP.on&&G.mp&&!G.co;for(const q of MEN){if(!FI(q.i))continue;const k=q.kit,c=ubowl?[...RUST,...NAVY,...RUST]:[...TEAL,...THEIRS[1],...THEIRS[2]];for(let i=0;i<9;i++)k[i]=c[i];const t=ubowl?CREAM:GOLD;for(let i=0;i<3;i++)k[12+i]=t[i]}}
 function drawBody(p,VP,eye,sh,R=star){const u=use(p,VP,eye),P=R.pl||NAINY,bare=R.bare,man=P.sex=='he'||bare,H=P.hair||'short',nohair=H=='bald'||H=='buzz';let B=R.B;if(man&&!bare){B=R.B.slice();for(const i of[15,16]){for(let k=0;k<12;k++)B[i*16+k]=0}}
   gl.uniformMatrix4fv(u.uB,false,B);if(!sh){bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,P.kit?0:1);gl.uniform1f(u.uBeard,0);gl.uniform1f(u.uBack,1);gl.uniform3fv(u.uKit,P.kit?[...P.kit[0],...P.kit[1],...P.kit[2],...P.skin,...P.kit[3]]:[...RUST,...NAVY,...RUST,...P.skin,...CREAM]);gl.uniform3fv(u.uMain,P.kit?P.kit[0]:RUST);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform1f(u.uHm,H=='bald'?0:H=='buzz'?2:1)}gl.uniform3fv(u.uFc,fcOf(P));gl.uniform1f(u.uBd,nohair?1:0);
   const d=(k,m,rig)=>{const s=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,s.mn);gl.uniform3fv(u.uSz,s.sz);gl.uniform3fv(u.uOff,['head','hair','hairS','cap'].includes(k)?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(s)};

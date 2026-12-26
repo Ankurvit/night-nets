@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.9.0 (2026-12-26)
+
+**Set your own field**
+
+- When you bowl, tap Set my own and drag your nine fielders anywhere on the map. The game names each position and remembers your field.
+- Fields follow the ICC men's rules: two outside the circle in the powerplay, then up to five (four in the middle overs of a 50 over match), no more than five on the leg side, and no more than two behind square on that side. An illegal field cannot be used, and one tap fixes it.
+- The powerplay is worked out from the length of the match, with the ICC tables for shortened innings.
+- The 30 yard circle now has the right shape: a half circle around each set of stumps, joined by straight lines. It is on the ground and on the field map.
+- The fielding side now has eleven players. It had ten.
+- The computer captain follows the same rules, and spreads the field after the powerplay.
+- In a live match your friend sees your field as you change it. Both phones need this version.
+
 ## 0.8.1 (2026-12-26)
 
 **Live matches from more places**
