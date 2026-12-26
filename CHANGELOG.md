@@ -2,6 +2,51 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.27.0 (2026-12-27)
+
+**Your own team**
+
+- Every phone now has its own team, made at random: names, numbers, faces, skills and a team name. Nainy Gill opens the batting. Teams that were on your phone before are replaced once.
+- Edit your team shows all eleven, one under the other. Change batting stars, bowling stars, what they bowl, which hand they bat with, and the order. The order is the batting order.
+- Everything you change is saved on your phone and stays there.
+- After a wicket you choose who bats next, with their stars beside them.
+- After an over you choose who bowls next, with their stars and figures so far.
+- In a live match you have 15 seconds to choose. Your friend sees your team for that match only.
+- Not happy with your eleven? Make a new random team at the bottom of the list.
+
+## 0.26.0 (2026-12-27)
+
+**A prettier gully**
+
+- Gullu Cricket is rebuilt: painted houses in many colours, trees in flower, a chai stall, a corner shop, an auto, festival flags and a paved lane under a blue sky.
+- Aunty, uncle, mum, the kid, the neighbours, the street dog, the scooter and the motorbike rider are new.
+- The yard where you look for the ball has new houses, flower pots and a scooter too.
+- When you fetch the ball, Maya and Raja talk about exactly what you are doing.
+- They also tell you where they think the ball is. They are often wrong, and sometimes on purpose. The kid on the wall is always right.
+
+## 0.25.0 (2026-12-26)
+
+**New shots, and livelier commentary**
+
+- Double tap while the bowler runs in, and the batter comes down the ground. Then swipe as usual. Miss it and the keeper can stump you.
+- Swipe down and bend it to the leg side for a sweep, or to the off side for a reverse sweep.
+- Swipe straight down for a scoop over the keeper.
+- Sweeps suit spin and scoops suit pace. You can try them against anybody, but a fast full ball that you miss will bowl you.
+- Up and sideways swipes play the same shots as before.
+- Maya and Raja talk over each other, stop to think, laugh, gasp and sigh.
+- They sit in the ground now: the crowd is under their voices, and a big moment cuts them off in the middle of a sentence.
+- They say less. Dull balls often pass in silence, and they do not repeat a remark in the same match until they run out.
+
+## 0.24.0 (2026-12-26)
+
+**Commentary that sounds natural**
+
+- Maya and Raja were recorded again in Hindi and English, a whole line at a time and with much more feeling. Nothing is joined together from pieces any more.
+- They are faster, and the pauses between them are almost gone.
+- They say a player's name only at the big moments: fours, sixes and wickets.
+- When a ball interrupts a story, they carry on from the very next line.
+- Fixed: when you set your own field, the fielder you placed stays where you put him. If there are too many outside the circle, somebody else moves in, and the game tells you who.
+
 ## 0.23.0 (2026-12-26)
 
 **Bright grounds, full stands and your real face**

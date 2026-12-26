@@ -116,6 +116,12 @@ const PS={
  flick:POSE({pel:[-.02,.80,.20],yaw:-58,lean:26,ch:8,lf:[-.06,.56,-34,0],rf:[.02,-.24,-80,.4],grip:[-.24,.93,.56],dir:[-.08,-.97,.05],face:[.55,-.1,.83]}),
  flickF:POSE({pel:[.0,.84,.22],yaw:-34,lean:12,ch:26,lf:[-.06,.56,-30,0],rf:[.02,-.22,-66,.6],grip:[.10,1.26,.62],dir:[.62,.60,.35],face:[-.3,.6,-.6]}),
  block:POSE({pel:[-.08,.78,.26],yaw:-76,lean:32,ch:4,lf:[-.20,.68,-44,0],rf:[.02,-.24,-82,.45],grip:[-.40,.90,.60],dir:[.0,-.95,-.30],face:[0,-.3,1]}),
+ sweep:POSE({pel:[-.06,.50,.16],yaw:-52,lean:30,ch:4,lf:[-.16,.62,-44,0],rf:[.02,-.40,-84,.8],grip:[-.34,.66,.66],dir:[-.80,-.42,.42],face:[.75,-.05,.65]}),
+ sweepF:POSE({pel:[-.02,.52,.18],yaw:-14,lean:18,ch:30,lf:[-.16,.62,-36,0],rf:[.02,-.40,-70,.8],grip:[.32,1.02,.42],dir:[.72,.30,-.62],face:[.3,.8,.4]}),
+ rev:POSE({pel:[-.06,.50,.16],yaw:-66,lean:32,ch:-6,lf:[-.16,.62,-52,0],rf:[.02,-.40,-88,.8],grip:[-.04,.66,.68],dir:[.62,-.52,.58],face:[-.75,-.05,.65]}),
+ revF:POSE({pel:[-.08,.53,.14],yaw:-98,lean:20,ch:-22,lf:[-.16,.62,-58,0],rf:[.02,-.40,-96,.8],grip:[-.50,1.02,.34],dir:[-.80,.38,-.30],face:[-.3,.8,.4]}),
+ scoop:POSE({pel:[-.02,.56,.22],yaw:-26,lean:34,ch:6,lf:[-.10,.54,-14,0],rf:[-.08,-.32,-44,.7],grip:[-.20,.72,.58],dir:[-.12,-.50,.86],face:[0,.86,.50]}),
+ scoopF:POSE({pel:[0,.62,.16],yaw:-16,lean:12,ch:12,lf:[-.10,.54,-10,0],rf:[-.08,-.32,-34,.7],grip:[-.02,1.36,.40],dir:[.05,.92,-.36],face:[0,-.3,-.95]}),
  cheer:POSE({pel:[0,.885,.1],yaw:4,lean:2,ch:0,lf:[.14,.12,12,0],rf:[-.13,.08,-14,0],grip:[-.36,1.60,.22],dir:[-.16,.96,.12],face:[.1,0,1],lh:[.42,1.18,.36],free:1}),
  hero:POSE({pel:[0,.885,0],yaw:-24,lean:3,ch:6,lf:[.16,.12,6,0],rf:[-.12,-.04,-34,0],grip:[-.22,1.10,.26],dir:[-.42,.86,-.22],face:[.4,0,1],lh:[.23,.98,.10],free:1}),
  sad:POSE({pel:[0,.87,-.05],yaw:-40,lean:14,ch:0,lf:[.12,.14,-20,0],rf:[-.10,-.06,-50,0],grip:[-.34,.86,.18],dir:[-.12,-.98,.10],face:[0,0,1],lh:[.22,.80,.16],free:1,nod:.35})};
@@ -229,6 +235,7 @@ function scene(VP,eye,noScr){
   let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
   u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);FUN.draw((G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)});
+  if(S.v==5&&!noScr)MD.draw(VP,eye,GLY.models(),0);
   u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(S.v?VN.wide:V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
   if(HQ&&QG>0&&!noScr&&S.v<4&&eye[1]<7&&!(S.cover>0)){const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});const f=nrm([S.cam.c[0]-eye[0],0,S.cam.c[2]-eye[2]]),n=QG>1?210:140;u=use(P_GR,VP,eye);gl.uniform3fv(u.uMen,m);gl.uniform4f(u.uC,eye[0]+f[0]*n*.021,eye[2]+f[2]*n*.021,0,n);gl.uniform1f(u.uH,.030);gl.bindVertexArray(V_full);gl.drawArraysInstanced(gl.TRIANGLES,0,12,n*n)}
   u=use(P_SKY,VP,eye);gl.uniformMatrix4fv(u.uInv,false,inv(VP));gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS);
@@ -251,10 +258,10 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
   gl.disable(gl.DEPTH_TEST);
   const pass=(p,s,d,f)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);const u=use(p);bindT(u.uA,0,s.t);gl.uniform2f(u.uPx,.5/s.w*(p==P_UP?1:2),.5/s.h*(p==P_UP?1:2));f&&f(u);full()};
-  const FAR=HQ&&S.v!=4?.10:0,HZ=TIER>1?[0,0,0,0]:[[.060,.066,.095,.0035],[.50,.66,.82,.0005],[.52,.64,.82,.0006],[.95,.66,.42,.0004],[.55,.24,.12,.0014],[.72,.66,.56,.0030],[.86,.66,.46,.0075]][S.v];let blur=RT.rs;if(S.dof||FAR){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof?1:0);gl.uniform1f(u.uFar,FAR)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
+  const FAR=HQ&&S.v!=4?.10:0,HZ=TIER>1?[0,0,0,0]:[[.060,.066,.095,.0035],[.50,.66,.82,.0005],[.52,.64,.82,.0006],[.95,.66,.42,.0004],[.55,.24,.12,.0014],[.70,.80,.90,.0012],[.86,.66,.46,.0075]][S.v];let blur=RT.rs;if(S.dof||FAR){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof?1:0);gl.uniform1f(u.uFar,FAR)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.dn[0].f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.up[0].f);const a=RT.up[0];gl.blitFramebuffer(0,0,a.w,a.h,0,0,a.w,a.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);blur=RT.up[0]}
   for(let i=0;i<NB;i++)pass(P_DN,i?RT.dn[i-1]:RT.rs,RT.dn[i],u=>gl.uniform1f(u.uTh,i?0:1.0));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.23.0
+//@0.27.0

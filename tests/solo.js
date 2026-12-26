@@ -2,6 +2,7 @@
 window.playMatch=(o)=>{const seen={},bad=[];let key='',e=0,lof=0,th=0,last='',n=0;if(o.ven!=null)VN.use(o.ven);G.ov=o.ov||2;RAIN.pct=o.rain||0;MATCH.begin(o.first||'bat',true);
   while(G.st!='end'&&n++<400000){
     if(RAIN.live){if(!RAIN.live.k)RAIN.news();else document.getElementById('rng').click();continue}
+    if(CO.picking){document.getElementById('pkl').lastChild.click();continue}
     if(G.hold){if(document.getElementById('sbt').textContent=='Innings break')document.getElementById('sbg').click();else MATCH.shut();continue}
     if(G.side=='bowl'&&G.aim&&MATCH.phase=='aim'){MATCH.pickBall(['none','ins','out','off','leg'][floor(random()*5)],floor(random()*3));MATCH.aim={x:-.1+(random()-.5)*.5,z:2+random()*6};MATCH.go()}
     if(MATCH.phase=='meter'&&random()<.06)MATCH.release();

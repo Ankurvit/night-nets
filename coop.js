@@ -37,24 +37,31 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   function ready(){wait0=0;el('wt').textContent=striker()?'You are on strike':'You are at the other end. '+MP.name+' is on strike'}
   // ---------- picking the next batter: 15 seconds for whoever got out, then 15 for the partner, then the next name on the list
   const SEC=15;let pk=null,got=null,tm=0,early={};const other=l=>l=='h'?'g':'h';
+  // who decides: two friends in turn, only me, or my opponent on the other phone
+  const mode=()=>on()?'co':G.co||G.mode=='nets'||SIR.on||!G.card?'':G.side=='bat'?(G.team?'me':''):G.mp&&!MP.solo?'he':'';
+  const free=()=>{let i=0;while(i<G.ro.length&&(G.card.bat[i]||G.on.includes(i)))i++;return i},asks=()=>(m=>m=='me'||m=='he')(mode())&&!got&&options().length>1;
   const options=()=>G.ro.map((p,i)=>i).filter(i=>!(G.card&&G.card.bat[i])&&!G.on.includes(i));
-  function pick(){const slot=G.pout?1:0,owner=G.ctl[G.on[slot]];pk={w:G.wk,slot,owner,turn:owner,opts:options(),in:{},due:0,left:SEC,at:performance.now()};G.st='hold';G.t=0;G.q=[wait(1e9)];if(pk.opts.length<2){settle(pk.opts[0]??0);return}pk.in[letter()]=1;MP.send('pe',{w:pk.w});
+  function alone(){const md=mode();pk={w:G.wk,slot:G.pout?1:0,owner:'',turn:md=='me'?letter():other(letter()),opts:options(),in:{},due:0,left:SEC,at:performance.now(),md};G.st='hold';G.t=0;G.q=[wait(1e9)];const e=early[pk.w];if(md=='he'&&e&&e.nb!=null&&pk.opts.includes(e.nb)){settle(e.nb);return}draw();clearInterval(tm);if(G.mp)tm=setInterval(beat,250)}
+  function pick(){if(mode()!='co'){alone();return}const slot=G.pout?1:0,owner=G.ctl[G.on[slot]];pk={w:G.wk,slot,owner,turn:owner,opts:options(),in:{},due:0,left:SEC,at:performance.now()};G.st='hold';G.t=0;G.q=[wait(1e9)];if(pk.opts.length<2){settle(pk.opts[0]??0);return}pk.in[letter()]=1;MP.send('pe',{w:pk.w});
     const e=early[pk.w]||{};if(e.pe)pk.in[other(letter())]=1;if(e.nb!=null){settle(e.nb);return}draw();if(e.turn)turn(e.turn);clearInterval(tm);tm=setInterval(beat,250);if(e.pk!=null)want(e.pk)}
   function beat(){if(!pk){clearInterval(tm);return}if(G.hold&&!el('lost').hidden)return;const n=performance.now();if(!pk.t0)pk.t0=n;const l=max(0,Math.ceil(SEC-(n-pk.t0)/1000));if(l!=pk.left){pk.left=l;if(l<=5&&l>0&&pk.turn==letter())tone(700,.12,.08);count()}
-    if(MP.role!='host')return;if(!pk.due&&(pk.in[pk.turn]||n-pk.at>30000))pk.due=n+SEC*1000+(pk.turn=='h'?0:1300);if(pk.due&&n>pk.due){if(pk.turn==pk.owner){const t=other(pk.owner);MP.send('pt',{w:pk.w,t});turn(t)}else decide(pk.opts[0])}}
+    if(pk.md){if(pk.md=='me'&&l<=0)want0(pk.opts[0]);return}if(MP.role!='host')return;if(!pk.due&&(pk.in[pk.turn]||n-pk.at>30000))pk.due=n+SEC*1000+(pk.turn=='h'?0:1300);if(pk.due&&n>pk.due){if(pk.turn==pk.owner){const t=other(pk.owner);MP.send('pt',{w:pk.w,t});turn(t)}else decide(pk.opts[0])}}
   function turn(t){if(!pk)return;pk.turn=t;pk.t0=0;pk.due=0;pk.left=SEC;draw()}
-  const count=()=>{el('pkc').textContent=pk.left};
-  function draw(){const mine=pk.turn==letter(),late=pk.turn!=pk.owner,g=el('pkl');g.textContent='';el('pk').hidden=false;el('pkh').textContent=mine?'Pick the next batter':MP.name+' is picking the next batter';el('pkm').textContent=mine?(late?MP.name+' ran out of time, so it is your call.':'You are out. Choose who comes in for you.'):late?'You ran out of time, so your partner gets to choose.':'You can pick if the time runs out.';count();
-    pk.opts.forEach(i=>{const p=G.ro[i],b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('span'),n=document.createElement('b'),s=document.createElement('small');c.width=72;c.height=88;n.textContent=nice(p.name);s.textContent='No. '+p.num;t.append(n,s);b.append(c,t);b.disabled=!mine;b.onclick=()=>want0(i);g.append(b);try{if(!p.cv&&!p.star)TEAM.dress(p);TEAM.thumb(c,p)}catch{}});if(mine)g.firstChild.focus({preventScroll:true})}
-  function want0(i){if(!pk||pk.turn!=letter())return;for(const b of el('pkl').children)b.disabled=true;if(MP.role=='host')decide(i);else MP.send('pk',{w:pk.w,p:i})}
+  const count=()=>{el('pkc').textContent=pk.md&&!G.mp?'':pk.left};
+  function draw(){const mine=pk.turn==letter(),late=pk.turn!=pk.owner,g=el('pkl');g.textContent='';el('pk').hidden=false;el('pkh').textContent=mine?'Pick the next batter':MP.name+' is picking the next batter';el('pkm').textContent=mine?(late?MP.name+' ran out of time, so it is your call.':'You are out. Choose who comes in for you.'):late?'You ran out of time, so your partner gets to choose.':'You can pick if the time runs out.';if(pk.md){el('pkh').textContent=mine?'Who bats next?':MP.name+' is choosing who bats next';el('pkm').textContent=mine?(G.mode=='chase'?'You need '+(G.target-G.runs)+' from '+(G.max-G.balls)+'. ':'')+G.runs+'/'+G.wk+', '+(G.max-G.balls)+' balls left.':'Get your next plan ready.'}count();
+    pk.opts.forEach(i=>{const p=G.ro[i],b=document.createElement('button'),c=document.createElement('canvas'),t=document.createElement('span'),n=document.createElement('b'),s=document.createElement('small');c.width=72;c.height=88;n.textContent=nice(p.name);t.append(n);if(STARS.has(p)){t.insertAdjacentHTML('beforeend',face5(p.rb));s.textContent=(p.hand=='l'?'Left':'Right')+' handed, down to bat at '+(i+1)+'. '+(p.kp?'Keeper':STARS.TYPE[p.bt]+' '+p.rw)}else s.textContent='No. '+p.num;t.append(s);b.append(c,t);b.disabled=!mine;b.onclick=()=>want0(i);g.append(b);try{if(!p.cv&&!p.star)TEAM.dress(p);TEAM.thumb(c,p)}catch{}});if(mine)g.firstChild.focus({preventScroll:true})}
+  const face5=v=>`<b class="st5" role="img" aria-label="${v} out of 5 batting stars"><i style="width:${v*20}%">★★★★★</i>★★★★★</b>`;
+  function want0(i){if(!pk||pk.turn!=letter())return;if(pk.md){if(G.mp)MP.send('nb',{w:pk.w,p:i});settle(i);return}for(const b of el('pkl').children)b.disabled=true;if(MP.role=='host')decide(i);else MP.send('pk',{w:pk.w,p:i})}
   function want(i){if(MP.role=='host'&&pk&&pk.turn=='g'&&pk.opts.includes(i))decide(i)}
   function decide(i){MP.send('nb',{w:pk.w,p:i});settle(i)}
   function settle(i){clearInterval(tm);const p=pk;pk=null;el('pk').hidden=true;got={i,slot:p.slot,owner:p.owner};G.q=[];next()}
+  const take=()=>{const i=got.i;got=null;return i};
   // the new batter goes to the end where the wicket fell
   function place(){const g=got;got=null;G.ctl[g.i]=g.owner;const stay=G.on[1-g.slot];G.on=G.pout||G.coE!=null?(G.coE===1?[stay,g.i]:[g.i,stay]):[g.i,stay];G.coE=null;G.nx=max(G.nx,3);return g.i}
   function heard(m){const w=m.w|0;early[w]=early[w]||{};const e=early[w],live=pk&&pk.w==w;if(m.k=='pe'){e.pe=1;if(live)pk.in[other(letter())]=1}else if(m.k=='pk'){if(live)want(m.p|0);else e.pk=m.p|0}else if(m.k=='pt'){const t=m.t=='h'?'h':'g';if(live)turn(t);else e.turn=t}else if(m.k=='nb'){const i=m.p|0;if(live){if(pk.opts.includes(i))settle(i)}else e.nb=i}}
-  function start(){reset();pk=got=null;early={};clearInterval(tm);el('pk').hidden=true;G.ctl={0:'h',1:'g'};G.coE=null}
+  const clear=()=>{pk=got=null;early={};clearInterval(tm);el('pk').hidden=true};
+  function start(){reset();clear();G.ctl={0:'h',1:'g'};G.coE=null}
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
-  return{on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.23.0
+  const settle0=()=>{const i=pk.opts[0];settle(i)};return{settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
+//@0.27.0
