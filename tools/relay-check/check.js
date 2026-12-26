@@ -1,6 +1,6 @@
 // Runs the game's own relay code against the real public relays: two players meet and pass 20 messages each way
 const fs=require('fs'),RELAY=new Function(fs.readFileSync('relay.js','utf8')+';return RELAY')();
-const H={emqx:'wss://broker.emqx.io:8084/mqtt',hivemq:'wss://broker.hivemq.com:8884/mqtt',shiftr443:'wss://public.cloud.shiftr.io/ public public',eclipse443:'wss://mqtt.eclipseprojects.io:443/mqtt'};
+const H={emqx:'wss://broker.emqx.io:8084/mqtt',hivemq:'wss://broker.hivemq.com:8884/mqtt',shiftr443:'wss://public.cloud.shiftr.io/ public public'};
 const wait=n=>new Promise(r=>setTimeout(r,n));
 const raw=(n,u)=>new Promise(r=>{const t=Date.now(),L=[];let w;const say=s=>L.push((Date.now()-t)+'ms '+s);try{w=new WebSocket(u,'mqtt')}catch(e){r(n+' '+e.message);return}w.binaryType='arraybuffer';w.onopen=()=>{say('open '+w.protocol);w.send(new Uint8Array([0x10,18,0,4,77,81,84,84,4,2,0,40,0,6,110,110,49,50,51,Math.floor(Math.random()*26)+97]))};w.onmessage=e=>say('got '+[...new Uint8Array(e.data)].join(' '));w.onerror=e=>say('error '+(e.message||e.error||''));w.onclose=e=>say('close '+e.code+' '+e.reason);setTimeout(()=>{try{w.close()}catch{}r('RAW '+n+': '+L.join(', '))},8000)});
 async function one(n,hosts){const code=Math.random().toString(36).slice(2,8).padEnd(6,'x'),t0=Date.now(),sent=[],rt=[];let a,b;b=await RELAY.open(code,m=>{if(m.n!=null)b.send({r:m.n})},hosts);a=await RELAY.open(code,m=>{if(m.r!=null)rt.push(Date.now()-sent[m.r])},hosts);

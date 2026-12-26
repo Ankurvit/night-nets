@@ -2,6 +2,14 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.8.1 (2026-12-26)
+
+**Live matches from more places**
+
+- Added a third relay on the normal web port, so live matches also connect from Wi-Fi that blocks unusual ports.
+- Fixed the direct link between two phones, which had never connected. Matches always went through the relays instead.
+- GitHub can now play whole live matches between two separate computers and compare the scorecards.
+
 ## 0.8.0 (2026-12-26)
 
 **Hindi commentary, recorded again**

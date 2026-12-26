@@ -2,6 +2,7 @@
 // ---------- release notes, newest first. The build turns this list into CHANGELOG.md, so there is one place to write them.
 // Versions are 0.x.y: x goes up for a major update and y goes back to 0, y goes up for a minor one.
 const RELEASES=[
+  {v:'0.8.1',d:'2026-12-26',t:'Live matches from more places',n:['Added a third relay on the normal web port, so live matches also connect from Wi-Fi that blocks unusual ports.','Fixed the direct link between two phones, which had never connected. Matches always went through the relays instead.','GitHub can now play whole live matches between two separate computers and compare the scorecards.']},
   {v:'0.8.0',d:'2026-12-26',t:'Hindi commentary, recorded again',n:['On the web version, Kiran and Robin have new, more expressive Hindi voices.','Every Hindi line is one whole recording with the player\'s name in it. Nothing is joined together.','The Hindi calls were rewritten the way people talk.','Hindi scores are read out again at the end of an over.','Voices: Chatterbox, a free open model (MIT). English keeps its current voices for now.']},
   {v:'0.7.5',d:'2026-12-26',t:'Only relays that work',n:['Live matches use the two relays that passed a real test over the internet. A third one was down and has been removed.']},
   {v:'0.7.4',d:'2026-12-26',t:'Automatic check of the relays',n:['GitHub now checks that the relays for live matches work whenever that code changes.']},
