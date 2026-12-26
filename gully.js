@@ -119,4 +119,4 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
   function visit(q){const m=G.mt,o=floor((G.balls-1)/6),k=(G.balls-1)%6;if(k!=2||G.balls>=G.max||G.wk>=G.wmax)return;const sd=m&&m.rn&&m.rn.gw||0,L=['aunty','scooter','dog','mum'],e=L[(sd+o+(m?m.inn-1:0)*2)%4];gone=-1;if(e=='mum')gone=2+(sd+o)%4;if(calm){msg({aunty:'Aunty is shouting',scooter:'A scooter goes through',dog:'The dog has the ball',mum:'Mum has called one home'}[e],'','',1500);return}const g0=gone;gone=-1;const s=EV[e](g0),end=s.end;s.end=()=>{end();gone=g0};q.push(s)}
   const fresh=()=>{gone=-1;ev=null;for(const w of WIN)w.broke=0};
   return{dog:()=>{const p=props();return{d:p.d,l:p.l}},live,draw,ball,EV,person,after,dry,HUD,show,hide,cue,carry,splash,W,field,roof,hit,done,trial,wicket,radar,fresh,dead,tap(){if(FT.now)return FT.tap();if(!mg)return false;mg.tap();return true},get mg(){return mg},get tip(){return tip},set tip(v){tip=v},get gone(){return gone},set gone(v){gone=v},X,Z0,Z1,TOP,NX,HOUSE,WIN,CAR,build,scooter,stones,STONE,on}})();
-//@0.21.0
+//@0.23.0

@@ -76,4 +76,4 @@ const REC=(()=>{
   return{init,has,say,stop,warm,all,parts,get man(){return man},get packs(){return packs}}})();
 // the crowd steps back a little while somebody is talking
 const HUSHED=.36;function duck(on){if(!AC||!crowdM)return;crowdM.gain.setTargetAtTime(on?HUSHED*.6:HUSHED,AC.currentTime,on?.12:.5)}
-//@0.21.0
+//@0.23.0

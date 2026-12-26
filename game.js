@@ -139,7 +139,7 @@ const OUTS=[
   t=>({lean:5,grip:[-.36,1.0,.10],dir:[.35,.9,-.2],lh:[.40,1.62+.04*sin(t*10),.26],yaw:14*sin(t*2.4),nod:-.1}),
   t=>({pel:[0,.50,-.05],lean:30,lf:[.16,.30,8,0],rf:[-.14,-.30,-10,.8,.05],grip:[-.32,.72,.34],dir:[0,-.9,.3],lh:[.10,1.00,.36],nod:.45})];
 const near=q=>q.i==1||q.i>1&&hypot(q.x,q.z)<14;
-function home(){const F9=FS.now();MEN.forEach((q,i)=>{q.on=true;q.st='idle';q.t=0;q.ph=i;q.v=0;q.sig=null;q.dv=0;q.aim=null;q.y=0;if(i>1&&FI(i)){const f=F9[(i==13?10:i)-2];q.x=f[0]*G.H;q.z=f[1]}q.has=0});MEN[1].x=-.25*G.H;MEN[1].z=-9.5;const b=MEN[0];b.x=-.62*(G.arm||1);b.z=17.4+RUNUP*6.1;b.yw=PI;
+function home(){const F9=FS.now();MEN.forEach((q,i)=>{q.on=true;q.st='idle';q.t=0;q.ph=i;q.v=0;q.sig=null;q.dv=0;q.aim=null;q.y=0;if(i>1&&FI(i)){const f=F9[(i==13?10:i)-2];q.x=f[0]*G.H;q.z=f[1]}q.has=0});MEN[1].x=-.25*G.H;MEN[1].z=-9.5;const b=MEN[0];b.x=-.62*(G.arm||1);b.o.tw=0;b.z=17.4+RUNUP*6.1;b.yw=PI;
   if(D&&(D.spin||D.kmh<92)){MEN[1].z=-6.6;for(const q of MEN)if(q.i>1&&FI(q.i)&&q.z<-6&&hypot(q.x,q.z)<16){q.z*=.71;q.x*=.83}}
   const u=MEN[U1];u.x=.62;u.z=20.6;u.yw=PI;const v=MEN[U2];v.x=21*G.H;v.z=-.5;v.yw=-PI/2*G.H;const p=MEN[PT];p.x=1.35;p.z=18.2;p.yw=PI;for(const q of MEN)q.lk=[0,1,0]}
 const turn=(q,a,dt,k=10)=>{let d=a-q.yw;d=atan2(sin(d),cos(d));q.yw+=d*(1-exp(-dt*k))};
@@ -151,7 +151,7 @@ function leap(q,i,dt){let y=0;if(!FI(i)){q.y=0;return}if(i==0&&G.st=='run'){cons
 function team(dt){const mars=VN.mars();const bp=S.ball.on?S.ball.p:[0,1,G.st=='run'?17:0],t=D?D.t:0;
   MEN.forEach((q,i)=>{if(i==PT)return;q.t+=dt;if(solo!=i)q.lk=bp;if(mars)leap(q,i,dt);else q.y=0;
     if(i==0&&G.st=='run'&&t<1.05){q.lk=[0,.5,0];if(t<-RUNUP){q.yw=PI;if(lark(q,dt,.35))return;ease(q,pp({grip:[-.08,1.02,.26],lh:[.10,1.0,.26]}),dt);q.yw=PI;return}
-      if(t<-.42){q.z-=6.1*dt;q.ph+=6.1/VN.stride()*dt;q.P=blend(q.P,pRun(q.ph,clamp((t+RUNUP)*2,.3,1)),1-exp(-dt*16))}else{q.z-=mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t))*dt*(t<.75?1:0);const P=pBowl(t);q.P=blend(q.P,P,t<-.25?1-exp(-dt*26):t>.6?1-exp(-dt*10):1-exp(-dt*60))}q.yw=PI;return}
+      if(t<-.42){q.z-=6.1*dt;q.ph+=6.1/VN.stride()*dt;q.P=blend(q.P,pRun(q.ph,clamp((t+RUNUP)*2,.3,1)),1-exp(-dt*16))}else{q.z-=mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t))*dt*(t<.75?1:0);const P=pBowl(t);q.o.tw=ss(-.38,-.16,t)*(1-ss(.06,.4,t));q.P=blend(q.P,P,t<-.25?1-exp(-dt*26):t>.6?1-exp(-dt*10):1-exp(-dt*60))}q.yw=PI;return}
     if(i==U1&&SIR.on){SIR.pose(q,dt);return}
     if(i==U1){turn(q,face(q,i==U1&&G.st!='run'?bp:[0,0,0]),dt,3);if(q.sig||!lark(q,dt,.30))ease(q,q.sig?q.sig(q.t):S.v==5?GSIG.wait(q.t):SIG.wait(),dt);return}
     if(i==U2){if(!q.sig&&lark(q,dt,.30))return;ease(q,q.sig?q.sig(q.t):SIG.wait(),dt);return}
@@ -308,7 +308,7 @@ const el_team=$('team');function step(dt){S.t+=dt;SIR.tick(dt);RAIN.tick(dt);FUN
       if(!RN.used){if(W){const w=W,m=mix(w.t0,w.tc,.52);if(t<m)pose=blend(w.from,w.D,ss(w.t0,m,t));else if(t<w.tc)pose=blend(w.D,w.C,clamp((t-m)/(w.tc-m)));else{const u=clamp((t-w.tc)/.24),q=1-(1-u)**2;pose=w.k=='block'?w.C:blend(w.C,w.Fp,q);const rl=ss(.85,1.7,t-w.tc);if(rl>0)pose=blend(pose,PS.stance,rl)}}
         else if(inPlay||t<1){const s=blend(cur,PS.stance,ss(-2.8,-2.1,t)),tap=max(0,sin(S.t*7.5))*.035*(1-ss(-.3,-.1,t));s.grip[1]+=tap+wob*.004;s.pel[1]+=wob*.004;pose=blend(s,PS.lift,ss(-.10,.22,t))}}
       if(inPlay){if(G.aim&&G.side=='bat')S.mark[3]=0;else if(G.side=='bat')S.mark[3]=ss(-1.5,-1.2,t)*(1-ss(.1,.3,t));const h=MEN[0].o.gr;
-        if(t<0){S.ball.on=1;S.ball.p=[h[12],h[13]+.03,h[14]];lookT=[-.5,1.5,min(26,MEN[0].z)]}
+        if(t<0){S.ball.on=1;S.ball.p=BD.ball(MEN[0].o,S.twin0);lookT=[-.5,1.5,min(26,MEN[0].z)]}
         else{if(!D.f){D.f=1;hitS(700,.35,.10);D.h0=sub(S.ball.p,MR)}const pv=S.ball.p,p=add(at(D,t),D.h0,max(0,1-t/.12));S.ball.p=p;S.ball.r+=sd*55;lookT=p;
           if(t*240>=D.b&&!D.bb){D.bb=1;hitS(300,.5,.07,'lowpass');const q=D.pts[D.b];for(let i=0;i<16;i++)dust.push([q[0],.04,q[2],(random()-.5)*1.4,random()*1.5,-random()*2.2,.5,.045,.16,.12,.075])}
           if(W&&W.hit&&t>=W.tc)launch();
@@ -325,6 +325,7 @@ const el_team=$('team');function step(dt){S.t+=dt;SIR.tick(dt);RAIN.tick(dt);FUN
     if(G.st=='end')return step(dt);
     const lk=RN.used?toLocal(look,{x:star.x,z:star.z,yw:star.yw,s:1}):look;if(S.star)solve(pose,RN.used?[.42*(1-ss(0,.06,RN.s)),0,0]:S.base,lk,star,RN.used||star.x||star.z||star.yw||star.y?mm(T(star.x,star.y||0,star.z),RY(star.yw)):null);
     MEN.forEach((q,i)=>{q.on=(solo<0||solo==i)&&(S.v<5||(S.v==6?i==0||i==U1:FI(i)||i==U1||i==PT));if(q.on&&q.P)placeMan(q)});setStumps(raw?0:dt);
+    if(G.st=='run'&&D&&D.t<0&&S.ball.on&&MEN[0].P)S.ball.p=BD.ball(MEN[0].o,S.twin0); // the ball moves with the hand that holds it, not one frame later
     const p=port(),far0=!C&&MATCH.cam(),cut=far0!=!!G.farC;G.farC=far0;if(C){ce=C.e;cc=C.c;cf=C.f;kC=1;S.focus=C.o||null}
     else if(far0){const v=MATCH.view();ce=v.e;cc=v.c;cf=v.f;kC=1}
     else{ce=p?[-.42,2.05,-5.1]:[-.55,1.95,-4.7];cc=p?[-.05,1.42,6]:[-.1,1.62,6];cf=p?43:39;ce[0]*=G.H;cc[0]*=G.H;
@@ -401,4 +402,4 @@ CM.init();
 $('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));
-//@0.21.0
+//@0.23.0

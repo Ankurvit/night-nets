@@ -112,4 +112,4 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],
     el('chg0').onclick=()=>offer&&take(offer);el('chn').onclick=()=>{offer=null;card()};el('snd2').onclick=()=>mine?open(true):open(false);el('home').onclick=()=>el('quit').click();
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('du').hidden){e.preventDefault();close()}});el('c').addEventListener('pointerdown',()=>{if(!el('du').hidden)close()});addEventListener('hashchange',hash);hash()}
   return{init,enter,leave:leaveIt,set,take,read,pack,done,message,open,close,get mine(){return mine},get offer(){return offer}}})();
-//@0.21.0
+//@0.23.0

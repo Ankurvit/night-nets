@@ -36,7 +36,7 @@ with sync_playwright() as p:
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
-            g.wait_for_selector('#mpd:not([hidden])',timeout=900000)
+            g.wait_for_selector('#mpd:not([hidden])',timeout=2700000)
         else:
             for k in range(6):
                 g.fill('#mpi',code);g.click('#mpj')

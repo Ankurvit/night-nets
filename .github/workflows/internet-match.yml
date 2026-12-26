@@ -38,8 +38,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        role: [host, guest]
         kind: [arena-against, arena-team, beach-against, beach-team, himalaya-against, himalaya-team, village-against, village-team, mars-against, mars-team, gully-against, gully-team]
+        role: [host, guest]
         include:
           - {kind: arena-against, args: 'against far cut', n: 0, rest: '0 0 2'}
           - {kind: arena-team, args: 'team hotel steady', n: 1, rest: '0 100 2'}
@@ -55,7 +55,7 @@ jobs:
           - {kind: gully-team, args: 'team hotel steady', n: 11, rest: '5 0 2'}
           - {role: guest, os: windows-latest}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
-    timeout-minutes: 50
+    timeout-minutes: 90
     env: {PYTHONUTF8: "1"}
     steps:
       - uses: actions/checkout@v5

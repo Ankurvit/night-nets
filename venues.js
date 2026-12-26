@@ -76,8 +76,8 @@ const VN=(()=>{const el=i=>document.getElementById(i);
   // ---------- crowd clothes: shirt, trousers, cap, skin, trim, and what goes on the head
   let hats=null;function dress(v,c,r,kit){const sk=SKN[c*5%4],B=COL[(c*5+1)%6],B2=COL[(c*3+2)%6];
     if(v==1)return{kit:[...(c%3==0?B:sk),...B2,...B,...sk,...(c%3==0?COL[3]:sk)],hat:c%4==1?'straw':null,cap:c%4==3?'cap':null};
-    if(v==2){const W=[[.26,.04,.035],[.035,.06,.15],[.33,.20,.05],[.06,.12,.08],[.46,.45,.42],[.07,.075,.085]][c%6];return{kit:[...W,...[.03,.035,.05],...mul(COL[(c+3)%6],.7),...sk,...COL[3]],cap:c%2?'cap':null}}
-    if(v==3){const W=[[.80,.78,.71],[.72,.66,.52],[.30,.42,.60],[.78,.76,.70],[.65,.22,.08]][c%5];return{kit:[...W,...[.78,.76,.69],...W,...SKN[[1,2,0,1][c%4]],...W],hat:c%4==3?null:['t0','t1','t2'][c%3]}}
+    if(v==2){const W=[[.62,.04,.035],[.03,.14,.52],[.74,.40,.04],[.04,.36,.14],[.74,.73,.70],[.46,.06,.34]][c%6];return{kit:[...W,...[.03,.035,.05],...mul(COL[(c+3)%6],.7),...sk,...COL[3]],cap:c%2?'cap':null}}
+    if(v==3){const W=[[.80,.78,.71],[.76,.36,.03],[.05,.34,.58],[.70,.05,.20],[.74,.56,.04]][c%5];return{kit:[...W,...[.78,.76,.69],...W,...SKN[[1,2,0,1][c%4]],...W],hat:c%4==3?null:['t0','t1','t2'][c%3]}}
     return{alien:(c*7+(c>7?1:0))%4}}
   function crowd1(v,c,r,q,VP,e){const o=dress(v,c,r);if(o.alien!=null){const u=use(P_PR,VP,e);gl.uniform1f(u.uGlow,1);bindT(u.uLed,2,TB);bindT(u.uScreen,3,TB);const G=alien(o.alien,r>1,[0,.55,1,.7][r]);gl.uniformMatrix4fv(u.uModel,false,mm(T(r==3?.08:0,0,0),SC(1,1,1)));drawG(G);gl.deleteVertexArray(G.a);return}
     q.kit=o.kit;q.cap=o.cap||null;placeMan(q);drawMen(P_SK,VP,e,0,0);if(o.hat){hats=hats||{straw:straw(),t0:turban([.90,.38,.04]),t1:turban([.80,.09,.09]),t2:turban([.86,.80,.62])};const u=use(P_PR,VP,e);bindT(u.uLed,2,TB);bindT(u.uScreen,3,TB);gl.uniformMatrix4fv(u.uModel,false,q.o.head);drawG(hats[o.hat])}}
@@ -98,4 +98,4 @@ const VN=(()=>{const el=i=>document.getElementById(i);
   function ufo(){return{d:3.6,raw:1,on:()=>{tone(330,.10,1.6,880,'sine');tone(495,.07,2.6,220,'sine')},end:()=>{S.ufo=null;S.ball.on=0;MATCH.dots.length=0},f:t=>{MATCH.dots.length=0;const k=ss(0,1.5,t),o=ss(2.7,3.6,t),p=[mix(-26,-1.4,k)+o*30,mix(24,6.2,k)+.15*sin(t*5)+o*22,mix(80,12,k)+o*30],dn=ss(1.5,2.6,t);S.ufo={m:mm(T(...p),RY(t*2.2),RZ(.10*sin(t*3)*(1-dn))),b:t>1.4&&t<2.8};S.ball.on=1;S.ball.p=[p[0],mix(p[1]-1,.05,dn),p[2]];if(o>0)S.ball.p=[-1.4,.05,12];if(S.ufo.b){for(let i=0;i<26;i++){const y=(i/26+t*.6)%1,w=.35+.9*(1-y);for(const a of[0,2.1,4.2])MATCH.dots.push([p[0]+cos(a+t*3+i)*w*.6,.1+y*(p[1]-.9),p[2]+sin(a+t*3+i)*w*.6,.42,.05,.34,.17,0])}MATCH.dots.push([...S.ball.p,.30,.5,1.6,.8,0])}S.star=true;S.dof=0;return{e:port()?[-3.4,1.8,-6.5]:[-5,1.8,-4],c:mix3([p[0]*.6,p[1]*.7+.5,p[2]],[-1,3.0,12],.35),f:port()?52:40}}}}
   function drinks(){return{d:3.8,raw:1,on:()=>{msg('Drinks','the rover is bringing them out','',2600);tone(180,.10,3.2,240,'triangle')},end:()=>{S.rov=null},f:t=>{const x=mix(30,3.6,ss(0,3.2,t));S.rov=mm(T(x,.05*abs(sin(t*7)),7),RY(-PI/2));S.star=true;S.dof=0;S.ball.on=0;return{e:[-3.6,1.9,1.5],c:[x*.55+1,1.2,7],f:port()?46:36}}}}
   return{kit:{ball,box,rod,man,cow},LIST,GAP,use:use_,pick,init,draw,masks,crowd1,ui,open,mars,fall,reach,stride,hop,bound,ufo,drinks,get cur(){return got[S.v]},get wide(){return wide}}})();
-//@0.21.0
+//@0.23.0
