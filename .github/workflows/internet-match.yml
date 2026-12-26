@@ -28,7 +28,7 @@ jobs:
       - run: pip install -q playwright && python -m playwright install --with-deps chromium
       - run: |
           set +e
-          N=$(( ${{ github.run_number }} * 11 + 10 )); S=${{ github.event.inputs.site || 'branch' }}
+          N=$(( ${{ github.run_number }} * 13 + 10 )); S=${{ github.event.inputs.site || 'branch' }}
           RESULT=h.json python tools/internet-match/play.py host against direct steady $N $S > h.txt 2>&1 & H=$!
           RESULT=g.json python tools/internet-match/play.py guest against direct steady $N $S > g.txt 2>&1; A=$?
           wait $H; B=$?; tail -40 h.txt; tail -40 g.txt
@@ -39,12 +39,20 @@ jobs:
       fail-fast: false
       matrix:
         role: [host, guest]
-        kind: [gully-against, gully-team, gully-hotel, gully-far]
+        kind: [arena-against, arena-team, beach-against, beach-team, himalaya-against, himalaya-team, village-against, village-team, mars-against, mars-team, gully-against, gully-team]
         include:
-          - {kind: gully-against, args: 'against relay cut', n: 0, rest: '5 100 2'}
-          - {kind: gully-team, args: 'team hotel steady', n: 1, rest: '5 0 2'}
-          - {kind: gully-hotel, args: 'against hotel steady', n: 2, rest: '5 0 5'}
-          - {kind: gully-far, args: 'team far cut', n: 3, rest: '5 0 2'}
+          - {kind: arena-against, args: 'against far cut', n: 0, rest: '0 0 2'}
+          - {kind: arena-team, args: 'team hotel steady', n: 1, rest: '0 100 2'}
+          - {kind: beach-against, args: 'against any steady', n: 2, rest: '1 100 2'}
+          - {kind: beach-team, args: 'team relay cut', n: 3, rest: '1 0 5'}
+          - {kind: himalaya-against, args: 'against wall steady', n: 4, rest: '2 0 5'}
+          - {kind: himalaya-team, args: 'team any steady', n: 5, rest: '2 100 2'}
+          - {kind: village-against, args: 'against hotel cut', n: 6, rest: '3 100 2'}
+          - {kind: village-team, args: 'team far cut', n: 7, rest: '3 0 2'}
+          - {kind: mars-against, args: 'against any steady', n: 8, rest: '4 0 2'}
+          - {kind: mars-team, args: 'team wall cut', n: 9, rest: '4 100 5'}
+          - {kind: gully-against, args: 'against hotel cut', n: 10, rest: '5 0 5'}
+          - {kind: gully-team, args: 'team relay steady', n: 11, rest: '5 0 2'}
           - {role: guest, os: windows-latest}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 50
@@ -55,7 +63,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q playwright && python -m playwright install --with-deps chromium
-      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 11 + ${{ matrix.n }} )) ${{ github.event.inputs.site || 'branch' }} ${{ matrix.rest }}
+      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 13 + ${{ matrix.n }} )) ${{ github.event.inputs.site || 'branch' }} ${{ matrix.rest }}
         shell: bash
       - if: always()
         uses: actions/upload-artifact@v5
@@ -71,4 +79,4 @@ jobs:
       - uses: actions/download-artifact@v5
         with:
           path: r
-      - run: python3 tools/internet-match/compare.py arena-against arena-team beach-against beach-team himalaya-against himalaya-team village-against village-team mars-against mars-team
+      - run: python3 tools/internet-match/compare.py arena-against arena-team beach-against beach-team himalaya-against himalaya-team village-against village-team mars-against mars-team gully-against gully-team
