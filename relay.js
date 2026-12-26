@@ -5,14 +5,15 @@ const RELAY=(()=>{
   const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://public.cloud.shiftr.io/ public public'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
   const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   // ---------- just enough MQTT 3.1.1: connect, subscribe to one topic, publish, ping
-  function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' ');let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0;
+  function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' ');let ws=null,up=false,dead=false,buf=new Uint8Array(0),back=500,ping=0,T=0,rx=0;
     const str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n&127;n>>=7;if(n)d|=128;l.push(d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o};
     function open(){if(dead)return;clearTimeout(T);try{ws=new WebSocket(url,'mqtt')}catch{retry();return}const me=ws;ws.binaryType='arraybuffer';buf=new Uint8Array(0);
       const slow=setTimeout(()=>{if(!up&&me==ws)try{me.close()}catch{}},9000);
       ws.onopen=()=>{if(me==ws)me.send(pkt(0x10,[...str('MQTT'),4,user?0xC2:2,0,40,...str('nn'+Math.random().toString(36).slice(2,14)),...user?[...str(user),...str(pass)]:[]]))};
-      ws.onmessage=e=>{if(me!=ws)return;const a=new Uint8Array(e.data),n=new Uint8Array(buf.length+a.length);n.set(buf);n.set(a,buf.length);buf=n;for(;;){if(buf.length<2)return;let l=0,i=1,m=0,b;do{if(i>=buf.length)return;b=buf[i++];l|=(b&127)<<m;m+=7}while(b&128);if(buf.length<i+l)return;const h=buf[0]>>4,p=buf.slice(i,i+l);buf=buf.slice(i+l);
+      ws.onmessage=e=>{if(me!=ws)return;rx=Date.now();const a=new Uint8Array(e.data),n=new Uint8Array(buf.length+a.length);n.set(buf);n.set(a,buf.length);buf=n;for(;;){if(buf.length<2)return;let l=0,i=1,m=0,b;do{if(i>=buf.length)return;b=buf[i++];l|=(b&127)<<m;m+=7}while(b&128);if(buf.length<i+l)return;const h=buf[0]>>4,p=buf.slice(i,i+l);buf=buf.slice(i+l);
         if(h==2){if(p[1]){me.close();return}me.send(pkt(0x82,[0,1,...str(topic),0]))}
-        else if(h==9){clearTimeout(slow);up=true;back=500;clearInterval(ping);ping=setInterval(()=>{try{me.send(new Uint8Array([0xC0,0]))}catch{}},25000);onup()}
+        else if(h==9){clearTimeout(slow);up=true;back=500;clearInterval(ping);// a socket can look open and be dead. The relay answers every ping, so silence means it has gone: drop it and connect again
+        ping=setInterval(()=>{if(me!=ws)return;if(Date.now()-rx>13000){clearInterval(ping);up=false;ws=null;try{me.close()}catch{}retry();return}try{me.send(new Uint8Array([0xC0,0]))}catch{}},5000);onup()}
         else if(h==3){const t=p[0]<<8|p[1];onmsg(X.decode(p.subarray(2+t)))}}};
       ws.onclose=ws.onerror=()=>{if(me!=ws)return;clearTimeout(slow);clearInterval(ping);up=false;ws=null;retry()}}
     const retry=()=>{if(dead)return;clearTimeout(T);T=setTimeout(open,back);back=Math.min(15000,back*2)};open();
@@ -36,5 +37,5 @@ const RELAY=(()=>{
       send(o){if(o.a)box=box.filter(m=>!m.a);box.push(o);if(!wait)wait=setTimeout(ship,70)},
       wake(force){for(const l of links)l.wake(force);greet()},close(){shut=true;clearInterval(hi);clearTimeout(wait);for(const l of links)l.end()}};
     // small messages travel together, a few times a second
-    function ship(){wait=0;const o=box.splice(0,16);if(box.length)wait=setTimeout(ship,70);for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{const s=id+'.'+to+'.'+await seal(q.k,o);if(q.l&&q.l.up&&Date.now()-q.t<4000)q.l.send(s);else all(s)}).catch(()=>{})}}}
+    function ship(){wait=0;const o=box.splice(0,16);if(box.length)wait=setTimeout(ship,70);for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{const s=id+'.'+to+'.'+await seal(q.k,o);if(q.l&&q.l.up&&Date.now()-q.t<2200)q.l.send(s);else all(s)}).catch(()=>{})}}}
   return{open}})();

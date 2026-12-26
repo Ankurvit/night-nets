@@ -358,17 +358,19 @@ $('side').onclick=()=>{if(G.mode=='nets'||G.pause)sheet(!G.pause)};$('done').onc
 syncBowl();
 // ---------- match length and carrying on an unfinished innings
 const DWORD=['very easy','easy','gentle','fair','medium','tricky','tough','hard','very hard','brutal'];
-function menuUI(){if(document.body.className.includes('menu'))TEAM.sync&&star.pl&&TEAM.sync();document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k==G.ov));$('dfr').value=G.diff;$('dfr').style.setProperty('--p',(G.diff-1)/9*100+'%');$('dfv').textContent=G.diff+' of 10, '+DWORD[G.diff-1];$('go').textContent='Play '+G.ov+' overs';$('go').dataset.n=0;const s=store('nn_inn');const ok=s&&FMT[s.ov]&&(s.balls>0||s.mt&&s.mt.inn==2);$('rs').hidden=!ok;if(ok)$('rs').textContent=(s.side=='bowl'?'Resume bowling: ':'Resume batting: ')+s.runs+'/'+s.wk+(s.mode=='set'?' after '+floor(s.balls/6)+'.'+s.balls%6+' of '+s.ov:', '+(s.side=='bowl'?'they need ':'need ')+(s.target-s.runs)+' off '+(s.max-s.balls))}
-document.querySelectorAll('#fmt button').forEach(b=>b.onclick=()=>{G.ov=+b.dataset.k;G.lvl=1;store('nn_ov',G.ov);menuUI()});
+function menuUI(){if(document.body.className.includes('menu'))TEAM.sync&&star.pl&&TEAM.sync();document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k==G.ov));$('dfr').value=G.diff;$('dfr').style.setProperty('--p',(G.diff-1)/9*100+'%');$('dfv').textContent=G.diff+' of 10, '+DWORD[G.diff-1];$('go').textContent=MP.on?'Toss with '+MP.name:'Play';document.querySelector('#fmt [data-k="50"]').disabled=!!MP.on;if(typeof VN!='undefined')VN.ui();$('go').dataset.n=0;const s=store('nn_inn');const ok=s&&FMT[s.ov]&&(s.balls>0||s.mt&&s.mt.inn==2);$('rs').hidden=!ok;if(ok)$('rs').textContent=(s.side=='bowl'?'Resume bowling: ':'Resume batting: ')+s.runs+'/'+s.wk+(s.mode=='set'?' after '+floor(s.balls/6)+'.'+s.balls%6+' of '+s.ov:', '+(s.side=='bowl'?'they need ':'need ')+(s.target-s.runs)+' off '+(s.max-s.balls))}
+document.querySelectorAll('#fmt button').forEach(b=>b.onclick=()=>{G.ov=+b.dataset.k;G.lvl=1;store('nn_ov',G.ov);menuUI();MP.share()});
 $('fn').addEventListener('input',()=>TEAM.typed());$('fnum').addEventListener('input',()=>TEAM.typed());
-$('dfr').oninput=()=>{G.diff=lvlOf(+$('dfr').value);G.lvl=1;store('nn_diff',G.diff);menuUI()};
+$('dfr').oninput=()=>{G.diff=lvlOf(+$('dfr').value);G.lvl=1;store('nn_diff',G.diff);menuUI();MP.share()};
+{const t=on=>{$('tm1').hidden=!on;document.body.classList.toggle('sheet1',on)};$('tmo').onclick=()=>t(true);$('tmx').onclick=()=>t(false);for(const i of['bat','edt'])$(i).addEventListener('click',()=>t(false));$('cmi').onclick=()=>CM.open(true);addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('tm1').hidden){e.preventDefault();t(false)}})}
 $('rs').onclick=()=>{const s=store('nn_inn');if(!s||!FMT[s.ov])return;G.ov=s.ov;if(s.fld==null)s.fld='normal';start(s.mode||'chase',s)};
 {const d=store('nn_diff');if(d)G.diff=lvlOf(d);const o=store('nn_ov');G.ov=FMT[o]?o:2}menuUI();
 // ---------- boot
-let last=0,acc=[],frozen=0,up=0;function loop(n){const r=(n-last)/1000;last=n;const dt=clamp(r,.001,.05);
+let last=0,acc=[],frozen=0,up=0,calmF=0,tries=0;function loop(n){const r=(n-last)/1000;last=n;const dt=clamp(r,.001,.05);
   if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else step(dt)}render()}}catch(e){bootFail(e);return}
     // drop resolution quickly when frames are slow, very slow ones above all
-    if(!document.hidden&&r<4){acc.push(r);if(acc.length>=(r>.09?10:45)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&scale>.42)scale=max(.42,scale*(a>.09?.62:a>.045?.76:.86));acc=[]}}}
+    // and give it back once they are quick again. The first seconds do not count: the phone is still busy loading
+    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&scale>.5){scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
   if(++up==40)bootOK();requestAnimationFrame(loop)}
 let booted=0;async function boot(d){if(booted++)return;try{
   if(d&&d.name){$('fn').value=d.name;$('fnum').value=d.num;G.lvl=d.lvl||1;G.kmh=d.kmh||PRE[d.pace??1];G.len=d.len||'mix';G.mov=d.mov||'mix';syncBowl()}

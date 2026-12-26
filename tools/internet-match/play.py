@@ -3,6 +3,7 @@
 import sys,os,time,json,urllib.request,threading,functools,http.server
 from playwright.sync_api import sync_playwright
 role,mode,path,cut,seed=sys.argv[1:6];seed=int(seed);SITE='https://ankurvit.github.io/night-nets/'
+VEN=int(sys.argv[7]) if len(sys.argv)>7 else 0;RAINP=int(sys.argv[8]) if len(sys.argv)>8 else 0;OV=int(sys.argv[9]) if len(sys.argv)>9 else 2
 if sys.argv[6]=='branch': # play the code in this checkout, before it goes live
     class H(http.server.SimpleHTTPRequestHandler):
         extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript'}
@@ -31,6 +32,7 @@ with sync_playwright() as p:
         g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
         R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
         g.evaluate("window.bootOK&&bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
+        g.evaluate("([v,r,o,host])=>{TEAM.on=host;TEAM.sync();TEAM.roster().forEach((p,i)=>p.hand=i%3?'r':'l');G.ov=host?o:(o==2?5:2);G.diff=host?6:2;VN.use(host?v:(v+2)%5);RAIN.pct=host?r:35;menuUI()}",[VEN,RAINP,OV,role=='host'])
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
@@ -42,21 +44,21 @@ with sync_playwright() as p:
                 except Exception:log('not there yet:',g.text_content('#mpm'))
         log('met:',g.text_content('#mpw2'))
         if role=='host':
-            g.evaluate("G.ov=2;menuUI()")
+            g.wait_for_timeout(1500)
             if mode=='team':g.click('#mpv2')
             g.wait_for_timeout(1500);g.click('#mpg')
-        g.wait_for_function("!$('ts').hidden||document.body.className=='play'",timeout=60000);t=time.time()
+        g.wait_for_function("!$('ts').hidden||document.body.className=='play'",timeout=90000);R['settings']=g.evaluate('[G.ov,G.diff,S.v,RAIN.pct].join()');t=time.time()
         while g.evaluate("document.body.className")!='play' and time.time()-t<60:
             g.evaluate("()=>{const c=$('tsc');if(!$('ts').hidden&&c.firstChild)c.firstChild.click()}");g.wait_for_timeout(500)
         log('match on:',g.evaluate("[G.side,G.ov,G.co].join()"));g.evaluate(GO);t=time.time();done=False;last=-1
         while time.time()-t<1000:
             g.wait_for_timeout(1000);s=g.evaluate("[document.body.className,G.balls,G.card&&G.card.runs+'/'+G.card.wk,G.mt&&G.mt.inn,$('lost').hidden]")
             if (s[1],s[3])!=last:last=(s[1],s[3]);log('innings',s[3],'ball',s[1],'score',s[2])
-            if cut=='cut' and role=='guest' and not done and s[1]>=4:done=True;g.evaluate("CUT(20000)");log('internet cut for 20 seconds')
+            if cut=='cut' and role=='guest' and not done and s[1]>=3:done=True;g.evaluate("CUT(20000)");log('internet cut for 20 seconds')
             if not s[4]:log('LOST:',g.text_content('#lsm'));break
             if s[0]=='menu end':ok=True;break
         g.wait_for_timeout(8000)
-        R.update(finished=ok,cut=done,minutes=round((time.time()-t)/60,1),title=g.evaluate("$('ttl').textContent+' | '+$('sub').textContent"),card=g.evaluate(CARD),stall=g.evaluate("STALL"),net=g.evaluate("NET"))
+        R.update(weather=g.evaluate("G.mt&&G.mt.rn?G.mt.rn.log.map(o=>o.k).join():''"),finished=ok,cut=done,minutes=round((time.time()-t)/60,1),title=g.evaluate("$('ttl').textContent+' | '+$('sub').textContent"),card=g.evaluate(CARD),stall=g.evaluate("STALL"),net=g.evaluate("NET"))
         L=g.evaluate("LOG");R['copied']=len(L);R['different']=[x for x in L if x.startswith('DIFF')]
     except Exception as e:R['errors'].append(repr(e)[:600]);R['screen']=g.evaluate("document.body.innerText").strip()[:400]
     b.close()

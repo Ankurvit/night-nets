@@ -44,18 +44,20 @@ const G_acc=(()=>{const g=new Geo(),fr=[.78,.74,.66];const H=mm(T(0,.110,-.016),
   g.tube([mp(H,[-.007,.006,.0]),mp(H,[0,.009,.003]),mp(H,[.007,.006,0])],.002,6,fr,[.22,.55,0]);return g.build()})();
 // the ball leaves the bowler's hand here
 const MR=[-.24,2.16,17.05];
+// the white screen behind the bowler: slats in a steel frame on wheels
+function screen(g,z){const F=[.10,.11,.13],m=[.5,.3,0];for(let i=0;i<13;i++)g.box(6.7,.36,.08,mm(T(0,.62+i*.385,z),RX(.10)),[.70,.69,.66],[.75,0,0]);for(const x of[-3.45,-1.15,1.15,3.45]){g.box(.12,5.3,.16,T(x,2.75,z+.12),F,m);g.box(.10,.10,2.2,T(x,.18,z+1),F,m);g.lathe([[0,-.06],[.2,-.06],[.2,.06],[0,.06]],10,mm(T(x,.2,z+.1),RZ(PI/2)),[.03,.03,.03],m)}g.box(7.1,.12,.18,T(0,5.45,z+.1),F,m);g.box(6.8,5.0,.04,T(0,2.9,z+.07),[.50,.50,.48],[.8,0,0])}
 const G_stad=(()=>{const g=new Geo(),C=T(0,0,CZ),S=128;
   const ring=(pr,c,m)=>g.lathe(pr,S,C,c,m,1);
   g.tube(Array.from({length:161},(_,i)=>[cos(i/80*PI)*66,.05,CZ+sin(i/80*PI)*66]),.07,6,[.75,.72,.66],[.7,0,0],1);
   const wall=(r,y0,y1,m,c,k)=>g.grid(S,1,(u,v)=>{const t=u*2*PI;return[[cos(t)*r,mix(y0,y1,v),CZ+sin(t)*r],[-cos(t),0,-sin(t)],c,m,[u*k,1-v]]});
   wall(70.5,.08,1.02,[1,0,2],[1,1,1],14);wall(70.8,0,1.1,[.6,0,0],[.03,.03,.04],1);
   const tier=(r0,y0,r1,y1,b)=>{const L=hypot(r1-r0,y1-y0),K=Math.round(2*PI*(r0+r1)/2/.62/42)*42;g.grid(S,1,(u,v)=>{const t=u*2*PI,r=mix(r0,r1,v);return[[cos(t)*r,mix(y0,y1,v),CZ+sin(t)*r],nrm([-cos(t)*(y1-y0),r1-r0,-sin(t)*(y1-y0)]),[b,b,b],[.8,0,1],[u*K,v*L/.92]]})};
-  wall(74.5,0,2.2,[.5,0,0],[.10,.105,.13],1);tier(74.5,2.2,95,11.5,1.0);
-  ring([[95,11.5],[95,15.2]],[.06,.065,.09],[.4,0,0]);wall(91.6,14.0,15.1,[1.0,0,2],[1,1,1],10);wall(91.9,13.2,16.4,[.5,0,0],[.07,.075,.10],1);
-  tier(92,16.4,116,33,.85);ring([[116,33],[118,37]],[.05,.055,.075],[.5,0,0]);
+  wall(74.5,0,2.2,[.7,0,8],[.27,.28,.30],150);wall(74.3,2.2,3.05,[.12,.1,9],[.10,.16,.20],150);tier(74.5,2.2,95,11.5,1.0);
+  wall(95,11.5,16.6,[.6,0,10],[.11,.115,.13],190);ring([[95.2,16.6],[91.9,16.4]],[.16,.165,.18],[.7,0,0]);wall(91.8,13.0,13.25,[1.6,0,3],[1,.86,.66],1);wall(91.6,14.0,15.1,[1.0,0,2],[1,1,1],10);wall(91.9,13.2,16.4,[.5,0,0],[.07,.075,.10],1);
+  wall(91.8,16.4,17.3,[.12,.1,9],[.10,.16,.20],180);tier(92,16.4,116,33,.85);ring([[116,33],[118,37]],[.10,.105,.12],[.6,0,0]);
   ring([[119,37.5],[86,42],[85.6,41.2],[118,36.6]],[.16,.17,.21],[.45,.2,0]);wall(85.7,41.1,41.75,[2.6,0,3],[1,.80,.58],1);
-  for(let i=0;i<32;i++){const t=(i+.5)/32*2*PI,p=r=>[cos(t)*r,0,CZ+sin(t)*r],a=p(118),b=p(87),c=p(101);g.tube([[a[0],33,a[2]],[c[0],44.5,c[2]],[b[0],42.2,b[2]]],.35,5,[.42,.43,.47],[.4,.4,0])}
-  g.box(7,5.2,.3,T(0,2.6,CZ+68.6),[.62,.61,.58],[.8,0,0]);// sight screen
+  for(let i=0;i<32;i++){const t=(i+.5)/32*2*PI,p=r=>[cos(t)*r,0,CZ+sin(t)*r],a=p(118),b=p(87),c=p(101);g.tube([[a[0],33,a[2]],[c[0],44.5,c[2]],[b[0],42.2,b[2]]],.35,5,[.42,.43,.47],[.4,.4,0]);const t2=t+PI/64;for(let k=0;k<4;k++){const r1=90+k*7,r2=93.5+k*7,q=(r,y,z)=>[cos(z)*r,y,CZ+sin(z)*r];g.tube([q(r1,41.6-k*.95,t),q(r2,43.6-k*.4,t),q(r2+3,40.8-k*.95,t)],.12,4,[.5,.51,.54],[.4,.4,0])}g.tube([p(88),p(88)].map((q,k)=>[cos(t+k*PI/16)*88,42.1,CZ+sin(t+k*PI/16)*88]),.22,4,[.5,.51,.54],[.4,.4,0]);for(let k=0;k<3;k++){const w=t+(k-1)*PI/52;g.box(2.6,.9,.3,mm(T(cos(w)*86.6,43.2,CZ+sin(w)*86.6),RY(atan2(-cos(w),-sin(w))),RX(.5)),[1,.95,.86],[7,0,3])}}
+  screen(g,CZ+68.6);
   return g.build()})();
 const TOW=[.62,2.52,3.76,5.66].map(a=>[sin(a)*100,52,CZ+cos(a)*100]);
 const G_tow=(()=>{const g=new Geo();for(const t of TOW){const y=atan2(-t[0],CZ-t[2]),M=mm(T(...t),RY(y),RX(.38));g.box(13,8,.6,M,[.05,.05,.06],[.5,.3,0]);for(let i=0;i<8;i++)for(let j=0;j<5;j++)g.lathe([[0,.02],[.62,0]],10,mm(M,T((i-3.5)*1.58,(j-2)*1.5,.36),RX(PI/2)),[1,.95,.86],[17,0,3]);
@@ -67,7 +69,7 @@ const G_scrF=new Geo().box(SCR.w+1.6,SCR.h+1.6,.5,mm(T(...SCR.c),RX(.10)),[.02,.
 const CROWD=(()=>{const NS=24,sec=Array.from({length:NS},()=>[]);for(const[r0,y0,r1,y1]of[[74.5,2.2,95,11.5],[92,16.4,116,33]]){const L=hypot(r1-r0,y1-y0),rows=floor(L/.92);for(let j=0;j<rows;j++){const v=(j+.5)*.92/L,r=mix(r0,r1,v),y=mix(y0,y1,v)-.22,n=floor(2*PI*r/.74);for(let i=0;i<n;i++){if(rnd()<[.09,.12,.5][TIER])continue;const a=(i+.5+rr(-.12,.12)+(j%2)*.5)/n*2*PI;
    const K=Math.round(2*PI*(r0+r1)/2/.62/42);if(abs(((a/2/PI*K)%1)-.5)<.03)continue;
    if(SCR&&cos(a)*r>-19&&cos(a)*r<19&&sin(a)>0&&y>16)continue;
-   sec[floor(((a/2/PI)%1)*NS)].push(cos(a)*r,y,CZ+sin(a)*r,rr(.90,1.06),rnd(),rnd(),rnd(),rnd())}}}
+   sec[floor(((a/2/PI)%1)*NS)].push(cos(a)*r,y,CZ+sin(a)*r,rr(.88,1.08),rnd()<.42?((floor(a*9)*7+(y0>10?5:0))%16+.5)/16:rnd(),rnd(),rnd(),rnd())}}}
   const q=buf(new Float32Array([-.5,0,.5,0,-.5,1,.5,1]));return sec.map((s,i)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);buf(new Float32Array(s));for(const[l,o]of[[1,0],[2,16]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,o);gl.vertexAttribDivisor(l,1)}gl.bindVertexArray(null);const t=(i+.5)/NS*2*PI;return{a,n:s.length/8,c:[cos(t)*95,14,CZ+sin(t)*95]}})})();
 const V_gnd=(()=>{const a=gl.createVertexArray();gl.bindVertexArray(a);buf(new Float32Array([-130,0,-120,130,0,-120,130,0,140,-130,0,-120,130,0,140,-130,0,140]));gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindVertexArray(null);return a})();
 const V_full=gl.createVertexArray();
@@ -165,7 +167,7 @@ const CF=HDR?gl.RGBA16F:gl.RGBA8,CT=HDR?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
 const shT=tex(SHN,SHN,null,{f:gl.DEPTH_COMPONENT24,fmt:gl.DEPTH_COMPONENT,ty:gl.UNSIGNED_INT});gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE);
 const shF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shT,0);gl.drawBuffers([gl.NONE]);
 const SW=512,SHH=288,scF=fbo(tex(SW,SHH,null,{f:CF,ty:CT}),SW,SHH);{const d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,SW,SHH);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d)}
-function resize(){const dpr=min(window.devicePixelRatio||1,[2,1.6,1.15][TIER]),w=max(2,Math.round(cv.clientWidth*dpr*scale)),h=max(2,Math.round(cv.clientHeight*dpr*scale));if(w==DW&&h==DH)return;DW=cv.width=w;DH=cv.height=h;
+function resize(){const dpr=min(window.devicePixelRatio||1,[2.2,2,1.25][TIER]),w=max(2,Math.round(cv.clientWidth*dpr*scale)),h=max(2,Math.round(cv.clientHeight*dpr*scale));if(w==DW&&h==DH)return;DW=cv.width=w;DH=cv.height=h;
   if(RT){gl.deleteFramebuffer(RT.ms);gl.deleteFramebuffer(RT.rs.f);gl.deleteTexture(RT.rs.t);gl.deleteTexture(RT.dt);RT.rb.forEach(r=>gl.deleteRenderbuffer(r));[...RT.dn,...RT.up].forEach(x=>{gl.deleteFramebuffer(x.f);gl.deleteTexture(x.t)})}
   const S=min([4,2,0][TIER],gl.getInternalformatParameter(gl.RENDERBUFFER,CF,gl.SAMPLES)[0]||1),ms=gl.createFramebuffer(),rb=[gl.createRenderbuffer(),gl.createRenderbuffer()];
   gl.bindFramebuffer(gl.FRAMEBUFFER,ms);[[CF,gl.COLOR_ATTACHMENT0],[gl.DEPTH_COMPONENT24,gl.DEPTH_ATTACHMENT]].forEach(([f,a],i)=>{gl.bindRenderbuffer(gl.RENDERBUFFER,rb[i]);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,S,f,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,a,gl.RENDERBUFFER,rb[i])});
@@ -201,13 +203,13 @@ function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0
 function drawCrowd(VP,eye,b=.78){const u=use(P_CR,VP,eye);const V=S.v?VN.cur:null;b*=1-.4*(S.wet||0);bindT(u.uA,0,V?V.sheet:TCR.t);if(V)b=.86*(1-.4*(S.wet||0));gl.uniform3f(u.uC,0,0,CZ);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uB,b);
   for(const s of V?V.cr:CROWD){let v=0;for(const o of[-1,0,1]){const t=[s.c[0]-(s.c[2]-CZ)*.14*o,s.c[1],s.c[2]+s.c[0]*.14*o],w=VP[3]*t[0]+VP[7]*t[1]+VP[11]*t[2]+VP[15],x=VP[0]*t[0]+VP[4]*t[1]+VP[8]*t[2]+VP[12];if(w>0&&abs(x)<w*1.25+9)v=1}if(v){gl.bindVertexArray(s.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,s.n)}}}
 // the crowd sheet is rendered once from the real body model: 16 people, 4 poses each
-function crowdSheet(ven=0){const W=16*96,H=4*144,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+function crowdSheet(ven=0){const cw=[144,128,96][TIER],hh=cw*1.5,W=16*cw,H=4*hh,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const keep=MEN.map(q=>[q.on,q.P]);MEN.forEach(q=>q.on=false);const q={...MEN[2],o:Object.assign(OUT(),{bare:true}),on:true,x:0,z:0,yw:0,s:1};MEN.push(q);const cm=S.cam;S.cam={f:4};
-  const C=[RUST,RUST,CREAM,[.03,.07,.26],RUST,[.6,.60,.62],[.62,.33,.04],TEAL,RUST,[.05,.05,.06],[.10,.22,.13],CREAM,[.45,.10,.16],RUST,[.10,.16,.36],[.55,.45,.10]];
+  const C=[RUST,[.33,.03,.022],[.50,.48,.44],[.025,.05,.15],[.42,.045,.03],[.17,.18,.20],[.40,.22,.05],[.015,.10,.12],[.36,.03,.02],[.03,.03,.035],[.06,.11,.07],[.58,.55,.50],[.20,.05,.07],[.44,.05,.03],[.06,.09,.19],[.24,.20,.13]];
   const seat=o=>POSE({pel:[0,.50,0],yaw:0,lean:6,lf:[.13,.42,8,0],rf:[-.13,.42,-8,0],grip:[-.15,.62,.32],lh:[.15,.62,.32],dir:[.3,-.3,.8],free:1,...o}),stand=o=>POSE({pel:[0,.885,0],yaw:0,lean:2,lf:[.13,.05,8,0],rf:[-.13,.0,-8,0],dir:[.2,.9,.2],free:1,...o});
   for(let r=0;r<4;r++)for(let c=0;c<16;c++){const h=(c*7%16)/16;q.P=r==0?seat({grip:[-.13-.1*h,.60+.12*(c%3==0),.32],lean:4+10*h}):r==1?seat({grip:[-.045,1.0,.34],lh:[.045,1.0,.34],lean:8}):r==2?stand({grip:[-.34+.12*h,1.80,.05],lh:[.34-.1*h,1.76,.08]}):stand({grip:[-.12,1.62,.26],lh:[.40,1.66-.4*(c%4==1),.1],yaw:12-24*h});
     q.kit=[...C[c],...(c%3?[.02,.025,.05]:[.10,.08,.06]),...(c%2?RUST:CREAM),...SKN[c*5%4],...(c%2?CREAM:NAVY)];q.cap=c%5==1||c%5==3?'cap':null;q.beard=c%3*.45;q.lk=[(h-.5)*2,1.2,6];placeMan(q);
-    const e=[0,3.2,14],V=lookM(e,[0,1.06,0]);gl.viewport(c*96,(3-r)*144,96,144);const P=ortho(.75,1.125,.1,40);const VP=mm(P,V);if(ven){const v0=S.v;S.v=ven;VN.crowd1(ven,c,r,q,VP,e);S.v=v0}else drawMen(P_SK,VP,e,0,0)}
+    const e=[0,3.2,14],V=lookM(e,[0,1.06,0]);gl.viewport(c*cw,(3-r)*hh,cw,hh);const P=ortho(.75,1.125,.1,40);const VP=mm(P,V);if(ven){const v0=S.v;S.v=ven;VN.crowd1(ven,c,r,q,VP,e);S.v=v0}else drawMen(P_SK,VP,e,0,0)}
   MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(!ven)TCR={t};gl.clearColor(0,0,0,1);return t}
 const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[])];
 let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
@@ -239,12 +241,12 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   const c=S.cam,V=lookM(c.e,c.c,c.up),VP=mm(persp(c.f*DG,DW/DH,.1,400),V);
   gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms);gl.viewport(0,0,DW,DH);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);scene(VP,c.e);
   const L=TOW.map(t=>{const q=nrm(sub([0,2,CZ],t));return[...add(t,q,2),17,.30,.27,.22]});sprites(VP,V,[...(S.v?[]:L),...S.spr]);
-  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
   gl.disable(gl.DEPTH_TEST);
   const pass=(p,s,d,f)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);const u=use(p);bindT(u.uA,0,s.t);gl.uniform2f(u.uPx,.5/s.w*(p==P_UP?1:2),.5/s.h*(p==P_UP?1:2));f&&f(u);full()};
   let blur=RT.rs;if(S.dof){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),1)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.dn[0].f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.up[0].f);const a=RT.up[0];gl.blitFramebuffer(0,0,a.w,a.h,0,0,a.w,a.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);blur=RT.up[0]}
   for(let i=0;i<NB;i++)pass(P_DN,i?RT.dn[i-1]:RT.rs,RT.dn[i],u=>gl.uniform1f(u.uTh,i?0:1.0));
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform1f(u.uAsp,DW/DH);full()}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }

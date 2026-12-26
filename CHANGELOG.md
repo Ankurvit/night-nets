@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.13.0 (2026-12-26)
+
+**Better graphics, a simpler home screen, and one set of match settings**
+
+- Rebuilt stands: concrete, glass fronts, railings, lit rooms at the back and a proper sight screen. The crowd is shaded and dressed like a real one.
+- New grass and pitch, folds in the clothes, contact shadows, and one long shadow in daylight.
+- The picture is sharper on phones. It used to go blurry after one stutter and stay that way. Now it recovers.
+- The home screen has one Play button, your match settings in one line, and four icons: Friend, My team, Nets and Voices.
+- When you play a friend, both phones share one set of match settings. Change the overs, level, stadium or rain on either phone and the other follows.
+- Live matches notice when a connection has gone dead without saying so, and reconnect.
+- The game updates itself before a live match, so two phones no longer end up on different versions.
+- Send a challenge has been removed. Old challenge links still open.
+
 ## 0.12.0 (2026-12-26)
 
 **Left handers, a proper stance, and some larking about**
