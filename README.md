@@ -7,6 +7,7 @@ A 3D cricket batting game that runs in a phone browser. Plain JavaScript and Web
 - Toss the coin, then bat and bowl a full match of 2 to 50 overs, on easy, medium or hard
 - Play a friend live, against each other or batting together on the same team
 - Change hair, eyes, cheeks, moustache, beard, skin tone and glasses in 3D
+- Choose from five stadiums: a floodlit arena, a beach, the Himalayas, a village and Mars
 - Set your own field, checked against the ICC rules and powerplays
 - Build a team of eleven with names, numbers and face photos. Photos stay on the device
 - Two spoken commentators in English, Hindi or both

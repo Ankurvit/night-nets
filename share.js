@@ -20,9 +20,9 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
     const key=r.brk>=0&&r.meta.r=='W'?r.brk:r.hit>=0?r.hit:r.brk>=0?r.brk:r.pad>=0?r.pad:max(a,b0-30),long=F[b].T-F[a].T,rate=max(1,long/6.2);
     const A=1.9,Bt=long/rate,C=2.3,E=3.3;return{a,b,key:min(key,n-1),rate,A,B:A+Bt,C:A+Bt+C,end:A+Bt+C+E}}
   const idx=(F,T0)=>{let l=0,h=F.length-1;while(l<h){const m=(l+h+1)>>1;F[m].T<=T0?l=m:h=m-1}return l};
-  function put(fr,m){show(fr.f);star.pl=m.pl;star.bare=false;S.twin0=m.tw;MEN[0].o.pl=m.own;S.star=true;S.men=true;S.lone=m.lone;const mv=fr.u||star.x||star.z||star.yw;solve(pose,fr.u?[.42*(1-ss(0,.06,fr.s)),0,0]:S.base,fr.u?toLocal(look,{x:star.x,z:star.z,yw:star.yw,s:1}):look,star,mv?mm(T(star.x,0,star.z),RY(star.yw)):null);
+  function put(fr,m){show(fr.f);star.pl=m.pl;star.bare=false;S.twin0=m.tw;MEN[0].o.pl=m.own;S.star=true;S.men=true;S.lone=m.lone;const mv=fr.u||star.y||star.x||star.z||star.yw;solve(pose,fr.u?[.42*(1-ss(0,.06,fr.s)),0,0]:S.base,fr.u?toLocal(look,{x:star.x,z:star.z,yw:star.yw,s:1}):look,star,mv?mm(T(star.x,star.y||0,star.z),RY(star.yw)):null);
     MEN.forEach(q=>{q.on=true;if(q.P)placeMan(q)});setStumps(0)}
-  function alone(P,m){star.pl=m.hero;star.bare=m.ub;S.twin0=false;S.star=true;S.men=false;S.lone=false;S.ball.on=0;broke=0;star.x=star.z=star.yw=0;setStumps(0);pose=P;solve(P,S.base,look,star)}
+  function alone(P,m){star.pl=m.hero;star.bare=m.ub;S.twin0=false;S.star=true;S.men=false;S.lone=false;S.ball.on=0;broke=0;star.x=star.z=star.yw=star.y=0;S.ufo=S.rov=null;setStumps(0);pose=P;solve(P,S.base,look,star)}
   // sets the stadium up for one moment of the clip; the same moment always gives the same picture
   function pictureAt(o,t){const{r,c,k}=o,m=r.meta,F=r.fr;S.spr=[];S.mark=[0,0,0,0];S.dof=0;S.focus=null;S.cheer=min(1,cheer*1.6);
     if(t<c.A){const P=blend(PS.hero,PS.hero,0),u=t/c.A,a=.30-.42*u,d=2.45-.30*u,h=[.42,1.45,.05];look=[h[0]+sin(a)*d,1.5,h[2]+cos(a)*d];alone(P,m);S.dof=1;S.cam={e:look,c:[h[0],1.30,h[2]],f:31};return'in'}

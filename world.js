@@ -168,9 +168,9 @@ function resize(){const dpr=min(window.devicePixelRatio||1,[2,1.6,1.15][TIER]),w
   const dn=[],up=[];let a=w,b=h;for(let i=0;i<NB;i++){a=max(1,a>>1);b=max(1,b>>1);dn.push(fbo(tex(a,b,null,{f:CF,ty:CT}),a,b));up.push(fbo(tex(a,b,null,{f:CF,ty:CT}),a,b))}
   RT={ms,rb,rs,dt,dn,up}}
 const LVP=(()=>{const c=[0,0,8.2],e=add(c,KEY,30),V=lookM(e,c,[0,0,1]);return mm(ortho(5.2,11.5,5,60),V)})();
-const S={t:0,cheer:0,ball:{p:[0,-5,0],r:0,on:0},stumps:[],mark:[0,0,0,0],wheel:0,lamp:[.1,1,.2],glow:1,flash:0,spr:[],cam:{e:[0,2,-5],c:[0,1,0],f:40},dof:0,scr:1,base:[.42,0,0],star:true,men:false};
+const S={t:0,cheer:0,ball:{p:[0,-5,0],r:0,on:0},stumps:[],mark:[0,0,0,0],wheel:0,lamp:[.1,1,.2],glow:1,flash:0,spr:[],cam:{e:[0,2,-5],c:[0,1,0],f:40},dof:0,scr:1,base:[.42,0,0],star:true,men:false,v:0,ufo:null,rov:null};
 const spB=gl.createBuffer(),spA=gl.createVertexArray();gl.bindVertexArray(spA);gl.bindBuffer(gl.ARRAY_BUFFER,spB);[[0,4,0],[4,4,16],[6,2,32]].forEach(([l,n,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,40,o)});gl.bindVertexArray(null);
-const use=(p,VP,eye)=>{gl.useProgram(p.p);const u=p.u;if(u.uVP)gl.uniformMatrix4fv(u.uVP,false,VP);if(u.uEye)gl.uniform3fv(u.uEye,eye);if(u.uLVP)gl.uniformMatrix4fv(u.uLVP,false,LVP);if(u.uShadow)bindT(u.uShadow,0,shT);if(u.uNoise)bindT(u.uNoise,1,TN);if(u.uT)gl.uniform1f(u.uT,S.t);return u};
+const use=(p,VP,eye)=>{gl.useProgram(p.p);const u=p.u;if(u.uVP)gl.uniformMatrix4fv(u.uVP,false,VP);if(u.uEye)gl.uniform3fv(u.uEye,eye);if(u.uLVP)gl.uniformMatrix4fv(u.uLVP,false,LVP);if(u.uShadow)bindT(u.uShadow,0,shT);if(u.uNoise)bindT(u.uNoise,1,TN);if(u.uT)gl.uniform1f(u.uT,S.t);if(u.uV)gl.uniform1i(u.uV,S.v);return u};
 // ---------- whoever is batting: face, skin, shirt, hair and build all come from the player
 const SKIN0=[.44,.215,.150],shirtTex=new Map();
 function playerShirt(P){const k=P.name+'|'+P.num;let t=shirtTex.get(k);if(!t){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(P.name).width>330);x.fillText(P.name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,256,385);x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,652,215);
@@ -193,29 +193,29 @@ function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0
     const hi=!sh&&!far&&TIER<2&&len(sub(c,eye))<13*zoom,s=(k,m,rig,off)=>{const g=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,g.mn);gl.uniform3fv(u.uSz,g.sz);gl.uniform3fv(u.uOff,off?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(g)};
     gl.uniformMatrix4fv(u.uB,false,q.o.B);if(!sh){gl.uniform3fv(u.uKit,q.kit);gl.uniform1f(u.uBack,q.back?1:0);gl.uniform1f(u.uBeard,q.beard)}
     s(hi?'man':'manL',20);if(q.cap)s(q.cap,17+10,null,1);if(hi||q.bat){if(q.pads)s('pads',4);if(q.gl){s('glove',5,q.o.gl);s('glove',5,q.o.gr)}}}}
-function drawCrowd(VP,eye,b=.78){const u=use(P_CR,VP,eye);bindT(u.uA,0,TCR.t);gl.uniform3f(u.uC,0,0,CZ);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uB,b);
-  for(const s of CROWD){let v=0;for(const o of[-1,0,1]){const t=[s.c[0]-(s.c[2]-CZ)*.14*o,s.c[1],s.c[2]+s.c[0]*.14*o],w=VP[3]*t[0]+VP[7]*t[1]+VP[11]*t[2]+VP[15],x=VP[0]*t[0]+VP[4]*t[1]+VP[8]*t[2]+VP[12];if(w>0&&abs(x)<w*1.25+9)v=1}if(v){gl.bindVertexArray(s.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,s.n)}}}
+function drawCrowd(VP,eye,b=.78){const u=use(P_CR,VP,eye);const V=S.v?VN.cur:null;bindT(u.uA,0,V?V.sheet:TCR.t);if(V)b=.86;gl.uniform3f(u.uC,0,0,CZ);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uB,b);
+  for(const s of V?V.cr:CROWD){let v=0;for(const o of[-1,0,1]){const t=[s.c[0]-(s.c[2]-CZ)*.14*o,s.c[1],s.c[2]+s.c[0]*.14*o],w=VP[3]*t[0]+VP[7]*t[1]+VP[11]*t[2]+VP[15],x=VP[0]*t[0]+VP[4]*t[1]+VP[8]*t[2]+VP[12];if(w>0&&abs(x)<w*1.25+9)v=1}if(v){gl.bindVertexArray(s.a);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,s.n)}}}
 // the crowd sheet is rendered once from the real body model: 16 people, 4 poses each
-function crowdSheet(){const W=16*96,H=4*144,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+function crowdSheet(ven=0){const W=16*96,H=4*144,t=tex(W,H,null,{f:CF,ty:CT}),f=fbo(t,W,H),d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
   gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);const keep=MEN.map(q=>[q.on,q.P]);MEN.forEach(q=>q.on=false);const q={...MEN[2],o:Object.assign(OUT(),{bare:true}),on:true,x:0,z:0,yw:0,s:1};MEN.push(q);const cm=S.cam;S.cam={f:4};
   const C=[RUST,RUST,CREAM,[.03,.07,.26],RUST,[.6,.60,.62],[.62,.33,.04],TEAL,RUST,[.05,.05,.06],[.10,.22,.13],CREAM,[.45,.10,.16],RUST,[.10,.16,.36],[.55,.45,.10]];
   const seat=o=>POSE({pel:[0,.50,0],yaw:0,lean:6,lf:[.13,.42,8,0],rf:[-.13,.42,-8,0],grip:[-.15,.62,.32],lh:[.15,.62,.32],dir:[.3,-.3,.8],free:1,...o}),stand=o=>POSE({pel:[0,.885,0],yaw:0,lean:2,lf:[.13,.05,8,0],rf:[-.13,.0,-8,0],dir:[.2,.9,.2],free:1,...o});
   for(let r=0;r<4;r++)for(let c=0;c<16;c++){const h=(c*7%16)/16;q.P=r==0?seat({grip:[-.13-.1*h,.60+.12*(c%3==0),.32],lean:4+10*h}):r==1?seat({grip:[-.045,1.0,.34],lh:[.045,1.0,.34],lean:8}):r==2?stand({grip:[-.34+.12*h,1.80,.05],lh:[.34-.1*h,1.76,.08]}):stand({grip:[-.12,1.62,.26],lh:[.40,1.66-.4*(c%4==1),.1],yaw:12-24*h});
     q.kit=[...C[c],...(c%3?[.02,.025,.05]:[.10,.08,.06]),...(c%2?RUST:CREAM),...SKN[c*5%4],...(c%2?CREAM:NAVY)];q.cap=c%5==1||c%5==3?'cap':null;q.beard=c%3*.45;q.lk=[(h-.5)*2,1.2,6];placeMan(q);
-    const e=[0,3.2,14],V=lookM(e,[0,1.06,0]);gl.viewport(c*96,(3-r)*144,96,144);const P=ortho(.75,1.125,.1,40);const VP=mm(P,V);drawMen(P_SK,VP,e,0,0)}
-  MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);TCR={t};gl.clearColor(0,0,0,1)}
+    const e=[0,3.2,14],V=lookM(e,[0,1.06,0]);gl.viewport(c*96,(3-r)*144,96,144);const P=ortho(.75,1.125,.1,40);const VP=mm(P,V);if(ven){const v0=S.v;S.v=ven;VN.crowd1(ven,c,r,q,VP,e);S.v=v0}else drawMen(P_SK,VP,e,0,0)}
+  MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(!ven)TCR={t};gl.clearColor(0,0,0,1);return t}
 const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[])];
 function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
   for(const o of twins()){const P=o.pl||NAINY,w=P.wear||'none';if(!o.bare)g(G_bat,o.bat);if(sh)continue;if(w=='shades')g(G_acc,o.head);else if(w=='glasses'||w=='dark')g(LOOK.gear(w),o.head);if(P.hair=='patka')g(LOOK.gear('knot'),o.head)}
   for(const b of S.stumps)g(b.k?G_bail:G_stump,b.m);
   if(S.ball.on)g(G_ball,mm(T(...S.ball.p),RX(-S.ball.r),RY(.35)));
-  if(!sh){g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}
+  if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}}
 function scene(VP,eye,noScr){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
   let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
   u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);
-  u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
+  u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(S.v?VN.wide:V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
   u=use(P_SKY,VP,eye);gl.uniformMatrix4fv(u.uInv,false,inv(VP));gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS);
   if(!noScr&&TIER<2)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);drawCrowd(VP,eye);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
 }
@@ -228,11 +228,11 @@ let fr=0;
 function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.viewport(0,0,SHN,SHN);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);
   for(const o of twins())drawBody(P_SKS,LVP,0,1,o);if(S.men)drawMen(P_SKS,LVP,[0,1,0],1,1);const u=use(P_PRS,LVP);props(u,1);gl.disable(gl.POLYGON_OFFSET_FILL);
-  if(S.scr&&fr%[2,3,8][TIER]==1&&S.star){const f=R.fwd,h=nrm([f[0]*.75+.10,0,f[2]*.75+.32]),e=add(add(R.eye,h,2.5),[0,.02,0]),V=lookM(e,add(R.eye,[0,-.07,0])),VP=mm(persp(.27,SW/SHH,.1,400),V);
+  if(S.scr&&!S.v&&fr%[2,3,8][TIER]==1&&S.star){const f=R.fwd,h=nrm([f[0]*.75+.10,0,f[2]*.75+.32]),e=add(add(R.eye,h,2.5),[0,.02,0]),V=lookM(e,add(R.eye,[0,-.07,0])),VP=mm(persp(.27,SW/SHH,.1,400),V);
     gl.bindFramebuffer(gl.FRAMEBUFFER,scF.f);gl.viewport(0,0,SW,SHH);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);scene(VP,e,1)}
   const c=S.cam,V=lookM(c.e,c.c,c.up),VP=mm(persp(c.f*DG,DW/DH,.1,400),V);
   gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms);gl.viewport(0,0,DW,DH);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);scene(VP,c.e);
-  const L=TOW.map(t=>{const q=nrm(sub([0,2,CZ],t));return[...add(t,q,2),17,.30,.27,.22]});sprites(VP,V,[...L,...S.spr]);
+  const L=TOW.map(t=>{const q=nrm(sub([0,2,CZ],t));return[...add(t,q,2),17,.30,.27,.22]});sprites(VP,V,[...(S.v?[]:L),...S.spr]);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
   gl.disable(gl.DEPTH_TEST);
   const pass=(p,s,d,f)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);const u=use(p);bindT(u.uA,0,s.t);gl.uniform2f(u.uPx,.5/s.w*(p==P_UP?1:2),.5/s.h*(p==P_UP?1:2));f&&f(u);full()};

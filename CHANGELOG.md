@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.10.0 (2026-12-26)
+
+**Four new stadiums, one of them on Mars**
+
+- Pick a stadium on the start screen. In a live match, whoever tosses the coin brings their stadium.
+- Lehar Lagoon Stadium: sand, palm trees, sailing boats, and a crowd in beachwear.
+- Himalaya Heights: snowy peaks, pine forests, wooden lodges and a cable car.
+- Bailgaadi Bowl: bullock carts, cattle, haystacks, mud huts, and farmers in turbans in the stands.
+- Mangal Maidan: cricket on Mars, with four kinds of alien in the crowd, rovers, two moons and flying saucers.
+- On Mars every player and umpire wears an oxygen mask and tank. Batters and fielders bound along when they run, fielders leap for high catches, and the ball climbs higher.
+- A flying saucer returns the ball after a six on Mars, and a rover brings the drinks halfway through an innings.
+- Challenges sent to a friend always use normal gravity, so both players get the same game.
+
 ## 0.9.0 (2026-12-26)
 
 **Set your own field**
