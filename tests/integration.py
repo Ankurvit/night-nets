@@ -141,7 +141,7 @@ def gully_house_rules(t):
 @test
 def gully_one_tip_one_hand_is_a_setting(t):
     g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>[true,false].map(on=>{GLY.tip=on;let n=0;for(let i=0;i<300;i++){home();const q=MEN[3];q.x=0;q.z=20;B={p:[0,.8,20],v:[2,1,0],t:1,first:9,air:true,th:0,tip:1};G.st='field';W={k:'drive',hit:2,th:0};RND=random;G.wk=0;G.balls=3;take(q,.3);if(B.catch)n++;G.q=[]}return n/300})""");check(.25<r[0]<.75 and r[1]==0,r)
-    g.evaluate("$('quit').click()");g.click('#vnb');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(not g.is_visible('#rnr'),'the rain can be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
+    g.evaluate("$('quit').click()");g.click('#vnb');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(g.is_visible('#wxr'),'the weather cannot be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
 FETCH="""window.toFetch=(k,o={})=>{home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};G.st='hold';G.t=0;window.FIN=0;G.q=[FT.trip(k)];G.fin=()=>{FIN=1;next()};let n=0;while(!FT.now&&n++<60)step(1/60)};
 window.fetchPlay=(how,upto,max=70)=>{let n=0,seen=[],taps=0;while(FT.now&&n++<max*60){const m=FT.now;if(seen[seen.length-1]!=m.stage)seen.push(m.stage);if(m.stage==upto)break;if(m.stage=='ask')m.tap();else if(how=='well'){if(m.stage=='search'){m.good&&m.pick()}else if(m.stage=='reach'&&m.dn){m.rel&&m.up()}else if(m.good){m.tap();taps++}}else if(how=='badly'&&n%50==0&&m.stage!='search'&&!m.good){m.tap();m.up();taps++}step(1/60)}return{s:+(n/60).toFixed(1),seen:seen.join(' '),taps,on:!!FT.now,fin:window.FIN}};
 window.clean=()=>[!FT.now,$('gmg').hidden,$('fsk').hidden,!document.body.dataset.mini,document.body.className=='play',G.st=='run',!star.bare,!(star.y>0),!$('fsp')||$('fsp').hidden];0"""
@@ -190,9 +190,38 @@ def gully_visitors_come_and_go(t):
     g=t.page(2);g.evaluate(GUL)
     for e in('scooter','dog','aunty','mum'):check(g.evaluate("e=>{let f=0;home();G.st='hold';G.t=0;G.q=[GLY.EV[e](3)];G.fin=()=>{f=1};let n=0;while(!f&&n++<600){step(1/60);if(n%60==0){fr=0;render()}}return f&&gl.getError()==0}",e),e+' did not finish')
 @test
-def gully_weather_is_random_and_never_stops_play(t):
-    g=t.page(2);r=g.evaluate("""()=>{VN.use(5);const k=new Set();for(let i=0;i<14;i++){G.ov=5;MATCH.begin('bat',true);run(4);k.add(S.pour>.6?'downpour':S.pour>.1?'drizzle':S.wet>.15?'clouds':'sun');G.balls=10;if(RAIN.hit(()=>{}))k.add('stopped');$('quit').click()}return[...k]}""");check('stopped' not in r and len(r)>=2,r)
-# ---------- the funny moments
+def gully_plays_on_in_any_weather(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(5);const o={};for(const k of['sunny','cloudy','rain','windy','snow']){RAIN.sky=k;RAIN.pct=80;const s=new Set();for(let i=0;i<8;i++){G.ov=5;MATCH.begin('bat',true);run(4);s.add(S.pour>.1?'wet':'dry');G.balls=10;if(RAIN.hit(()=>{}))s.add('stopped');$('quit').click()}o[k]=[...s]}return o}""");print('   ',r)
+    check(all('stopped' not in v for v in r.values()),f'rain stopped play in the gully {r}');check(all('wet' not in r[k] for k in('sunny','windy','snow')),f'rain in dry weather {r}');check('wet' in r['rain'],f'no rain when rain was picked {r}')
+# ---------- weather
+@test
+def weather_can_be_picked_everywhere(t):
+    g=t.page(2);g.click('#vnb');bad=[]
+    for v in range(6):
+        g.evaluate("v=>VN.use(v)",v);names=g.evaluate("[...document.querySelectorAll('#wxr button')].filter(b=>b.offsetParent).map(b=>b.dataset.k)");want=[k for k in('sunny','cloudy','rain','windy','snow','random') if not(v==4 and k=='snow')];check(names==want,f'ground {v}: {names}')
+        for k in want:
+            g.evaluate("k=>document.querySelector(`#wxr [data-k=${k}]`).click()",k);m=g.evaluate("[!!$('rnr').offsetParent,+$('rnr').min,+$('rnr').value]");check(m[0]==(k in('cloudy','rain','random')),f'ground {v}, {k}: the rain meter is {"on" if m[0] else "off"}');check(k!='rain' or m[1]==65 and m[2]>=65,f'rain can go under 65: {m}')
+    g.evaluate("()=>{VN.use(2);RAIN.sky='snow'}");g.evaluate("VN.use(4)");check(g.evaluate("RAIN.label()")=='sunny','snow was kept on Mars');g.evaluate("RAIN.sky='windy'")
+    g.evaluate("document.querySelector('#wxr [data-k=cloudy]').click()");g.reload();g.wait_for_function(WAIT,timeout=120000);check(g.evaluate("RAIN.sky")=='cloudy','the weather was forgotten')
+@test
+def each_weather_does_what_it_says(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,3,4,5])for(const k of['sunny','cloudy','rain','windy','snow']){if(v==4&&k=='snow')continue;VN.use(v);RAIN.pct=20;RAIN.sky=k;G.ov=5;let seen=0,lo=100,hi=0,st=0;for(let i=0;i<5;i++){MATCH.begin('bat',true);run(3);const m=G.mt.rn;if(!$('rnm').hidden){seen++;const c=RAIN.chance();lo=min(lo,c);hi=max(hi,c)}if(m.plan.length)st++;fr=0;if(i==0)render();o[v+k]={wet:S.wet,pour:S.pour,snow:S.snow,wind:S.wind,w:!!m.w};$('quit').click()}Object.assign(o[v+k],{seen,lo,st})}return{o,gl:gl.getError(),after:[S.wet,S.pour]}}""");o=r['o'];check(r['gl']==0,'drawing error')
+    for k,x in o.items():
+        n=k[1:];check((x['snow']>.9)==(n=='snow') and (x['wind']>.9)==(n=='windy')==x['w'],f'{k} {x}');check((x['seen']==5)==(n in('rain','cloudy')) and (n in('rain','cloudy') or x['seen']==0),f'{k}: meter shown {x}')
+        if n=='rain':check(x['lo']>=65,f'{k}: the meter went to {x["lo"]}')
+        if n not in('rain','cloudy'):check(x['st']==0 and x['pour']==0,f'{k}: rain planned in {n} {x}')
+    check(o['0rain']['wet']>.4 and o['0cloudy']['wet']>.3 and o['0sunny']['wet']<.05,'the skies look the same')
+@test
+def wind_and_snow_change_the_ball(t):
+    g=t.page(2);r=g.evaluate("""()=>{const fly=k=>{RAIN.sky=k;MATCH.begin('bat',true);const p=[0,1,0],v=[0,18,16],s={air:true};let n=0;while(n++<900){advance(p,v,s,1/60);if(n>20&&p[1]<.1)break}const a=p.slice();const q=[0,0,0],u=[0,0,20],z={air:false};for(let i=0;i<600;i++)advance(q,u,z,1/60);$('quit').click();return[a,q[2],G.mt]};VN.use(1);const S0=fly('sunny'),W=fly('windy'),N=fly('snow');VN.use(4);const M=fly('windy'),M0_=fly('sunny');return{blown:hypot(W[0][0]-S0[0][0],W[0][2]-S0[0][2]),mars:hypot(M[0][0]-M0_[0][0],M[0][2]-M0_[0][2]),roll:S0[1],snow:N[1],rollw:W[1]}}""");print('   ',r)
+    check(3<r['blown']<14 and 3<r['mars']<34,f'the wind is wrong {r}');check(r['snow']<r['roll']*.65 and abs(r['rollw']-r['roll'])<.01,f'snow should slow the ball, wind should not {r}')
+@test
+def random_weather_picks_them_all(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[1,4]){VN.use(v);for(const p of[0,50,100]){RAIN.sky='random';RAIN.pct=p;const c={};for(let i=0;i<120;i++){const k=RAIN.make().k;c[k]=(c[k]||0)+1}o[v+' '+p]=c}}RAIN.shared={p:50,k:'random',s:12345};const a=RAIN.make();RAIN.shared={p:50,k:'random',s:12345};const b=RAIN.make();return{o,same:JSON.stringify(a)==JSON.stringify(b)}}""");o=r['o'];print('   ',o)
+    check(set(o['1 50'])=={'sunny','cloudy','rain','windy','snow'},str(o));check(set(o['1 100'])=={'rain'} and 'rain' not in o['1 0'],str(o));check(all('snow' not in o[k] for k in o if k[0]=='4'),'snow on Mars');check(r['same'],'two phones would see different weather')
+@test
+def class_stays_dry(t):
+    g=klass(t);r=g.evaluate("()=>{RAIN.sky='rain';RAIN.pct=100;run(4);return[S.wet,S.pour,S.snow,S.wind,RAIN.kind]}");check(not any(r),f'weather in the class {r}')
 @test
 def funny_scenes_run_and_finish(t):
     g=t.page(2)
@@ -292,13 +321,13 @@ def sharma_sir_stays_out_of_matches(t):
     g=klass(t);g.evaluate("()=>{ideal();$('quit').click();VN.use(0);G.ov=2;MATCH.begin('bat',true);run(3)}");r=g.evaluate("[SIR.on,S.v,MEN.filter(q=>q.on).length,G.mode,!!G.mt,!$('sir').hidden]");check(r[0] is False and r[1]==0 and r[2]>11 and r[4] and not r[5],f'something of the class is still there {r}');check(g.evaluate("(MEN[10].o.pl||{}).name!='SIR'||!dressed(10)"),'Sharma Sir is umpiring the match')
 # ---------- two phones
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
-def two(t,ven,team,relays=None,mute=None):
+def two(t,ven,team,relays=None,mute=None,sky='sunny'):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
     c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
     if mute:P[1].evaluate('m=>{window.RMUTE=m}',mute)
     for g in P:g.evaluate(READ('drive_team.js' if team else 'drive_against.js'))
-    a,h=P;a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
+    a,h=P;a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="{sky}"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
     h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.fill('#mpn','Rohan');h.fill('#mpi',code);h.click('#mpj');h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
     h.wait_for_function(f'S.v=={ven}',timeout=20000) # the friend's phone follows the settings
     if team:a.click('#mpv2')
@@ -309,12 +338,14 @@ def two(t,ven,team,relays=None,mute=None):
         a.wait_for_timeout(500)
     t0=time.time()
     while time.time()-t0<240:
+        for g in P:g.evaluate('RAIN.kind&&(window.WX=RAIN.kind)')
         s=[g.evaluate('drive(%d)'%(14 if relays is None else 4)) for g in P];a.wait_for_timeout(8 if relays is None else 60)
         if relays is not None and any(g.evaluate("!$('lost').hidden") for g in P):check(False,'the connection was lost '+str([g.evaluate('JSON.stringify(RSTAT)') for g in P]))
         if s==['menu end','menu end']:break
     check(s==['menu end','menu end'],f'the match did not finish {s} '+str([g.evaluate("[G.st,G.balls,G.wk,G.aim,MATCH.phase].join()") for g in P]))
     if mute:
         r=P[1].evaluate('RSTAT');print('   ',r,round(time.time()-t0),'s');check(r['muted']<r['sent']*.25,f'still talking to relays that ignore it: {r}')
+    w=[g.evaluate("WX") for g in P];check(w[0]==w[1]==sky,f'different weather on the two phones {w}')
     k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}');L=sum([g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(L)>3 and len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
 @test
 def two_phones_against_each_other(t):two(t,0,False)
@@ -324,6 +355,10 @@ def two_phones_on_the_same_team(t):two(t,1,True)
 def two_phones_gully_against_each_other(t):two(t,5,False)
 @test
 def two_phones_gully_on_the_same_team(t):two(t,5,True)
+@test
+def two_phones_in_the_wind(t):two(t,4,False,sky='windy')
+@test
+def two_phones_in_the_snow(t):two(t,2,True,sky='snow')
 @test
 def hotel_wifi_match_with_strict_relays(t):two(t,5,False,{'rate':2.5})
 @test

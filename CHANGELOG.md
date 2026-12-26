@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.19.0 (2026-12-26)
+
+**Choose your weather**
+
+- Pick sunny, cloudy, rain, windy, snow or random for every ground, Gullu Cricket included.
+- Wind pushes the ball while it is in the air. Snow slows it down on the ground.
+- The rain meter is there for cloudy, rain and random. With rain it starts at 65%.
+- On Mars there is no snow, and windy is a brown wind storm.
+- In a live match both phones get the same weather.
+
 ## 0.18.0 (2026-12-26)
 
 **Go and get the ball yourself**
