@@ -377,6 +377,31 @@ def stars_change_how_the_game_plays(t):
     o=g.evaluate("""()=>{TEAM.on=true;VN.use(0);RAIN.sky='sunny';G.ov=5;const L=TEAM.list,o={};MATCH.begin('bat',true);run(.5);const q=G.ro[G.on[0]];q.rb=1;const w1=DF().win;q.rb=5;o.win=DF().win/w1;MATCH.begin('bowl',true);run(1);o.can=MATCH.canBowl().map(i=>L[i].kp);
       const see=i=>{G.mt.bwl=i;MATCH.dressBowler();newBall();run(.5);return{b:[...document.querySelectorAll('#bk1 button')].filter(b=>!b.hidden).map(b=>b.dataset.k).join(),arm:G.arm,v:+[...document.querySelectorAll('button')].find(b=>/^Quicker/.test(b.textContent)).textContent.match(/\\d+/)[0]}};L[7].bt='fast';L[7].bh='r';L[9].bt='off';L[9].bh='l';o.fast=see(7);o.off=see(9);run(.1);o.mir=[MEN[0].o.mir,MEN[0].x<0];return o}""".replace('\\\\','\\'))
     check(1.8<o['win']<1.9,f'batting stars do not change the time to hit {o}');check(not any(o['can']),'the keeper was asked to bowl');check(o['fast']['b']=='none,ins,out' and o['off']['b']=='none,off',f'wrong balls to choose {o}');check(o['fast']['arm']==1 and o['off']['arm']==-1,f'bowling arm {o}');check(o['fast']['v']>o['off']['v']+25,f'a spinner as quick as a fast bowler {o}')
+# ---------- the sculpted players
+@test
+def new_bodies_arrive_and_draw_everywhere(t):
+    for tier in(0,1,2):
+        g=t.page(tier);g.evaluate("BD.ready");g.wait_for_function("['mbat','mbowl','fbat','fbowl'].every(k=>BD.live(k))",timeout=20000)
+        r=g.evaluate("""()=>{CM.st.on=false;TEAM.on=true;TEAM.sync();G.ov=2;RAIN.sky='sunny';const bad=[],K=(P,b)=>{const x=BD.of(P,b);return Object.keys(BD.M).find(k=>BD.M[k]==x)||''};
+          if(K({sex:'he'})!='mbat'||K({sex:'she'})!='fbat'||K({sex:'he'},1)!='mbowl'||K({sex:'she'},1)!='fbowl')bad.push('wrong body');
+          for(const v of[0,1,2,3,4,5])for(const side of['bat','bowl']){VN.use(v);MATCH.begin(side,true);for(const i of[0,1]){const P=TEAM.list[i];TEAM.dress(P);if(side=='bat')star.pl=P;run(.3);fr=0;render();const e=gl.getError();if(e)bad.push([v,side,i,e])}}
+          // a photograph of the batter must change when the body does, and not be empty
+          VN.use(0);MATCH.begin('bat',true);star.pl=TEAM.list[1];run(.5);const shot=()=>{S.cam={e:[star.x-2.4,1.2,star.z+1.6],c:[star.x,1,star.z],f:40};fr=0;render();const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.drawImage(cv,0,0,64,64);return x.getImageData(0,0,64,64).data};
+          const a=shot();window.NOBODY=true;const b=shot();window.NOBODY=false;let d=0;for(let i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])>12;if(d<20)bad.push('the new body is not drawn '+d);return bad}""")
+        check(not r,f'level {tier}: {r}');t.close()
+@test
+def game_plays_without_the_new_bodies(t):
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/b_*.js*',lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')");g=t.page(ctx=c);g.evaluate("BD.ready");r=g.evaluate("()=>{MATCH.begin('bat',true);run(2);fr=0;render();return[Object.keys(BD.M).length,gl.getError(),G.st]}");check(r[0]==0 and r[1]==0,f'{r}')
+@test
+def ball_stays_in_the_bowlers_hand(t):
+    g=t.page(2);g.evaluate("BD.ready");g.wait_for_function("['mbowl','fbowl'].every(k=>BD.live(k))",timeout=20000)
+    r=g.evaluate("""()=>{CM.st.on=false;TEAM.on=true;TEAM.sync();G.ov=2;VN.use(0);RAIN.sky='sunny';const bad=[];for(const w of[6,7,9]){MATCH.begin('bowl',true);run(1.2);G.mt.bwl=w;MATCH.dressBowler();newBall();run(.4);MATCH.aim={x:-.1,z:5};MATCH.go();run(.38);MATCH.release();let n=0,far=0;while(D.t<-.02&&n++<600){step(1/60);if(D.t<0){const o=MEN[0].o,k=BD.of(o.pl,1);far=Math.max(far,len(sub(S.ball.p,mp(o.hb,k.palm))))}}const f=md(MEN[0].o.hb,PALMN);if(far>.01||f[2]>-.7||n<20)bad.push([w,far,f[2],n])}return bad}""");check(not r,f'bowler, ball away from the hand, palm: {r}')
+@test
+def funny_gestures_are_all_there(t):
+    g=t.page(2);g.evaluate("BD.ready");r=g.evaluate("""()=>{CM.st.on=false;TEAM.on=true;TEAM.sync();VN.use(0);MATCH.begin('bat',true);run(.5);const bad=[],sum=o=>[...o.B].map(x=>x.toFixed(3)).join(),seen=new Set();
+      const P=TEAM.list[1];TEAM.dress(P);star.pl=P;OUTS.forEach((f,i)=>{for(const k of[.4,1.2,2]){solve(POSE({...PS.sad,yaw:-12,face:[0,0,1],free:1,...f(k)}),S.base,[0,1.4,6],star,null);if([...star.B].some(x=>!isFinite(x)))bad.push(['out',i,k]);if(k==1.2)seen.add(sum(star));fr=0;render()}});
+      const q=MEN[2];MOVES.forEach((f,i)=>{for(const k of[.4,.9,1.5]){const[o,y]=f(k);q.P=pp(o);placeMan(q);if([...q.o.B].some(x=>!isFinite(x)))bad.push(['move',i,k]);if(k==.9)seen.add('m'+sum(q.o));fr=0;render()}});return[OUTS.length,MOVES.length,seen.size,bad,gl.getError()]}""")
+    check(r[0]>=9 and r[1]>=14,f'gestures are missing {r[:2]}');check(r[2]==r[0]+r[1],f'some gestures look the same {r[2]}');check(not r[3] and r[4]==0,f'{r[3:]}')
 @test
 def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
     c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
@@ -384,6 +409,17 @@ def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
         g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([txt,k])=>{G.balls=7;G.wk=1;home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};result(k=='naali'?0:'W',txt,'x','out');let n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);const wait=n/60,o={wait};$('fco').click();step(1/60);o.early=!!FT.now&&FT.now.stage;$('gmg').querySelector('button').click();step(1/60);o.early2=!!FT.now&&FT.now.stage;return o}""",[txt,where])
         check(r['wait']<1.8,f'{txt}: the choice took {r["wait"]:.1f} seconds');check(r['early']=='ask' and r['early2']=='ask',f'{txt}: an old tap answered for the player {r}')
         g.evaluate("run(.6)");g.locator('#fco').tap();g.evaluate("run(.1)");check(g.evaluate("!FT.now"),f'{txt}: Continue did nothing');g.close()
+@test
+def uploaded_face_keeps_its_proportions(t):
+    g=t.page(2);r=g.evaluate("""async()=>{const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},c=mk(700,900),x=c.getContext('2d');x.fillStyle='#05060c';x.fillRect(0,0,700,900);x.fillStyle='rgb(176,124,96)';x.beginPath();x.ellipse(350,470,160,250,0,0,7);x.fill();x.fillStyle='#120c0a';for(const a of[274,426])x.fillRect(a-22,395,44,12);x.fillStyle='rgb(150,70,70)';x.fillRect(300,594,100,14);
+      const P=[[274,400],[426,400],[350,600]],f=TEAM.fromPhoto(c,P),p=TEAM.list[1],d=f.getContext('2d').getImageData(0,0,f.width,f.height).data,at=(a,b)=>{const i=((b*f.height/1000|0)*f.width+(a*f.width/1000|0))*4;return[d[i],d[i+1],d[i+2]]};TEAM.on=true;TEAM.sync();p.img=f;p.face=f.toDataURL('image/jpeg',.88);p.sh=f.sh;p.sex='he';p.hair='short';TEAM.dress(p);star.pl=p;run(.3);
+      const B=star.B.slice(64,80),w=Math.hypot(B[0],B[1],B[2]),h=Math.hypot(B[4],B[5],B[6]);return{size:f.width,sh:f.sh,ratio:w/h,edge:[at(322,300),at(678,300),at(310,480),at(690,480)],small:TEAM.small(p).length,gl:gl.getError()}}""")
+    want=(152/200)/(174/169);check(r['size']==1024,f'photo is kept small {r}');check(abs(r['ratio']-want)<.03,f"the head is {r['ratio']:.2f}, the photo asks for {want:.2f}")
+    for q in r['edge']:check(sum(q)>200,f"the dark background is on the cheek {r['edge']}")
+    check(r['small']<2e5,f"too big to send to a friend {r['small']}")
+@test
+def photo_asks_man_or_woman(t):
+    g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();document.querySelectorAll('#tel button')[2].click();const p=TEAM.list[2];p.hair='long';const a=$('phl').hidden;$('phl').hidden=false;document.querySelector('#phl [data-k=he]').click();return[a,p.sex,p.hair,$('phl').hidden,$('pn2').maxLength]}""");check(r==[True,'he','short',True,18],f'{r}')
 def two(t,ven,team,relays=None,mute=None,sky='sunny'):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())

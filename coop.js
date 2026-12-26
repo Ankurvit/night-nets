@@ -57,4 +57,4 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
   return{on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.21.0
+//@0.23.0

@@ -2,6 +2,26 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.23.0 (2026-12-26)
+
+**Bright grounds, full stands and your real face**
+
+- Every ground is brighter: vivid grass, warm clay pitches, clear skies, and stands full of fans in team colours.
+- Your own photo looks like you now. The head takes the proportions of your face instead of stretching the photo.
+- What is behind you in the photo no longer shows on your cheeks, and photos are kept at twice the detail.
+- After a photo the game asks if the player is a man or a woman, so the hair fits.
+- Names can be up to 18 letters.
+
+## 0.22.0 (2026-12-26)
+
+**New players**
+
+- Batters, bowlers, wicket keepers and close fielders have new sculpted bodies, for men and women: real collars, sleeves, pads and shoes.
+- Your face, photo, hair, name, number and team colours go on them as before.
+- They arrive a moment after the game opens, so it starts as fast as it did.
+- The bowler holds the ball in the fingers all the way to the release, with either arm.
+- Every funny gesture is still there.
+
 ## 0.21.0 (2026-12-26)
 
 **Skills for your team of eleven**
