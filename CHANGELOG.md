@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.32.1 (2026-12-27)
+
+**Scan to join**
+
+- Start a match with a friend and a QR code shows next to the match code. Your friend points their phone camera at it, taps the link, and you are connected.
+
 ## 0.32.0 (2026-12-28)
 
 **A squad of sixteen**

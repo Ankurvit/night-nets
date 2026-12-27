@@ -964,6 +964,18 @@ def friends_choose_ground_overs_and_weather(t): # Ankur, 27 December
         for s in('#mpset [data-p=gnd]','#mpset [data-p=len]','#mpset [data-p=lvl]','#mpset [data-p=wx]','#mpv1','#mpv2'):g.locator(s).scroll_into_view_if_needed();check(g.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=44}",s),f'{w}x{hh}: {s} cannot be reached')
         t.close()
 @test
+def a_friend_scans_the_code_and_joins(t): # Ankur, 27 December
+    a,h=pair(t);code=invite(a);r=a.evaluate("""()=>{const c=$('mpqr'),b=c.getBoundingClientRect(),x=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return{w:c.width,css:b.width,top:b.top,bot:b.bottom,px:[...x].filter((_,i)=>i%4==0)}}""");check(r['css']>=140 and r['top']>=0 and r['bot']<=740,f'the QR code is too small or off the screen {r["css"]} {r["top"]} {r["bot"]}')
+    # what the picture says is worked out again from its own pixels: the link of this very match, and the clean or the cussing version as on the phone that made it
+    want=a.evaluate("MP.link");check(want.endswith('#play-'+code),want);n=a.evaluate("t=>QRC.make(t).length",want);k=r['w']//(n+8);got=[[int(r['px'][((i+4)*k+k//2)*r['w']+(j+4)*k+k//2]<128) for j in range(n)] for i in range(n)];check(got==a.evaluate("t=>QRC.make(t)",want),'the picture is not the code')
+    check(all(r['px'][i]==255 for i in range(r['w']*k*3)),'no white edge')
+    try:
+        import cv2,numpy as np
+        z=cv2.QRCodeDetector().detectAndDecode(np.array(r['px'],np.uint8).reshape(r['w'],r['w']))[0];check(z==want,f'a QR reader reads {z!r}');print('    a QR reader reads it')
+    except ImportError:
+        g=a.evaluate("()=>{let h=0;for(const t of['https://ankurvit.github.io/night-nets/#play-k7m2p','y'.repeat(75),'t'.repeat(210)])for(const x of QRC.make(t).flat())h=(h*31+x)%1000003;return h}");check(g==219916,f'the QR codes have changed: {g}')
+    h.evaluate("u=>{location.hash=new URL(u).hash}",want);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000)
+@test
 def a_tapped_link_joins_by_itself(t):
     a,h=pair(t);code=invite(a);h.evaluate("c=>{location.hash='#play-'+c}",code);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET)
     # the friend loads the page again before the toss, and then the one who invited does

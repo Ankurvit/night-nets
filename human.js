@@ -17,4 +17,4 @@ const HUMAN=(()=>{const R=Math.random,rr=(a,b)=>a+(b-a)*R(),said=new Map();let f
   function rest(style,len=16){const k=Math.min(1,len/14);told+=k;quiet=performance.now()+1e3*k*(style=='boring'?rr(5,9):rr(3.5,8)+Math.min(10,told*1.2))}
   const dull=(k,style)=>R()<(k=='dot'?{serious:.5,boring:.55}[style]??.45:.28);
   return{reset,choose,over,sound,rest,dull,get quiet(){return quiet},set quiet(v){quiet=v},get said(){return said}}})();
-//@0.32.0
+//@0.32.1
