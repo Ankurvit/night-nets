@@ -1,89 +1,14 @@
-# Two separate computers open the live site, meet with a match code and play whole matches over the internet
 name: Real match over the internet
-on:
-  push:
-    branches: [internet-test]
-  workflow_dispatch:
-    inputs:
-      site: {description: 'live or branch', default: live}
-permissions:
-  contents: read
+on: {workflow_dispatch: , push: {branches: [left-over]}}
+permissions: {contents: read}
 jobs:
-  relays:
+  left:
+    strategy: {fail-fast: false, matrix: {t: [next_bowler_is_chosen_after_an_over, daily_challenge_is_the_same_for_everybody, two_phones_play_a_super_over, batter_can_be_moved_in_the_crease, android_and_iphone_meet_in_every_way, a_quiet_phone_is_waited_for, an_old_phone_on_a_weak_signal_can_play, old_team_names_are_replaced_once, three_more_languages_in_every_style, daily_challenge_counts_once_and_the_streak_grows, a_fielder_placed_by_hand_stays_there, bowlers_answer_when_the_batter_moves, computer_batter_has_the_special_shots]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: {node-version: 22}
-      - run: node tools/relay-check/check.js
-  # the direct link alone, with every relay blocked. Both players are on one machine, because GitHub's machines cannot reach each other
-  direct:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
-      - run: pip install -q playwright && python -m playwright install --with-deps chromium
-      - run: |
-          set +e
-          N=$(( ${{ github.run_number }} * 13 + 12 )); S=${{ github.event.inputs.site || 'branch' }}
-          RESULT=h.json python tools/internet-match/play.py host against direct steady $N $S > h.txt 2>&1 & H=$!
-          RESULT=g.json python tools/internet-match/play.py guest against direct steady $N $S > g.txt 2>&1; A=$?
-          wait $H; B=$?; tail -40 h.txt; tail -40 g.txt
-          python3 -c "import json;a,b=[json.load(open(f)) for f in('h.json','g.json')];assert a['card']==b['card'] and a['net']['dc']+b['net']['dc']>100;print('DIRECT LINK: SAME SCORECARD')"
-          exit $((A+B))
-  play:
-    strategy:
-      fail-fast: false
-      matrix:
-        kind: [arena-against, arena-team, beach-against, beach-team, himalaya-against, himalaya-team, village-against, village-team, mars-against, mars-team, gully-against, gully-team]
-        role: [host, guest]
-        include:
-          - {kind: arena-against, args: 'against far cut', n: 0, rest: '0 0 2'}
-          - {kind: arena-team, args: 'team hotel steady', n: 1, rest: '0 100 2'}
-          - {kind: beach-against, args: 'against any steady', n: 2, rest: '1 100 2'}
-          - {kind: beach-team, args: 'team hotel cut', n: 3, rest: '1 0 5'}
-          - {kind: himalaya-against, args: 'against wall steady', n: 4, rest: '2 0 5'}
-          - {kind: himalaya-team, args: 'team any steady', n: 5, rest: '2 100 2'}
-          - {kind: village-against, args: 'against hotel cut', n: 6, rest: '3 100 2'}
-          - {kind: village-team, args: 'team far cut', n: 7, rest: '3 0 2'}
-          - {kind: mars-against, args: 'against hotel steady', n: 8, rest: '4 0 2'}
-          - {kind: mars-team, args: 'team wall cut', n: 9, rest: '4 100 5'}
-          - {kind: gully-against, args: 'against hotel cut', n: 10, rest: '5 0 5'}
-          - {kind: gully-team, args: 'team hotel steady', n: 11, rest: '5 0 2'}
-          - {role: guest, os: windows-latest}
-          - {kind: beach-against, role: guest, os: macos-latest, browser: webkit}
-          - {kind: mars-against, role: host, os: macos-latest, browser: webkit}
-          - {kind: gully-team, role: host, os: ubuntu-latest, browser: webkit}
-          - {kind: gully-team, role: guest, os: macos-latest, browser: webkit}
-          - {kind: village-team, role: guest, os: ubuntu-latest, browser: webkit}
-          - {kind: himalaya-team, role: host, os: ubuntu-latest, browser: webkit}
-          - {kind: himalaya-team, role: guest, os: ubuntu-latest, browser: webkit}
-    runs-on: ${{ matrix.os || 'ubuntu-latest' }}
-    timeout-minutes: 90
-    env: {PYTHONUTF8: "1", BROWSER: "${{ matrix.browser || 'chromium' }}"}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - run: pip install -q playwright && python -m playwright install --with-deps ${{ matrix.browser || 'chromium' }}
-      - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 13 + ${{ matrix.n }} )) ${{ github.event.inputs.site || 'branch' }} ${{ matrix.rest }}
-        shell: bash
-      - if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: ${{ matrix.role }}-${{ matrix.kind }}
-          path: result.json
-  compare:
-    needs: play
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with:
-          path: r
-      - run: python3 tools/internet-match/compare.py arena-against arena-team beach-against beach-team himalaya-against himalaya-team village-against village-team mars-against mars-team gully-against gully-team
+      - run: pip install -q playwright && playwright install --with-deps chromium webkit >/dev/null
+      - run: python tests/integration.py . ${{ matrix.t }}
