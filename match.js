@@ -1,9 +1,15 @@
 'use strict';
 // ---------- a whole match: toss, two innings, your own bowling, a batting side to bowl at, and the scorecard
 const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-  const T2='Lakeside XI',NM=[['VIVAAN SOOD',8,'short'],['REHAN BATRA',17,'cap'],['NAKUL HEGDE',4,'quiff'],['FAIZ MERCHANT',22,'short'],['DHRUV LOBO',70,'buzz'],['HARSH BEDI',13,'patka'],['SAHIL NAIR',5,'short'],['AMAN JOSHI',14,'cap'],['KABIR RAO',9,'short'],['DEV KULKARNI',31,'cap'],['IMRAN QAZI',52,'short']];
-  const BE=['stubble','','short','','goatee','full','','','short','stubble','full'];let ai11=null;
-  const rivals=()=>ai11||(ai11=NM.map(([name,num,hair],i)=>({name,num:String(num),sex:'he',hand:[2,6,9].includes(i)?'l':'r',hair,seed:4001+i*77,wear:i==3?'glasses':'none',fx:{...(BE[i]?{be:BE[i]}:{}),...(i%3==1?{mo:'chevron'}:{}),...(i==9?{hc:'brown'}:{})},kit:THEIRS,...STARS.tidy({rb:[4,4.5,3.5,3.5,3,3,3,2,1,1,1][i],rw:[1,1,1,1,1,2,2,2.5,2,2.5,2.5][i],bt:['medium','medium','medium','medium','leg','medium','medium','fast','fast','leg','fast'][i],bh:'r',kp:i==5})})));
+  const T2='Lakeside XI',NM=[['VIVAAN SOOD',8,'short'],['REHAN BATRA',17,'cap'],['NAKUL HEGDE',4,'quiff'],['FAIZ MERCHANT',22,'short'],['DHRUV LOBO',70,'buzz'],['HARSH BEDI',13,'patka'],['SAHIL NAIR',5,'short'],['AMAN JOSHI',14,'cap'],['KABIR RAO',9,'short'],['DEV KULKARNI',31,'cap'],['IMRAN QAZI',52,'short'],
+    // the computer's bench: two spinners, two fast bowlers and a batter
+    ['ROHIT SOLANKI',11,'cap'],['KIRAN PILLAI',63,'short'],['MANOJ NEGI',45,'buzz'],['RAVI THAKKAR',99,'quiff'],['VIJAY SAXENA',27,'short']];
+  const BE=['stubble','','short','','goatee','full','','','short','stubble','full','short','','stubble','full','goatee'];let ai16=null,aiKey='',aiXI=null;
+  const pool=()=>ai16||(ai16=NM.map(([name,num,hair],i)=>({name,num:String(num),sex:'he',hand:[2,6,9,12].includes(i)?'l':'r',hair,seed:4001+i*77,wear:i==3?'glasses':'none',fx:{...(BE[i]?{be:BE[i]}:{}),...(i%3==1?{mo:'chevron'}:{}),...(i==9?{hc:'brown'}:{})},kit:THEIRS,...STARS.tidy({rb:[4,4.5,3.5,3.5,3,3,3,2,1,1,1,1.5,1,1,1.5,4][i],rw:[1,1,1,1,1,2,2,2.5,2,2.5,2.5,2.5,3,2.5,2.5,1][i],bt:['medium','medium','medium','medium','leg','medium','medium','fast','fast','leg','fast','off','leg','fast','fast','medium'][i],bh:i==13?'l':'r',kp:i==5})})));
+  // a dry pitch asks for spin, a grey sky or cold air for pace. The village is dusty and Mars is a desert
+  const pitch=()=>{const k=G.mt&&G.mt.rn?G.mt.rn.k:null;return S.v==5||G.mt&&G.mt.so?'':['cloudy','rain','snow'].includes(k)||S.v==2?'green':S.v==3||S.v==4||S.v==0&&k=='sunny'?'dry':''};
+  const pick=()=>({dry:[0,1,2,3,4,5,6,11,8,9,12],green:[0,1,2,3,4,5,6,7,8,13,10]})[pitch()]||[0,1,2,3,4,5,6,7,8,9,10];
+  const rivals=()=>{const X=G.mt&&Array.isArray(G.mt.rx)&&G.mt.rx.length==11?G.mt.rx:[0,1,2,3,4,5,6,7,8,9,10],k=X.join();if(k!=aiKey){aiKey=k;aiXI=X.map(i=>pool()[i])}return aiXI};
   const theirs=()=>MP.on&&!MP.co?MP.team:rivals(),theirName=()=>G.mt&&G.mt.vs||(MP.on&&!MP.co?MP.name+"'s XI":T2),mine=()=>G.mt&&G.mt.us?G.mt.us:TEAM.on?TEAM.club:nice(TEAM.roster()[0].name.split(' ')[0])+' XI',hero=()=>TEAM.roster()[0];
   let next=null; // the innings about to begin
   const sideNow=()=>G.mt?G.mt.inn==1?G.mt.first:G.mt.first=='bat'?'bowl':'bat':'bat';
@@ -40,10 +46,10 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   function choices(a){const g=el('tsc');g.textContent='';a.forEach(([n,f])=>{const b=mk('button','',n);b.onclick=f;g.append(b)})}
   function flip(c){call=c;const up=random()<.5?'Heads':'Tails',won=up==c;spin(up,()=>{if(won){el('tst').textContent='You won the toss';el('tsm').textContent=up+' it is. What will you do?';choices([['Bat first',()=>begin('bat',true)],['Bowl first',()=>begin('bowl',true)]])}else{const them=random()<.5?'bat':'bowl',me=them=='bat'?'bowl':'bat';el('tst').textContent=T2+' won the toss';el('tsm').textContent=up+' it is. They will '+them+' first, so you '+me+'.';choices([[me=='bat'?'Start batting':'Start bowling',()=>begin(me,false)]])}})}
   function spin(up,then){audio();choices([]);el('tsm').textContent='';el('coin').className=up=='Heads'?'h':'t';tone(1900,.18,.5,2300,'triangle');setTimeout(()=>{hitS(3000,.25,.12);then()},calm?300:1750)}
-  function begin(first,won){el('ts').hidden=true;G.mt=null;next={first,won,inn:1,c1:null,bwl:10,vs:MP.on&&!MP.co?MP.club||MP.name+"'s XI":'',co:MP.on&&MP.co?1:0,us:MP.on&&MP.co?MP.pair():'',rn:RAIN.make()};MATCH.toss1={won,first};G.ov=G.ov;start('set');GUIDE.first()}
+  function begin(first,won){el('ts').hidden=true;G.mt=null;const wx=RAIN.make();next={first,won,inn:1,c1:null,xi:TEAM.on&&!(MP.on&&MP.co)?TEAM.lineup().map(p=>p.id):null,bwl:10,vs:MP.on&&!MP.co?MP.club||MP.name+"'s XI":'',co:MP.on&&MP.co?1:0,us:MP.on&&MP.co?MP.pair():'',rn:wx};{const m=G.mt;G.mt=next;next.rx=pick();G.mt=m}MATCH.toss1={won,first};G.ov=G.ov;start('set');GUIDE.first()}
   function second(){const m=G.mt;next={...m,inn:2,c1:G.card,bwl:m.so?null:10};MATCH.toss1=null;start('chase')}
   // ---------- level at the end: one over each and two wickets, and whoever batted second goes first. Still level, and they do it again
-  let soNext=null;function superOver(txt){const m=G.mt,n=(m.so?m.so.n:0)+1;soNext={first:m.first=='bat'?'bowl':'bat',won:m.won,inn:1,c1:null,bwl:null,vs:m.vs,co:m.co,us:m.us,rn:null,so:{n,main:m.so?m.so.main:{ov:G.ov,t:txt}}};G.st='hold';G.t=0;G.q=[wait(9999)];if(!G.mp)store('nn_inn',null);CM.say('gap',true);roar(1);board('super')}
+  let soNext=null;function superOver(txt){const m=G.mt,n=(m.so?m.so.n:0)+1;soNext={first:m.first=='bat'?'bowl':'bat',won:m.won,inn:1,c1:null,bwl:null,vs:m.vs,co:m.co,us:m.us,xi:m.xi,rx:m.rx,rn:null,so:{n,main:m.so?m.so.main:{ov:G.ov,t:txt}}};G.st='hold';G.t=0;G.q=[wait(9999)];if(!G.mp)store('nn_inn',null);CM.say('gap',true);roar(1);board('super')}
   function overtime(){next=soNext;soNext=null;G.card=null;MATCH.toss1=null;G.ov=1;start('set')}
   // ---------- called while an innings is being set up
   function enter(from){auto=null;G.mt=from?from.mt||null:next;next=null;G.side=from?from.side||'bat':sideNow();G.mp=!!(G.mt&&MP.on);G.co=!!(G.mp&&G.mt.co);document.body.dataset.side=G.side;sides(G.side=='bowl');star.bare=false}
@@ -52,9 +58,9 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
     if(!from||!G.card)G.card=G.mode=='nets'?null:fresh(G.side=='bowl'?theirName():mine());if(from&&G.card&&!G.card.balls&&G.balls){G.card.balls=G.balls;G.card.runs=G.runs;G.card.wk=G.wk}aim={x:-.08,z:5.6};kind='none';spd=1;hist=[];phase=''}
   const title=()=>G.mt&&G.mt.so?['Super over',G.side=='bat'?(G.mt.inn==1?'you bat first, 6 balls and 2 wickets':'get '+G.target+' from 6 balls'):G.mt.inn==1?'you bowl first, 6 balls':'defend '+(G.target-1)]:G.mt?G.side=='bat'?(G.mt.inn==1?['Set a target',G.ov+' overs, '+G.wmax+' wickets, as many as you can']:['Chase '+G.target,G.max+' balls, '+G.wmax+' wickets']):(G.mt.inn==1?['You are bowling','keep '+theirName()+' down']:['Defend '+(G.target-1),theirName()+' need '+G.target+' from '+G.max]):null;
   // ---------- the bowler is your own player
-  const squad=()=>G.mt&&G.mt.co?MP.joint:TEAM.list,many=()=>G.mt&&G.mt.co||TEAM.on;
+  const squad=()=>G.mt&&G.mt.co?MP.joint:TEAM.on?TEAM.roster():TEAM.list,many=()=>G.mt&&G.mt.co||TEAM.on;
   const bowler=()=>MP.on&&!G.co&&G.side=='bat'?MP.team[MP.bwl]||MP.team[0]:many()?squad()[G.mt?.bwl??10]:hero();
-  function canBowl(){const cap=Math.ceil(G.max/30),c=G.card,o=[];for(let i=10;i>=0;i--){const n=nice(squad()[i].name),b=c&&c.bowl[n];if(b&&b.b>=cap*6)continue;if(i==G.mt.last||squad()[i].kp)continue;o.push(i)}o.sort((a,b)=>(squad()[b].rw||0)-(squad()[a].rw||0));return o.length?o:[10]}
+  function canBowl(){const cap=Math.ceil(G.max/30),c=G.card,o=[];const five=GLY.live()&&!G.co;for(let i=five?4:10;i>=0;i--){const n=nice(squad()[i].name),b=c&&c.bowl[n];if(b&&b.b>=cap*6)continue;if(i==G.mt.last||squad()[i].kp&&!five)continue;o.push(i)}o.sort((a,b)=>(squad()[b].rw||0)-(squad()[a].rw||0));return o.length?o:five?[4,3].filter(i=>i!=G.mt.last).slice(0,1):[10]}
   function rota(){if(!many()||!G.mt)return;G.mt.last=G.mt.bwl;const L=canBowl();G.mt.bwl=L[0]}
   function dressBowler(){if(G.side!='bowl'&&(!G.mp||G.co))return;const p=bowler();if(!p.cv&&!p.star)TEAM.dress(p);MEN[0].o.pl=p}
   // ---------- choosing and bowling the ball
@@ -131,6 +137,6 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   function key(e){if(FS.busy)return;const s=e.shiftKey?.35:.12;if(e.key==' '||e.key=='Enter'){e.preventDefault();phase=='meter'?release():go()}else if(phase=='aim'&&/^Arrow/.test(e.key)){e.preventDefault();aim.x=clamp(aim.x+(e.key=='ArrowRight')*s-(e.key=='ArrowLeft')*s,-1,1);aim.z=clamp(aim.z+(e.key=='ArrowDown')*s*3-(e.key=='ArrowUp')*s*3,.9,10.4);path=null}}
   const carry=()=>{G.co=false;el('wt').textContent='';S.twin0=G.side=='bowl';RUNUP=G.side=='bowl'?1.75:2.55;if(G.side=='bowl'){G.ro=G.ro}};
   const gloveman=()=>G.mode=='nets'||G.co?null:STARS.keeper((G.side=='bowl'?many()?squad():[]:theirs())||[]);
-  return{noBoard,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,mine,hero,dots,ui,toss1:null,get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
+  return{noBoard,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-//@0.31.0
+//@0.32.0

@@ -409,7 +409,7 @@ syncBowl();
 const DWORD=['very easy','easy','gentle','fair','medium','tricky','tough','hard','very hard','brutal'];
 function menuUI(){if(DAILY.st.day)DAILY.ui();if(document.body.className.includes('menu'))TEAM.sync&&star.pl&&TEAM.sync();document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k==G.ov));$('dfr').value=G.diff;$('dfr').style.setProperty('--p',(G.diff-1)/9*100+'%');$('dfv').textContent=G.diff+' of 10, '+DWORD[G.diff-1];$('go').textContent=MP.on?'Toss with '+MP.name:'Play';document.querySelector('#fmt [data-k="50"]').disabled=!!MP.on;if(typeof VN!='undefined')VN.ui();$('go').dataset.n=0;const s=store('nn_inn');const ok=s&&FMT[s.ov]&&(s.balls>0||s.mt&&s.mt.inn==2);$('rs').hidden=!ok;if(ok){const o=floor(s.balls/6)+'.'+s.balls%6,a=document.createElement('b'),c=document.createElement('small');a.textContent='Continue your last match';c.textContent=(s.side=='bowl'?'You are bowling: ':'You are batting: ')+s.runs+' runs, '+s.wk+' out, '+(s.mode=='set'?o+' of '+s.ov+' overs':(s.side=='bowl'?'they need ':'need ')+(s.target-s.runs)+' off '+(s.max-s.balls));$('rs').replaceChildren(a,c)}if(typeof VN!='undefined')VN.ui();if(!MP.on)$('go').textContent=ok?'Play new match':'Play';HOME.ui(ok)}
 // the home page is one Play button and four tabs. Play opens everything about the next match
-const HOME={open(){document.body.dataset.pm=1;menuUI();$('menu').scrollTop=0;AC?.resume()},close(){delete document.body.dataset.pm;menuUI()},ui(ok){$('hp').textContent=MP.on?'Toss with '+MP.name:'Play';const t=[...document.querySelectorAll('#vnb button b')].map(b=>b.textContent);$('hl').textContent=ok?'You have a match to finish':t.length==4?[t[0],t[1],t[2].replace(/^.*, /,''),t[3].replace(/,? rain 0%/,'')].map((x,i)=>i>1?x.toLowerCase():x).join(', '):'Pick the ground and the overs'}};
+const HOME={open(){document.body.dataset.pm=1;menuUI();$('menu').scrollTop=0;AC?.resume()},close(){delete document.body.dataset.pm;menuUI()},ui(ok){$('hp').textContent=MP.on?'Toss with '+MP.name:'Play';const t=[...document.querySelectorAll('#vnb button b')].slice(0,4).map(b=>b.textContent);$('hl').textContent=ok?'You have a match to finish':t.length==4?[t[0],t[1],t[2].replace(/^.*, /,''),t[3].replace(/,? rain 0%/,'')].map((x,i)=>i>1?x.toLowerCase():x).join(', '):'Pick the ground and the overs'}};
 for(const k of['hp','hpt','hl'])$(k).onclick=HOME.open;$('pmx').onclick=HOME.close;
 document.querySelectorAll('#fmt button').forEach(b=>b.onclick=()=>{G.ov=+b.dataset.k;G.lvl=1;store('nn_ov',G.ov);menuUI();MP.share()});
 $('fn').addEventListener('input',()=>TEAM.typed());$('fnum').addEventListener('input',()=>TEAM.typed());
@@ -430,9 +430,9 @@ let booted=0;async function boot(d){if(booted++)return;try{
   await paint('Turning on the floodlights');try{await Promise.race([document.fonts.load('800 50px "Saira Condensed"'),wait(1200)])}catch{}
   led();await TEAM.init();G.bw=-1;setBowler(0);await Promise.race([Promise.all([faceReady,face2Ready]),wait(6000)]);
   await paint('Letting the crowd in');MEN.forEach((q,i)=>{q.P=pp({})});home();MEN.forEach(placeMan);crowdSheet();
-  GUIDE.init();CLIP.init();DUEL.init();DAILY.init();MATCH.init();MP.init();NEWS.init();VN.init();RAIN.init();await paint('Players walking out');step(.016);render();$('load').remove();setTimeout(window.BODYGO,60);requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
+  GUIDE.init();CLIP.init();DUEL.init();DAILY.init();MATCH.init();MP.init();NEWS.init();VN.init();SQ.init();RAIN.init();await paint('Players walking out');step(.016);render();$('load').remove();setTimeout(window.BODYGO,60);requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
 CM.init();
 $('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));
-//@0.31.0
+//@0.32.0

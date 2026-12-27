@@ -68,8 +68,8 @@ def cover_report():
     json.dump(miss,open('/tmp/uncovered.json','w'),indent=0,ensure_ascii=False)
 class Game:
     def __init__(s,b):s.b=b;s.more=[];s.open=[];s.errors=[];s.cdp=[]
-    def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash='',me=''):
-        c=ctx or s.b.new_context(viewport={'width':w,'height':h});
+    def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash='',me='',team=False):
+        c=ctx or s.b.new_context(viewport={'width':w,'height':h});c.add_init_script('try{if(localStorage.nn_teamon==null&&!%s)localStorage.setItem("nn_teamon","false")}catch{}'%('true' if team else 'false'));
         if not ctx:s.open.append(c)
         c.add_init_script('try{if(localStorage.nn_ctl==null&&%s)localStorage.setItem("nn_ctl","0")}catch{}'%('false' if store and 'nn_ctl' in store else 'true'));
         if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
@@ -91,14 +91,63 @@ def home_screen_has_the_right_buttons(t):
     g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Play','Net practice','Friends','Team'],txt)
     check(g.evaluate("[...document.querySelectorAll('#ic4 button')].every(b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width<=b.clientWidth+1})"),'a label does not fit its button');check(g.is_visible('#hp') and not g.is_visible('#go'),'no Play button');check(g.evaluate("document.body.innerText.includes(VER)"),'version is not on the home screen')
     g.evaluate("MATCH.begin('bat',true);run(1)");check(not g.evaluate("document.body.innerText.includes('v'+VER)"),'version shows during a match')
+# ---------- sixteen in the squad
+@test
+def squad_of_sixteen_and_eleven_play(t):
+    g=t.page(2,team=True);r=g.evaluate("""()=>{const A=TEAM.all;return{n:A.length,xi:TEAM.list.length,w:STARS.total(TEAM.list),names:new Set(A.map(p=>p.name)).size,nums:new Set(A.map(p=>p.num)).size,ids:new Set(A.map(p=>p.id)).size,on:TEAM.on,first:TEAM.list[0].name}}""");check(r=={'n':16,'xi':11,'w':40,'names':16,'nums':16,'ids':16,'on':True,'first':'RIYA MEHTA'},r)
+    bad=g.evaluate("""()=>{let bad=0;for(let k=0;k<300;k++){const L=TEAM.fresh11(k*7919+3),B=TEAM.more5(k*31+7,L),A=[...L,...B];if(B.length!=5||new Set(A.map(p=>p.name)).size<16||new Set(A.map(p=>p.num)).size<16||B.some(p=>p.rb<1||p.rb>5||p.rw<1||p.rw>5))bad++}return bad}""");check(bad==0,f'{bad} of 300 benches are wrong')
+    g.click('#hp');g.click('#vnb [data-p=xi]');check(g.evaluate("document.querySelectorAll('#sql button').length")==16,'not all sixteen are shown');check('11 of 16' not in g.text_content('#sqs') and '11 of 11 picked, 40 of 40 stars' in g.text_content('#sqs'),g.text_content('#sqs'))
+    # one out and nobody in: it does not close, and it says why. Putting it back brings the old side
+    row=lambda i:g.locator('#sql button').nth(i);row(5).click();check('Pick 1 more' in g.text_content('#sqs'),'it does not say that one is missing');g.click('#vnx');check(g.is_visible('#sqb'),'it closed with ten players');g.click('#sqr');check('11 of 11' in g.text_content('#sqs'),'the side did not come back')
+    # a cheap player from the bench comes in for somebody
+    g.evaluate("()=>{const b=TEAM.bench[2];b.rb=4.5;b.rw=1;TEAM.list[1].rb=1;TEAM.list[1].rw=1;TEAM.list[4].rb=4;TEAM.list[4].rw=1;window.IN=b.name;window.OT_=TEAM.list[4].name;SQ.open()}");i=g.evaluate("TEAM.all.findIndex(p=>p.name==IN)");j=g.evaluate("TEAM.all.findIndex(p=>p.name==OT_)")
+    row(j).click();row(i).click();r=g.evaluate("({xi:TEAM.list.map(p=>p.name),bench:TEAM.bench.map(p=>p.name),IN,OUT:OT_,w:STARS.total(TEAM.list),kp:TEAM.list.filter(p=>p.kp).length})");check(r['IN'] in r['xi'] and r['OUT'] in r['bench'] and len(r['xi'])==11 and r['w']<=40 and r['kp']==1,r);check(r['xi'][0]=='RIYA MEHTA','the opener changed')
+    g.click('#vnx');check(not g.is_visible('#sqb'),'it did not close');L=g.evaluate("TEAM.all.map(p=>p.name)");g.reload();g.wait_for_function(WAIT,timeout=120000);check(g.evaluate("TEAM.all.map(p=>p.name)")==L,'the choice was forgotten')
+@test
+def one_batter_or_a_team_of_eleven_in_the_play_menu(t): # Ankur, 27 December
+    for w,h in((390,740),(360,640),(844,390)):
+        g=t.page(2,w=w,h=h,team=True);g.evaluate("VN.use(0);RAIN.sky='sunny'");g.click('#hp');P=lambda:g.evaluate("[...document.querySelectorAll('#sqw button')].map(b=>[b.textContent,b.getAttribute('aria-pressed'),b.getBoundingClientRect().height>=44])");box=lambda:g.evaluate("[...document.querySelector('#vnb [data-p=xi]').children].map(x=>x.textContent)")
+        check(P()==[['Team of 11','true',True],['One batter','false',True]],P());check(box()[0]=='Your eleven' and '11 of 16' in box()[1],box())
+        g.click('#sqw [data-k=s]');check(P()[1][1]=='true' and box()==['Your batter','Riya Mehta bats all the way'],box());g.click('#vnb [data-p=xi]');check(g.is_visible('#bp'),'the list of batters did not open');g.locator('#bpl button').nth(2).click();n=box()[1];check(n!='Riya Mehta bats all the way' and n.endswith('bats all the way'),f'the batter did not change {n}')
+        r=g.evaluate("()=>{G.ov=2;MATCH.begin('bat',true);run(1);const a=[G.team,G.ro.length,new Set(G.ro.map(p=>p.name)).size,G.ro[0].name];$('quit').click();return a}");check(r[0]==False and r[2]==1 and r[3].lower() in n.lower(),f'one batter plays with {r}')
+        g.click('#hp');g.click('#sqw [data-k=t]');r=g.evaluate("()=>{MATCH.begin('bat',true);run(1);const a=[G.team,new Set(G.ro.map(p=>p.name)).size];$('quit').click();return a}");check(r==[True,11],f'a team plays with {r}');g.reload();g.wait_for_function(WAIT,timeout=120000);check(g.evaluate("TEAM.on")==True,'the choice was forgotten')
+        g.evaluate("VN.use(5);HOME.open()");check(P()[0][0]=='Team of 5' and box()[0]=='Your five',f'{P()} {box()}');t.close()
+@test
+def eleven_over_forty_stars_cannot_play(t):
+    g=t.page(2,team=True);g.evaluate("()=>{TEAM.bench.forEach(p=>{p.rb=5;p.rw=5});HOME.open();VN.open(true,'xi')}");row=lambda i:g.locator('#sql button').nth(i);was=g.evaluate("TEAM.list.map(p=>p.name)");row(10).click();row(11).click()
+    check('The limit is 40' in g.text_content('#sqs'),g.text_content('#sqs'));check(g.evaluate("TEAM.list.map(p=>p.name)")==was,'a side that is too strong was kept');g.click('#vnx');check(g.is_visible('#sqb'),'it closed with a side that is too strong')
+    g.click('#sqa');r=g.evaluate("({w:STARS.total(TEAM.list),n:TEAM.list.length,kp:TEAM.list.filter(p=>p.kp).length,b:TEAM.list.filter(p=>p.rw>=2&&!p.kp).length})");check(r['w']<=40 and r['n']==11 and r['kp']==1 and r['b']>=5,f'Pick for me gave {r}');g.click('#vnx');check(not g.is_visible('#sqb'),'a good side did not close')
+    for k in range(6):
+        r=g.evaluate("()=>{TEAM.bench.forEach(p=>{p.rb=1+floor(random()*9)/2;p.rw=1+floor(random()*9)/2});SQ.open();SQ.best();return[STARS.total(TEAM.list),TEAM.list.length,TEAM.list.filter(p=>p.kp).length,TEAM.list.filter(p=>p.rw>=2&&!p.kp).length]}");check(r[0]<=40 and r[1]==11 and r[2]==1 and r[3]>=5,f'Pick for me gave {r}')
+@test
+def gully_picks_five_from_the_sixteen(t):
+    g=t.page(2,team=True);g.evaluate("()=>{VN.use(5);RAIN.sky='sunny';TEAM.bench.forEach((p,i)=>{p.rb=5;p.rw=3+i/2;p.kp=false});HOME.open();VN.open(true,'xi')}");check('5 of 5 picked' in g.text_content('#sqs'),g.text_content('#sqs'))
+    on=g.evaluate("[...document.querySelectorAll('#sql button')].flatMap((b,i)=>b.getAttribute('aria-pressed')=='true'?[i]:[])");
+    for i in on[1:]:g.locator('#sql button').nth(i).click()
+    for i in(12,13,14,15):g.locator('#sql button').nth(i).click()
+    g.click('#vnx');check(not g.is_visible('#sqb'),'five of the bench were not allowed');W=g.evaluate("[TEAM.all[0].name,...TEAM.bench.slice(1).map(p=>p.name)]")
+    for side in('bat','bowl'):
+        r=g.evaluate("""s=>{G.ov=5;MATCH.begin(s,true);run(1);return{ro:G.ro.map(p=>p.name),can:s=='bowl'?MATCH.canBowl().map(i=>MATCH.squad()[i].name):[]}}""",side)
+        if side=='bat':check(sorted(r['ro'])==sorted(W),f'{r["ro"]} bat, picked {W}')
+        else:check(r['can'] and all(n in W for n in r['can']),f'{r["can"]} may bowl, picked {W}')
+        g.evaluate("$('quit').click()")
+    r=g.evaluate("o=>playMatch(o)",{'ven':5,'ov':5,'first':'bowl'});check(r['ended'] and not r['bad'],r);check(g.evaluate("(VN.use(0),TEAM.list.length+STARS.total(TEAM.list)/100)")==11.4,'the eleven changed with the five')
+@test
+def computer_picks_for_the_pitch(t):
+    g=t.page(2,team=True);r=g.evaluate("""()=>{const o={};const go=(v,k)=>{VN.use(v);RAIN.sky=k;G.ov=5;MATCH.begin('bat',true);run(.3);const L=MATCH.theirs(),a=L.map(p=>p.name).join();$('quit').click();return{spin:L.filter(p=>p.rw>=2&&(p.bt=='off'||p.bt=='leg')&&!p.kp).length,fast:L.filter(p=>p.bt=='fast').length,n:new Set(L.map(p=>p.name)).size,kp:L.filter(p=>p.kp).length,w:STARS.total(L),pool:MATCH.pool.length}};for(const[n,v,k]of[['dry',3,'sunny'],['grey',0,'cloudy'],['cold',2,'snow'],['plain',1,'sunny'],['gully',5,'sunny']])o[n]=go(v,k);return o}""");print('   ',r)
+    check(all(x['n']==11 and x['kp']==1 and x['pool']==16 and x['w']<=44 for x in r.values()),r);check(r['dry']['spin']>r['plain']['spin'],'no extra spinner on a dry pitch');check(r['grey']['fast']>r['plain']['fast'] and r['cold']['fast']>r['plain']['fast'],'no extra fast bowler under cloud or in the cold')
+@test
+def match_keeps_the_players_it_began_with(t):
+    g=t.page(2,team=True);r=g.evaluate("""()=>{VN.use(3);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(1);const a=G.ro.map(p=>p.name).join(),b=MATCH.theirs().map(p=>p.name).join();G.runs=9;G.balls=4;save();$('quit').click();TEAM.bench.forEach(p=>{p.rb=1;p.rw=1});const L=TEAM.all;TEAM.pick11([...L.slice(0,6),...L.slice(11,16)]);return{a,b,now:TEAM.list.map(p=>p.name).join()}}""");check(r['a']!=r['now'],'the side was not changed')
+    g.reload();g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.run=s=>{for(let i=0;i<s*60;i++)step(1/60)};HOME.open();document.getElementById('rs').click();run(.5)}");z=g.evaluate("({a:G.ro.map(p=>p.name).join(),b:MATCH.theirs().map(p=>p.name).join(),r:G.runs})");check(z['a']==r['a'] and z['b']==r['b'] and z['r']==9,f'{z} but it began with {r}')
 @test
 def home_page_is_one_button_and_four_tabs(t): # option B, chosen by Ankur on 27 December: the old page was too crowded
     for w,h in((390,740),(360,640),(430,932),(844,390)):
-        g=t.page(2,w=w,h=h);V=lambda:g.evaluate("[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent).map(b=>b.id||b.dataset.p)")
+        g=t.page(2,w=w,h=h);V=lambda:g.evaluate("[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent).map(b=>b.id||b.dataset.p||b.dataset.k)")
         check(V()==['hl','hp','hpt','nets','mpo','tmo'],f'{w}: the home page shows {V()}');check('10 overs' in g.text_content('#hl') or 'overs each' in g.text_content('#hl'),'the line does not say what will be played')
         fit=g.evaluate("[...document.querySelectorAll('#ttl,#hp,#ic4 button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)");check(fit,f'{w}: something is cut off '+str(g.evaluate("[...document.querySelectorAll('#ttl,#hp,#ic4 button')].map(b=>[b.id,b.scrollWidth,b.clientWidth,b.getBoundingClientRect().right])")))
         for b in('#hp','#hpt','#hl'):
-            g.click(b);check(V()==['pmx','gnd','len','lvl','wx','go','day'],f'{w}: the play menu shows {V()}');g.click('#pmx');check('hp' in V(),'did not go back to the home page')
+            g.click(b);check(V()==['pmx','gnd','len','lvl','wx','xi','t','s','go','day'],f'{w}: the play menu shows {V()}');g.click('#pmx');check('hp' in V(),'did not go back to the home page')
         g.evaluate("G.ov=5;MATCH.begin('bat',true);run(2);G.runs=7;G.balls=3;save();$('quit').click()");check('hp' in V() and 'finish' in g.text_content('#hl'),'the home page does not say there is a match to finish');g.click('#hp');check(V()[:2]==['pmx','rs'],f'no way to go on with the match {V()}');t.close()
 @test
 def loading_page_has_the_picture_and_the_name(t):
@@ -491,7 +540,7 @@ def home_screen_says_what_each_button_changes(t):
     # four buttons with a name and the present value. Each opens only its own setting, and the button shows the new value afterwards. A saved match and a new match cannot be mixed up
     for w,h in((390,740),(360,600),(740,360)):
         c=t.b.new_context(viewport={'width':w,'height':h});t.open.append(c);g=t.page(2,ctx=c);g.evaluate("RAIN.sky='cloudy';RAIN.pct=75;G.ov=10;G.diff=6;VN.use(5);menuUI();HOME.open();0")
-        T=g.evaluate("[...document.querySelectorAll('#vnb button')].map(b=>[b.dataset.p,b.firstChild.textContent,b.lastChild.textContent])");print('   ',w,T);check([x[1] for x in T]==['Ground','Match length','Difficulty','Weather'],f'{T}');check(T[1][2]=='10 overs each' and T[2][2]=='6 of 10, tricky' and '75%' in T[3][2] and T[3][2][0]=='C',f'{T}');check(g.text_content('#go')=='Play','a new player should just see Play');check(g.text_content('#vnb p')=='Your match','wrong heading')
+        T=g.evaluate("[...document.querySelectorAll('#vnb button')].map(b=>[b.dataset.p,b.firstChild.textContent,b.lastChild.textContent])");print('   ',w,T);check([x[1] for x in T]==['Ground','Match length','Difficulty','Weather','Your batter'],f'{T}');check(T[1][2]=='10 overs each' and T[2][2]=='6 of 10, tricky' and '75%' in T[3][2] and T[3][2][0]=='C',f'{T}');check(g.text_content('#go')=='Play','a new player should just see Play');check(g.text_content('#vnb p')=='Your match','wrong heading')
         O={'gnd':'#vnl','len':'#fmt','lvl':'#dfr','wx':'#wxr'}
         for k,q in O.items():
             g.click(f'#vnb [data-p={k}]');see=[a for a,b in O.items() if g.is_visible(b)];check(see==[k],f'{k} opens {see}');check(g.text_content('#vnh')==dict((x[0],x[1]) for x in T)[k],'the page has the wrong title')
@@ -896,6 +945,25 @@ def multiplayer_is_two_buttons_and_five_letters(t):
     r=a.evaluate("[$('mpv1').textContent,$('mpv2').textContent].join('|')");check('Against' in r and 'Same team' in r,r)
     h.click('#mpv2');a.wait_for_function("!$('ts').hidden&&MP.co",timeout=8000);h.wait_for_function("!$('ts').hidden")
 @test
+def friends_choose_ground_overs_and_weather(t): # Ankur, 27 December
+    # with real taps: while waiting for the friend, and after both have joined, on either phone. Both phones show it, and the match that follows is played that way
+    a,h=pair(t);L="[...document.querySelectorAll('#mpset button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height>=44).map(b=>[b.firstChild.textContent,b.lastChild.textContent])"
+    def tap(g,part,sel):
+        g.click(f'#mpset [data-p={part}]');check(g.is_visible('#vn') and g.evaluate("(()=>{const r=document.querySelector(%s).getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+Math.min(r.height/2,20))?.closest(%s)!=null})()"%(json.dumps(sel),json.dumps(sel))),f'{part} does not open on top of the friends screen');g.click(sel);g.wait_for_timeout(250);g.click('#vnx');check(not g.is_visible('#vn') and g.is_visible('#mpset'),f'{part}: it does not come back to the friends screen')
+    code=invite(a);r=a.evaluate(L);check([x[0] for x in r]==['Ground','Match length','Difficulty','Weather'],f'while waiting: {r}');check(a.evaluate("document.querySelector('#fmt [data-k=\"50\"]').disabled"),'50 overs can be chosen with a friend')
+    tap(a,'gnd','#vnl [data-k="2"]');tap(a,'len','#fmt [data-k="5"]');r=dict(a.evaluate(L));check('5 overs' in r['Match length'] and r['Ground']==a.evaluate('VN.LIST[2][0]') if a.evaluate('!!VN.LIST') else '5 overs' in r['Match length'],r)
+    h.click('#mpo');check(not h.is_visible('#mpset'),'settings before there is a match');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000);h.wait_for_function('S.v==2&&G.ov==5',timeout=8000);check(h.evaluate(L)==a.evaluate(L) and len(h.evaluate(L))==4,f'two phones, two stories: {h.evaluate(L)} {a.evaluate(L)}')
+    # the friend changes the ground, and the one who invited the weather, the overs and the level
+    tap(h,'gnd','#vnl [data-k="1"]');a.wait_for_function('S.v==1',timeout=8000);tap(a,'len','#fmt [data-k="10"]');h.wait_for_function('G.ov==10',timeout=8000)
+    k=a.evaluate("(()=>{const b=[...document.querySelectorAll('#wxr button')];b.forEach((x,i)=>x.id='wx_'+i);return b.findIndex(x=>x.getAttribute('aria-pressed')!='true')})()");tap(a,'wx',f'#wx_{k}');sky=a.evaluate('RAIN.sky');h.wait_for_function('s=>RAIN.sky==s',arg=sky,timeout=8000)
+    a.click('#mpset [data-p=lvl]');a.evaluate("()=>{$('dfr').value=8;$('dfr').oninput()}");a.click('#vnx');h.wait_for_function('G.diff==8',timeout=8000);x,y=a.evaluate(L),h.evaluate(L);print('   ',x);check(x==y,f'not the same on both phones {x} {y}')
+    h.click('#mpv1');a.wait_for_function("!$('ts').hidden",timeout=8000);r=[g.evaluate("[S.v,G.ov,RAIN.sky,G.diff]") for g in(a,h)];check(r[0]==r[1]==[1,10,sky,8],f'the match is not the one they chose {r}');t.close()
+    # small and sideways phones: everything can be reached
+    for w,hh in((360,640),(844,390)):
+        g=t.page(2,w=w,h=hh);g.click('#mpo');g.evaluate("()=>{$('mpa').hidden=true;$('mpd').hidden=$('mpset').hidden=false;$('mpv1').textContent='Against Rohit';VN.ui()}")
+        for s in('#mpset [data-p=gnd]','#mpset [data-p=len]','#mpset [data-p=lvl]','#mpset [data-p=wx]','#mpv1','#mpv2'):g.locator(s).scroll_into_view_if_needed();check(g.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.height>=44}",s),f'{w}x{hh}: {s} cannot be reached')
+        t.close()
+@test
 def a_tapped_link_joins_by_itself(t):
     a,h=pair(t);code=invite(a);h.evaluate("c=>{location.hash='#play-'+c}",code);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET)
     # the friend loads the page again before the toss, and then the one who invited does
@@ -917,10 +985,12 @@ def dead_lines_are_built_again(t):
     a.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))}");h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000);t.close()
     # nobody was minimised, and one side's lines died anyway
     a,h=pair(t,{});code=invite(a);a.evaluate("ZOMBIE()");h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=20000)
-def walks_back(t,team,cuts,ven=0,relays=None,on='cc'):
+def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None):
     # a whole match in which pages are closed and opened again. cuts: (balls bowled in the match so far, what is going on, which phone: a, h, ah for both, or z for a phone that only goes quiet)
     P=pair(t,relays,on=on);a,h=P;D=READ('drive_team.js' if team else 'drive_against.js')
     for g in P:g.evaluate(D)
+    if squads: # who plays with a team in this match, whatever the phone would start with next time
+        for g,x in zip(P,squads):g.evaluate("x=>{TEAM.on=x;TEAM.sync();localStorage.setItem('nn_teamon',String(!x))}",x)
     a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="sunny";0');code=invite(a);h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=40000);a.wait_for_function(MET,timeout=20000);h.wait_for_function(f'S.v=={ven}',timeout=20000);a.click('#mpv2' if team else '#mpv1');a.wait_for_timeout(2600)
     for _ in range(4):
         for g in P:
@@ -957,6 +1027,9 @@ def a_closed_page_comes_back_against_each_other(t):walks_back(t,False,[(2,'aim',
 def a_closed_page_comes_back_on_the_same_team(t):walks_back(t,True,[(2,'aim','a'),(4,'run','h'),(6,'field','a'),(8,'hold','h'),(10,'aim','ah')])
 @test
 def a_closed_page_comes_back_between_innings_and_at_the_end(t):walks_back(t,False,[(1,'break','a'),(13,'','h')],ven=5)
+@test
+def a_team_and_one_batter_come_back_in_the_gully(t):
+    for q in((True,False),(False,True)):walks_back(t,False,[(2,'aim','ah'),(4,'hold','h'),(7,'aim','a')],ven=5,squads=q);t.close()
 @test
 def a_closed_page_comes_back_over_slow_relays(t):walks_back(t,False,[(2,'field','h'),(5,'aim','ah'),(9,'hold','a')],relays={})
 @test
@@ -1074,7 +1147,7 @@ def whole_team_is_edited_in_one_list(t):
     g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;TEAM.sync();$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();const T=$('tls'),R=i=>$('tel').children[i],o={rows:$('tel').children.length,scroll:T.scrollHeight>T.clientHeight*2,x:[...$('tel').children].every(d=>d.offsetLeft==R(0).offsetLeft),side:T.scrollWidth<=T.clientWidth};
       const n=TEAM.list.map(p=>p.name);R(1).querySelector('.dn').click();o.moved=TEAM.list[2].name==n[1]&&TEAM.list[1].name==n[2];const h=TEAM.list[0].hand;R(0).querySelector('.hd').click();o.hand=TEAM.list[0].hand!=h;R(0).querySelectorAll('.tr2')[0].querySelector('.m').click();o.less=TEAM.list[0].rb;
       const s=R(0).querySelector('select');s.value='leg';s.onchange();o.type=TEAM.list[0].bt;const k=TEAM.list.findIndex(p=>p.kp),s2=R(k).querySelector('select');s2.value='fast';s2.onchange();o.kept=TEAM.list[k].kp&&!!R(k).querySelector('.trn').textContent;$('tnm').value='Test Tigers';$('tnm').oninput();o.sum=$('tsk').textContent;o.small=[...document.querySelectorAll('#tel button,#tel select')].filter(b=>b.offsetHeight<44||b.offsetWidth<40).length;return o}""")
-    check(r['rows']==11 and r['scroll'] and r['x'] and r['side'],r);check(r['moved'] and r['hand'] and r['less']==3.5 and r['type']=='leg' and r['kept'],r);check(r['small']==0,f"{r['small']} buttons are too small")
+    check(r['rows']==17 and r['scroll'] and r['x'] and r['side'],r);check(r['moved'] and r['hand'] and r['less']==3.5 and r['type']=='leg' and r['kept'],r);check(r['small']==0,f"{r['small']} buttons are too small")
     n=g.evaluate("TEAM.list.map(p=>p.name)");g.reload();g.wait_for_function("typeof TEAM!='undefined'&&TEAM.list.length==11&&!document.getElementById('load')",timeout=60000);check(g.evaluate("[TEAM.list.map(p=>p.name),TEAM.club,TEAM.list[0].bt,TEAM.list[0].rb]")==[n,'Test Tigers','leg',3.5],'changes were not saved')
     r=g.evaluate("()=>{TEAM.on=true;TEAM.sync();G.ov=5;MATCH.begin('bat',true);return[G.ro[G.on[0]].name,G.ro[G.on[1]].name,G.card.who]}");check(r==[n[0],n[1],'Test Tigers'],'the batting order is not the order of the list')
 WKT="""()=>{G.t=99;run(.1);return !!CO.picking}"""

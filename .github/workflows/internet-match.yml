@@ -31,7 +31,7 @@ jobs:
           N=$(( ${{ github.run_number }} * 13 + 12 )); S=${{ github.event.inputs.site || 'branch' }}
           RESULT=h.json python tools/internet-match/play.py host against direct steady $N $S > h.txt 2>&1 & H=$!
           RESULT=g.json python tools/internet-match/play.py guest against direct steady $N $S > g.txt 2>&1; A=$?
-          wait $H; B=$?; tail -40 h.txt; tail -40 g.txt
+          wait $H; B=$?; for f in h.txt g.txt; do grep -v '^  "[RN] ' $f | head -c 6000; echo; echo =====; done
           python3 -c "import json;a,b=[json.load(open(f)) for f in('h.json','g.json')];assert a['card']==b['card'] and a['net']['dc']+b['net']['dc']>100;print('DIRECT LINK: SAME SCORECARD')"
           exit $((A+B))
   play:

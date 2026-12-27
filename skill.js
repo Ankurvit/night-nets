@@ -13,6 +13,7 @@ const STARS=(()=>{const LIMIT=40,TYPE_={fast:'Fast',medium:'Medium',off:'Off spi
   const n=s=>String(s),say=p=>has(p)?'Bat '+n(p.rb)+(p.hand=='l'?' (left)':'')+', '+(p.kp?'keeper '+n(p.rw):TYPE_[p.bt].toLowerCase()+' '+n(p.rw)+(p.bh=='l'?' (left)':'')):'';
   // a change that would take the team over the limit is not made
   function set(L,i,k,v){const p=L[i],was=p[k];p[k]=half(v);if(p[k]>was&&total(L)>LIMIT){p[k]=was;return false}return true}
+  const free=(p,k,v)=>{p[k]=half(v);return true}; // on the bench nothing counts
   function glove(L,i){L.forEach((p,k)=>p.kp=k==i)}
-  return{LIMIT,TYPE:TYPE_,base,half,cost,weight,total,tidy,has,win,power,legs,sweep,pace,bend,sting,gloves,balls,keeper,say,set,glove}})();
-//@0.31.0
+  return{LIMIT,TYPE:TYPE_,base,half,cost,weight,total,tidy,has,win,power,legs,sweep,pace,bend,sting,gloves,balls,keeper,say,set,free,glove}})();
+//@0.32.0

@@ -2,6 +2,20 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.32.0 (2026-12-28)
+
+**A squad of sixteen**
+
+- Choose Team of 11 or One batter right in the Play menu, every time you start a match.
+- Playing with a friend: ground, overs, difficulty and weather are back, right on the friends screen. Set them while you wait, or change them on either phone once you have both joined.
+- Your squad has sixteen players now. Five new ones join the team you have. They can be anything, from a star to a passenger.
+- Pick the eleven who play in the Play menu, before the toss. The eleven may not go over 40 stars. The bench does not count.
+- Pick for me finds the strongest side the stars allow, with a keeper and enough bowlers.
+- Gullu Cricket has its own five, and you can pick them from all sixteen.
+- The computer has sixteen too. It plays an extra spinner on a dry pitch and an extra fast bowler under cloud or in the cold.
+- Team shows all sixteen, with the bench at the bottom. Move somebody up from the bench with the arrow, or change their name, face and stars.
+- A match you have begun keeps the players it began with, even if you pick another side in between.
+
 ## 0.31.0 (2026-12-27)
 
 **A new home page, rain that stops play, and twenty new models**
