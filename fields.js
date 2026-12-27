@@ -2,7 +2,7 @@
 // ---------- where the fielders stand, and the ICC men's playing conditions that say where they may
 // The batter is right handed and stands at 0,0. The off side is x<0, the bowler comes from z=20, and everything is in metres.
 const RING=27.43; // 30 yards, measured from the middle stump at each end
-const FI=i=>S.v==5?i<6&&i!=GLY.gone:i<10||i==13; // the eleven who field: 0 bowls, 1 keeps wicket, the other nine can be placed
+const FI=i=>S.v==5?i<GLY.N&&i!=GLY.gone:i<10||i==13; // the eleven who field: 0 bowls, 1 keeps wicket, the other nine can be placed
 const ringD=(x,z)=>hypot(x,z<-1.22?z+1.22:z>18.9?z-18.9:0);
 const FIELD={
   normal:{2:[[-2.3,-10.4],[-24,3],[-22,17],[-10,32],[11,31],[24,14],[50,4],[-30,-34],[15,-16]],
@@ -66,4 +66,4 @@ const FS=(()=>{const el=i=>document.getElementById(i);
     el('fex').onclick=close;el('feu').onclick=use;el('fez').onclick=()=>{zoom=!zoom;ui()};document.querySelectorAll('#fes button').forEach(b=>b.onclick=()=>{F=preset(b.dataset.k,phase().lim).map(p=>[...p]);sel=-1;mine=[];moved='';ui()});addEventListener('resize',()=>F&&draw());
     addEventListener('keydown',e=>{if(e.key=='Escape'&&F){e.preventDefault();close()}})}
   return{phase,check,fit,clean,preset,now,name,saved,open,close,pick,init,ground,isOut,get busy(){return!!F},get F(){return F},set ball(v){ball=v}}})();
-//@0.27.0
+//@0.28.0

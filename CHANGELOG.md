@@ -2,6 +2,28 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.28.0 (2026-12-27)
+
+**Opens much faster, three new languages, and a controls screen**
+
+- The game opens much faster. Since v0.26 a mistake made the page load itself again and again before it started. That is fixed, and after the first visit the files stay on your phone until the next version.
+- A screen with all the controls comes up before a match: batting on the left, bowling on the right. You can switch it off there, and find it again under Pause, Controls.
+- Gullu Cricket is now five players a side, not six. There is one fielder less to get past.
+- Maya and Raja speak three more languages. Pick one under Commentary, Language.
+- Every style works in all of them: funny, serious, boring, arguing, cussing and romantic.
+- Each language has its own stories and its own jokes. They are not translations.
+- They call out the batter's name at fours, sixes and wickets, and follow you when you fetch the ball.
+- In Romantic, Maya and Raja both talk only about the cricket while a ball is being played. They flirt between balls and in the breaks, in every ground and language.
+- After a ball they go on with the same conversation from the very next line.
+- Net practice has no Romantic style. Your choice comes back in the next match.
+- Every phone now gets its own random team name, from about 17,000 names. Before there were only ten, so many people had Nukkad Knights.
+- If your team still has one of those ten names, it gets a new one, once. A name you typed yourself stays.
+- Make a new random team now brings a new random name too, unless you typed your own.
+- Maya and Raja remember which stories they have told, even after you close the game. You hear every story of a style before one comes back.
+- A story that the end of a match cut short goes on in your next match.
+- Fixed: a gully match could freeze when a batter got home just in time.
+- Fixed: in a match between two phones, the last batters could be different people on the two phones.
+
 ## 0.27.0 (2026-12-27)
 
 **Your own team, and new voices**

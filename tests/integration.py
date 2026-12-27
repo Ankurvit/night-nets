@@ -55,6 +55,7 @@ class Game:
     def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash=''):
         c=ctx or s.b.new_context(viewport={'width':w,'height':h});
         if not ctx:s.open.append(c)
+        c.add_init_script('try{if(localStorage.nn_ctl==null&&%s)localStorage.setItem("nn_ctl","0")}catch{}'%('false' if store and 'nn_ctl' in store else 'true'));
         if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
         g=c.new_page();g.on('pageerror',lambda e:s.errors.append(str(e)[:300]));g.on('console',lambda m:m.type=='error' and not re.search('net::|Failed to load',m.text) and s.errors.append(m.text[:300]))
         if COVER:q=c.new_cdp_session(g);q.send('Profiler.enable');q.send('Profiler.startPreciseCoverage',{'callCount':False,'detailed':True});s.cdp.append(q)
@@ -136,7 +137,7 @@ def gully_house_rules(t):
     g=t.page(2);g.evaluate("RAIN.sky='sunny'");g.evaluate(GUL);r=g.evaluate("""()=>{const o={};o.wk=G.wmax;o.ro=G.ro.length;o.men=MEN.filter(q=>FI(q.i)).length;o.rain=G.mt.rn.p+'/'+G.mt.rn.plan.length;o.ring=FS.phase().lim;o.stones=S.stumps.length;
       const shot=(p,v,x={})=>{newBall();W={k:'drive',hit:3,th:0,tc:0,t0:0,e:0,from:PS.stance,D:PS.stance,C:PS.stance,Fp:PS.stance};B={p,v,t:.5,air:true,th:0,first:0,tip:0,who:1,live:false,tc:9,o:p.slice(),max:0,...x};G.st='field';RN={on:false,s:0,dir:1,done:0,more:0,used:false,sp:0};const n0=G.balls,r0=G.runs,w0=G.wk;let i=0;while(G.st=='field'&&i++<900){B.live=false;B.t=.5;step(1/60)}const m=$('msg').firstChild.textContent,a=[m,G.runs-r0,G.wk-w0];GLY.fresh();G.q=[];G.fin=null;return a};
       o.trial=shot([4.0,6.0,20],[9,6,0]);G.balls=1;o.house=shot([4.0,6.0,20],[9,6,0]);const w=GLY.WIN.find(w=>w.s==1&&w.y<2&&w.z>8);G.balls=1;o.glass=shot([3.5,w.y,w.z],[16,1,0]);G.balls=1;o.naali=shot([-4,.036,20],[-2.2,0,0],{air:false,first:1});G.balls=1;o.six=shot([0,4,42],[0,4,16]);G.balls=1;o.four=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1});G.balls=1;o.behind=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1,back:true});return o}""")
-    check(r['wk']==6 and r['ro']==6 and r['men']==6,f'not six a side {r}');check(r['rain']=='0/0','Duckworth-Lewis is on in the gully');check(r['ring']==9,'there is a circle');check(r['stones']==14,'the wicket is not two stacks of seven')
+    check(r['wk']==5 and r['ro']==5 and r['men']==5,f'not five a side {r}');check(r['rain']=='0/0','Duckworth-Lewis is on in the gully');check(r['ring']==9,'there is a circle');check(r['stones']==14,'the wicket is not two stacks of seven')
     check(r['trial']==['TRIAL BALL',0,0],r['trial']);check(r['house']==['IN THE HOUSE',0,1],r['house']);check(r['glass']==['BROKEN GLASS',0,1],r['glass']);check(r['naali'][0]=='IN THE NAALI' and r['naali'][2]==0,r['naali']);check(r['six']==['SIX',6,0],r['six']);check(r['four']==['FOUR',4,0],r['four']);check(r['behind']==['NO RUN',0,0],r['behind'])
 @test
 def gully_one_tip_one_hand_is_a_setting(t):
@@ -307,6 +308,20 @@ def natural_stories_go_on_from_the_next_line_after_a_ball(t):
         for a,b in zip(F,F[1:]):check(a[0]==b[0] and b[1]==a[1]+1 or a[1]==a[2]-1 and b[1]==0,f'{s}: the story jumped {a} {b}')
         print('   ',s,'gap',round(r['gap']));check(r['gap']<{'romance':900,'serious':650,'cuss':420}[s],f'{s}: long silence between lines {r["gap"]}');t.close()
 @test
+def stories_do_not_come_back_before_all_are_told(t):
+    # the phone remembers what was told, also after the game is closed, and a story that was cut short goes on
+    HEAR="""async s=>{await box(s,'hi');newBall();G.st='hold';G.q=[{d:1e9,ask:1}];await zz(400);const A=takeStories('hi',s);let n=0;while(n++<400&&SAID.filter(x=>x.chat).length<3)await zz(50);CM.end();const a=SAID.filter(x=>x.chat).map(x=>A.map((q,i)=>[i,q.indexOf(x.raw)]).find(q=>q[1]>=0));return{a,n:A.length}}"""
+    for s in('cuss','funny'):
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate(HEAR,s);a=r['a'];check(a and all(a) and len({x[0] for x in a})==1,f'{s}: {a}');K=g.evaluate("localStorage.getItem('nn_tales')")
+        g.reload();g.wait_for_function("typeof TEAM!='undefined'&&TEAM.list.length==11&&!document.getElementById('load')",timeout=60000);check(g.evaluate("localStorage.getItem('nn_tales')")==K,'the stories were forgotten')
+        g.evaluate(NAT);b=g.evaluate(HEAR,s)['a'];check(b[0][0]==a[0][0] and 0<b[0][1]-a[-1][1]<=2,f'{s}: the next match did not go on with the story {a} {b}')
+        seen=[a[0][0]]
+        for i in range(r['n']*2-1):
+            g.evaluate("s=>{const o=JSON.parse(localStorage.getItem('nn_tales'));o['hi'+s].k=99;localStorage.setItem('nn_tales',JSON.stringify(o))}",s)
+            g.evaluate("()=>{if(CM.tale)CM.tale.done=true}");c=g.evaluate("s=>{CM.st.style=s;CM.st.lang='hi';CM.natTalk();return CM.tale.i}",s);seen.append(c)
+        n=r['n'];check(len(set(seen[:n]))==n and len(set(seen[n:]))==n,f'{s}: a story came back too early {seen}');check(all(x!=y for x,y in zip(seen,seen[1:])),f'{s}: the same story twice in a row {seen}');t.close()
+    g=t.page(2,store={'nn_tales':[1,2]});g.evaluate(NAT);check(g.evaluate(HEAR,'cuss')['a'],'broken notes stopped the stories')
+@test
 def natural_recordings_are_all_there(t):
     f=os.path.join(ROOT,'voices','take-en.bin')
     if not os.path.exists(f):print('    no recordings in this folder');return
@@ -330,6 +345,22 @@ def every_style_has_its_own_couple(t):
         d=WANT[s];r=g.evaluate("""async([s,l])=>{SAID.length=0;await box(s,l);G.name='RIYA MEHTA';for(const k of['four','six','over','out','wide','six','bowled','win']){await zz(s=='boring'?900:330);ends(k)}await zz(600);$('quit').click();realWarm(s,[l],[],[]);await zz(100);return{P:[...new Set(SAID.filter(x=>x.tp).map(x=>x.tp[0]))],none:[realTake('take-'+l+'-names','x'),realTake('take-zz','x')]}}""",[s,l]);ok={'take-'+l+d,'take-'+l+'-'+s,'take-'+l+'-names'};print('   ',l,s,r['P'])
         check('take-'+l+d in r['P'] or s=='boring',f'{l} {s}: the shouts are not by its own couple {r["P"]}');check(set(r['P'])<=ok,f'{l} {s}: a voice from another couple {r["P"]}');check(r['none']==[False,False],f'{l} {s}: a pack that does not exist was not refused {r["none"]}')
     check(ask and not [a for a in ask if a not in S],f'asked for packs that do not exist {sorted(set(ask)-set(S))}')
+@test
+def romance_is_for_the_quiet_moments(t):
+    # while the ball is in play both of them talk about the cricket, in every place and language, and with every kind of voice. They still flirt between balls
+    for lang,v in(('hi',5),('en',0),('bho',4),('pan',5),('har',1)):
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([l,v])=>{VN.use(v);await box('romance',l);G.name='RIYA MEHTA';for(const k of['dot','four','runs','six','over','out','drop','four','appeal','notout','bowled','newbat','over','close','six','win']){await zz(k=='out'||k=='bowled'?1800:420);ends(k)}await zz(1500);$('quit').click();const A=takeStories(l,'romance'),h=l=='hi';return SAID.map(x=>[x.who,x.k,x.chat,x.tp&&x.tp[0],x.raw,x.chat?A.map((a,i)=>[i,a.findIndex(y=>CM.him(y,h,G.sex)==x.raw),a.length]).find(q=>q[1]>=0)||null:null])}""",[lang,v])
+        b=[x for x in r if not x[2]];check(not [x for x in b if 'romance' in (x[3] or '')],f'{lang}: flirting about a ball {[x for x in b if "romance" in (x[3] or "")][:3]}');check({x[0] for x in b}=={0,1},f'{lang}: only one of them talks about the cricket {b[:4]}')
+        big=[x for x in b if x[1] in('six','four','out','bowled','drop')];check(sum(x[0]==1 for x in big)>=2 and sum(x[0]==0 for x in big)>=2,f'{lang}: not both on the big moments {big}');check([x for x in r if x[2] and 'romance' in (x[3] or '')],f'{lang}: no flirting between balls')
+        F=[x[5] for x in r if x[2]];check(len(F)>3 and all(F),f'{lang}: a line that is in no story {F}')
+        for a,b in zip(F,F[1:]):check(a[0]==b[0] and b[1]==a[1]+1 or a[1]==a[2]-1 and b[1]==0,f'{lang}: they did not go on from where they stopped {a} {b}')
+        t.close()
+    g=t.page(2);r=g.evaluate("""()=>{const C=window.CM||CM,q=[];C.st.style='romance';for(const l of['en','hi']){C.st.lang=l;const ok=new Set(Object.values(TAKE[l].quick).flat().flatMap(s=>[C.him(s,l=='hi','she'),C.him(s,l=='hi','he')])),fl=new Set([...Object.values(STORY[l].romance.ev).flat(),...Object.entries(LINES[l].romance).filter(([e])=>e!='chat').flatMap(([,a])=>a.flatMap(s=>s.split('|').slice(1)))]);for(const k of['six','four','out','bowled','drop','runs','dot'])for(let i=0;i<20;i++)for(const x of C.reacts(k))for(const w of x.raw)if(fl.has(w))q.push([l,k,w]);for(const k of['appeal','notout','close','review','win','lose'])for(let i=0;i<10;i++){const a=C.exchange(k);if(a.length!=2||a[0].who==a[1].who)q.push([l,k,'not both']);for(const x of a)if(!ok.has(x.raw[0]))q.push([l,k,x.raw[0]])}}return q}""");check(not r,f'phone voices flirt about a ball {r[:4]}')
+@test
+def net_practice_has_no_romance(t):
+    g=t.page(2);r=g.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),b=document.querySelector('#cst [data-k=romance]'),o={};b.onclick();o.home=[CM.st.style,b.hidden];start('nets');await w(1500);CM.open(true);o.nets=[CM.st.style,b.hidden||getComputedStyle(b).display=='none',JSON.parse(localStorage.getItem('nn_com')).style];CM.open(false);$('quit').click();await w(100);o.back=[CM.st.style,b.hidden];MATCH.begin('bat',true);await w(1500);o.match=[CM.st.style,b.hidden];$('quit').click();await w(100);
+      start('nets');await w(600);document.querySelector('#cst [data-k=boring]').onclick();$('quit').click();await w(100);o.chosen=CM.st.style;b.onclick();SIR.open&&SIR.open();return o}""");print('   ',r)
+    check(r['home']==['romance',False],f'{r}');check(r['nets'][0]=='serious' and r['nets'][1],'net practice still has romance');check(r['nets'][2]=='romance','the chosen style was lost');check(r['back']==['romance',False]==r['match'],'romance did not come back after the nets');check(r['chosen']=='boring','a style picked in the nets was not kept')
 # ---------- stepping out, sweeps and scoops
 SHOT="""window.setB=(z,kmh=90,x=0)=>{newBall();const t=D.t;D=Object.assign(sim(kmh/3.6,x,z,0,0),{kmh,pz:z,name:'x',mov:'',t})};window.upTo=T=>{let n=0;while(D.t<T&&G.st=='run'&&n++<4000)step(1/240)};window.after=()=>{let n=0;while(G.st=='run'&&n++<900)step(1/240)};window.CC=(k,out)=>tz(D,ZC[k]+(out?STEP:0))-LEAD;0"""
 @test
@@ -644,13 +675,68 @@ def fetch_works_in_real_time_for_one_batter_and_eleven(t):
         g=t.page(2);g.evaluate("on=>{VN.use(5);G.ov=2;TEAM.on=on;TEAM.sync();MATCH.begin('bat',true);run(1)}",eleven)
         r=g.evaluate("""()=>{G.balls=1;while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return 0;B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1];last=performance.now();frozen=0;return new Set(G.ro.map(q=>q.name)).size}""")
         if not r:g.close();continue
-        check(r==(6 if eleven else 1),f'names in the team: {r}');g.wait_for_function("()=>FT.now&&FT.now.stage=='ask'",timeout=60000);b=g.locator('#gmg button').first;g.evaluate('()=>{window.T0=S.t}');g.wait_for_function('()=>S.t>T0+.7',timeout=60000);check(b.is_visible(),'no Fetch button');b.click();g.wait_for_function("()=>FT.now&&FT.now.stage=='fence'",timeout=60000);print('    eleven names' if eleven else '    one name','fetch starts');g.close()
+        check(r==(5 if eleven else 1),f'names in the team: {r}');g.wait_for_function("()=>FT.now&&FT.now.stage=='ask'",timeout=60000);b=g.locator('#gmg button').first;g.evaluate('()=>{window.T0=S.t}');g.wait_for_function('()=>S.t>T0+.7',timeout=60000);check(b.is_visible(),'no Fetch button');b.click();g.wait_for_function("()=>FT.now&&FT.now.stage=='fence'",timeout=60000);print('    eleven names' if eleven else '    one name','fetch starts');g.close()
 # ----------
 @test
 def every_device_gets_its_own_random_team(t):
     a=t.page(2);b=t.page(2);L="TEAM.list.map(p=>[p.name,p.num,p.rb,p.rw,p.bt,p.hand,p.sex].join())";x,y=a.evaluate(L),b.evaluate(L);check(x!=y,'two phones got the same team');check(x[0].startswith('RIYA MEHTA,26,4,1') and y[0].startswith('RIYA MEHTA,26,4,1'),x[0]);check(len(set(x))==11,'names repeat')
     bad=a.evaluate("""()=>{const o=[];for(let k=0;k<400;k++){const L=TEAM.fresh11(k*7919+3),B=L.filter(p=>!p.kp&&p.rw>=2);if(STARS.total(L)>40||new Set(L.map(p=>p.name)).size<11||new Set(L.map(p=>p.num)).size<11||L.filter(p=>p.kp).length!=1||B.length<5||L.filter(p=>p.sex=='she').length<4||!L.some(p=>p.sex=='he')||L.some(p=>CM.dev(p.name.split(' ')[0])==p.name.split(' ')[0]&&CM.dev(p.name.toLowerCase().replace(/(^| )./g,c=>c.toUpperCase())).match(/[A-Za-z]/)))o.push(k)}return o}""");check(not bad,f'{len(bad)} random teams break a rule')
     a.reload();a.wait_for_function("typeof TEAM!='undefined'&&TEAM.list.length==11&&!document.getElementById('load')",timeout=60000);check(a.evaluate(L)==x,'the team changed when the game was opened again')
+@test
+def a_close_run_never_stops_the_match(t):
+    # the ball hits the stumps while the batter is only just home, or only just out. In every ground the ball must get a result and the next one must come
+    for ven in range(6):
+        g=t.page(2);r=g.evaluate("""ven=>{const o=[];VN.use(ven);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);for(const m of[-.6,-.05,.4])for(const e of[0,1]){newBall();G.balls=2;W={k:'drive',hit:3,th:0,tc:0,t0:0,e:0,from:PS.stance,D:PS.stance,C:PS.stance,Fp:PS.stance};B={p:[0,.5,e?18:0],v:[0,0,0],t:2,air:false,th:0,first:1,tip:0,who:1,live:false,tc:9,o:[0,0,0],max:9};G.st='field';
+          let hit=0;for(let s=0;s<=1&&!hit;s+=.002)for(const dir of[1,-1]){RN={on:true,s,dir,done:0,more:0,used:true,sp:5};const d=short(e);if(Math.abs(d-m)<.05){hit=1;break}}
+          if(!hit){o.push([ven,m,e,'no such run']);continue}const n0=G.balls,w0=G.wk;arrive(e);let i=0;while((G.balls==n0||!G.aim&&G.st!='run')&&i++<2400){if(G.q[0]&&G.q[0].ask)G.t=99;step(1/60)}if(G.balls==n0||G.st=='hold')o.push([ven,m,e,G.st,G.balls-n0,G.q.length]);if(CO.picking)CO.settle0();G.wk=0}return o}""",ven);check(not r,f'stopped {r}');t.close()
+@test
+def the_game_opens_in_one_go(t):
+    # every code file carries the mark of its version. Without it the page asks for the file again and then loads itself again, which once took 50 seconds
+    ix=open(os.path.join(ROOT,'index.html')).read();ver=re.search(r"VER='([^']+)'",ix)[1];code=re.findall(r"'([\w]+\.js)'",re.search(r'const CODE=\[(.*?)\]',ix)[1]);check(len(code)>30,code)
+    bad=[f for f in code if not open(os.path.join(ROOT,f)).read().rstrip().endswith('//@'+ver)];check(not bad,f'no version mark in {bad}')
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);ask=[];nav=[];c.on('request',lambda r:ask.append(r.url.split('/')[-1]))
+    c.on('request',lambda r:r.is_navigation_request() and nav.append(1));t.page(2,ctx=c);check(len(nav)==1,f'the page loaded {len(nav)} times');again=[x for x in ask if '&r=' in x];check(not again,f'asked for again: {again[:4]}')
+@test
+def controls_come_up_before_a_match(t):
+    # batting on the left and bowling on the right, before the toss. It can be switched off, and opened again from the pause screen
+    for w,h in((390,740),(360,600),(844,390)):
+        g=t.page(2,w=w,h=h,store={'nn_ctl':1});g.evaluate("$('go').click()");r=g.evaluate("""()=>{const q=i=>$(i).getBoundingClientRect(),a=q('gdb'),b=q('gdw'),R=$('gdr');return{on:!$('gd').hidden,toss:!$('ts').hidden,side:a.right<=b.left+1&&Math.abs(a.top-b.top)<3,n:[$('gdb').children.length,$('gdw').children.length],wide:R.scrollWidth<=R.clientWidth+1,go:q('gdg').bottom<=innerHeight&&q('gdg').height>=44,fits:R.scrollHeight<=R.clientHeight+1,cut:[...R.querySelectorAll('b,span')].filter(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!='inline').length,txt:$('gdr').textContent}}""")
+        check(r['on'] and not r['toss'],f'{w}: no controls before the toss {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[6,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
+        for x in('Swipe','defend','Double tap','scoop','Loft','Drag on the pitch','Field','middle'):check(x in r['txt'],f'{x} is not explained')
+        g.evaluate("$('gdx').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,True],'Close started a match');g.evaluate("$('go').click();$('gdg').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'Start playing did not lead to the toss');t.close()
+    g=t.page(2,store={'nn_ctl':1});g.evaluate("()=>{$('go').click();$('gdc').checked=false;$('gdg').click();$('ts').hidden=true;$('go').click()}");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'it came back after it was switched off')
+    r=g.evaluate("()=>{$('ts').hidden=true;MATCH.begin('bat',true);$('pau').click();$('pzc2').click();const a=!$('gd').hidden&&$('gdc').parentElement.hidden;$('gdg').click();return[a,$('gd').hidden,!$('pz').hidden]}");check(r==[True,True,True],f'Pause, Controls: {r}');t.close()
+    g=t.page(2,store={'nn_ctl':1});g.evaluate("$('mpo').click()");check(g.evaluate("!$('gd').hidden"),'nothing before a live match');g.evaluate("$('gdg').click()");check(g.evaluate("!$('mp').hidden"),'the live match screen did not follow')
+@test
+def the_second_visit_downloads_almost_nothing(t):
+    # models and code of this version stay on the phone. The first visit asks for many files at once
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);ask=[];c.on('request',lambda r:ask.append(r.url.split('/')[-1]));t.page(2,ctx=c);first=[x for x in ask if '.js' in x];ask.clear();check(len(first)>30,first)
+    g=t.page(2,ctx=c);again=[x for x in ask if '.js?' in x];check(not again,f'{len(again)} files were asked for again {again[:6]}')
+    k=g.evaluate("async()=>{const c=await caches.open('nn-models');return[(await c.keys()).length,VER]}");check(k[0]>30,k)
+@test
+def nobody_bats_twice(t):
+    # the bowler's phone may be set to one player while the other side is a full team. After a wicket the next one in must be somebody who has not batted, on both phones
+    for team in(True,False):
+        g=t.page(2);r=g.evaluate("""team=>{TEAM.on=team;TEAM.sync();VN.use(5);RAIN.sky='sunny';G.ov=5;MATCH.begin('bowl',true);const B=G.card.bat,row=()=>({r:0,b:1,how:'c'});for(const i of[0,1,2,3,5])B[i]=row();G.on=[2,4];G.nx=3;G.wk=3;G.balls=9;G.last='W';G.pout=0;G.odd=false;next();return[G.on,G.nx]}""",team);check(4 in r[0] and not {0,1,2,3,5}&set(r[0]),f'team {team}: somebody bats twice {r}');t.close()
+@test
+def every_phone_gets_its_own_team_name(t):
+    N=[]
+    for i in range(4):
+        g=t.page(2);N.append(g.evaluate("TEAM.club"));check(g.evaluate("JSON.parse(localStorage.getItem('nn_tname'))==TEAM.club"),'the name was not saved')
+        if i==0:
+            g.reload();g.wait_for_function("typeof TEAM!='undefined'&&TEAM.list.length==11&&!document.getElementById('load')",timeout=60000);check(g.evaluate("TEAM.club")==N[0],'the name changed when the game was opened again')
+            r=g.evaluate("()=>{const r=()=>{const n=new Uint32Array(1);crypto.getRandomValues(n);return n[0]},L=Array.from({length:2000},()=>CLUBS.make(r));return{n:new Set(L).size,bad:L.filter(x=>x.length>22||/[<>]/.test(x)||CLUBS.OLD.includes(x)||!/^[A-Z]/.test(x)||/undefined/.test(x)).slice(0,5)}}")
+            check(r['n']>1800,f"only {r['n']} different names in 2000");check(not r['bad'],r['bad'])
+            r=g.evaluate("()=>{TEAM.on=true;TEAM.sync();G.ov=2;MATCH.begin('bat',true);return G.card.who}");check(r==N[0],f'the score board says {r}')
+        t.close()
+    print('   ',N);check(len(set(N))==4,f'two phones have the same team name {N}')
+@test
+def old_team_names_are_replaced_once(t):
+    g=t.page(2);T=g.evaluate("JSON.parse(localStorage.getItem('nn_team2'))");t.close();L="TEAM.club"
+    g=t.page(2,store={'nn_team2':T,'nn_tname':'Nukkad Knights'});a=g.evaluate(L);check(a and a!='Nukkad Knights','the old name is still there');check(g.evaluate("TEAM.list.map(p=>p.name)")==[p['name'] for p in T],'the players changed too');t.close()
+    g=t.page(2,store={'nn_team2':T,'nn_tname':'Ankur Eleven'});check(g.evaluate(L)=='Ankur Eleven','a name typed by hand was lost')
+    g.evaluate("()=>{$('tnew').onclick();$('tnew').onclick()}");check(g.evaluate(L)=='Ankur Eleven','a new team took away the name typed by hand')
+    r=g.evaluate("()=>{$('tnm').value='';$('tnm').oninput();const a=TEAM.club;$('tnew').onclick();$('tnew').onclick();return[a,TEAM.club]}");check(r[0] and r[1] and r[0]!=r[1] and r[0] not in('Nukkad Knights','Chai Point Champs'),f'an empty name, and a new team: {r}')
 @test
 def an_old_team_is_replaced_once(t):
     g=t.page(2,store={'nn_team':[{'name':'OLD ONE'}]*11,'nn_pick':3});r=g.evaluate("[TEAM.list.map(p=>p.name),localStorage.getItem('nn_team'),TEAM.who,JSON.parse(localStorage.getItem('nn_team2')).length]");check('OLD ONE' not in r[0] and r[0][0]=='RIYA MEHTA',r);check(r[1] is None and r[2]==-1 and r[3]==11,r[1:])
@@ -676,6 +762,16 @@ def next_bowler_is_chosen_after_an_over(t):
     g=t.page(2);r=g.evaluate("""()=>{CM.st.on=false;TEAM.on=true;TEAM.sync();VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bowl',true);run(1);const first=G.mt.bwl;G.balls=6;G.card.balls=6;G.card.bowl={};G.card.bowl[nice(TEAM.list[first].name)]={b:6,r:8,w:1};MATCH.rota();MATCH.board('over');const B=[...document.querySelectorAll('#sbx .pkr button')],o={n:B.length,st:document.querySelectorAll('#sbx .st5').length,last:B.some(b=>+b.dataset.p==first),kp:B.some(b=>TEAM.list[+b.dataset.p].kp),go:$('sbg').textContent};const x=B[3];x.click();o.now=G.mt.bwl==+x.dataset.p;o.pl=MEN[0].o.pl==TEAM.list[G.mt.bwl];return o}""")
     check(r['n']==9 and r['st']==9 and not r['last'] and not r['kp'] and r['now'] and r['pl'],r);check(r['go']=='Next over','there is a time limit in a match against the computer');g.wait_for_timeout(8500);check(not g.evaluate("$('sb').hidden"),'the list closed by itself')
 @test
+def three_more_languages_in_every_style(t):
+    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=true;$('tmo').click();$('cmb').click();const o=[...document.querySelectorAll('#cla button')].map(b=>b.dataset.k);document.querySelector('#cla [data-k=pan]').click();const n=$('cmb').textContent;$('cdn').click();return[o,n,JSON.parse(localStorage.getItem('nn_com')).lang]}""");check(r==[['en','hi','both','pan','bho','har'],r[1],'pan'] and 'Punjabi' in r[1],r);t.close()
+    for l in('bho','pan','har'):
+        for s in(*STYLES,'serious'):
+            g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([s,l])=>{const J=new Set(takeJobs(['Riya'],[l]).map(j=>j.p+j.k));await box(s,l);G.name='RIYA MEHTA';for(const k of['dot','four','runs','six','over','dot','out','newbat','drop','wide','six','bowled','runs','win']){await zz(s=='boring'?1000:380);ends(k)}await zz(700);$('quit').click();return SAID.map(x=>({...x,job:!!x.tp&&J.has(x.tp.join('')),en:/[A-Za-z]/.test(x.raw)}))}""",[s,l])
+            check(len(r)>10,f'{l} {s}: hardly anybody talks {len(r)}');bad=[x for x in r if not x['tp'] or not x['job'] or x['en'] or not x['tp'][0].startswith('take-'+l)];check(not bad,f'{l} {s}: a line that was not written for this language {bad[:2]}');t.close()
+@test
+def new_languages_have_every_line_the_game_asks_for(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o=[];for(const l of['bho','pan','har']){for(const p of['quick','shout'])for(const k in TAKE.hi[p])if(!TAKE[l][p][k]||TAKE[l][p][k].length<2)o.push(l+' '+p+' '+k);for(const s of['romance','argue','funny','cuss','serious','boring']){const x=STORY[l][s];if(!x||x.st.length<2||x.st.some(a=>a.length<8))o.push(l+' '+s);for(const e of['six','four','out','drop','runs','dot'])if(x.ev[e].length!=2)o.push(l+' '+s+' '+e)}}return o}""");check(not r,r[:8])
+@test
 def commentators_say_less_and_do_not_repeat_themselves(t):
     g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='RIYA MEHTA';const quiet=[];for(let i=0;i<40;i++){const n=SAID.length;ends('dot');await zz(70);quiet.push(SAID.slice(n).some(x=>x.k=='dot')?0:1)}const small=SAID.filter(x=>/^(dot|runs|wide)$/.test(x.k)).map(x=>x.raw);for(let i=0;i<8;i++){ends('six');await zz(420)}const six=SAID.filter(x=>x.k=='six').length;$('quit').click();return{quiet:quiet.reduce((a,b)=>a+b)/40,rep:small.length-new Set(small).size,small:small.length,six}}""");print('    ',r)
     check(.3<r['quiet']<1,f"dull balls in silence {r['quiet']}");check(r['small']>1 and r['rep']==0,f'the same remark twice in a match {r}');check(r['six']>=8,f'a six without a word {r}')
@@ -694,12 +790,12 @@ def a_fielder_placed_by_hand_stays_there(t):
         r=g.evaluate("""i=>{const q=MEN[i+2],n=()=>FS.name(q.x*G.H,q.z,[]),o=[n()];MATCH.go();MATCH.release();let k=0;while(G.st!='field'&&G.st!='hold'&&k++<3000)step(1/60);o.push(n());while(!G.aim&&k++<20000){G.t=99;step(1/60);if(!$('sb').hidden)MATCH.shut()}o.push(n(),FS.check(FS.now(),FS.phase().lim).ok);G.balls=0;G.wk=0;return o}""",i);check(r==[nm,nm,nm,True],f'{nm}: {r} ({told})')
 @test
 def default_player_is_riya_mehta(t):
-    g=t.page(2);r=g.evaluate("()=>[TEAM.list[0].name,TEAM.list[0].num,TEAM.solo?TEAM.solo.name:null,TEAM.list.filter(p=>/RIYA/.test(p.name)).length,(document.body.innerText+[...document.querySelectorAll('input')].map(i=>i.value+i.placeholder).join()).match(/nainy|नैनी/i)]");print('   ',r);check(r[0]=='RIYA MEHTA' and str(r[1])=='26' and r[3]==1 and r[4] is None,f'default player {r}')
+    g=t.page(2);r=g.evaluate("()=>[TEAM.list[0].name,TEAM.list[0].num,TEAM.solo?TEAM.solo.name:null,TEAM.list.filter(p=>/^RIYA/.test(p.name)).length,(document.body.innerText+[...document.querySelectorAll('input')].map(i=>i.value+i.placeholder).join()).match(/nainy|नैनी/i)]");print('   ',r);check(r[0]=='RIYA MEHTA' and str(r[1])=='26' and r[3]==1 and r[4] is None,f'default player {r}')
     old=[{'name':'NAINY GILL','num':'26','sex':'she','hand':'r','rb':4,'rw':1,'bt':'medium','bh':'r'}]+[{'name':f'MATE {i}','num':str(i+1),'sex':'he','hand':'r','rb':2,'rw':2,'bt':'fast','bh':'r'} for i in range(10)];key='nn_team2' if g.evaluate("!!localStorage.getItem('nn_team2')||/nn_team2/.test(document.documentElement.innerHTML)||typeof TEAM.club!='undefined'") else 'nn_team'
     for first,want in(('NAINY GILL','RIYA MEHTA'),('MY SISTER','MY SISTER')):
         old[0]['name']=first;g=t.page(2,store={key:old});r=g.evaluate("TEAM.list[0].name");check(r==want,f'a saved {first} became {r}')
     for l in('en','hi'):
-        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async l=>{const J=new Set(takeJobs(['Riya']).map(j=>j.p+j.k));const o={};await box('funny',l);for(const[n,k]of[['RIYA MEHTA','fifty'],['RIYA MEHTA','ton'],['RIYA MEHTA','out'],['RIYA MEHTA','newbat'],['RIYA MEHTA','start'],['AARAV MEHTA','fifty'],['AARAV MEHTA','out']]){G.name=n;G.nb={name:n};G.pout=0;if(k=='start'){G.ro=G.ro.slice();G.ro[0]={...G.ro[0],name:n}}let c=0;for(let i=0;i<6;i++){const a=SAID.length;ends(k);await zz(420);if(SAID.slice(a).some(x=>/Riya Mehta|रिया मेहता/.test(x.raw)))c++}o[n[0]+' '+k]=c}return o}""",l);print('   ',l,r)
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async l=>{const J=new Set(takeJobs(['Riya']).map(j=>j.p+j.k));const o={};await box('funny',l);for(const[n,k]of[['RIYA MEHTA','fifty'],['RIYA MEHTA','ton'],['RIYA MEHTA','out'],['RIYA MEHTA','newbat'],['RIYA MEHTA','start'],['AARAV MEHTA','fifty'],['AARAV MEHTA','out']]){if(n[0]=='A'&&!o['A fifty'])await zz(1500);G.name=n;G.nb={name:n};G.pout=0;if(k=='start'){G.ro=G.ro.slice();G.ro[0]={...G.ro[0],name:n}}let c=0;for(let i=0;i<6;i++){const a=SAID.length;ends(k);await zz(420);if(SAID.slice(a).some(x=>/Riya Mehta|रिया मेहता/.test(x.raw)))c++}o[n[0]+' '+k]=c}return o}""",l);print('   ',l,r)
         check(all(r['R '+k]>0 for k in('fifty','ton','out','newbat','start')),f'{l}: her full name is missing {r}');check(r['A fifty']==r['A out']==0,'somebody else was called Riya Mehta')
 @test
 def hindi_cussing_has_its_word(t):
