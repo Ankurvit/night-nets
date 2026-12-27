@@ -2,7 +2,23 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
-## 0.24.0 (2026-12-27)
+## 0.25.0 (2026-12-26)
+
+**New shots, and livelier commentary**
+
+- Romantic commentary takes its time: slower lines, each a little different, and longer pauses before the answer.
+- Hindi cussing has its favourite word back, at sixes, fours, wickets and dropped catches.
+- The player you start with is now called Riya Mehta. Same face, same number 26. Maya and Raja call her Riya, and Riya Mehta at the big moments. If you gave her a name of your own, it stays.
+- Double tap while the bowler runs in, and the batter comes down the ground. Then swipe as usual. Miss it and the keeper can stump you.
+- Swipe down and bend it to the leg side for a sweep, or to the off side for a reverse sweep.
+- Swipe straight down for a scoop over the keeper.
+- Sweeps suit spin and scoops suit pace. You can try them against anybody, but a fast full ball that you miss will bowl you.
+- Up and sideways swipes play the same shots as before.
+- Maya and Raja talk over each other, stop to think, laugh, gasp and sigh.
+- They sit in the ground now: the crowd is under their voices, and a big moment cuts them off in the middle of a sentence.
+- They say less. Dull balls often pass in silence, and they do not repeat a remark in the same match until they run out.
+
+## 0.24.0 (2026-12-26)
 
 **Commentary that sounds natural**
 

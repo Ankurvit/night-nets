@@ -133,7 +133,7 @@ def every_ground_can_be_picked_and_is_remembered(t):
 GUL="VN.use(5);G.ov=2;MATCH.begin('bat',true);run(1);"
 @test
 def gully_house_rules(t):
-    g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>{const o={};o.wk=G.wmax;o.ro=G.ro.length;o.men=MEN.filter(q=>FI(q.i)).length;o.rain=G.mt.rn.p+'/'+G.mt.rn.plan.length;o.ring=FS.phase().lim;o.stones=S.stumps.length;
+    g=t.page(2);g.evaluate("RAIN.sky='sunny'");g.evaluate(GUL);r=g.evaluate("""()=>{const o={};o.wk=G.wmax;o.ro=G.ro.length;o.men=MEN.filter(q=>FI(q.i)).length;o.rain=G.mt.rn.p+'/'+G.mt.rn.plan.length;o.ring=FS.phase().lim;o.stones=S.stumps.length;
       const shot=(p,v,x={})=>{newBall();W={k:'drive',hit:3,th:0,tc:0,t0:0,e:0,from:PS.stance,D:PS.stance,C:PS.stance,Fp:PS.stance};B={p,v,t:.5,air:true,th:0,first:0,tip:0,who:1,live:false,tc:9,o:p.slice(),max:0,...x};G.st='field';RN={on:false,s:0,dir:1,done:0,more:0,used:false,sp:0};const n0=G.balls,r0=G.runs,w0=G.wk;let i=0;while(G.st=='field'&&i++<900){B.live=false;B.t=.5;step(1/60)}const m=$('msg').firstChild.textContent,a=[m,G.runs-r0,G.wk-w0];GLY.fresh();G.q=[];G.fin=null;return a};
       o.trial=shot([4.0,6.0,20],[9,6,0]);G.balls=1;o.house=shot([4.0,6.0,20],[9,6,0]);const w=GLY.WIN.find(w=>w.s==1&&w.y<2&&w.z>8);G.balls=1;o.glass=shot([3.5,w.y,w.z],[16,1,0]);G.balls=1;o.naali=shot([-4,.036,20],[-2.2,0,0],{air:false,first:1});G.balls=1;o.six=shot([0,4,42],[0,4,16]);G.balls=1;o.four=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1});G.balls=1;o.behind=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1,back:true});return o}""")
     check(r['wk']==6 and r['ro']==6 and r['men']==6,f'not six a side {r}');check(r['rain']=='0/0','Duckworth-Lewis is on in the gully');check(r['ring']==9,'there is a circle');check(r['stones']==14,'the wicket is not two stacks of seven')
@@ -273,7 +273,7 @@ def commentary_stories_run_in_order_and_survive_every_ball(t):
 @test
 def commentary_never_answers_a_line_nobody_heard(t):
     g=t.page(2);g.evaluate(BOX);r=g.evaluate("""async()=>{await box('argue','en');MISS=t=>t.k=='four'&&t.who==0;await zz(300);ends('four');await zz(700);$('quit').click();return SAID}""");check(not any(x['k']=='four' for x in r),f'an answer to nothing {r}');check(sum(1 for x in r if x['chat'])>2,'the story did not go on')
-    b=g.evaluate("""()=>{const L=REC.parts('That is gone! Somebody check if the ball has a passport!',false,{n:'Nainy',f:'Nainy Gill',sex:'she'});return L.length}""");check(b>=1,'no parts')
+    b=g.evaluate("""()=>{const L=REC.parts('That is gone! Somebody check if the ball has a passport!',false,{n:'Riya',f:'Riya Mehta',sex:'she'});return L.length}""");check(b>=1,'no parts')
 @test
 def commentary_is_quicker_and_boring_is_slow(t):
     r={}
@@ -295,28 +295,55 @@ NAT=BOX+""";Object.defineProperty(REC,'nat',{get:()=>true,configurable:true});RE
 def natural_commentary_is_whole_lines_with_names_only_at_big_moments(t):
     for lang in('en','hi'):
         for s in(*STYLES,'serious'):
-            g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([s,l])=>{const N=['Nainy'],J=new Set(takeJobs(N).map(j=>j.p+j.k));await box(s,l);G.name='NAINY GILL';for(const k of['dot','four','runs','six','over','dot','out','newbat','drop','wide','four','six','appeal','notout','fifty','bowled','runs','win']){await zz(s=='boring'?1300:420);ends(k)}await zz(900);$('quit').click();return SAID.map(x=>({...x,job:!!x.tp&&J.has(x.tp.join(''))}))}""",[s,lang])
+            g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([s,l])=>{const N=['Riya'],J=new Set(takeJobs(N).map(j=>j.p+j.k));await box(s,l);G.name='RIYA MEHTA';for(const k of['dot','four','runs','six','over','dot','out','newbat','drop','wide','four','six','appeal','notout','fifty','bowled','runs','win']){await zz(s=='boring'?1300:420);ends(k)}await zz(900);$('quit').click();return SAID.map(x=>({...x,job:!!x.tp&&J.has(x.tp.join(''))}))}""",[s,lang])
             check(len(r)>12,f'{lang} {s}: hardly anybody talks {len(r)}');bad=[x for x in r if not x['tp'] or x['n']!=1 or not x['job'] or '{' in x['raw'] or not x['chat'] and re.search(r'\d',x['raw'])];check(not bad,f'{lang} {s}: not one whole recording {bad[:3]}')
-            nm=[x for x in r if re.search('Nainy|नैनी',x['raw'])];check(all(x['k'] in('six','four','out','bowled') for x in nm),f'{lang} {s}: a name at an ordinary moment {nm}')
+            nm=[x for x in r if re.search(r'\bRiya\b|(?<![\u0900-\u097f])रिया(?![\u0900-\u097f])',x['raw'])];check(all(x['k'] in('six','four','out','bowled','newbat','fifty','ton','start') for x in nm),f'{lang} {s}: a name at an ordinary moment {nm}')
             t.close()
-    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='NAINY GILL';for(let i=0;i<14;i++){await zz(160);ends(i%2?'six':'four')}const a=SAID.filter(x=>/Nainy/.test(x.raw)).length;NOTAKE=1;await zz(400);SAID.length=0;for(let i=0;i<8;i++){await zz(160);ends('six')}const b=SAID.filter(x=>/Nainy/.test(x.raw)).length,c=SAID.filter(x=>x.k=='six').length;$('quit').click();return[a,b,c]}""");print('    names',r);check(r[0]>2,'the name is never called at a boundary');check(r[1]==0 and r[2]>5,f'a name without a recording must give way to a line without one {r}')
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='RIYA MEHTA';for(let i=0;i<14;i++){await zz(160);ends(i%2?'six':'four')}const a=SAID.filter(x=>/Riya/.test(x.raw)).length;NOTAKE=1;await zz(1200);SAID.length=0;for(let i=0;i<8;i++){await zz(160);ends('six')}const b=SAID.filter(x=>/Riya/.test(x.raw)).length,c=SAID.filter(x=>x.k=='six').length;$('quit').click();return[a,b,c]}""");print('    names',r);check(r[0]>2,'the name is never called at a boundary');check(r[1]==0 and r[2]>5,f'a name without a recording must give way to a line without one {r}')
 @test
 def natural_stories_go_on_from_the_next_line_after_a_ball(t):
     for s in('romance','serious','cuss'):
-        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async s=>{await box(s,'en');for(const k of['dot','four','runs','six','out','dot']){await zz(700);ends(k)}await zz(900);const q0=performance.now();await zz(3200);$('quit').click();const A=takeStories('en',s),F=[];for(const x of SAID)if(x.chat)F.push(A.map((a,i)=>[i,a.indexOf(x.raw),a.length]).find(q=>q[1]>=0)||null);const T=SAID.filter(x=>x.chat&&x.at>q0).map(x=>x.at),g=T.slice(1).map((x,i)=>x-T[i]).sort((a,b)=>a-b);return{F,gap:(g[g.length>>1]||9999)-25}}""",s);F=r['F'];check(len(F)>6 and all(F),f'{s}: too few story lines {F}')
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async s=>{await box(s,'en');for(const k of['dot','four','runs','six','out','dot']){await zz(700);ends(k)}await zz(900);const q0=performance.now();await zz(3200);$('quit').click();const A=takeStories('en',s),F=[];for(const x of SAID)if(x.chat)F.push(A.map((a,i)=>[i,a.indexOf(x.raw),a.length]).find(q=>q[1]>=0)||null);const T=SAID.filter(x=>x.chat&&x.at>q0).map(x=>x.at),g=T.slice(1).map((x,i)=>x-T[i]).sort((a,b)=>a-b);return{F,gap:(g[g.length>>1]||9999)-25}}""",s);F=r['F'];check(len(F)>(3 if s=='serious' else 6) and all(F),f'{s}: too few story lines {F}')
         for a,b in zip(F,F[1:]):check(a[0]==b[0] and b[1]==a[1]+1 or a[1]==a[2]-1 and b[1]==0,f'{s}: the story jumped {a} {b}')
-        print('   ',s,'gap',round(r['gap']));check(r['gap']<300,f'{s}: long silence between lines {r["gap"]}');t.close()
+        print('   ',s,'gap',round(r['gap']));check(r['gap']<{'romance':900,'serious':650,'cuss':420}[s],f'{s}: long silence between lines {r["gap"]}');t.close()
 @test
 def natural_recordings_are_all_there(t):
     f=os.path.join(ROOT,'voices','take-en.bin')
     if not os.path.exists(f):print('    no recordings in this folder');return
     check(json.load(open(os.path.join(ROOT,'voices','index.json'))).get('take'),'the site is not told about the new recordings')
-    g=t.page(2);J=g.evaluate("takeJobs(['Nainy','Aarav','Riya'])");P={};miss={}
+    g=t.page(2);J=g.evaluate("takeJobs(['Aarav','Riya'])");P={};miss={}
     for j in J:
         if j['p'] not in P:
             b=open(os.path.join(ROOT,'voices',j['p']+'.bin'),'rb').read();P[j['p']]=json.loads(b[4:4+int.from_bytes(b[:4],'little')])
         if j['k'] not in P[j['p']]:miss.setdefault(j['p'],[]).append(j['t'])
     n=sum(map(len,miss.values()));print('    missing',n,'of',len(J));check(n<=len(J)*.03,f'{n} lines were not recorded {str(miss)[:300]}')
+# ---------- stepping out, sweeps and scoops
+SHOT="""window.setB=(z,kmh=90,x=0)=>{newBall();const t=D.t;D=Object.assign(sim(kmh/3.6,x,z,0,0),{kmh,pz:z,name:'x',mov:'',t})};window.upTo=T=>{let n=0;while(D.t<T&&G.st=='run'&&n++<4000)step(1/240)};window.after=()=>{let n=0;while(G.st=='run'&&n++<900)step(1/240)};window.CC=(k,out)=>tz(D,ZC[k]+(out?STEP:0))-LEAD;0"""
+@test
+def new_shots_go_where_they_should(t):
+    for hand in('r','l'):
+        g=t.page(2);g.evaluate(SHOT);r=g.evaluate("""h=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand=h);const o={};for(const[n,k,sp,th,kmh,z]of[['sweep','sweep',1,-90,85,6],['rev','rev',1,90,85,6],['scoop','scoop',2,175,130,4]]){o[n]=[];for(let i=0;i<8;i++){MATCH.begin('bat',true);run(.4);setB(z,kmh);upTo(CC(k));swing(th*G.H,0,sp);const kk=W&&W.k;after();const p=B&&B.v;o[n].push([kk,W&&W.hit,G.st,p?Math.round(Math.atan2(-p[0]*G.H,p[2])*180/PI):null,B.v[1]>3])}}o.H=G.H;return o}""",hand);print('   ',hand,r['H'],{k:v[0] for k,v in r.items() if k!='H'})
+        check((r['H']<0)==(hand=='l'),'the batter has the wrong hand')
+        for k,lo,hi in(('sweep',-110,-50),('rev',50,110)):check(all(x[0]==k and x[1]==3 and lo<x[3]<hi for x in r[k]),f'{hand} {k} {r[k]}')
+        check(all(x[0]=='scoop' and x[1]==3 and abs(x[3])>140 and x[4] for x in r['scoop']),f'{hand} scoop {r["scoop"]}');t.close()
+@test
+def new_shots_are_risky_like_the_real_ones(t):
+    g=t.page(2);g.evaluate(SHOT);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';const c={},go=(n,f)=>{c[n]={};for(let i=0;i<24;i++){MATCH.begin('bat',true);run(.4);f();after();let n0=0;const m=G.st=='field'?'hit':$('msg').firstChild.textContent;c[n][m]=(c[n][m]||0)+1}};
+      go('sweep fast, late',()=>{setB(2.2,145);upTo(CC('sweep')+.075);swing(-90,0,1)});go('scoop, early',()=>{setB(2.2,135);upTo(CC('scoop')-.13);swing(180,0,2)});
+      go('out, spinner, miss',()=>{MEN[1].z=-6.6;setB(6,80);MEN[1].z=-6.6;upTo(-.3);stepOut();upTo(CC('drive',1)-.13);swing(0)});go('home, spinner, miss',()=>{setB(6,80);upTo(CC('drive')-.13);swing(0)});
+      const w=(k,sp,kmh)=>{let a=0;for(let e=-.12;e<.02;e+=.01){MATCH.begin('bat',true);run(.4);setB(5,kmh);upTo(CC(k)+e);swing(sp==2?180:-90,0,sp);if(W&&W.hit)a++}return a};c.win={spin:w('sweep',1,80),fast:w('sweep',1,145)};return c}""");print('   ',r)
+    check(sum(v for k,v in r['sweep fast, late'].items() if k in('BOWLED','HOWZAT?'))>12,'a missed sweep at a fast full ball should bowl you or bring an appeal');o=r['out, spinner, miss'];check(o.get('STUMPED',0)>5 and o.get('STUMPED',0)+o.get('BOWLED',0)+o.get('HOWZAT?',0)>10,'stepping out and missing should get you stumped');check('STUMPED' not in r['home, spinner, miss'],'stumped inside the crease');check(r['win']['spin']>r['win']['fast'],'a sweep should be easier against spin')
+@test
+def new_shots_by_touch(t):
+    g=t.page(2,w=440,h=760);g.evaluate(SHOT);g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';MATCH.begin('bat',true);run(1)}")
+    def swipe(pts):
+        g.evaluate("()=>{setB(5,95);upTo(CC('drive')-.02)}");x,y=200,330;g.mouse.move(x,y);g.mouse.down()
+        for a,b in pts:g.mouse.move(x+a,y+b)
+        g.mouse.up();return g.evaluate("W&&[W.k,W.sp]")
+    for name,pts,want in(('up',[(0,-20),(0,-60)],'drive'),('up to the right',[(15,-20),(45,-50)],('drive','cut')),('to the left',[(-20,-5),(-60,-10)],('pull','flick')),('to the right',[(20,-3),(60,-4)],('cut','drive')),('straight down',[(0,20),(1,60),(2,110)],'scoop'),('down and bent left',[(0,20),(-4,45),(-25,70),(-65,85)],'sweep'),('down and bent right',[(0,20),(4,45),(25,70),(65,85)],'rev')):
+        r=swipe(pts);print('   ',name,r);check(r and r[0] in want,f'{name} played {r}')
+    r=g.evaluate("()=>{setB(6,85);upTo(-1);return[D.st]}");g.mouse.click(200,330);r1=g.evaluate("()=>{const a=D.st!=null;upTo(D.t+.1);return a}");g.mouse.click(200,330);r2=g.evaluate("()=>{const a=D.st!=null,z0=pose.pel[2];upTo(.45);return[a,pose.pel[2]-z0,!!W]}");print('    double tap',r1,r2);check(not r1,'one tap was enough');check(r2[0] and 1.1<r2[1]<1.6 and not r2[2],f'a double tap did not bring the batter down the ground {r2}')
+    r=g.evaluate("()=>{setB(6,85);upTo(.1);return 1}");g.mouse.click(200,330);check(g.evaluate("W&&W.k")=='block','a tap after the ball is bowled should still defend')
 # ---------- the team editor
 @test
 def face_preview_is_seen_and_follows_every_change(t):
@@ -563,6 +590,14 @@ def fetch_works_in_real_time_for_one_batter_and_eleven(t):
         check(r==(6 if eleven else 1),f'names in the team: {r}');g.wait_for_function("()=>FT.now&&FT.now.stage=='ask'",timeout=60000);b=g.locator('#gmg button').first;g.evaluate('()=>{window.T0=S.t}');g.wait_for_function('()=>S.t>T0+.7',timeout=60000);check(b.is_visible(),'no Fetch button');b.click();g.wait_for_function("()=>FT.now&&FT.now.stage=='fence'",timeout=60000);print('    eleven names' if eleven else '    one name','fetch starts');g.close()
 # ----------
 @test
+def commentators_say_less_and_do_not_repeat_themselves(t):
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{await box('funny','en');G.name='RIYA MEHTA';const quiet=[];for(let i=0;i<40;i++){const n=SAID.length;ends('dot');await zz(70);quiet.push(SAID.slice(n).some(x=>x.k=='dot')?0:1)}const small=SAID.filter(x=>/^(dot|runs|wide)$/.test(x.k)).map(x=>x.raw);for(let i=0;i<8;i++){ends('six');await zz(420)}const six=SAID.filter(x=>x.k=='six').length;$('quit').click();return{quiet:quiet.reduce((a,b)=>a+b)/40,rep:small.length-new Set(small).size,small:small.length,six}}""");print('    ',r)
+    check(.3<r['quiet']<1,f"dull balls in silence {r['quiet']}");check(r['small']>1 and r['rep']==0,f'the same remark twice in a match {r}');check(r['six']>=8,f'a six without a word {r}')
+@test
+def commentators_talk_like_people(t):
+    g=t.page(2);r=g.evaluate("""()=>{const o={};for(const s of['argue','funny','romance','serious','boring']){const a=[];let snd=0;for(let i=0;i<900;i++){a.push(HUMAN.over(s,{who:0,chat:true},{who:1}));HUMAN.reset();if(HUMAN.sound(s,{who:0,chat:true,k:'chat'},false))snd++}o[s]=[a.filter(x=>x>0).length/900,a.filter(x=>x<-.2).length/900,Math.max(...a),Math.min(...a),snd/900]}HUMAN.reset();const w=[];for(let i=0;i<60;i++){const z=HUMAN.sound('funny',{who:0,k:'out',i:0},false);if(z)w.push(z[1])}o.out=[w.length,w.every(x=>x===1)];return o}""");print('    ',r)
+    check(r['argue'][0]>.55 and r['argue'][2]<.6,'they do not talk over each other in an argument');check(r['boring'][0]==0 and r['boring'][1]>.6,'boring must be slow');check(r['romance'][1]>.3,'nobody stops to think');check(all(.02<r[s][4]<.4 for s in('argue','funny','romance','serious','boring')),'too many or too few sounds');check(10<r['out'][0]<50 and r['out'][1],'a wicket gets a gasp from the other one, not every time')
+@test
 def a_fielder_placed_by_hand_stays_there(t):
     g=t.page(2);g.evaluate("()=>{CM.st.on=false;TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand='r');MATCH.theirs().forEach(p=>p.hand='r');VN.use(0);RAIN.sky='sunny';G.ov=2;MATCH.begin('bowl',true);run(1)}")
     for nm,x,z in(('Long on',14,46),('Long off',-14,50),('Fine leg',30,-32),('Long on',20,62)):
@@ -571,6 +606,22 @@ def a_fielder_placed_by_hand_stays_there(t):
         check(g.evaluate("i=>FS.name(...FS.F[i],FS.F)",i)==nm,f'{nm} could not be placed');g.click('#feu');told=g.text_content('#fep')
         if not g.evaluate("$('fe').hidden"):check('moved to' in told and not told.startswith(nm),f'not told who moved: {told}');g.click('#feu')
         r=g.evaluate("""i=>{const q=MEN[i+2],n=()=>FS.name(q.x*G.H,q.z,[]),o=[n()];MATCH.go();MATCH.release();let k=0;while(G.st!='field'&&G.st!='hold'&&k++<3000)step(1/60);o.push(n());while(!G.aim&&k++<20000){G.t=99;step(1/60);if(!$('sb').hidden)MATCH.shut()}o.push(n(),FS.check(FS.now(),FS.phase().lim).ok);G.balls=0;G.wk=0;return o}""",i);check(r==[nm,nm,nm,True],f'{nm}: {r} ({told})')
+@test
+def default_player_is_riya_mehta(t):
+    g=t.page(2);r=g.evaluate("()=>[TEAM.list[0].name,TEAM.list[0].num,TEAM.solo?TEAM.solo.name:null,TEAM.list.filter(p=>/RIYA/.test(p.name)).length,(document.body.innerText+[...document.querySelectorAll('input')].map(i=>i.value+i.placeholder).join()).match(/nainy|नैनी/i)]");print('   ',r);check(r[0]=='RIYA MEHTA' and str(r[1])=='26' and r[3]==1 and r[4] is None,f'default player {r}')
+    old=[{'name':'NAINY GILL','num':'26','sex':'she','hand':'r','rb':4,'rw':1,'bt':'medium','bh':'r'}]+[{'name':f'MATE {i}','num':str(i+1),'sex':'he','hand':'r','rb':2,'rw':2,'bt':'fast','bh':'r'} for i in range(10)];key='nn_team2' if g.evaluate("!!localStorage.getItem('nn_team2')||/nn_team2/.test(document.documentElement.innerHTML)||typeof TEAM.club!='undefined'") else 'nn_team'
+    for first,want in(('NAINY GILL','RIYA MEHTA'),('MY SISTER','MY SISTER')):
+        old[0]['name']=first;g=t.page(2,store={key:old});r=g.evaluate("TEAM.list[0].name");check(r==want,f'a saved {first} became {r}')
+    for l in('en','hi'):
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async l=>{const J=new Set(takeJobs(['Riya']).map(j=>j.p+j.k));const o={};await box('funny',l);for(const[n,k]of[['RIYA MEHTA','fifty'],['RIYA MEHTA','ton'],['RIYA MEHTA','out'],['RIYA MEHTA','newbat'],['RIYA MEHTA','start'],['AARAV MEHTA','fifty'],['AARAV MEHTA','out']]){G.name=n;G.nb={name:n};G.pout=0;if(k=='start'){G.ro=G.ro.slice();G.ro[0]={...G.ro[0],name:n}}let c=0;for(let i=0;i<6;i++){const a=SAID.length;ends(k);await zz(420);if(SAID.slice(a).some(x=>/Riya Mehta|रिया मेहता/.test(x.raw)))c++}o[n[0]+' '+k]=c}return o}""",l);print('   ',l,r)
+        check(all(r['R '+k]>0 for k in('fifty','ton','out','newbat','start')),f'{l}: her full name is missing {r}');check(r['A fifty']==r['A out']==0,'somebody else was called Riya Mehta')
+@test
+def hindi_cussing_has_its_word(t):
+    for l in('hi','en'):
+        g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async l=>{const o={},w={0:0,1:0};await box('cuss',l);for(const k of['six','four','out','drop','dot','over']){let c=0;for(let i=0;i<10;i++){const a=SAID.length;ends(k);await zz(380);const x=SAID.slice(a).find(x=>/बहनचोद/.test(x.raw)&&!x.chat);if(x){c++;w[x.who]++}}o[k]=c}return[o,w]}""",l);print('   ',l,r)
+        if l=='hi':check(all(r[0][k]>=3 for k in('six','four','out','drop')),f'the word is missing {r}');check(r[1]['0']>2 and r[1]['1']>2,f'only one of them says it {r}');check(r[0]['dot']==r[0]['over']==0,'said at an ordinary moment')
+        else:check(sum(r[0].values())==0,'Hindi in the English commentary')
+    g=t.page(2);g.evaluate(NAT);n=g.evaluate("async()=>{await box('funny','hi');for(let i=0;i<8;i++){ends(['six','out'][i%2]);await zz(300)}return SAID.filter(x=>/चोद/.test(x.raw)).length}");check(n==0,'swearing outside the cuss style')
 def main():
     bad=[];n=0
     with sync_playwright() as p:

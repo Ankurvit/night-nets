@@ -2,8 +2,9 @@
 // ---------- eleven players. Photos are turned into a face map on this device and stay on it
 const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no real person in it
   const el=i=>document.getElementById(i),N=512,K=N/1000,NP=1024,KP=NP/1000;
-  const FIRST=['NAINY GILL','AARAV MEHTA','RIYA SEN','KARTIK BOSE','MEHER KAUR','ISHAAN DUTTA','TARA IYER','NIKHIL RANE','ZOYA ALI','ROHAN PILLAI','ANIKA DAS'];
-  const load=(k)=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};let warned=false;
+  const FIRST=['RIYA MEHTA','AARAV MEHTA','ISHA SEN','KARTIK BOSE','MEHER KAUR','ISHAAN DUTTA','TARA IYER','NIKHIL RANE','ZOYA ALI','ROHAN PILLAI','ANIKA DAS'];
+  // the default player got a new name. Whoever typed a name of their own keeps it
+  const load=(k)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');if(/^nn_(team2?|solo)$/.test(k)&&v)for(const p of Array.isArray(v)?v:[v])if(p&&/^NAINY( GILL)?$/i.test(p.name||''))p.name='RIYA MEHTA';return v}catch{return null}};let warned=false;
   const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{warned=true;return false}};
   const lin=c=>Math.pow(c/255,2.2),mk=(w,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
   // fill everything outside the face with its own colours, coarse to fine, so the head has no seams
@@ -97,14 +98,14 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
     el('pfi').onchange=()=>{const f=el('pfi').files[0];el('pfi').value='';if(photo)photo=null;pickFile(f)};el('pup').onclick=()=>el('pfi').click();
     el('prn').onclick=()=>{const p=pc();p.seed=1+Math.floor(Math.random()*99999);p.face=null;p.sh=null;p.img=null;p.own=false;if(p.wear=='shades')p.wear='none';if(p.hair=='curls'&&p.sex=='he')p.hair='short';dress(p);preview();marks();save()};el('lkr').onclick=()=>{const p=pc();p.fx={};if(p.wear!='shades')p.wear='none';dress(p);preview();marks();save()};
     el('pow').onclick=()=>{const p=list[0];p.own=true;p.face=null;p.img=null;p.sex='she';p.hair='curls';p.wear='shades';p.fx={};dress(p);preview();marks();save()};
-    el('pn2').oninput=()=>{pc().name=(el('pn2').value.trim()||(cur<0?'NAINY GILL':'PLAYER '+(cur+1))).toUpperCase().slice(0,18);if(cur==who)el('fn').value=pc().name};el('pnm').oninput=()=>{pc().num=(el('pnm').value.replace(/\D/g,'')||'0').slice(0,2);if(cur==who)el('fnum').value=pc().num};el('pn2').onchange=el('pnm').onchange=save;
+    el('pn2').oninput=()=>{pc().name=(el('pn2').value.trim()||(cur<0?'RIYA MEHTA':'PLAYER '+(cur+1))).toUpperCase().slice(0,18);if(cur==who)el('fn').value=pc().name};el('pnm').oninput=()=>{pc().num=(el('pnm').value.replace(/\D/g,'')||'0').slice(0,2);if(cur==who)el('fnum').value=pc().num};el('pn2').onchange=el('pnm').onchange=save;
     document.querySelectorAll('#phd button').forEach(b=>b.onclick=()=>{pc().hand=b.dataset.k;marks();save();preview()});
     document.querySelectorAll('#phl button').forEach(b=>b.onclick=()=>{const p=pc();p.sex=b.dataset.k;if(p.sex=='he'&&['curls','long','bob','pony','bun'].includes(p.hair))p.hair='short';if(p.sex=='she'&&['short','buzz','quiff','bald'].includes(p.hair))p.hair='long';dress(p);tab=0;lookUI();preview();marks();save();el('phl').hidden=true;el('lkt').scrollIntoView({block:'center'})});
     document.querySelectorAll('#psx button').forEach(b=>b.onclick=()=>{const p=pc();p.sex=b.dataset.k;if(!p.face&&!p.own)dress(p);marks();save()});
     el('ped').onclick=()=>{save();back()};el('tbk').onclick=()=>{if(!el('pal').hidden){endAlign();return}save();back()};el('tdn').onclick=close;el('c').addEventListener('pointerdown',()=>{if(!el('team').hidden)close()});addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('team').hidden){e.preventDefault();close()}});el('edt').onclick=()=>{open();if(!TEAM.on)edit(who)};el('bat').onclick=picks;el('bpx').onclick=()=>{el('bp').hidden=true};if(who>=0)fields();document.querySelectorAll('#who button').forEach(b=>b.onclick=()=>{TEAM.on=b.dataset.k=='t';put('nn_teamon',TEAM.on);sync()})}
   const open=()=>{document.body.classList.add('teaming');el('team').hidden=false;back()},close=()=>{document.body.classList.remove('facing');el('ted').hidden=true;endAlign();save();document.body.classList.remove('teaming');el('team').hidden=true;sync()};
   let who=load('nn_pick');if(!(who>=0&&who<11)||who===null)who=-1;
-  const solo1=()=>{if(who>=0)return list[who];solo.name=(el('fn').value.trim()||'NAINY GILL').toUpperCase().slice(0,18);solo.num=(el('fnum').value.replace(/\D/g,'')||'26').slice(0,2);return solo};
+  const solo1=()=>{if(who>=0)return list[who];solo.name=(el('fn').value.trim()||'RIYA MEHTA').toUpperCase().slice(0,18);solo.num=(el('fnum').value.replace(/\D/g,'')||'26').slice(0,2);return solo};
   const cap=n=>n.toLowerCase().replace(/(^|\s)\S/g,x=>x.toUpperCase());
   // one batter can be your own player or anyone from the eleven
   const fields=()=>{const p=who<0?solo:list[who];el('fn').value=cap(p.name);el('fnum').value=who<0&&p.num=='26'?'':p.num};
@@ -116,4 +117,4 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
   const small=p=>{if(!p.img||p.img.width<=N)return p.face;const c=mk(N),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(p.img,0,0,N,N);return c.toDataURL('image/jpeg',.86)};
   return{small,shape,shapeOf,fromPhoto,dress,thumb,on:!!load('nn_teamon'),init:async()=>{await init();wire();sync()},sync,roster:()=>TEAM.on?list:Array(12).fill(solo1()),get list(){return list},get who(){return who},choose,typed,
     /* the batter first, then the rest of the eleven without a second copy */mine:()=>TEAM.on?list:who<0?[solo1(),...list.slice(1)]:[list[who],...list.filter((_,i)=>i!=who)],fromPhoto,edit,_pick:c=>{photo=c;zoom(1)},_pts:p=>{pts=p;apply()},open,close}})();
-//@0.24.0
+//@0.25.0
