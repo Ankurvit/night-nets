@@ -27,12 +27,12 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
     if(r.on&&!r.more&&!VN.low()&&(r.dir>0?1-r.s:r.s)<.12)return pp({pel:[0,.66,0],lean:46,lf:[.1,.5,0,0],rf:[-.1,-.45,0,.7],grip:[-.22,.50,.62],dir:[0,-.42,.9],face:[1,0,0]});const q=bat(r.on?pRun(r.ph,mv):pp({}));q.grip=[-.27,.98,.22+.2*sin(r.ph)*mv];return q}
   function running(dt){if(G.st!='field'){A.on=P.on=false;A.sp=P.sp=0}move(A,0,dt);move(P,1,dt);mirror();if(!RN.used)return;const t=(o,a)=>{let d=a-o.yw;d=atan2(sin(d),cos(d));o.yw+=d*(1-exp(-dt*11))};
     star.z=mix(0,17.35,A.s)+(A.used?.05:0);star.x=mix(0,.62,ss(0,.08,A.s))*G.H;t(star,A.on?(A.dir>0?0:PI):star.yw);pose=blend(pose,body(A,dt),1-exp(-dt*(A.dive?22:12)));
-    const q=MEN[PT];q.x=1.35;q.z=mix(17.55,.2,P.s);t(q,P.on?(P.dir>0?PI:0):q.yw);ease(q,body(P,dt),dt,14)}
+    const q=MEN[PT];q.x=1.35*SIDE();q.z=mix(17.55,.2,P.s);t(q,P.on?(P.dir>0?PI:0):q.yw);ease(q,body(P,dt),dt,14)}
   // a throw to one end can be sent straight on to the other if nobody is home there
   function again(e,r){if(relay>2||short(1-e).d<=0)return false;relay++;B.end=1-e;B.held=r.i+1;r.st='hold';r.t=0;r.aim=[0,1,B.end?18.9:-1.22];return true}
   // ---------- the computer's bowler. The striker's phone makes the ball up and sends it
-  function ball(){const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v).map(q=>q*G.H),ln=b.ln*G.H;let px=ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
-    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal'}}
+  function ball(){G.rnd=wayRound(bowlerAt());const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v).map(q=>q*G.H),ln=b.ln*G.H;let px=ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
+    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal',rw:G.rnd}}
   let wait0=0;function tick(dt){if(!on()||!G.aim)return;wait0+=dt;if(striker()&&MP.peerReady()&&wait0>.8){const b=ball();MP.send('ball',b);MATCH.deliver(b)}}
   function ready(){wait0=0;el('wt').textContent=striker()?'You are on strike':'You are at the other end. '+MP.name+' is on strike'}
   // ---------- picking the next batter: 15 seconds for whoever got out, then 15 for the partner, then the next name on the list
@@ -41,7 +41,7 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   const mode=()=>on()?'co':G.co||G.mode=='nets'||SIR.on||!G.card?'':G.side=='bat'?(G.team?'me':''):G.mp&&!MP.solo?'he':'';
   const free=()=>{let i=0;while(i<G.ro.length&&(G.card.bat[i]||G.on.includes(i)))i++;return i},asks=()=>(m=>m=='me'||m=='he')(mode())&&!got&&options().length>1;
   const options=()=>G.ro.map((p,i)=>i).filter(i=>!(G.card&&G.card.bat[i])&&!G.on.includes(i));
-  function alone(){const md=mode();pk={w:G.wk,slot:G.pout?1:0,owner:'',turn:md=='me'?letter():other(letter()),opts:options(),in:{},due:0,left:SEC,at:performance.now(),md};G.st='hold';G.t=0;G.q=[wait(1e9)];const e=early[pk.w];if(md=='he'&&e&&e.nb!=null&&pk.opts.includes(e.nb)){settle(e.nb);return}draw();clearInterval(tm);if(G.mp)tm=setInterval(beat,250)}
+  function alone(){const md=mode();pk={w:G.wk,slot:G.pout?1:0,owner:'',turn:md=='me'?letter():other(letter()),opts:options(),in:{},due:0,left:SEC,at:performance.now(),md};G.st='hold';G.t=0;G.q=[wait(1e9)];const e=early[pk.w];if(e&&e.nb!=null&&pk.opts.includes(e.nb)){settle(e.nb);return}draw();clearInterval(tm);if(G.mp)tm=setInterval(beat,250)}
   function pick(){if(mode()!='co'){alone();return}const slot=G.pout?1:0,owner=G.ctl[G.on[slot]];pk={w:G.wk,slot,owner,turn:owner,opts:options(),in:{},due:0,left:SEC,at:performance.now()};G.st='hold';G.t=0;G.q=[wait(1e9)];if(pk.opts.length<2){settle(pk.opts[0]??0);return}pk.in[letter()]=1;MP.send('pe',{w:pk.w});
     const e=early[pk.w]||{};if(e.pe)pk.in[other(letter())]=1;if(e.nb!=null){settle(e.nb);return}draw();if(e.turn)turn(e.turn);clearInterval(tm);tm=setInterval(beat,250);if(e.pk!=null)want(e.pk)}
   function beat(){if(!pk){clearInterval(tm);return}if(G.hold&&!el('lost').hidden)return;const n=performance.now();if(!pk.t0)pk.t0=n;const l=max(0,Math.ceil(SEC-(n-pk.t0)/1000));if(l!=pk.left){pk.left=l;if(l<=5&&l>0&&pk.turn==letter())tone(700,.12,.08);count()}
@@ -54,7 +54,7 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   function want0(i){if(!pk||pk.turn!=letter())return;if(pk.md){if(G.mp)MP.send('nb',{w:pk.w,p:i});settle(i);return}for(const b of el('pkl').children)b.disabled=true;if(MP.role=='host')decide(i);else MP.send('pk',{w:pk.w,p:i})}
   function want(i){if(MP.role=='host'&&pk&&pk.turn=='g'&&pk.opts.includes(i))decide(i)}
   function decide(i){MP.send('nb',{w:pk.w,p:i});settle(i)}
-  function settle(i){clearInterval(tm);const p=pk;pk=null;el('pk').hidden=true;got={i,slot:p.slot,owner:p.owner};G.q=[];next()}
+  function settle(i){clearInterval(tm);const p=pk;if(G.mp)MP.nbNote(p.w,i);pk=null;el('pk').hidden=true;got={i,slot:p.slot,owner:p.owner};G.q=[];next()}
   const take=()=>{const i=got.i;got=null;return i};
   // the new batter goes to the end where the wicket fell
   function place(){const g=got;got=null;G.ctl[g.i]=g.owner;const stay=G.on[1-g.slot];G.on=G.pout||G.coE!=null?(G.coE===1?[stay,g.i]:[g.i,stay]):[g.i,stay];G.coE=null;G.nx=max(G.nx,3);return g.i}
@@ -64,4 +64,4 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
   const settle0=()=>{const i=pk.opts[0];settle(i)};return{settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.29.0
+//@0.30.0

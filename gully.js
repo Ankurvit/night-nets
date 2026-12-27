@@ -63,7 +63,7 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
   // ---------- the rules
   let tip=true,gone=-1;const N=5,W=()=>G.mt&&G.mt.co?N-1:N; // five a side, and the last one bats alone. Two friends on one side always need a partner, so there it is four wickets
   const FLD={normal:[[-3.5,9.5],[3.4,16],[-.8,34]],attack:[[-1.7,4.2],[2.0,4.8],[2.6,18]],spread:[[-3.6,11],[2.6,28],[-1.6,41]]};
-  const field=()=>{const f=FLD[G.fld]||FLD.normal;return[...f,...f,...f,...f].slice(0,9)};
+  const field=()=>{const f=FLD[G.side=='bat'&&(!G.mp||G.co)&&G.mode!='nets'&&G.seed==null?{attack:'attack',save:'attack',spread:'spread',normal:'normal'}[SM.mood()]:G.fld]||FLD.normal;return[...f,...f,...f,...f].slice(0,9)};
   const roof=(s,z)=>{for(const h of HOUSE)if(h.s==s&&z>=h.a&&z<h.b)return h.h+.24;return TOP};
   // the ball against the lane. e collects what happened, and is left out while a fielder is only working out where it will go
   function hit(p,v,s,e){const R=.036,sp=len(v);
@@ -142,4 +142,4 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
   function visit(q){const m=G.mt,o=floor((G.balls-1)/6),k=(G.balls-1)%6;if(k!=2||G.balls>=G.max||G.wk>=G.wmax)return;const sd=m&&m.rn&&m.rn.gw||0,L=['aunty','scooter','dog','mum'],e=L[(sd+o+(m?m.inn-1:0)*2)%4];gone=-1;if(e=='mum')gone=2+(sd+o)%(N-2);if(calm){msg({aunty:'Aunty is shouting',scooter:'A scooter goes through',dog:'The dog has the ball',mum:'Mum has called one home'}[e],'','',1500);return}const g0=gone;gone=-1;const s=EV[e](g0),end=s.end;s.end=()=>{end();gone=g0};q.push(s)}
   const fresh=()=>{gone=-1;ev=null;for(const w of WIN)w.broke=0};
   return{models,street,full,as,dog:()=>{const p=props();return{d:p.d,l:p.l}},live,draw,ball,EV,person,after,dry,HUD,show,hide,cue,carry,splash,W,field,roof,hit,done,trial,wicket,radar,fresh,dead,tap(){if(FT.now)return FT.tap();if(!mg)return false;mg.tap();return true},get mg(){return mg},N,get tip(){return tip},set tip(v){tip=v},get gone(){return gone},set gone(v){gone=v},X,Z0,Z1,TOP,NX,HOUSE,WIN,CAR,build,scooter,stones,STONE,on}})();
-//@0.29.0
+//@0.30.0

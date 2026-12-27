@@ -14,9 +14,9 @@ const key=(d=big(crypto.getRandomValues(new Uint8Array(32)))%(N-1n)+1n)=>{const 
 async function sign(k,msg,aux=crypto.getRandomValues(new Uint8Array(32))){const t=by(k.d^big(await th('BIP0340/aux',aux))),k0=big(await th('BIP0340/nonce',t,k.x,msg))%N,R=mulG(k0),kk=R[1]&1n?N-k0:k0,rx=by(R[0]),e=big(await th('BIP0340/challenge',rx,k.x,msg))%N;return hex(rx)+hex(by(m(kk+e*k.d,N)))}
 return{key,sign,sha,hex}})();
 const RELAY=(()=>{
-  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt',
-    // these use the ordinary web port, which hotel and office Wi-Fi lets through. Four separate ones, so that one of them failing does not stop a match
-    'nostr:relay.primal.net','nostr:bitcoiner.social','nostr:purplerelay.com','nostr:offchain.pub'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
+  const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt',
+    // these use the ordinary web port, which hotel and office Wi-Fi lets through. Several separate ones, so that one of them failing does not stop a match
+    'nostr:relay.primal.net','nostr:bitcoiner.social','nostr:purplerelay.com','nostr:offchain.pub','nostr:nos.lol','nostr:relay.snort.social','nostr:nostr.mom'],E=new TextEncoder(),X=new TextDecoder(),S=globalThis.crypto&&crypto.subtle;
   const b64=u=>{let s='';for(const b of new Uint8Array(u))s+=String.fromCharCode(b);return btoa(s)},un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   // ---------- just enough MQTT 3.1.1: connect, subscribe to one topic, publish, ping
   function link(host,topic,onmsg,onup){const[url,user,pass]=host.split(' ');
@@ -52,7 +52,7 @@ const RELAY=(()=>{
     const peers=new Map();let box=[],wait=0,shut=false,chain=Promise.resolve();
     const all=s=>{for(const l of links)if(l.up)l.send(s)},greet=async()=>{if(!shut)all(id+'.*.'+await seal(K0,{p:pub}))};
     async function got(s,l){const a=s.split('.');if(a.length!=3||a[0]==id||shut)return;try{
-        if(a[1]=='*'){const o=await unseal(K0,a[2]);const old=peers.get(a[0]);if(!old||old.p!=o.p){if(peers.size>8)return;const z=await S.deriveBits({name:'ECDH',public:await S.importKey('raw',un(o.p),{name:'ECDH',namedCurve:'P-256'},false,[])},pair.privateKey,256),m=await S.importKey('raw',z,'HKDF',false,['deriveKey']);
+        if(a[1]=='*'){const o=await unseal(K0,a[2]);const old=peers.get(a[0]);if(!old||old.p!=o.p){if(peers.size>7)peers.delete([...peers].sort((p,q)=>p[1].t-q[1].t)[0][0]);const z=await S.deriveBits({name:'ECDH',public:await S.importKey('raw',un(o.p),{name:'ECDH',namedCurve:'P-256'},false,[])},pair.privateKey,256),m=await S.importKey('raw',z,'HKDF',false,['deriveKey']);
             peers.set(a[0],{p:o.p,k:await S.deriveKey({name:'HKDF',hash:'SHA-256',salt:bits.slice(14,32),info:E.encode('match')},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt']),l:null,t:0});greet()}return}
         if(a[1]!=id)return;const q=peers.get(a[0]);if(!q){greet();return}const o=await unseal(q.k,a[2]);const now=Date.now();if(!q.l||!q.l.up||q.l==l||q.l.slow&&!l.slow||now-q.tl>1800){q.l=l;q.tl=now}q.t=now;for(const m of Array.isArray(o)?o:[o])if(m&&m.rl!=null){q.far=+m.rl||0;q.on=m.on|0}else onmsg(m)}catch(e){if(e&&e.name!='OperationError')console.warn(e)}}
     const links=hosts.map(u=>{const l=(u.startsWith('nostr:')?nlink:link)(u.replace('nostr:',''),topic,s=>{chain=chain.then(()=>got(s,l))},()=>greet());return l});
@@ -66,7 +66,7 @@ const RELAY=(()=>{
     // small messages travel together, a few times a second
     function way(q){const l=q.t&&Date.now()-q.t<2600&&q.far<2600&&q.on>=0?links[q.on]:null;return l&&l.up?l:null}
     function gapT(){const u=links.filter(l=>l.up);for(const q of peers.values()){const l=way(q);if(l)return l.slow?300:70}return u.length&&u.every(l=>l.slow)?300:70}
-    function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());for(const[to,q]of peers){if(q.t&&Date.now()-q.t>120000)continue;chain=chain.then(async()=>{// every parcel says when we last heard the other phone, and on which relay, so that they answer where it gets through. A relay can drop one side and say nothing, so while they are not hearing us, use every relay there is
+    function ship(){wait=0;const o=box.splice(0,24);if(box.length)wait=setTimeout(ship,gapT());const hot=[...peers.values()].some(q=>Date.now()-q.t<6000);for(const[to,q]of peers){if(q.t&&Date.now()-q.t>(hot?20000:600000))continue;chain=chain.then(async()=>{// every parcel says when we last heard the other phone, and on which relay, so that they answer where it gets through. A relay can drop one side and say nothing, so while they are not hearing us, use every relay there is
       const s=id+'.'+to+'.'+await seal(q.k,[{rl:q.t?Math.min(99999,Date.now()-q.t):99999,on:links.indexOf(q.l)},...o]),w=way(q);if(w)w.send(s);else all(s)}).catch(()=>{})}}}
   return{open}})();
-//@0.29.0
+//@0.30.0

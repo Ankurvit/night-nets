@@ -81,7 +81,7 @@ const CLIP=(()=>{const el=i=>document.getElementById(i),W=720,H=1280,FONT='"Sair
   return{ball,film,mark,close,clear,tick,init,open,shut,begin,frame,cut,get on(){return on},get HL(){return HL},get blob(){return blob}}})();
 // ---------- challenges: the score, the overs and the seed of every ball travel in the link, so a friend faces the same bowling
 // outside Claude the game lives at its own address
-const WEB=!window.claude&&/^http/.test(location.protocol),LINK=WEB?location.origin+location.pathname.replace(/index\.html$/,''):'https://claude.ai/artifact/MHLhSGrHMdzsxinhMpZopC';
+const WEB=!window.claude&&/^http/.test(location.protocol),LINK=WEB?location.origin+location.pathname.replace(/index\.html$/,'')+(window.UNCUT?'?uncut':''):'https://claude.ai/artifact/MHLhSGrHMdzsxinhMpZopC';
 const seeded=(a,b)=>{let s=(a*2654435761^(b+1)*1597334677)>>>0;return()=>{s=s+0x6D2B79F5>>>0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],D2=c=>({e:2,m:5,h:8})[c]||'abcdfgijkl'.indexOf(c)+1;let prev=null,arm=false,offer=null,ov=2,mine=null;
   const sum=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')},plain=s=>(s||'').normalize('NFD').replace(/[^a-z]/gi,'').slice(0,12).toLowerCase()||'friend',cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -109,7 +109,7 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],
   function init(){el('dl').onclick=()=>open(false);el('dux').onclick=close;el('dgo').onclick=()=>set();document.querySelectorAll('#dov button').forEach(b=>b.onclick=()=>{ov=+b.dataset.k;open(false)});
     el('dpg').onclick=()=>{const c=read(el('dpa').value);if(c)take(c);else el('dn').textContent=el('dpa').value.trim()?'That does not have a working challenge in it. Copy the whole message and paste it again.':'Paste the message your friend sent you first.'};
     el('dme').oninput=()=>{store('nn_me',me());refresh()};el('dcp').onclick=()=>{const t=el('dtx');const by=()=>{t.focus();t.select();el('dn').textContent='Press and hold the message to copy it.'};navigator.clipboard?navigator.clipboard.writeText(t.value).then(()=>{el('dn').textContent='Copied. Paste it into any chat.'},by):by()};
-    el('chg0').onclick=()=>offer&&take(offer);el('chn').onclick=()=>{offer=null;card()};el('snd2').onclick=()=>mine?open(true):open(false);el('home').onclick=()=>el('quit').click();
+    el('chg0').onclick=()=>offer&&GUIDE.before(()=>offer&&take(offer));el('chn').onclick=()=>{offer=null;card()};el('snd2').onclick=()=>mine?open(true):open(false);el('home').onclick=()=>el('quit').click();
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('du').hidden){e.preventDefault();close()}});el('c').addEventListener('pointerdown',()=>{if(!el('du').hidden)close()});addEventListener('hashchange',hash);hash()}
   return{init,enter,leave:leaveIt,set,take,read,pack,done,message,open,close,get mine(){return mine},get offer(){return offer}}})();
-//@0.29.0
+//@0.30.0

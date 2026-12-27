@@ -210,9 +210,11 @@ const CM=(()=>{
       const ok=(Array.isArray(a)?a:[]).filter(x=>typeof x=='string'&&x.includes('|')&&x.length<700).map(x=>x.replace(/[{}<>]/g,''));if(ok.length){own[key]=ok;note('Claude has written '+ok.length+' new conversations for this match.')}else note('')}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e&&e.code)){sample=null;st.fresh=false;el('frb').hidden=true;sync()}note('No new chat this time. The usual lines carry on.')}fresh.b=0}
   // ---------- settings
   function sync(){document.querySelector('#cst [data-k=romance]').hidden=live&&G.mode=='nets'||SIR.on;document.querySelectorAll('#cst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.style));document.querySelectorAll('#cla button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.lang));el('con').setAttribute('aria-pressed',st.on);el('con').textContent=st.on?'Commentary on':'Commentary off';el('fr').setAttribute('aria-pressed',st.fresh);el('mute').setAttribute('aria-pressed',!st.on||quiet);
-    const N={funny:'Funny',serious:'Serious',boring:'Boring',argue:'Arguing',cuss:'Cussing',romance:'Romantic'}[st.style],M={en:'English',hi:'Hindi',both:'English and Hindi',bho:'Bhojpuri',pan:'Punjabi',har:'Haryanvi'}[st.lang];el('cmb').textContent=st.on?`Commentary: ${N}, ${M}`:'Commentary: off';try{localStorage.setItem('nn_com',JSON.stringify(kept?{...st,style:kept}:st))}catch{}}
+    const N={funny:'Funny',serious:'Serious',boring:'Boring',argue:'Arguing',cuss:'Cussing',romance:'Romantic'}[st.style],M={en:'English',hi:'Hindi',both:'English and Hindi',bho:'Bhojpuri',pan:'Punjabi',har:'Haryanvi'}[st.lang];el('cmb').textContent=st.on?`Commentary: ${N}, ${M}`:'Commentary: off';try{localStorage.setItem(KEY,JSON.stringify(kept?{...st,style:kept}:st))}catch{}}
   let before='';function open(o){el('com').hidden=!o;if(o){sync();before=JSON.stringify(st);if(document.body.className=='play'){G.pause=true;pause(true)}el('cdn').focus({preventScroll:true})}else{G.pause=false;const ch=before!=JSON.stringify(st);if(live){if(ch)restart('start');else pause(false)}}}
-  function init(){try{Object.assign(st,JSON.parse(localStorage.getItem('nn_com')||'{}'))}catch{}if(!LINES.en[st.style])st.style='funny';if(!['en','hi','both','bho','pan','har'].includes(st.lang))st.lang='both';
+  // there are two links. The usual one has no cussing in it, whatever was chosen before on this phone. The other one has it as a choice in the menu
+  const KEY=UNCUT&&!window.claude?'nn_com_x':'nn_com';
+  function init(){try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('nn_com')||'{}'))}catch{}if(!UNCUT){if(st.style=='cuss')st.style='funny';document.querySelector('#cst [data-k=cuss]')?.remove()}if(!LINES.en[st.style])st.style='funny';if(!['en','hi','both','bho','pan','har'].includes(st.lang))st.lang='both';
     document.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{kept='';st.style=b.dataset.k;sync()});document.querySelectorAll('#cla button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.k;sync()});
     el('con').onclick=()=>{st.on=!st.on;sync()};el('fr').onclick=()=>{st.fresh=!st.fresh;sync()};el('cmb').onclick=()=>open(true);el('com2').onclick=()=>open(true);el('cdn').onclick=()=>open(false);
     el('gno').onclick=()=>{quiet=true;sync();gate(false)};
@@ -226,4 +228,4 @@ const CM=(()=>{
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
   return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.29.0
+//@0.30.0
