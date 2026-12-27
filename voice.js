@@ -34,8 +34,11 @@ const REC=(()=>{
   const load=(ids,first)=>{const a=ids.filter(i=>man&&man.packs.includes(i)&&!packs[i]);if(first)want.unshift(...a);else want.push(...a);next()};
   // everything this match is likely to need, most urgent first
   // is this very take on the phone already? null while its pack is still on the way
-  const pk={};const take=(id,k)=>{const p=pk[id];if(!p){get(id).then(q=>{pk[id]=q}).catch(()=>{});return null}return!!p.ix[k]};
-  function warm(style,langs,names,bowlers){if(!on)return;if(man.take){if(man.fx)take('take-fx','');for(const l of langs)for(const p of['','-'+style,'-names'])take('take-'+l+p,'');return}if(typeof STORY!='undefined'&&STORY.en[style])for(const l of langs)get('story-'+l+'-'+style).catch(()=>{});const a=[];for(const l of langs){for(const n of names){const q=man.packs.includes(l+'-n-'+slug(n))?slug(n):'any';a.push(l+'-n-'+q,l+'-n-'+q+'-'+style)}for(const n of bowlers)a.push(l+'-k-'+slug(n),l+'-k-'+slug(n)+'-'+style)}for(const l of langs)a.push(l+'-num0');for(const e of['start','four','six','out','bowled','bhit','bwkt','dot','runs','drop','close','appeal','notout','chat'])for(const l of langs)a.push(l+'-'+style+'-'+e);for(const l of langs)a.push(...man.packs.filter(p=>p.startsWith(l+'-g-')),...man.packs.filter(p=>p.startsWith(l+'-'+style+'-')));for(const l of langs)for(const n of names)a.push(l+'-n-'+slug(n)+'-r');load([...new Set(a)])}
+  const own=id=>!!(man&&man.sets&&man.sets.includes(id));
+  // the romantic pair, the funny pair and the everyday pair are three different couples: the shouts every style shares come from the couple of that style
+  const DUO={romance:'-love',funny:'-fun',cuss:'-fun'},duo=(l,p,style)=>{const id='take-'+l+p,d=DUO[style];return d&&own(id+d)?id+d:id};
+  const pk={};const take=(id,k)=>{const p=pk[id];if(!p){if(man&&man.sets&&!own(id)&&id!='take-fx')return false;get(id).then(q=>{pk[id]=q}).catch(()=>{});return null}return!!p.ix[k]};
+  function warm(style,langs,names,bowlers){if(!on)return;if(man.take){if(man.fx)take('take-fx','');for(const l of langs)for(const p of[duo(l,'',style),'take-'+l+'-'+style,duo(l,'-names',style)])take(p,'');return}if(typeof STORY!='undefined'&&STORY.en[style])for(const l of langs)get('story-'+l+'-'+style).catch(()=>{});const a=[];for(const l of langs){for(const n of names){const q=man.packs.includes(l+'-n-'+slug(n))?slug(n):'any';a.push(l+'-n-'+q,l+'-n-'+q+'-'+style)}for(const n of bowlers)a.push(l+'-k-'+slug(n),l+'-k-'+slug(n)+'-'+style)}for(const l of langs)a.push(l+'-num0');for(const e of['start','four','six','out','bowled','bhit','bwkt','dot','runs','drop','close','appeal','notout','chat'])for(const l of langs)a.push(l+'-'+style+'-'+e);for(const l of langs)a.push(...man.packs.filter(p=>p.startsWith(l+'-g-')),...man.packs.filter(p=>p.startsWith(l+'-'+style+'-')));for(const l of langs)for(const n of names)a.push(l+'-n-'+slug(n)+'-r');load([...new Set(a)])}
   function init(){if(ready)return ready;return ready=(async()=>{if(window.claude||!/^http/.test(location.protocol)||!window.fetch)return false;try{const r=await fetch('voices/index.json?v='+VER);if(!r.ok)return false;man=await r.json();V=man.v;on=true;try{for(const q of await(await caches.open('nn-voices')).keys())if(!q.url.endsWith('v='+V))(await caches.open('nn-voices')).delete(q)}catch{}return true}catch{return false}})()}
   // where a part lives: names and numbers say so themselves, the rest is in the list
   function find(who,l,p){if(p.d!==undefined)return p.d>=0&&p.d<=250?{id:l+'-num'+(p.d<100?0:1),k:who+''+p.d}:null;const k=key(who,p.t);if(p.num)return{id:'hi-num'+Math.min(4,Math.floor(p.v/40)),k};if(p.p){const b=l+(p.b?'-k-':'-n-')+slug(p.p);return{ids:[b,b+'-'+CM.st.style,b+'-r'],k}}const i=man.at[k];return i===undefined?null:{id:man.packs[i],k}}
@@ -84,7 +87,7 @@ const REC=(()=>{
     for(const l of['en'])for(const who of[0,1])for(let n=0;n<=250;n++)J.set(l+who+n,{id:l+'-num'+(n<100?0:1),k:who+''+n,who,l,t:''+n,e:'num'});
     return[...J.values()]}
   const cap=x=>(x||'').toLowerCase().replace(/(^|\s)\S/g,y=>y.toUpperCase());
-  return{init,has,take,cut,fx,get nat(){return!!(on&&man&&man.take)},say,stop,warm,all,parts,get man(){return man},get packs(){return packs}}})();
+  return{init,has,take,own,duo,cut,fx,get nat(){return!!(on&&man&&man.take)},say,stop,warm,all,parts,get man(){return man},get packs(){return packs}}})();
 // the crowd steps back a little while somebody is talking
 const HUSHED=.36;function duck(on,near){if(!AC||!crowdM)return;crowdM.gain.setTargetAtTime(on?HUSHED*(near?.86:.6):HUSHED,AC.currentTime,on?.12:.5)}
-//@0.26.0
+//@0.28.0
