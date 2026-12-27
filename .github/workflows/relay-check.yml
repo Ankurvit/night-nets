@@ -2,13 +2,18 @@ name: Check live match relays
 on: {workflow_dispatch: }
 permissions: {contents: read}
 jobs:
-  old:
-    strategy: {fail-fast: false, matrix: {pw: ['1.8.1', '1.12.3', '1.17.2']}}
-    runs-on: ubuntu-22.04
-    timeout-minutes: 20
+  direct:
+    strategy: {fail-fast: false, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: {node-version: 16}
-      - run: mkdir /tmp/o && cd /tmp/o && npm init -y >/dev/null && npm i playwright-chromium@${{ matrix.pw }} && sudo npx playwright@1.40 install-deps chromium
-      - run: cp tools/old.js /tmp/o/ && node /tmp/o/old.js $PWD
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: |
+          set +e
+          N=$(( ${{ matrix.i }} == 0 ? 610 : 400 + ${{ matrix.i }} * 3 + ${{ github.run_number }} * 7 ))
+          RESULT=h.json timeout 600 python tools/internet-match/play.py host against direct steady $N branch > h.txt 2>&1 & H=$!
+          RESULT=g.json timeout 600 python tools/internet-match/play.py guest against direct steady $N branch > g.txt 2>&1; A=$?
+          wait $H; B=$?; grep -v trace h.txt | head -c 5000; echo; echo =====GUEST; grep -v trace g.txt | head -c 5000; exit $((A+B))

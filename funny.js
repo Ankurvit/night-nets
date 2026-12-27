@@ -34,7 +34,7 @@ const FUN=(()=>{let ev=null,PR={},dark=0,dr=null;const live=()=>G.mt&&G.seed==nu
   function launch(){dr=null;if(!live()||S.v!=0||!W||!W.loft||W.hit<2||W.k=='block')return;if(RND()>.20)return;const p=B.p.slice(),v=B.v.slice(),s={air:true,first:0},t0=.95+RND()*.35,h=1/60;for(let t=0;t<t0;t+=h)advance(p,v,s,h);if(p[1]<4.5||s.first)return;dr={p,t:t0,hit:0,v:[0,0,0],a:0,s:RND()}}
   function field(){if(!dr||dr.hit||B.t<dr.t)return;dr.hit=1;dr.v=[B.v[0]*.20,1.2,B.v[2]*.20];B.v[0]*=-.10+.25*dr.s;B.v[2]*=.08;B.v[1]=-1;B.first=B.first||hypot(B.p[0],B.p[2]);B.re=B.t+.05;B.dr=1;msg('Hit the drone!','that was going for six','',1900);hitS(1900,1,.18);tone(240,.5,.7,60,'sawtooth');roar(.7);for(let i=0;i<26;i++)dust.push([...B.p,(random()-.5)*6,random()*3,(random()-.5)*6,.6,.05,2.4,1.3,.4])}
   function drTick(dt){if(!B||G.st=='run'){if(!dr.hit&&G.st=='run'){dr=null;return}}if(dr.hit){dr.a+=dt;dr.v[1]-=7*dt;for(let i=0;i<3;i++)dr.p[i]+=dr.v[i]*dt;if(dr.p[1]<.14){dr.p[1]=.14;dr.v=[0,0,0]}if(random()<dt*22)dust.push([...dr.p,(random()-.5)*.6,1.1,(random()-.5)*.6,.9,.16,.05,.05,.055])}if(dr.a>7)dr=null}
-  function draw(g){if(S.v==4)locals(g);if(S.v==1){const q=MEN[U1];if(q.o.pl!==BU)q.o.pl=umpire()}if(ev)for(const[G_,m]of ev)if(!swap(G_))g(G_,m);if(dr){const k=dr.hit&&dr.p[1]>.15?dr.a:dr.hit?1.2:0,m=mm(T(...dr.p),RY(S.t*.4+k*5),RZ(dr.hit?min(k*4,2.6):.06*sin(S.t*3)),SC(1.7,1.7,1.7));g(props().drone,m);for(const x of[-1,1])for(const z of[-1,1])g(props().rotor,mm(m,T(x*.36,.092,z*.36),RY(S.t*(dr.hit?6:55)*x*z)))}
+  function draw(g){if(S.v==4)locals(g);if(S.v==1){const q=MEN[U1];if(q.o.pl!==BU)q.o.pl=umpire()}if(ev)for(const[G_,m]of ev)g(G_,m);if(dr){const k=dr.hit&&dr.p[1]>.15?dr.a:dr.hit?1.2:0,m=mm(T(...dr.p),RY(S.t*.4+k*5),RZ(dr.hit?min(k*4,2.6):.06*sin(S.t*3)),SC(1.7,1.7,1.7));g(props().drone,m);for(const x of[-1,1])for(const z of[-1,1])g(props().rotor,mm(m,T(x*.36,.092,z*.36),RY(S.t*(dr.hit?6:55)*x*z)))}
     if(S.v==1){const q=MEN[U1];if(q.on&&q.P&&q.o.pl===BU)g(props().ring,Array.from(q.o.B.slice(0,16)))}}
   // the beach umpire: sun hat, bare chest, loud shorts and a duck round the middle
   const BU={name:'UMP',num:'1',sex:'he',hand:'r',hair:'short',seed:7129,wear:'none',ump:2,ven:1,fx:{mo:'walrus',hc:'grey',tone:'#a06a4a',ck:.6,jw:.4},kit:[[.62,.63,.66],[.05,.2,.4],[.05,.05,.05],[.5,.45,.37]]};
@@ -50,7 +50,5 @@ const FUN=(()=>{let ev=null,PR={},dark=0,dr=null;const live=()=>G.mt&&G.seed==nu
   let EG=null;function locals(g){[10,11].forEach((n,k)=>{const q=MEN[n],P=ET[k];if(!P.skin){TEAM.dress(P);P.skin=P.green}if(q.o.pl!==P)q.o.pl=P;if(!q.on||!q.P||!S.men)return;EG=EG||ET.map((p,i)=>({h:etHead(p.green,i),s:etStalk(p.green)}));g(EG[k].h,q.o.head);const up=q.sig?1.9:1;for(const s of[-1,1])g(EG[k].s,mm(q.o.head,T(s*.118,.235,-.05),RZ(-s*(.42+.16*sin(S.t*2.6*up+s+k))),RX(.18*sin(S.t*3.3*up+k*2))))})}
   function umpire(){if(S.v!=1)return null;if(!BU.skin)TEAM.dress(BU);return BU}
   const reset=()=>{ev=null;dr=null;was=0;dark=0;S.dark=0};
-  // the crab and the cow have proper models too
-  let real_=()=>false;const swap=G_=>G_&&(G_===PR.crab?real_('crab')&&'crab':G_===PR.cow?real_('cow')&&'cow':0),models=(o,real)=>{real_=real;if(ev)for(const[G_,m]of ev){const k=swap(G_);if(k)o.push([k,k=='cow'?mm(m,RY(-PI/2)):m])}};
-  return{models,after,interval,tick,torches,launch,field,draw,umpire,EV,reset,out,get dr(){return dr}}})();
-//@0.31.0
+  return{after,interval,tick,torches,launch,field,draw,umpire,EV,reset,out,get dr(){return dr}}})();
+//@0.30.0

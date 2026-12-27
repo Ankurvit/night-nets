@@ -262,7 +262,7 @@ function arrive(e,soft){const r=recvAt(e),d=soft?-1:short(e);B.fly=null;B.held=r
 const NAME=()=>G.name[0]+G.name.slice(1).toLowerCase().replace(/ (.)/g,(m,c)=>' '+c.toUpperCase());
 function settle(){if(S.v==5&&B&&B.back){GLY.dead();return}const r=RN.done;result(r,r?r+(r>1?' RUNS':' RUN'):W.k=='block'?'Defended':'No run',r?region():'','')}
 // ---------- leg before
-function padHit(prev,p){if(W&&W.hit)return;if(D.st!=null){if(D.by==null)D.by=RND()<.75;if(D.by)return} // down the ground and beaten: it usually goes past the pads as well
+function padHit(prev,p){if(W&&W.hit)return;if(D.st!=null){D.by??=RND()<.75;if(D.by)return} // down the ground and beaten: it usually goes past the pads as well
   for(const f of[pose.lf,pose.rf]){const lx=(S.base[0]+f[0])*G.H,lz=S.base[2]+f[1]+.06;if(prev[2]>lz&&p[2]<=lz&&abs(p[0]-lx)<.25&&p[1]<.80){if(S.v>4){hitS(260,1,.10,'lowpass');B={p:p.slice(),v:[rr2(-1.2,1.2),.6,rr2(.3,1.4)],t:0,air:true,th:0,first:1,pad:1};G.st='hold';result(0,'On the pads','no leg before in the gully','');return true}lbw([p[0],p[1],lz]);return true}}}
 function lbw(at0){hitS(260,1,.10,'lowpass');const s=D.pts.find(q=>q[2]<=-1.22)||D.pts[D.pts.length-1],pit=D.pts[D.b],x=s[0],y=s[1];
   const L={imp:at0,st:s,pit,pitch:pit[0]*G.H>.115?'Outside leg':pit[0]*G.H<-.115?'Outside off':'In line',impact:at0[0]*G.H<-.15?'Outside off':at0[0]*G.H>.15?'Outside leg':abs(at0[0])>.115?"Umpire's call":'In line'};
@@ -416,10 +416,10 @@ $('rs').onclick=()=>GUIDE.before(()=>{const s=store('nn_inn');if(!s||!FMT[s.ov])
 {const d=store('nn_diff');if(d)G.diff=lvlOf(d);const o=store('nn_ov');G.ov=FMT[o]?o:2}menuUI();
 // ---------- boot
 let last=0,acc=[],frozen=0,up=0,calmF=0,tries=0;function loop(n){const r=(n-last)/1000;last=n;const dt=clamp(r,.001,.05);
-  if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold&&!MP.away){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else{const q=clamp(r,.001,.15),k=q>.05?3:1;for(let i=0;i<k&&!G.hold;i++)step(q/k)}}render()}}catch(e){bootFail(e);return}
+  if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold&&!MP.away){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else step(dt)}render()}}catch(e){bootFail(e);return}
     // drop resolution quickly when frames are slow, very slow ones above all
     // and give it back once they are quick again. The first seconds do not count: the phone is still busy loading
-    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&HQ&&QG>0){QG=a>.045?0:QG-1;calmF=0;}else if(a>.024&&scale>.5){if(HQ&&scale<.75)try{localStorage.setItem('nn_hq','0')}catch{}scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a>.04&&!S.slow){S.slow=1;try{localStorage.setItem('nn_tier','2');localStorage.setItem('nn_hq','0')}catch{}}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
+    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&HQ&&QG>0){QG=a>.045?0:QG-1;calmF=0;}else if(a>.024&&scale>.5){if(HQ&&scale<.75)try{localStorage.setItem('nn_hq','0')}catch{}scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
   if(++up==40)bootOK();requestAnimationFrame(loop)}
 let booted=0;async function boot(d){if(booted++)return;try{
   if(d&&d.name){$('fn').value=d.name;$('fnum').value=d.num;G.lvl=d.lvl||1;G.kmh=d.kmh||PRE[d.pace??1];G.len=d.len||'mix';G.mov=d.mov||'mix';syncBowl()}
@@ -432,4 +432,4 @@ CM.init();
 $('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));
-//@0.31.0
+//@0.30.0
