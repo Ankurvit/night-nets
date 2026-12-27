@@ -33,18 +33,18 @@ with sync_playwright() as p:
     if path not in('any','direct'):g.route('**/unpkg.com/**',lambda r:r.abort())
     g.on('pageerror',lambda e:R['errors'].append(str(e)[:400]))
     try:
-        g.goto(SITE,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
+        g.goto(SITE,wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
         R['version']=g.evaluate("window.VER");log('game loaded, version',R['version'])
         g.evaluate("window.bootOK&&bootOK();frozen=1;CM.st.on=false");g.evaluate(open(__file__.replace('play.py','drive.js')).read())
         g.evaluate("([v,r,o,host,n])=>{TEAM.on=host;TEAM.sync();TEAM.roster().forEach((p,i)=>p.hand=i%3?'r':'l');G.ov=host?o:(o==2?5:2);G.diff=host?6:2;VN.use(host?v:(v+2)%5);RAIN.pct=host?r:35;RAIN.sky=host?['windy','snow','random','cloudy','sunny','rain','windy','random','windy','rain','snow','windy','sunny'][n%13]:'sunny';menuUI()}",[VEN,RAINP,OV,role=='host',seed%13])
         g.click('#mpo',timeout=120000);g.evaluate("n=>{document.getElementById('mpn').value=n}",'Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
-            g.wait_for_timeout(4000);g.reload(wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('the page was loaded again, code',g.text_content('#mpc'));assert g.text_content('#mpc')==code
-            g.wait_for_selector('#mpd:not([hidden])',timeout=2700000)
+            g.wait_for_timeout(4000);g.reload(wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('the page was loaded again, code',g.text_content('#mpc'));assert g.text_content('#mpc')==code
+            g.wait_for_selector('#mpd:not([hidden])',timeout=1200000)
         else:
             # tapped once and left alone, however late the other one comes
-            g.click('#mpt1');g.fill('#mpi',code);g.wait_for_function("!$('mpd').hidden||!$('ts').hidden||document.body.className=='play'",timeout=2700000)
+            g.click('#mpt1');g.fill('#mpi',code);g.wait_for_function("!$('mpd').hidden||!$('ts').hidden||document.body.className=='play'",timeout=1200000)
         log('met:',g.text_content('#mpw2'))
         if role=='host':
             g.wait_for_timeout(1500)
@@ -63,7 +63,7 @@ with sync_playwright() as p:
             else:same=0
             if cut=='cut' and role=='guest' and not done and s[1]>=3:done=True;g.evaluate("CUT(20000)");log('internet cut for 20 seconds')
             if not shut and s[0]=='play' and (s[3]-1)*OV*6+s[1]>=(5 if role=='host' else 8):
-                shut=1;K=[g.evaluate('LOG'),g.evaluate('TR'),g.evaluate('STALL')];OLD=[K[0],K[1]];at=g.url;g.goto('about:blank');g.wait_for_timeout(12000);g.goto(at,wait_until='domcontentloaded');g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('page closed for 12 seconds and opened again:',g.text_content('#rjt'),g.text_content('#rjm'));g.click('#rjg');g.wait_for_function("document.getElementById('rj').hidden",timeout=120000);g.evaluate(GO);R['came_back']=1;log('back in the match');continue
+                shut=1;K=[g.evaluate('LOG'),g.evaluate('TR'),g.evaluate('STALL')];OLD=[K[0],K[1]];at=g.url;g.goto('about:blank');g.wait_for_timeout(12000);g.goto(at,wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('page closed for 12 seconds and opened again:',g.text_content('#rjt'),g.text_content('#rjm'));g.click('#rjg');g.wait_for_function("document.getElementById('rj').hidden",timeout=120000);g.evaluate(GO);R['came_back']=1;log('back in the match');continue
             if not s[4]:log('LOST:',g.text_content('#lsm'));break
             if s[0]=='menu end':ok=True;break
         g.wait_for_timeout(8000)

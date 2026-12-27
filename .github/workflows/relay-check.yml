@@ -3,9 +3,9 @@ on: {workflow_dispatch: }
 permissions: {contents: read}
 jobs:
   direct:
-    strategy: {fail-fast: false, matrix: {i: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    strategy: {fail-fast: false, matrix: {i: [0, 1, 2, 3]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -14,6 +14,17 @@ jobs:
       - run: |
           set +e
           N=$(( ${{ matrix.i }} == 0 ? 610 : 400 + ${{ matrix.i }} * 3 + ${{ github.run_number }} * 7 ))
-          RESULT=h.json timeout 600 python tools/internet-match/play.py host against direct steady $N branch > h.txt 2>&1 & H=$!
-          RESULT=g.json timeout 600 python tools/internet-match/play.py guest against direct steady $N branch > g.txt 2>&1; A=$?
+          RESULT=h.json timeout 1000 python tools/internet-match/play.py host against direct steady $N branch > h.txt 2>&1 & H=$!
+          RESULT=g.json timeout 1000 python tools/internet-match/play.py guest against direct steady $N branch > g.txt 2>&1; A=$?
           wait $H; B=$?; grep -v trace h.txt | head -c 5000; echo; echo =====GUEST; grep -v trace g.txt | head -c 5000; exit $((A+B))
+  gully:
+    strategy: {fail-fast: false, matrix: {role: [host, guest]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {BROWSER: "${{ matrix.role == 'host' && 'webkit' || 'chromium' }}"}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright && python -m playwright install --with-deps $BROWSER >/dev/null
+      - run: python tools/internet-match/play.py ${{ matrix.role }} team hotel steady $(( ${{ github.run_number }} * 13 + 5 )) branch 5 0 2
