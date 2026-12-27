@@ -2,6 +2,21 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.27.0 (2026-12-27)
+
+**Your own team, and new voices**
+
+- Every phone now has its own team, made at random: names, numbers, faces, skills and a team name. Riya Mehta opens the batting. Teams that were on your phone before are replaced once.
+- Edit your team shows all eleven, one under the other. Change batting stars, bowling stars, what they bowl, which hand they bat with, and the order. The order is the batting order.
+- Everything you change is saved on your phone and stays there.
+- After a wicket you choose who bats next, with their stars beside them.
+- After an over you choose who bowls next, with their stars and figures so far.
+- In a live match you have 15 seconds to choose. Your friend sees your team for that match only.
+- Not happy with your eleven? Make a new random team at the bottom of the list.
+- New recorded voices for Maya and Raja in Hindi and English, in all six styles. They shout, laugh and argue at the speed of live cricket commentary.
+- Three pairs of voices: one for romance, one for funny and cussing, one for everything else.
+- While the new voices are being completed they do not call players by name yet.
+
 ## 0.26.0 (2026-12-27)
 
 **A prettier gully**
