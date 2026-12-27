@@ -18,5 +18,5 @@ jobs:
       - run: |
           cp out/mms.json /tmp/mms.json
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git fetch -q origin main; git checkout -q -f -B voices-mms-out FETCH_HEAD
-          mkdir -p tools/el; cp /tmp/mms.json tools/el/mms.json; git add tools/el; git commit -qm "Line places"; git push -qf origin voices-mms-out
+          git fetch -q origin main; git checkout -q -f -B voices-mms-b FETCH_HEAD
+          mkdir -p tools/el; cp /tmp/mms.json tools/el/mms.json; git add tools/el; git commit -qm "Line places"; git push -qf origin voices-mms-b
