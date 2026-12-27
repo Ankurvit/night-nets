@@ -4,7 +4,7 @@ T=json.load(open('tools/el/lines.json'));B=torchaudio.pipelines.MMS_FA;M=B.get_m
 def rom(t):
     r=U.romanize_string(t.replace('’',"'").replace('-',' ')).lower();return[w for w in(re.sub("[^a-z']",'',x) for x in r.split()) if w.strip("'")]
 def num(t):return re.sub(r'\d+',lambda m:{'50':'fifty','100':'hundred','2':'two','3':'three','4':'four','6':'six','360':'three sixty'}.get(m[0],'*'),t)
-for f in sorted(glob.glob('tools/el/raw/*.mp3')):
+for f in sorted(glob.glob('tools/el/raw/*.mp3'))[int(os.environ.get('PART','0'))::int(os.environ.get('PARTS','1'))]:
     n=os.path.basename(f)[:-4]
     if n not in T:continue
     x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-'],stdout=-1).stdout,np.float32).copy()
