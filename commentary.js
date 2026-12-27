@@ -32,7 +32,7 @@ const CM=(()=>{
   const voiced=(t,m)=>m.e>=.8?t.replace(/[.।](?=\s*$)/,'!'):m.e<.22?t.replace(/!+/g,isHi(t)?'।':'.'):t;
   const deliver=(a,k)=>a.map((t,i)=>{const m=moodOf(k,i);return{...t,m,text:voiced(t.text,m)}});
   // a Hindi voice stumbles over names in English letters
-  const DEV={Gill:'गिल',Aarav:'आरव',Mehta:'मेहता',Riya:'रिया',Sen:'सेन',Kartik:'कार्तिक',Bose:'बोस',Meher:'मेहर',Kaur:'कौर',Ishaan:'ईशान',Dutta:'दत्ता',Tara:'तारा',Iyer:'अय्यर',Nikhil:'निखिल',Rane:'राणे',Zoya:'ज़ोया',Ali:'अली',Rohan:'रोहन',Pillai:'पिल्लई',Anika:'अनिका',Das:'दास',Vivaan:'विवान',Sood:'सूद',Rehan:'रेहान',Batra:'बत्रा',Nakul:'नकुल',Hegde:'हेगड़े',Faiz:'फ़ैज़',Merchant:'मर्चेंट',Dhruv:'ध्रुव',Lobo:'लोबो',Harsh:'हर्ष',Bedi:'बेदी',Sahil:'साहिल',Nair:'नायर',Aman:'अमन',Joshi:'जोशी',Kabir:'कबीर',Rao:'राव',Dev:'देव',Kulkarni:'कुलकर्णी',Imran:'इमरान',Qazi:'क़ाज़ी',Ankur:'अंकुर',Lakeside:'लेकसाइड',XI:'इलेवन'},dev=x=>x.replace(/[A-Za-z]+/g,w=>DEV[w]||w);
+  const DEV={Arjun:'अर्जुन',Yash:'यश',Manav:'मानव',Veer:'वीर',Rudra:'रुद्र',Parth:'पार्थ',Jai:'जय',Kunal:'कुणाल',Aditya:'आदित्य',Karan:'करण',Diya:'दीया',Kavya:'काव्या',Simran:'सिमरन',Isha:'ईशा',Pooja:'पूजा',Sneha:'स्नेहा',Priya:'प्रिया',Aisha:'आयशा',Neha:'नेहा',Roshni:'रोशनी',Rawat:'रावत',Nambiar:'नांबियार',Saxena:'सक्सेना',Bhalla:'भल्ला',Tandon:'टंडन',Ahuja:'आहूजा',Solanki:'सोलंकी',Lamba:'लांबा',Negi:'नेगी',Thakkar:'ठक्कर',Vaidya:'वैद्य',Goswami:'गोस्वामी',Khurana:'खुराना',Bisht:'बिष्ट',Pathak:'पाठक',Dalal:'दलाल',Tripathi:'त्रिपाठी',Bhatt:'भट्ट',Pawar:'पवार',Gill:'गिल',Aarav:'आरव',Mehta:'मेहता',Riya:'रिया',Sen:'सेन',Kartik:'कार्तिक',Bose:'बोस',Meher:'मेहर',Kaur:'कौर',Ishaan:'ईशान',Dutta:'दत्ता',Tara:'तारा',Iyer:'अय्यर',Nikhil:'निखिल',Rane:'राणे',Zoya:'ज़ोया',Ali:'अली',Rohan:'रोहन',Pillai:'पिल्लई',Anika:'अनिका',Das:'दास',Vivaan:'विवान',Sood:'सूद',Rehan:'रेहान',Batra:'बत्रा',Nakul:'नकुल',Hegde:'हेगड़े',Faiz:'फ़ैज़',Merchant:'मर्चेंट',Dhruv:'ध्रुव',Lobo:'लोबो',Harsh:'हर्ष',Bedi:'बेदी',Sahil:'साहिल',Nair:'नायर',Aman:'अमन',Joshi:'जोशी',Kabir:'कबीर',Rao:'राव',Dev:'देव',Kulkarni:'कुलकर्णी',Imran:'इमरान',Qazi:'क़ाज़ी',Ankur:'अंकुर',Lakeside:'लेकसाइड',XI:'इलेवन'},dev=x=>x.replace(/[A-Za-z]+/g,w=>DEV[w]||w);
   // lines that use a name decide who says them: Raja is the one who says "Maya", and the other way round
   const starts=s=>{const a=s.split('|');for(let i=0;i<a.length;i++){const t=a[i];let w=-1;if(/मेरा नाम माया|(I am|I'm|this is) Maya/i.test(t))w=0;else if(/मेरा नाम राजा|(I am|I'm|this is) Raja/i.test(t))w=1;else if(/Raja|राजा/.test(t)&&!/Maya|माया/.test(t))w=0;else if(/Maya|माया/.test(t)&&!/Raja|राजा/.test(t))w=1;if(w>=0)return(w+i)%2}
     for(let i=0;i<a.length;i++){const w=/(ता|रहा|गया|चुका|आया) हूँ/.test(a[i])?1:/(ती|रही|गई|चुकी|आई) हूँ/.test(a[i])?0:-1;if(w>=0)return(w+i)%2}return -1};
@@ -87,13 +87,14 @@ const CM=(()=>{
     const o=[...call];if(big||Math.random()<(st.style=='boring'?.5:.4)){const i=pick(l+st.style+'ev'+e,[0,1]);o.push(line1(l,e+i,V[i],1))}return deliver(o,k)}
   // ---------- whole takes. Every line was recorded in one breath, so there is nothing to join: no names or numbers inside a sentence, and a name only at a four, a six or a wicket
   const nat=()=>be=='rec'&&REC.nat&&typeof TAKE!='undefined',QK={pout:'out',mwin:'win',mlose:'lose'},BIG=/^(six|four|out|bowled)$/,by=(a,who)=>a.map((s,i)=>[s,i]).filter(x=>x[1]%2==who).map(x=>x[0]);
-  const whole1=(l,pack,who,s,k)=>{const x=him(s,l=='hi',G.sex);return{raw:[x],text:x,who,hi:l=='hi',tp:['take-'+l+pack,takeKey(who,x)],k}};
+  const packOf=(l,p)=>REC.duo&&(p==''||p=='-names')?REC.duo(l,p,st.style):'take-'+l+p;
+  const whole1=(l,pack,who,s,k)=>{const x=him(s,l!='en',G.sex);return{raw:[x],text:x,who,hi:l!='en',tp:[packOf(l,pack),takeKey(who,x)],k}};
   const quick=(l,e,who)=>{const a=by(TAKE[l].quick[e]||[],who);const x=HUMAN.choose(a,q=>q,!/^(dot|runs|wide|air)$/.test(e));return x==null?[]:[whole1(l,'',who,x,e)]};
   function natural(k){const l=storyL(),s=st.style,who=1-lastWho,run=!!tale&&!tale.done&&tale.k>0,e=QK[k]||k,L=Object.fromEntries(takeLines(l,s)),pair=()=>{const a=L[e]||L[e=='bowled'?'out':e]||[];const x=a.length?HUMAN.choose(a,q=>q[0][1],BIG.test(e)):null;return x?x.map(([w,x])=>whole1(l,'-'+s,w,x,k)):[]};
     if(s=='cuss'&&SALT[l]&&SALT[l][e=='bowled'?'out':e]&&Math.random()<.75){const b=by(SALT[l][e=='bowled'?'out':e],who).map(x=>({raw:[x],text:x,who,hi:true,tp:['take-'+l+'-cuss',takeKey(who,x)],k})).filter(t=>REC.take(...t.tp)),t=HUMAN.choose(b,q=>q.text,true);if(t)return deliver([t],k)}
     if(s=='boring'){if((e=='dot'||e=='runs')&&run&&Math.random()<.6)return[];return deliver(pair(),k)}
     // Riya by her full name: when she opens, comes in, gets to fifty or a hundred, and when she is out
-    const rk=e=='bowled'?'out':e,rn=k=='newbat'?G.nb&&G.nb.name:k=='start'?G.side=='bat'&&G.ro&&G.ro[0]&&G.ro[0].name:k=='out'&&G.pout?G.oname:G.name,rx=(e!='start'||G.mode!='nets')&&/^riya mehta$/i.test(rn||'')&&RIYA[l]&&RIYA[l][rk],full=w=>{const x=rx&&rx[w],t=x&&{raw:[x],text:x,who:w,hi:l=='hi',tp:['take-'+l+'-names',takeKey(w,x)],k};return t&&REC.take(...t.tp)?[t]:[]};
+    const rk=e=='bowled'?'out':e,rn=k=='newbat'?G.nb&&G.nb.name:k=='start'?G.side=='bat'&&G.ro&&G.ro[0]&&G.ro[0].name:k=='out'&&G.pout?G.oname:G.name,rx=(e!='start'||G.mode!='nets')&&/^riya mehta$/i.test(rn||'')&&RIYA[l]&&RIYA[l][rk],full=w=>{const x=rx&&rx[w],t=x&&{raw:[x],text:x,who:w,hi:l=='hi',tp:[packOf(l,'-names'),takeKey(w,x)],k};return t&&REC.take(...t.tp)?[t]:[]};
     if(e=='start'){if(!G.mt||G.mt.inn==1)HUMAN.reset();HUMAN.quiet=performance.now()+2500;return deliver([...quick(l,'start',0),...(rx&&full(1).length?full(1):quick(l,'start',1))],k)}
     if(rx&&(e=='fifty'||e=='ton'||Math.random()<.6)){const f=full(who);if(f.length)return deliver(f,k)}
     if(e=='dot'||e=='runs'){const r=Math.random();if(run&&r<.4||HUMAN.dull(e,s))return[];return deliver(r>.86?pair():quick(l,e,who),k)}
@@ -101,9 +102,11 @@ const CM=(()=>{
     if(!BIG.test(e))return deliver(quick(l,e,who),k);
     if((s=='serious'&&Math.random()<.7||Math.random()<.3)&&L[e]&&L[e].length)return deliver(pair(),k);
     // the shout, with the name when there is a take of it, and the other one answers
-    const nm=(k=='out'&&G.pout?G.oname:G.name)||'',n0=nm.split(' ')[0].toLowerCase(),n1=n0&&n0[0].toUpperCase()+n0.slice(1),sh=n1&&TAKE[l].shout[e=='bowled'?'out':e].map((x,i)=>[whole1(l,'-names',i%2,x.replace(/\{n\}/g,l=='hi'?dev(n1):n1),k),i%2]).filter(x=>x[1]==who&&REC.take(x[0].tp[0],x[0].tp[1]))||[];
+    const nm=(k=='out'&&G.pout?G.oname:G.name)||'',n0=nm.split(' ')[0].toLowerCase(),n1=n0&&n0[0].toUpperCase()+n0.slice(1),sh=n1&&TAKE[l].shout[e=='bowled'?'out':e].map((x,i)=>[whole1(l,'-names',i%2,x.replace(/\{n\}/g,l!='en'?dev(n1):n1),k),i%2]).filter(x=>x[1]==who&&REC.take(x[0].tp[0],x[0].tp[1]))||[];
     const a=sh.length&&Math.random()<.6?[sh[0][0]]:quick(l,e,who),ev=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];
     return deliver(ev&&a.length?[...a,whole1(l,'-'+s,1-who,ev[1-who],k)]:a,k)}
+  // somebody has gone to get the ball: talk about that and nothing else
+  function fetch_(e){if(!e||!live||!st.on||quiet||paused||be=='off'||be=='rec'&&!nat()||st.style=='boring')return;const l=st.lang=='both'?(tale&&!tale.done?tale.l:nextL()):st.lang,who=1-lastWho,x=quick(l,e,who);if(!x.length||be=='rec'&&REC.take(x[0].tp[0],x[0].tp[1])===false)return;const u=/^at/.test(e);if(u&&(fly||Q.some(t=>t.f_)))return;Q=tag(deliver(x,/jump|found|good|hot|got/.test(e)?'drop':'live'),'live').map(t=>({...t,f_:1}));pump()}
   function natTalk(){if(!tale||tale.done||tale.s!=st.style||!langs().includes(tale.l)){const l=nextL(),a=takeStories(l,st.style);tale={l,s:st.style,i:pick('ntale'+l+st.style,a.map((_,i)=>i)),k:0,done:false};topics+=2}const T_=tale,a=takeStories(T_.l,T_.s)[T_.i];return deliver([whole1(T_.l,'-'+T_.s,T_.k%2,a[T_.k],'chat')],'chat').map(t=>({...t,tale:T_,tk:T_.k,len:a.length}))}
   // ---------- the three ways to be heard
   // Maya is a woman and Raja is a man, in both languages. Device voices do not say which they are, so go by name
@@ -156,6 +159,7 @@ const CM=(()=>{
   let rest=[],restAt=0,talkAt=0,coolT=0,lastK='';
   function pump(){if(!live||paused||quiet||!st.on||be=='off')return;const now=performance.now();if(now<coolT)return;const depth=be=='tts'?2:1;while(fly<depth){
       while(Q.length&&old(Q[0]))Q.shift();
+      if(!Q.length&&typeof FT!='undefined'&&FT.now&&FT.now.stage!='ask')return;
       if(!Q.length){if(fly||inPlay()||now<talkAt+(st.style=='boring'?1100:st.style=='argue'?60:140))return;
         if(rest.length&&now-restAt<30000){Q=rest;rest=[];if(Math.random()<.6){const j=pick(Q[0].hi?'hilink':'enlink',LINK[Q[0].hi?'hi':'en']);Q[0]={...Q[0],raw:[j,...(Q[0].raw||[])],text:j+' '+Q[0].text}}}else{if(nat()&&now<HUMAN.quiet)return;rest=[];Q=tag(chatter(),'chat',true);if(!Q.length)return}}
       const t=Q[0];if(t.chat&&inPlay()||now<talkAt&&!fly||fly&&(t.chat||t.k!=lastK))return;Q.shift();const mine=ep;fly++;lastK=t.k;lastWho=t.who;
@@ -208,5 +212,5 @@ const CM=(()=>{
       t.onSound?.(({drawn:d,on})=>{const was=sndOn;drawn=d;sndOn=on;el('mute').hidden=d;if(!d)return;if(on&&!was){st.on=true;quiet=false;fails=0;heard=performance.now();sync();if(live){gate(false);note('');be='tts';if(synth)synth.cancel();ep++;fly=0;Q=[];if(!slot.s){slot.s=1;say('start',true);if(st.fresh)fresh()}else pump()}}else if(!on&&was){be='off';ep++;fly=0;if(synth)synth.cancel()}});slot();
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
-  return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.25.0
+  return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
+//@0.27.0

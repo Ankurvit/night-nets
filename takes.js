@@ -61,15 +61,17 @@ pan:{six:["भैणचोद, की छक्का ऐ! गेंद गई �
 har:{six:["भैणचोद, के छक्का सै! गेंद गी बाहर!","अरै भैणचोद! गेंद सीधी चाँद पै!","भैणचोद! इसनै कहवैं सैं छक्का!","के मारया सै भैणचोद! मज़ा आ ग्या!"],four:["भैणचोद, के शॉट सै! चौका!","चौका! भैणचोद, मज़ा आ ग्या!","भैणचोद! गोली की तरियां गी!","अरै भैणचोद! रॉकेट था यो तो!"],out:["भैणचोद! विकेट गया!","अरै भैणचोद! यो के हो ग्या!","आउट! भैणचोद, सारा सत्यानाश!","गया विकेट, भैणचोद! गया!"],drop:["भैणचोद! कैच छूट ग्या!","अरै भैणचोद! हाथ म्ह थी यार!","छूट गी! भैणचोद, इतणी आसान थी!","भैणचोद! हाथां पै मक्खन ला राख्या सै के!"]}};
 const takeKey=(who,s)=>{let h=2166136261,g=5381;for(const c of who+s){const n=c.codePointAt(0);h=Math.imul(h^n,16777619);g=Math.imul(g,33)^n}return(h>>>0).toString(36)+(g>>>0&1023).toString(36)};
 const CALMQ=/^(runs|dot|over|newbat|lose|wide)$/;
-function takeJobs(names){const J=new Map(),add=(l,pack,who,t,f)=>{const k=takeKey(who,t);J.set(pack+k,{l,p:pack,k,w:who,t,e:FEEL[f][0],s:FEEL[f][1]})},both=(l,s,f)=>{for(const x of['she','he'])f(CM.him(s,l=='hi',x))};
-  for(const l of['en','hi']){const h=l=='hi';for(const e in TAKE[l].quick)TAKE[l].quick[e].forEach((s,i)=>both(l,s,t=>add(l,'take-'+l,i%2,t,CALMQ.test(e)?'calm':'quick')));
-    for(const e in TAKE[l].shout)TAKE[l].shout[e].forEach((s,i)=>{for(const n of names)add(l,'take-'+l+'-names',i%2,s.replace(/\{n\}/g,h?CM.dev(n):n),'quick')});
+// Hindi and English have three couples, the others one
+const duos=l=>l=='en'||l=='hi'?['','-love','-fun']:[''];
+function takeJobs(names,LG){const J=new Map(),add=(l,pack,who,t,f)=>{const k=takeKey(who,t);J.set(pack+k,{l,p:pack,k,w:who,t,e:FEEL[f][0],s:FEEL[f][1]})},both=(l,s,f)=>{for(const x of['she','he'])f(CM.him(s,l=='hi',x))};
+  for(const l of LG||['en','hi']){const h=l!='en';for(const e in TAKE[l].quick)TAKE[l].quick[e].forEach((s,i)=>both(l,s,t=>{for(const d of duos(l))add(l,'take-'+l+d,i%2,t,CALMQ.test(e)?'calm':'quick')}));
+    for(const e in TAKE[l].shout)TAKE[l].shout[e].forEach((s,i)=>{for(const n of names)for(const d of duos(l))add(l,'take-'+l+'-names'+d,i%2,s.replace(/\{n\}/g,h?CM.dev(n):n),'quick')});
     if(SALT[l])for(const e in SALT[l])SALT[l][e].forEach((t,i)=>add(l,'take-'+l+'-cuss',i%2,t,'quick'));
-    for(const e in RIYA[l])RIYA[l][e].forEach((t,i)=>add(l,'take-'+l+'-names',i,t,'quick'));
-    for(const st in LINES[l]){const p='take-'+l+'-'+st;for(const[e,a]of takeLines(l,st))a.forEach(x=>x.forEach(([w,s])=>both(l,s,t=>add(l,p,w,t,st))));
+    for(const e in RIYA[l])RIYA[l][e].forEach((t,i)=>{for(const d of duos(l))add(l,'take-'+l+'-names'+d,i,t,'quick')});
+    for(const st in(LINES[l]||STORY[l]||{})){const p='take-'+l+'-'+st;for(const[e,a]of takeLines(l,st))a.forEach(x=>x.forEach(([w,s])=>both(l,s,t=>add(l,p,w,t,st))));
       for(const a of takeStories(l,st))a.forEach((s,i)=>add(l,p,i%2,s,st));const ev=STORY[l][st]&&STORY[l][st].ev;if(ev)for(const e in ev)ev[e].forEach((s,i)=>both(l,s,t=>add(l,p,i%2,t,st)))}}
   return[...J.values()]}
 // the two line exchanges of a style that need no name or number, with who says what
-const takeLines=(l,st)=>st=='cuss'?[]:Object.entries(LINES[l][st]).filter(([e])=>e!='chat'&&!/^roast/.test(e)).map(([e,a])=>[e,a.filter(s=>!/\{/.test(s)).map(s=>{const w=Math.max(0,CM.starts(s));return s.split('|').map((x,i)=>[(w+i)%2,x.trim()])})]);
-const takeStories=(l,st)=>STORY[l][st]?STORY[l][st].st:LINES[l][st].chat.filter(s=>!/\{/.test(s)&&CM.starts(s)!=1).map(s=>s.split('|').map(x=>x.trim()));
-//@0.25.0
+const takeLines=(l,st)=>st=='cuss'||!LINES[l]?[]:Object.entries(LINES[l][st]).filter(([e])=>e!='chat'&&!/^roast/.test(e)).map(([e,a])=>[e,a.filter(s=>!/\{/.test(s)).map(s=>{const w=Math.max(0,CM.starts(s));return s.split('|').map((x,i)=>[(w+i)%2,x.trim()])})]);
+const takeStories=(l,st)=>STORY[l][st]&&STORY[l][st].st?STORY[l][st].st:LINES[l][st].chat.filter(s=>!/\{/.test(s)&&CM.starts(s)!=1).map(s=>s.split('|').map(x=>x.trim()));
+//@0.27.0
