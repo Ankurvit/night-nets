@@ -64,14 +64,14 @@ const CM=(()=>{
       if(k=='start'){const d=G.mt?(G.mt.inn==1?(MATCH.toss1&&MATCH.toss1.won?'won':'lost')+G.mt.first:'inn2'+G.side):'start',r=G.mt?TOSS_IN.hi[d][0].split('|').slice(1).join('|'):'';return hindi(d,r,0)}
       const kk=k=='out'&&G.pout?'pout':k,bw=G.side=='bowl'&&BOWLX.hi[st.style][k=='six'||k=='four'?'hit':k=='out'||k=='bowled'?'wkt':'-'],pool=pure([...(LINES.hi[st.style][k]||[]),...(bw||[]),...(LINES.hi[st.style][k]?[]:EVERY.hi[k]||[]).map(x=>x.split('|').slice(1).join('|')).filter(Boolean)]);
       return hindi(kk,z&&!/\{/.test(z)?z:pool.length?pick('hp'+st.style+k+(bw?1:0),pool):'',who)}
-    let a=LINES[l][st.style][k]||EVERY[l][k],key=l+st.style+k;if(k=='start'&&G.mt){const d=G.mt.inn==1?(MATCH.toss1&&MATCH.toss1.won?'won':'lost')+G.mt.first:'inn2'+G.side;a=TOSS_IN[l][d];key=l+d}else if(G.side=='bowl'&&BOWLX[l][st.style][k=='six'||k=='four'?'hit':k=='out'||k=='bowled'?'wkt':'-']&&Math.random()<.6){const z=k=='six'||k=='four'?'hit':'wkt';a=BOWLX[l][st.style][z];key+=z}else if(G.chal&&k=='start'){a=DUEL_IN[l].start;key=l+'duel'}else if(G.mode!='chase'||k=='win'||k=='lose'){const b=a.filter(x=>!TGT.test(x));if(b.length<a.length){a=b.length?b:FREE_OVER[l];key+='free'+(b.length?'':'over')}}return deliver(turns(z||lead(l,k=='out'&&G.pout?'pout':k,pick(key,a)),who),k)}
+    let a=LINES[l][st.style][k]||EVERY[l][k],key=l+st.style+k;if(k=='start'&&G.mt){const d=G.mt.inn==1?(MATCH.toss1&&MATCH.toss1.won?'won':'lost')+G.mt.first:'inn2'+G.side;a=TOSS_IN[l][d];key=l+d}else if(G.side=='bowl'&&BOWLX[l][st.style][k=='six'||k=='four'?'hit':k=='out'||k=='bowled'?'wkt':'-']&&Math.random()<.6){const z=k=='six'||k=='four'?'hit':'wkt';a=BOWLX[l][st.style][z];key+=z}else if(G.chal&&!G.chal.daily&&k=='start'){a=DUEL_IN[l].start;key=l+'duel'}else if(G.mode!='chase'||k=='win'||k=='lose'){const b=a.filter(x=>!TGT.test(x));if(b.length<a.length){a=b.length?b:FREE_OVER[l];key+='free'+(b.length?'':'over')}}return deliver(turns(z||lead(l,k=='out'&&G.pout?'pout':k,pick(key,a)),who),k)}
   const TGT=/\{(need|t|rr|pace|balls)\}|\bchas(e|ing)\b|\btarget\b|लक्ष्य/i;
   // small talk ends by coming back to her
   const back=(l,x,who)=>{if(whole(l)){const w=starts(x),w0=w>=0?w:who;return deliver([...turns(x,w0,1),...turns(hc('back',(w0+x.split('|').length)%2),(w0+x.split('|').length)%2,1)],'chat')}return back0(l,x,who)};
   const back0=(l,x,who)=>deliver(turns(x+'|'+pick(l+'back',LEAD_IN[l].back),who),'chat');
   // cussing gets personal with the batting, never with the person, and harder the longer it goes on
   const poor=()=>st.style=='cuss'&&(G.bad||0)>=2,rst=()=>(G.bad>=4.5&&Math.random()<.6)?'roast2':'roast';
-  function chatter(){if(nat())return natTalk();const w=own[st.style+st.lang];if(TL()&&!(w&&w.length&&be!='rec'&&(!tale||tale.done))&&!G.chal)return onward();newTopic();if(poor()&&Math.random()<(G.bad>=4.5?.7:.5))return exchange(rst());const l=nextL(),who=1-lastWho,z=salty(l,'chat');if(z&&!(whole(l)&&/\{/.test(z)))return back(l,z,who);if(whole(l)){const a=LINES.hi[st.style].chat.filter(x=>!/\{/.test(x));return back(l,pick('hchat'+st.style,a),who)}if(G.chal&&Math.random()<.28)return deliver(turns(lead(l,'live',pick(l+'duellive',DUEL_IN[l].live)),who),'live');if(G.mode=='chase'&&G.balls<G.max&&G.balls>0&&Math.random()<(G.ov>2||G.team?.45:.34))return deliver(turns(lead(l,'live',pick(l+'live'+(G.team?'t':''),G.ov>2?[...LIVE[l],...(G.team?TEAM_IN[l].long:LIVE_LONG[l])]:LIVE[l])),who),'live');
+  function chatter(){if(nat())return natTalk();const w=own[st.style+st.lang];if(TL()&&!(w&&w.length&&be!='rec'&&(!tale||tale.done))&&(!G.chal||G.chal.daily))return onward();newTopic();if(poor()&&Math.random()<(G.bad>=4.5?.7:.5))return exchange(rst());const l=nextL(),who=1-lastWho,z=salty(l,'chat');if(z&&!(whole(l)&&/\{/.test(z)))return back(l,z,who);if(whole(l)){const a=LINES.hi[st.style].chat.filter(x=>!/\{/.test(x));return back(l,pick('hchat'+st.style,a),who)}if(G.chal&&!G.chal.daily&&Math.random()<.28)return deliver(turns(lead(l,'live',pick(l+'duellive',DUEL_IN[l].live)),who),'live');if(G.mode=='chase'&&G.balls<G.max&&G.balls>0&&Math.random()<(G.ov>2||G.team?.45:.34))return deliver(turns(lead(l,'live',pick(l+'live'+(G.team?'t':''),G.ov>2?[...LIVE[l],...(G.team?TEAM_IN[l].long:LIVE_LONG[l])]:LIVE[l])),who),'live');
     const o=own[st.style+st.lang];if(o&&o.length&&be!='rec'){const x=o.shift();return back(isHi(x)?'hi':'en',x,who)}return back(l,pick(l+st.style+'chat',LINES[l][st.style].chat),who)}
   // ---------- the running conversation. A story is told a line at a time between balls. When a ball is bowled they stop, talk about the ball, and go on from the very next line
   let tale=null;const told={};const TL=()=>typeof STORY!='undefined'&&STORY.en[st.style]?STORY:null,storyL=()=>{const l=tale&&!tale.done&&langs().includes(tale.l)?tale.l:nextL();return l};
@@ -92,6 +92,8 @@ const CM=(()=>{
   const packOf=(l,p)=>REC.duo&&(p==''||p=='-names')?REC.duo(l,p,st.style):'take-'+l+p;
   const whole1=(l,pack,who,s,k)=>{const x=him(s,l=='hi',G.sex);return{raw:[x],text:x,who,hi:l!='en',tp:[packOf(l,pack),takeKey(who,x)],k}};
   const quick=(l,e,who)=>{const a=by(TAKE[l].quick[e]||[],who);const x=HUMAN.choose(a,q=>q,!/^(dot|runs|wide|air)$/.test(e));return x==null?[]:[whole1(l,'',who,x,e)]};
+  // Rohit! What a shot! The name first, then the line, in one breath and by one voice. Never in front of a line that swears
+  const called=(a,k,big)=>{const o=(k=='out'&&G.pout?G.oname:k=='newbat'?G.nb&&G.nb.name:G.name)||'',m=a.length&&o&&!/^\s*(player|batter)/i.test(o)&&REC.nameOf&&Math.random()<big?REC.nameOf(o,a[0].who,st.style):null;return m?[{...a[0],nm:m,name:o.split(' ')[0]},...a.slice(1)]:a};
   function natural(k){const l=storyL(),s=st.style,who=1-lastWho,run=!!tale&&!tale.done&&tale.k>0,e=QK[k]||k,L=Object.fromEntries(takeLines(l,s)),pair=()=>{const a=L[e]||L[e=='bowled'?'out':e]||[];const x=a.length?HUMAN.choose(a,q=>q[0][1],BIG.test(e)):null;return x?x.map(([w,x])=>whole1(l,'-'+s,w,x,k)):[]};
     if(s=='cuss'&&SALT[l]&&SALT[l][e=='bowled'?'out':e]&&Math.random()<.75){const b=by(SALT[l][e=='bowled'?'out':e],who).map(x=>({raw:[x],text:x,who,hi:true,tp:['take-'+l+'-cuss',takeKey(who,x)],k})).filter(t=>REC.take(...t.tp)),t=HUMAN.choose(b,q=>q.text,true);if(t)return deliver([t],k)}
     if(s=='boring'){if((e=='dot'||e=='runs')&&run&&Math.random()<.6)return[];const p=pair(),V=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];return deliver(p.length?p:V?[whole1(l,'-'+s,who,V[who],k)]:quick(l,e,who),k)}
@@ -101,13 +103,13 @@ const CM=(()=>{
     if(rx&&(e=='fifty'||e=='ton'||Math.random()<.6)){const f=full(who);if(f.length)return deliver(f,k)}
     if(e=='dot'||e=='runs'){const r=Math.random();if(run&&r<.4||HUMAN.dull(e,s))return[];const p=r>.86&&s!='romance'?pair():[];return deliver(p.length?p:quick(l,e,who),k)}
     if(e=='over'&&Math.random()<.4)return[];
-    if(!BIG.test(e))return deliver(quick(l,e,who),k);
+    if(!BIG.test(e))return deliver(/^(newbat|fifty|ton|drop)$/.test(e)?called(quick(l,e,who),k,e=='drop'?.3:.9):quick(l,e,who),k);
     if(s!='romance'&&(s=='serious'&&Math.random()<.7||Math.random()<.3)&&L[e]&&L[e].length)return deliver(pair(),k);
     // the romantic pair: while the ball is in play both of them talk about the cricket. The flirting waits for the quiet between balls
-    if(s=='romance')return deliver([...quick(l,e,who),...quick(l,e,1-who)],k);
+    if(s=='romance')return deliver(called([...quick(l,e,who),...quick(l,e,1-who)],k,.65),k);
     // the shout, with the name when there is a take of it, and the other one answers
     const nm=(k=='out'&&G.pout?G.oname:G.name)||'',n0=nm.split(' ')[0].toLowerCase(),n1=n0&&n0[0].toUpperCase()+n0.slice(1),sh=n1&&TAKE[l].shout[e=='bowled'?'out':e].map((x,i)=>[whole1(l,'-names',i%2,x.replace(/\{n\}/g,l!='en'?dev(n1):n1),k),i%2]).filter(x=>x[1]==who&&REC.take(x[0].tp[0],x[0].tp[1]))||[];
-    const a=sh.length&&Math.random()<.6?[sh[0][0]]:quick(l,e,who),ev=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];
+    const a=sh.length&&Math.random()<.6?[sh[0][0]]:called(quick(l,e,who),k,.65),ev=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];
     return deliver(ev&&a.length?[...a,whole1(l,'-'+s,1-who,ev[1-who],k)]:a,k)}
   // somebody has gone to get the ball: talk about that and nothing else
   function fetch_(e){if(!e||!live||!st.on||quiet||paused||be=='off'||be=='rec'&&!nat()||st.style=='boring')return;const l=st.lang=='both'?(tale&&!tale.done?tale.l:nextL()):st.lang,who=1-lastWho,x=quick(l,e,who);if(!x.length||be=='rec'&&REC.take(x[0].tp[0],x[0].tp[1])===false)return;const u=/^at/.test(e);if(u&&(fly||Q.some(t=>t.f_)))return;Q=tag(deliver(x,/jump|found|good|hot|got/.test(e)?'drop':'live'),'live').map(t=>({...t,f_:1}));pump()}
@@ -224,4 +226,4 @@ const CM=(()=>{
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
   return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.28.0
+//@0.29.0

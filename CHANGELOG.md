@@ -2,6 +2,20 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.29.0 (2026-12-27)
+
+**Daily challenge, a new home screen, and names out loud**
+
+- A new short target every day, like 14 off 6 against spin on Mars. Everybody gets the same balls, and you get one try that counts.
+- Your streak grows every day you play, win or lose. One missed day a week is forgiven.
+- Points for runs, wickets, wins, dot balls and fetching the ball. Your total is at the top of the home screen. They never go down.
+- Six ranks to climb, from Gully Kid to Legend.
+- Share your daily result on WhatsApp with one tap.
+- When the scores are level there is a super over: one over each and two wickets, and again if that is level too. In live matches as well.
+- A new home screen: Ground, Match length, Difficulty and Weather each have their own button that says what it changes.
+- Maya and Raja call players by name, from 1,200 recorded names, at fours, sixes, wickets and milestones.
+- Bhojpuri, Punjabi and Haryanvi now have human voices.
+
 ## 0.28.0 (2026-12-27)
 
 **Opens much faster, three new languages, and a controls screen**

@@ -77,7 +77,7 @@ def home_screen_has_the_right_buttons(t):
 @test
 def panels_open_and_close(t):
     g=t.page()
-    for b,p,x in(('#vnb','#vn','#vnx'),('#tmo','#tm1','#tmx'),('#mpo','#mp','#mpx')):
+    for b,p,x in(('#vnb [data-p=gnd]','#vn','#vnx'),('#tmo','#tm1','#tmx'),('#mpo','#mp','#mpx')):
         g.click(b);check(g.is_visible(p),p+' did not open');g.click(x);check(not g.is_visible(p),p+' did not close')
     g.click('#cmi');check(g.is_visible('#com'),'commentary did not open')
 @test
@@ -124,10 +124,10 @@ def left_handers_turn_everything_round(t):
 # ---------- coming and going
 @test
 def leaving_a_match_and_resuming_it(t):
-    g=t.page();g.evaluate("G.ov=5;MATCH.begin('bat',true);run(2);G.runs=7;G.balls=3;save();$('quit').click()");check(g.evaluate("document.body.className=='menu'"),'did not reach the menu');check(g.is_visible('#rs') and '7/0' in g.text_content('#rs'),g.text_content('#rs'));g.click('#rs');check(g.evaluate("[G.runs,G.balls,G.ov]")==[7,3,5],'score was lost')
+    g=t.page();g.evaluate("G.ov=5;MATCH.begin('bat',true);run(2);G.runs=7;G.balls=3;save();$('quit').click()");check(g.evaluate("document.body.className=='menu'"),'did not reach the menu');check(g.is_visible('#rs') and '7 runs, 0 out' in g.text_content('#rs'),g.text_content('#rs'));g.click('#rs');check(g.evaluate("[G.runs,G.balls,G.ov]")==[7,3,5],'score was lost')
 @test
 def every_ground_can_be_picked_and_is_remembered(t):
-    g=t.page(2);n=g.evaluate('VN.LIST.length');check(n==6,n);g.click('#vnb')
+    g=t.page(2);n=g.evaluate('VN.LIST.length');check(n==6,n);g.evaluate('VN.open(true)')
     for i in range(n):g.click(f'#vnl button:nth-child({i+1})');g.wait_for_function(f'S.v=={i}',timeout=30000)
     g.reload(wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);check(g.evaluate('S.v')==n-1,'the ground was forgotten')
 # ---------- gully cricket
@@ -142,7 +142,7 @@ def gully_house_rules(t):
 @test
 def gully_one_tip_one_hand_is_a_setting(t):
     g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>[true,false].map(on=>{GLY.tip=on;let n=0;for(let i=0;i<300;i++){home();const q=MEN[3];q.x=0;q.z=20;B={p:[0,.8,20],v:[2,1,0],t:1,first:9,air:true,th:0,tip:1};G.st='field';W={k:'drive',hit:2,th:0};RND=random;G.wk=0;G.balls=3;take(q,.3);if(B.catch)n++;G.q=[]}return n/300})""");check(.25<r[0]<.75 and r[1]==0,r)
-    g.evaluate("$('quit').click()");g.click('#vnb');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(g.is_visible('#wxr'),'the weather cannot be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
+    g.evaluate("$('quit').click()");g.evaluate('VN.open(true)');check(g.is_visible('#gyt'),'no switch for one tip one hand');check(g.is_visible('#wxr'),'the weather cannot be chosen in the gully');a=g.text_content('#gyt');g.click('#gyt');check(a!=g.text_content('#gyt'),'the switch does nothing')
 FETCH="""window.toFetch=(k,o={})=>{home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};G.st='hold';G.t=0;window.FIN=0;G.q=[FT.trip(k)];G.fin=()=>{FIN=1;next()};let n=0;while(!FT.now&&n++<60)step(1/60)};
 window.fetchPlay=(how,upto,max=70)=>{let n=0,seen=[],taps=0;while(FT.now&&n++<max*60){const m=FT.now;if(seen[seen.length-1]!=m.stage)seen.push(m.stage);if(m.stage==upto)break;if(m.stage=='ask')m.tap();else if(how=='well'){if(m.stage=='search'){m.good&&m.pick()}else if(m.stage=='reach'&&m.dn){m.rel&&m.up()}else if(m.good){m.tap();taps++}}else if(how=='badly'&&n%50==0&&m.stage!='search'&&!m.good){m.tap();m.up();taps++}step(1/60)}return{s:+(n/60).toFixed(1),seen:seen.join(' '),taps,on:!!FT.now,fin:window.FIN}};
 window.clean=()=>[!FT.now,$('gmg').hidden,$('fsk').hidden,!document.body.dataset.mini,document.body.className=='play',G.st=='run',!star.bare,!(star.y>0),!$('fsp')||$('fsp').hidden];0"""
@@ -197,7 +197,7 @@ def gully_plays_on_in_any_weather(t):
 # ---------- weather
 @test
 def weather_can_be_picked_everywhere(t):
-    g=t.page(2);g.click('#vnb');bad=[]
+    g=t.page(2);g.evaluate('VN.open(true)');bad=[]
     for v in range(6):
         g.evaluate("v=>VN.use(v)",v);names=g.evaluate("[...document.querySelectorAll('#wxr button')].filter(b=>b.offsetParent).map(b=>b.dataset.k)");want=[k for k in('sunny','cloudy','rain','windy','snow','random') if not(v==4 and k=='snow')];check(names==want,f'ground {v}: {names}')
         for k in want:
@@ -291,7 +291,7 @@ def commentators_are_maya_and_raja(t):
             if os.path.exists(f):
                 q=open(f,'rb').read();n=int.from_bytes(q[:4],'little');ix=json.loads(q[4:4+n]);k=g.evaluate("([l,s])=>[...STORY[l][s].st.flatMap((x,i)=>x.map((_,k)=>'s'+i+'-'+k)),...Object.entries(STORY[l][s].ev).flatMap(([e,a])=>a.map((_,i)=>e+i))]",[l,s]);miss=[x for x in k if x not in ix];check(not miss,f'{l} {s}: not recorded {miss}')
 # ---------- natural commentary: whole takes only
-NAT=BOX+""";Object.defineProperty(REC,'nat',{get:()=>true,configurable:true});REC.take=(p,k)=>!window.NOTAKE;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({who:t.who,k:t.k,chat:!!t.chat,raw:t.raw.join(' '),n:t.raw.length,tp:t.tp||null,at:performance.now()});return'ok'};0"""
+NAT=BOX+""";Object.defineProperty(REC,'nat',{get:()=>true,configurable:true});REC.take=(p,k)=>!window.NOTAKE;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({who:t.who,k:t.k,chat:!!t.chat,raw:t.raw.join(' '),n:t.raw.length,tp:t.tp||null,nm:t.nm||null,at:performance.now()});return'ok'};0"""
 @test
 def natural_commentary_is_whole_lines_with_names_only_at_big_moments(t):
     for lang in('en','hi'):
@@ -346,6 +346,47 @@ def every_style_has_its_own_couple(t):
         check('take-'+l+d in r['P'] or s=='boring',f'{l} {s}: the shouts are not by its own couple {r["P"]}');check(set(r['P'])<=ok,f'{l} {s}: a voice from another couple {r["P"]}');check(r['none']==[False,False],f'{l} {s}: a pack that does not exist was not refused {r["none"]}')
     check(ask and not [a for a in ask if a not in S],f'asked for packs that do not exist {sorted(set(ask)-set(S))}')
 @test
+def players_are_called_by_name(t):
+    # the commentator shouts the name of the player and then the line, in one breath, by the same voice, in every style and language. Lines about somebody without a recording stay as they are
+    S=['take-en','take-hi']+[f'take-{l}-{x}' for l in('en','hi') for x in('love','fun','romance','funny','cuss','argue','serious','boring')];ask=[]
+    d=os.path.join(ROOT,'voices');real=os.path.exists(os.path.join(d,'nm-main-0.bin'))
+    def names(r):
+        n=r.request.url.split('/')[-1].split('.')[0];ask.append(n)
+        if real:r.fulfill(body=open(os.path.join(d,n+'.bin'),'rb').read(),content_type='application/octet-stream');return
+        j=json.dumps({w+k:[0,4] for w in'01' for k in('rohit','ria','nini','snil')}).encode();r.fulfill(body=len(j).to_bytes(4,'little')+j+b'aaaa',content_type='application/octet-stream')
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/voices/index.json*',lambda r:r.fulfill(json={'v':'t','take':1,'packs':[],'at':{},'sets':S,'nm':100}));c.route('**/voices/take-*',lambda r:r.fulfill(body=b'\2\0\0\0{}',content_type='application/octet-stream'));c.route('**/voices/nm-*',names)
+    g=t.page(2,ctx=c);g.evaluate("REC.init()");g.evaluate("window.realName=REC.nameOf;0");g.evaluate(NAT)
+    check(g.evaluate("REC.snd('Pooja')==REC.snd('Puja')&&REC.snd('Vivek')!=REC.snd('Bibek')&&REC.snd('Laxmi')==REC.snd('Lakshmi')"),'names that sound alike are not one recording')
+    for l,s,p in(('en','serious','main'),('hi','funny','fun'),('en','romance','love'),('hi','argue','main')):
+        r=g.evaluate("""async([l,s])=>{SAID.length=0;await box(s,l);G.name='ROHIT KUMAR';realName('Rohit',0,s);await zz(500);for(let i=0;i<9;i++)for(const k of['six','four','out','fifty']){G.oname='ROHIT KUMAR';G.pout=true;await zz(300);ends(k)}await zz(500);const A=SAID.filter(x=>x.nm).map(x=>[x.who,x.nm[0],x.nm[1],x.chat||0]);SAID.length=0;G.name='XQZTV';G.oname='XQZTV';for(let i=0;i<6;i++){ends(['six','four'][i%2]);await zz(200)}const B=SAID.filter(x=>x.nm).length;$('quit').click();return{A,B}}""",[l,s])
+        check(len(r['A'])>=4,f'{l} {s}: the name was hardly ever called {r["A"]}');check(all(a[1].startswith('nm-'+p+'-') and a[2]==f'{a[0]}rohit' for a in r['A']),f'{l} {s}: the name is by another voice {r["A"][:4]}');check(r['B']==0,f'{l} {s}: a name that was never recorded')
+    check(len(set(ask))<=16,f'too many name packs were fetched {len(set(ask))}')
+@test
+def regional_voices_are_human(t):
+    # Bhojpuri, Punjabi and Haryanvi are spoken by the same three couples as Hindi and English, and every story line has a recording
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'nm-main-0.bin')):print('    no recordings in this folder');return
+    sets=set(json.load(open(os.path.join(d,'index.json')))['sets']);g=t.page(2)
+    for l in('bho','pan','har'):
+        want={f'take-{l}{x}' for x in('','-love','-fun','-romance','-funny','-cuss','-argue','-serious','-boring')};check(want<=sets,f'{l}: packs missing {want-sets}');check(f'take-{l}-names' not in sets,f'{l}: the old robotic names are still there')
+        for x,s in(('love','romance'),('fun','funny'),('fun','cuss'),('','argue'),('','serious'),('','boring')):
+            r=g.evaluate("async([l,s])=>{if(!REC.man)await REC.init();return[REC.duo(l,'',s),takeStories(l,s).length]}",[l,s]);check(r==[f"take-{l}{'-'+x if x else ''}",2],f'{l} {s}: {r}')
+        for p in want:
+            b=open(os.path.join(d,p+'.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);check(len(j)==(131 if re.fullmatch(r'take-...(-love|-fun)?',p) else 48 if p.endswith('cuss') else 32),f'{p}: {len(j)} lines');check(all(4+h+a+z<=len(b) and z>1500 for a,z in j.values()),f'{p}: a broken recording')
+@test
+def all_name_recordings_are_there(t):
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'nm-main-0.bin')):print('    no name recordings in this folder');return
+    check(json.load(open(os.path.join(d,'index.json'))).get('nm')==100,'the site is not told about the names')
+    N=[];g=t.page(2)
+    for c in('main','love','fun'):
+        n=0
+        for i in range(100):
+            b=open(os.path.join(d,f'nm-{c}-{i}.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);n+=len(j);check(all(4+h+a+z<=len(b) and z>1500 for a,z in j.values()),f'{c} {i}: a broken recording')
+            if c=='main':N+=list(j)
+        check(n==2400,f'{c}: {n} recordings instead of 2400')
+    miss=g.evaluate("K=>TEAM.list.map(p=>p.name).filter(n=>!K.includes('0'+REC.snd(n)))",N);check(not miss,f'players of the own team without a recording {miss}')
+@test
 def romance_is_for_the_quiet_moments(t):
     # while the ball is in play both of them talk about the cricket, in every place and language, and with every kind of voice. They still flirt between balls
     for lang,v in(('hi',5),('en',0),('bho',4),('pan',5),('har',1)):
@@ -361,6 +402,23 @@ def net_practice_has_no_romance(t):
     g=t.page(2);r=g.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),b=document.querySelector('#cst [data-k=romance]'),o={};b.onclick();o.home=[CM.st.style,b.hidden];start('nets');await w(1500);CM.open(true);o.nets=[CM.st.style,b.hidden||getComputedStyle(b).display=='none',JSON.parse(localStorage.getItem('nn_com')).style];CM.open(false);$('quit').click();await w(100);o.back=[CM.st.style,b.hidden];MATCH.begin('bat',true);await w(1500);o.match=[CM.st.style,b.hidden];$('quit').click();await w(100);
       start('nets');await w(600);document.querySelector('#cst [data-k=boring]').onclick();$('quit').click();await w(100);o.chosen=CM.st.style;b.onclick();SIR.open&&SIR.open();return o}""");print('   ',r)
     check(r['home']==['romance',False],f'{r}');check(r['nets'][0]=='serious' and r['nets'][1],'net practice still has romance');check(r['nets'][2]=='romance','the chosen style was lost');check(r['back']==['romance',False]==r['match'],'romance did not come back after the nets');check(r['chosen']=='boring','a style picked in the nets was not kept')
+@test
+def home_screen_says_what_each_button_changes(t):
+    # four buttons with a name and the present value. Each opens only its own setting, and the button shows the new value afterwards. A saved match and a new match cannot be mixed up
+    for w,h in((390,740),(360,600),(740,360)):
+        c=t.b.new_context(viewport={'width':w,'height':h});t.open.append(c);g=t.page(2,ctx=c);g.evaluate("RAIN.sky='cloudy';RAIN.pct=75;G.ov=10;G.diff=6;VN.use(5);menuUI();0")
+        T=g.evaluate("[...document.querySelectorAll('#vnb button')].map(b=>[b.dataset.p,b.firstChild.textContent,b.lastChild.textContent])");print('   ',w,T);check([x[1] for x in T]==['Ground','Match length','Difficulty','Weather'],f'{T}');check(T[1][2]=='10 overs each' and T[2][2]=='6 of 10, tricky' and '75%' in T[3][2] and T[3][2][0]=='C',f'{T}');check(g.text_content('#go')=='Play','a new player should just see Play');check(g.text_content('#vnb p')=='Your match','wrong heading')
+        O={'gnd':'#vnl','len':'#fmt','lvl':'#dfr','wx':'#wxr'}
+        for k,q in O.items():
+            g.click(f'#vnb [data-p={k}]');see=[a for a,b in O.items() if g.is_visible(b)];check(see==[k],f'{k} opens {see}');check(g.text_content('#vnh')==dict((x[0],x[1]) for x in T)[k],'the page has the wrong title')
+            if k=='len':g.click('#fmt [data-k="2"]')
+            if k=='wx':check(g.is_visible('#rnr'),'no slider for the rain');g.click('#wxr [data-k=sunny]')
+            g.click('#vnx')
+        U=g.evaluate("[...document.querySelectorAll('#vnb button b')].map(b=>b.textContent)");check(U[1]=='2 overs each' and U[3]=='Clear sky' or U[3].lower().startswith('s') or 'clear' in U[3].lower(),f'the buttons did not follow {U}');check(U[1]=='2 overs each',f'{U}')
+        g.evaluate("G.ov=10;MATCH.begin('bat',true);run(2);G.runs=0;G.wk=4;G.balls=9;save();$('quit').click()");a=g.evaluate("[$('rs').innerText,$('go').textContent,document.querySelector('#vnb p').textContent]");print('   ',a);check('Continue your last match' in a[0] and '4 out' in a[0] and a[1]=='Play new match' and a[2]=='Start a new match',f'{a}')
+        z=g.evaluate("""()=>{const m=$('menu'),r=x=>x.getBoundingClientRect(),bad=[];for(const b of[...document.querySelectorAll('#vnb button,#rs,#go,#ic4 button')]){const q=r(b);if(q.width<44||q.height<44)bad.push([b.id||b.dataset.p,q.width|0,q.height|0]);if(b.scrollWidth>b.clientWidth+1)bad.push(['wide',b.id||b.dataset.p])}return{bad,over:m.scrollHeight-m.clientHeight}}""");check(not z['bad'],f'{w}: {z}');print('   ',w,'scroll',z['over'])
+        if os.environ.get('SHOT'):g.screenshot(path=f'/tmp/home{w}.png')
+        t.close()
 # ---------- stepping out, sweeps and scoops
 SHOT="""window.setB=(z,kmh=90,x=0)=>{newBall();const t=D.t;D=Object.assign(sim(kmh/3.6,x,z,0,0),{kmh,pz:z,name:'x',mov:'',t})};window.upTo=T=>{let n=0;while(D.t<T&&G.st=='run'&&n++<4000)step(1/240)};window.after=()=>{let n=0;while(G.st=='run'&&n++<900)step(1/240)};window.CC=(k,out)=>tz(D,ZC[k]+(out?STEP:0))-LEAD;0"""
 @test
@@ -541,7 +599,7 @@ def uploaded_face_keeps_its_proportions(t):
 @test
 def photo_asks_man_or_woman(t):
     g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();document.querySelectorAll('#tel .ed')[2].click();const p=TEAM.list[2];p.hair='long';const a=$('phl').hidden;$('phl').hidden=false;document.querySelector('#phl [data-k=he]').click();return[a,p.sex,p.hair,$('phl').hidden,$('pn2').maxLength]}""");check(r==[True,'he','short',True,18],f'{r}')
-def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False):
+def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
     c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
@@ -549,6 +607,8 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False):
     for g in P:g.evaluate(READ('drive_team.js' if team else 'drive_against.js'))
     if eleven:
         for g in P:g.evaluate("()=>{TEAM.on=true;TEAM.sync();window.SAVED=localStorage.getItem('nn_team2');for(const p of TEAM.list)p.rb=1;for(const p of TEAM.list.slice(0,4))p.rb=3}")
+    if tie:
+        for g in P:g.evaluate("()=>{const d=MATCH.done;window.SOS=0;MATCH.done=()=>{if(G.mt&&!G.mt.so){G.runs=G.card.runs=20}else SOS++;d()}}")
     a,h=P;a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="{sky}"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
     h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.fill('#mpn','Rohan');h.fill('#mpi',code);h.click('#mpj');h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
     h.wait_for_function(f'S.v=={ven}',timeout=20000) # the friend's phone follows the settings
@@ -571,6 +631,8 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False):
     if team:q=[g.evaluate("MP.joint.map(p=>[p.name,p.rb,p.rw,p.bt,p.bh,p.kp].join()).join('|')") for g in P];check(q[0]==q[1],f'the two phones know different skills {q}')
     if eleven:
         r=[g.evaluate("[window.PKN||0,localStorage.getItem('nn_team2')==SAVED,MP.team?1:0,TEAM.club]") for g in P];print('   ',r);check(r[0][0]+r[1][0]>0,f'nobody was asked who bats next {r}');check(r[0][1] and r[1][1],'a match changed a saved team')
+    if tie:
+        r=[g.evaluate("[SOS,$('ttl').textContent,$('sub').textContent]") for g in P];print('   ',r);check(r[0][0]>=2 and r[0][0]==r[1][0],f'no super over {r}');check({r[0][1],r[1][1]} in({'You won the super over','You lost the super over'},{'It is a tie'}),f'the phones disagree {r}')
     k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}');L=sum([g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(L)>3 and len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
 @test
 def two_phones_against_each_other(t):two(t,0,False)
@@ -779,6 +841,30 @@ def commentators_say_less_and_do_not_repeat_themselves(t):
 def commentators_talk_like_people(t):
     g=t.page(2);r=g.evaluate("""()=>{const o={};for(const s of['argue','funny','romance','serious','boring']){const a=[];let snd=0;for(let i=0;i<900;i++){a.push(HUMAN.over(s,{who:0,chat:true},{who:1}));HUMAN.reset();if(HUMAN.sound(s,{who:0,chat:true,k:'chat'},false))snd++}o[s]=[a.filter(x=>x>0).length/900,a.filter(x=>x<-.2).length/900,Math.max(...a),Math.min(...a),snd/900]}HUMAN.reset();const w=[];for(let i=0;i<60;i++){const z=HUMAN.sound('funny',{who:0,k:'out',i:0},false);if(z)w.push(z[1])}o.out=[w.length,w.every(x=>x===1)];return o}""");print('    ',r)
     check(r['argue'][0]>.55 and r['argue'][2]<.6,'they do not talk over each other in an argument');check(r['boring'][0]==0 and r['boring'][1]>.6,'boring must be slow');check(r['romance'][1]>.3,'nobody stops to think');check(all(.02<r[s][4]<.4 for s in('argue','funny','romance','serious','boring')),'too many or too few sounds');check(10<r['out'][0]<50 and r['out'][1],'a wicket gets a gasp from the other one, not every time')
+@test
+def daily_challenge_is_the_same_for_everybody(t):
+    a=t.page(2);b=t.page(2);P="Array.from({length:200},(_,i)=>JSON.stringify(DAILY.plan(20000+i)))";x,y=a.evaluate(P),b.evaluate(P);check(x==y,'two phones have different challenges');D=[json.loads(q) for q in x];check(all(6<=d['balls']<=12 and 1.2<=d['target']/d['balls']<=2.4 and d['wk'] in(2,3) for d in D),'an impossible target');check({d['ven'] for d in D}==set(range(6)) and {d['kind'] for d in D}=={'fast','medium','spin'},'not enough variety')
+    J="""()=>{window.DAYN=20814;DAILY.ui();$('day').click();$('dyg').click();run(.1);const o=[];for(let i=0;i<6;i++){G.balls=i;newBall();o.push([D.kmh.toFixed(2),D.pz.toFixed(3),D.mov].join())}return[o,G.max,G.target,G.wmax,G.team]}""";x,y=a.evaluate(J),b.evaluate(J);check(x==y,f'different balls {x} {y}')
+@test
+def daily_challenge_counts_once_and_the_streak_grows(t):
+    g=t.page(2);PLAY="""w=>{DAILY.open();$('dyg').click();run(.2);let n=0;while(document.body.className=='play'&&n++<40){if(!$('sb').hidden)MATCH.shut();W=null;B=null;RN.done=0;result(w?4:'W',w?'FOUR':'BOWLED','','big');for(let i=0;i<40&&G.st=='hold';i++){G.t=99;run(.05)}run(.1)}const s=[DAILY.st.pts,DAILY.st.streak,DAILY.st.day.won,$('ttl').textContent];$('quit').click();return s}"""
+    g.evaluate("()=>{window.DAYN=20814;TEAM.on=true;TEAM.sync();DAILY.ui()}");a=g.evaluate(PLAY,True);check(a[2]==1 and a[1]==1 and 100<a[0]<=200,a);b=g.evaluate(PLAY,True);check(b[0]==a[0] and b[1]==1,f'practice changed the score {b}');check(g.evaluate("TEAM.on&&G.seed==null&&!DAILY.mode"),'the team was not put back')
+    r=g.evaluate("""f=>{const o=[],P=eval(f);for(const d of[20815,20816,20818,20819,20821,20822]){window.DAYN=d;DAILY.ui();const p=DAILY.st.pts,s=P(d!=20816);o.push([s[1],Math.round(s[0]-p)])}return o}""",PLAY);print('    ',r);check([x[0] for x in r]==[2,3,4,5,1,2],f'the streak is wrong {r}');check(r[1][1]==20 and r[2][1]>r[1][1],'points for losing or winning are wrong')
+@test
+def leaving_the_daily_challenge_uses_the_try(t):
+    g=t.page(2);r=g.evaluate("""()=>{window.DAYN=20814;DAILY.ui();DAILY.play();run(.2);$('quit').click();const a=!!DAILY.st.day.done;DAILY.play();run(.2);W=null;result(0,'DOT','','');$('quit').click();return[a,DAILY.st.day.done,DAILY.st.day.won,DAILY.st.streak]}""");check(r==[False,1,0,1],r)
+@test
+def points_follow_the_rules_and_never_go_down(t):
+    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=false;const o={},P=()=>DAILY.st.pts,go=(d,side,r,ran=0)=>{G.diff=d;VN.use(0);RAIN.sky='sunny';MATCH.begin(side,true);run(.3);const p=P();W=null;B=null;RN.done=0;result(r,'X','','',true,ran);const z=P()-p;$('quit').click();return Math.round(z*10)/10};o.one=go(5,'bat',1);o.four=go(5,'bat',4);o.six=go(5,'bat',6);o.hard=go(10,'bat',6);o.easy=go(1,'bat',6);o.wk=go(5,'bowl','W');o.dot=go(5,'bowl',0);o.gave=go(5,'bowl',6);o.out=go(5,'bat','W');DAILY.begin();const p=P();G.diff=5;DAILY.match(true);o.win=P()-p;DAILY.match(false);DAILY.add(-50);DAILY.add(NaN);o.same=P()-p;$('nets').click();return o}""");print('    ',r);check([r[k] for k in('one','four','six','hard','easy','wk','dot','gave','out','win','same')]==[1,6,10,20,2,20,1,0,0,50,50],r)
+    n=g.evaluate("DAILY.st.pts");g.reload();g.wait_for_function("typeof DAILY!='undefined'&&DAILY.st.day&&!document.getElementById('load')",timeout=60000);check(g.evaluate("DAILY.st.pts")==n,'points were lost')
+@test
+def level_scores_go_to_a_super_over(t):
+    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=false;VN.use(0);RAIN.sky='sunny';const o={rounds:0,log:[]};G.ov=2;MATCH.begin('bat',true);run(.3);const fin=(r,w)=>{G.runs=r;G.card.runs=r;G.wk=w||0;G.balls=G.max;MATCH.done()};const past=()=>{for(let i=0;i<80&&$('sb').hidden;i++){G.t=99;run(.1)}$('sbg').click();run(.3)};
+      fin(14);past();fin(14);o.t1=$('sbt').textContent;o.first=1;past();o.log.push([G.side,G.max,G.wmax,G.mt.so.n]);fin(7);past();o.log.push([G.side,G.target,G.wmax]);fin(7);o.t2=$('sbt').textContent;past();o.log.push([G.side,G.mt.so.n]);fin(9);past();G.runs=10;G.card.runs=10;MATCH.done();o.end=$('ttl').textContent;o.sub=$('sub').textContent;o.ov=G.ov;return o}""");print('    ',r)
+    check(r['t1']=='Super over' and r['t2']=='Super over',r);check(r['log'][0]==['bowl',6,2,1] and r['log'][1]==['bat',8,2] and r['log'][2]==['bat',2],f'wrong order or length {r["log"]}');check('super over' in r['end'] and '14' in r['sub'] and r['ov']==2,r)
+    r=g.evaluate("""()=>{$('quit').click();G.ov=2;MATCH.begin('bat',true);run(.3);G.runs=G.card.runs=9;G.balls=G.max;MATCH.done();for(let i=0;i<80&&$('sb').hidden;i++){G.t=99;run(.1)}$('sbg').click();run(.2);G.runs=G.card.runs=9;G.balls=G.max;MATCH.done();$('sbg').click();run(.2);const r=playMatch.length;$('quit').click();return[G.ov,document.body.className]}""");check(r==[2,'menu'],f'leaving in a super over {r}')
+@test
+def two_phones_play_a_super_over(t):two(t,0,False,tie=True)
 @test
 def a_fielder_placed_by_hand_stays_there(t):
     g=t.page(2);g.evaluate("()=>{CM.st.on=false;TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand='r');MATCH.theirs().forEach(p=>p.hand='r');VN.use(0);RAIN.sky='sunny';G.ov=2;MATCH.begin('bowl',true);run(1)}")
