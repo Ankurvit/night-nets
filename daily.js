@@ -30,7 +30,7 @@ const DAILY=(()=>{const el=i=>document.getElementById(i),RANK=[['Gully Kid',0],[
   function leave(){if(!mode)return;if(mode=='try'&&st.day&&st.day.on&&!st.day.done)settle(false,G.runs,G.balls,G.wk);mode='';RAIN.day='';const w=was;was=null;if(w){TEAM.on=w.on;G.ov=w.ov;TEAM.sync();VN.use(w.ven,1)}ui()}
   // ---------- what is on the screen
   const many=(n,w)=>n+' '+w+(n==1?'':'s'),left=()=>{const m=Math.ceil(toNext()/6e4);return floor(m/60)+' h '+m%60+' min'};
-  function words(){const d=st.day,P=plan(d.n),date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});return'Night Nets daily, '+date+': '+P.text+'.\n'+(d.won?'Got them with '+(P.balls-d.balls)+(P.balls-d.balls==1?' ball':' balls')+' left.':'I made '+d.runs+'.')+' '+st.streak+(st.streak==1?' day':' days')+' in a row.\nSame balls for everybody. Your turn: '+LINK}
+  function words(){const d=st.day,P=plan(d.n),date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'});return'Night Nets Cricket daily, '+date+': '+P.text+'.\n'+(d.won?'Got them with '+(P.balls-d.balls)+(P.balls-d.balls==1?' ball':' balls')+' left.':'I made '+d.runs+'.')+' '+st.streak+(st.streak==1?' day':' days')+' in a row.\nSame balls for everybody. Your turn: '+LINK}
   function ui(){const d=fresh(),P=plan(d.n),s=alive(),k=rank();el('pts').innerHTML='<b></b><span></span>';el('pts').firstChild.textContent=num(st.pts)+(floor(st.pts)==1?' point':' points');el('pts').lastChild.textContent=RANK[k][0]+(s?', '+s+(s==1?' day':' days')+' in a row':'');
     el('day').className=d.done?'dn':'';el('day').innerHTML='<b></b><span></span>';el('day').firstChild.textContent=d.done?'Daily challenge '+(d.won?'won':'played'):'Daily challenge';el('day').lastChild.textContent=d.done?'Next one in '+left():'Get '+P.text;if(!el('dy').hidden)sheet()}
   function sheet(){const d=st.day,P=plan(d.n),k=rank(),nx=RANK[k+1],s=alive();el('dyt').textContent='Get '+P.text+'.';el('dyw').textContent='You have '+P.wk+' wickets. Everybody in the world gets the same '+P.balls+' balls today.';
@@ -41,4 +41,4 @@ const DAILY=(()=>{const el=i=>document.getElementById(i),RANK=[['Gully Kid',0],[
     if(st.day&&st.day.on&&!st.day.done&&st.day.n)settle(false,0,0,0); // the game was closed in the middle of a try
     el('day').onclick=open;el('pts').onclick=open;el('dyx').onclick=shut;el('dyg').onclick=()=>GUIDE.before(play);addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('dy').hidden){e.preventDefault();shut()}});setInterval(()=>{if(document.body.className.includes('menu')&&!document.hidden)ui()},2e4);ui()}
   return{init,plan,today,play,done,leave,ball,match,fetched,begin,told,add,ui,open,shut,rank,RANK,worth,words,alive,get mode(){return mode},get st(){return st}}})();
-//@0.30.0
+//@0.31.0

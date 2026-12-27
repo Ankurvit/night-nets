@@ -1,6 +1,4 @@
-# Night Nets
-
-A mobile cricket fun game. Play it at https://ankurvit.github.io/night-nets/
+# Night Nets Cricket
 
 A 3D cricket batting game that runs in a phone browser. Plain JavaScript and WebGL 2, with no build step. Live matches load one library, PeerJS, to connect the two phones.
 

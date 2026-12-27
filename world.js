@@ -22,7 +22,7 @@ const face2Ready=new Promise(r=>{FACE2IMG.onload=()=>{TF2=tex(0,0,FACE2IMG,{mip:
 function shirt(name,num,other){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';
   let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(name).width>330);x.fillText(name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(num,256,385);
   x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(num,652,215);if(other){TS2=tex(0,0,c,{mip:1});return}gl.deleteTexture(TS);TS=tex(0,0,c,{mip:1})}
-function led(){const c=document.createElement('canvas');c.width=2048;c.height=64;const x=c.getContext('2d');const it=[['#a3220f','#fff4dc','POWER PLAY'],['#101c4e','#ffd9a0','NIGHT NETS'],['#fff1d6','#a3220f','HIT IT CLEAN'],['#0c5a4a','#e8fff2','LIVE UNDER THE LIGHTS']];let p=0;const w=[440,440,480,688];
+function led(){const c=document.createElement('canvas');c.width=2048;c.height=64;const x=c.getContext('2d');const it=[['#a3220f','#fff4dc','POWER PLAY'],['#101c4e','#ffd9a0','NIGHT NETS CRICKET'],['#fff1d6','#a3220f','HIT IT CLEAN'],['#0c5a4a','#e8fff2','LIVE UNDER THE LIGHTS']];let p=0;const w=[390,620,410,628];
   it.forEach((t,i)=>{x.fillStyle=t[0];x.fillRect(p,0,w[i],64);x.fillStyle=t[1];x.font='800 50px "Saira Condensed",Impact,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t[2],p+w[i]/2,35);p+=w[i]});TL=tex(0,0,c,{rep:1,mip:1})}
 // ---------- props
 const RUST=[.40,.03,.018],CREAM=[.8,.74,.62],NAVY=[.018,.022,.05],STEEL=[.55,.56,.58],BLK=[.015,.015,.018];
@@ -229,13 +229,13 @@ let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv
   gl.frontFace(gl.CCW);for(const b of S.stumps)g(b.G||(b.k?G_bail:G_stump),b.m);
   if(S.ball.on){const k=S.ball.k||1;g(S.v==5?GLY.ball():G_ball,mm(T(...S.ball.p),RX(-S.ball.r),RY(.35),SC(k,k,k)))};
   if(!sh&&S.cover>0){G_cov=G_cov||new Geo().box(5.2,.5,25,T(0,.27,0),[.10,.22,.42],[.35,0,0]).box(5.6,.12,25.4,T(0,.06,0),[.75,.76,.78],[.5,0,0]).build();g(G_cov,T(mix(-34,0,S.cover),0,CZ))}
-  if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}}
+  if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{VN.stand(g);g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}}}
 function scene(VP,eye,noScr){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
   let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
   u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);FUN.draw((G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)});
-  if(S.v==5&&!noScr)MD.draw(VP,eye,GLY.models(),0);
+  if(!noScr)MD.draw(VP,eye,S.v==5?GLY.models():VN.models(eye),0);
   u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(S.v?VN.wide:V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
   if(HQ&&QG>0&&!noScr&&S.v<4&&eye[1]<7&&!(S.cover>0)){const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});const f=nrm([S.cam.c[0]-eye[0],0,S.cam.c[2]-eye[2]]),n=QG>1?210:140;u=use(P_GR,VP,eye);gl.uniform3fv(u.uMen,m);gl.uniform4f(u.uC,eye[0]+f[0]*n*.021,eye[2]+f[2]*n*.021,0,n);gl.uniform1f(u.uH,.030);gl.bindVertexArray(V_full);gl.drawArraysInstanced(gl.TRIANGLES,0,12,n*n)}
   u=use(P_SKY,VP,eye);gl.uniformMatrix4fv(u.uInv,false,inv(VP));gl.depthFunc(gl.LEQUAL);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);gl.depthFunc(gl.LESS);
@@ -248,8 +248,9 @@ function sprites(VP,V,list){if(!list.length)return;const d=new Float32Array(list
 const full=()=>{gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3)};
 let fr=0;
 function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.viewport(0,0,SHN,SHN);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);
-  for(const o of twins())drawBody(P_SKS,LVP,0,1,o);if(S.men)drawMen(P_SKS,LVP,[0,1,0],1,1);const u=use(P_PRS,LVP);props(u,1);gl.disable(gl.POLYGON_OFFSET_FILL);
+  // a phone that is still slow at the lowest sharpness draws the shadows on every third picture only
+  if(!S.slow||fr%3==1){gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.viewport(0,0,SHN,SHN);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);
+  for(const o of twins())drawBody(P_SKS,LVP,0,1,o);if(S.men)drawMen(P_SKS,LVP,[0,1,0],1,1);const u=use(P_PRS,LVP);props(u,1);gl.disable(gl.POLYGON_OFFSET_FILL);}
   if(S.scr&&!S.v&&fr%[2,3,8][TIER]==1&&S.star){const f=R.fwd,h=nrm([f[0]*.75+.10,0,f[2]*.75+.32]),e=add(add(R.eye,h,2.5),[0,.02,0]),V=lookM(e,add(R.eye,[0,-.07,0])),VP=mm(persp(.27,SW/SHH,.1,400),V);
     gl.bindFramebuffer(gl.FRAMEBUFFER,scF.f);gl.viewport(0,0,SW,SHH);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);scene(VP,e,1)}
   const c=S.cam,V=lookM(c.e,c.c,c.up),VP=mm(persp(c.f*DG,DW/DH,.1,400),V);
@@ -264,4 +265,4 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.30.0
+//@0.31.0

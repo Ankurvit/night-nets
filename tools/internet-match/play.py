@@ -31,6 +31,7 @@ with sync_playwright() as p:
     SAF=os.environ.get('BROWSER')=='webkit';R['browser']='iPhone' if SAF else 'Android';log('browser:',R['browser']);b=p.webkit.launch() if SAF else p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns'])
     g=b.new_context(**{k:v for k,v in p.devices['iPhone 14 Pro Max'].items() if k!='default_browser_type'}).new_page() if SAF else b.new_context(**{k:v for k,v in p.devices['Pixel 7'].items() if k!='default_browser_type'}).new_page();g.add_init_script(('window.WALL=2;' if path=='direct' else '')+('window.WALL=1;' if path=='hotel' or path=='wall' and role=='guest' else '')+('window.LAG=300;' if path=='far' else '')+PRE)
     if path not in('any','direct'):g.route('**/unpkg.com/**',lambda r:r.abort())
+    g.set_default_timeout(150000) # two games drawn without a graphics chip can hold a page up for half a minute
     g.on('pageerror',lambda e:R['errors'].append(str(e)[:400]))
     try:
         g.goto(SITE,wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000)
@@ -66,7 +67,7 @@ with sync_playwright() as p:
                 shut=1;K=[g.evaluate('LOG'),g.evaluate('TR'),g.evaluate('STALL')];OLD=[K[0],K[1]];at=g.url;g.goto('about:blank');g.wait_for_timeout(12000);g.goto(at,wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('page closed for 12 seconds and opened again:',g.text_content('#rjt'),g.text_content('#rjm'));g.click('#rjg');g.wait_for_function("document.getElementById('rj').hidden",timeout=120000);g.evaluate(GO);R['came_back']=1;log('back in the match');continue
             if not s[4]:log('LOST:',g.text_content('#lsm'));break
             if s[0]=='menu end':ok=True;break
-        g.wait_for_timeout(8000)
+        g.wait_for_timeout(100000 if ok else 8000) # the other one may have closed the page just before the end, and has to find somebody here
         R.update(weather=g.evaluate("G.mt&&G.mt.rn?G.mt.rn.log.map(o=>o.k).join():''"),finished=ok,cut=done,minutes=round((time.time()-t)/60,1),title=g.evaluate("$('ttl').textContent+' | '+$('sub').textContent"),card=g.evaluate(CARD),stall=g.evaluate("STALL"),net=g.evaluate("NET"))
         R["trace"]=OLD[1]+g.evaluate("TR");L=OLD[0]+g.evaluate("LOG");R['copied']=len(L);R['different']=[x for x in L if x.startswith('DIFF')]
     except Exception as e:R['errors'].append(repr(e)[:600]);R['screen']=g.evaluate("document.body.innerText").strip()[:400]

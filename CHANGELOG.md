@@ -2,6 +2,24 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.31.0 (2026-12-27)
+
+**A new home page, rain that stops play, and twenty new models**
+
+- The game is now called Night Nets Cricket, everywhere.
+- A new home page: one Play button and four tabs. Play opens everything about the next match, and a match you have not finished is waiting at the top.
+- A new loading page with a full picture and the name.
+- Fixed: if you picked Rain it only rained, and play often went on to the end. Now the players always go off in the first innings, overs are lost, and the target is worked out by Duckworth-Lewis-Stern. In about half of the matches the rain comes back in the chase.
+- It is dry while they play. It starts to spit just before the umpires take them off.
+- Commentary has moved into Team, and it still has its button during a match.
+- Old and slow phones get lighter pictures by themselves and keep the right speed. Phones with a browser from 2021 can open the game.
+- City Lights Stadium has a giant cup on a stand and a decorated elephant beside the rope.
+- Sunny Beach has real palms, umbrellas with sunbeds, a beach hut, sailing boats, and a proper crab for the crab that takes the ball.
+- Snow Mountain has wooden chalets, snowy pines, a stupa and a cable car.
+- Village Farm Ground has a mud hut, a banyan tree, cows, a bullock cart and the village school.
+- Mars has a base, rovers, flying saucers and two locals who wave from behind the boards.
+- They load after the match has started, so the game opens as fast as before. The lightest graphics keep the simple shapes.
+
 ## 0.30.0 (2026-12-27)
 
 **Multiplayer that holds, and an opponent that thinks**
