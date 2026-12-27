@@ -20,4 +20,4 @@ void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 t0=texture(uTex,vT
   // list: [name, where, {legs, tone}]
   function draw(VP,eye,list,sh){if(!list.length)return;const p=sh?PS_:P,u=use(p,VP,eye);for(const[k,m,o]of list){const r=M[k];if(!r||!r.tex)continue;gl.uniformMatrix4fv(u.uModel,false,m);gl.uniform3fv(u.uMn,r.mn);gl.uniform3fv(u.uSz,r.sz);gl.uniform4fv(u.uLeg,o&&o.leg||[0,0,0,0]);if(!sh){bindT(u.uTex,2,r.tex);gl.uniform4fv(u.uTone,o&&o.tone||[1.12,.92,.8,0]);gl.uniform4fv(u.uHue,o&&o.hue||[0,0,0,1])}gl.bindVertexArray(r.a);gl.drawElements(gl.TRIANGLES,r.n,gl.UNSIGNED_SHORT,0)}gl.bindVertexArray(null)}
   return{need,has,draw,M}})();
-//@0.32.1
+//@0.33.0

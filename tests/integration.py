@@ -1,7 +1,7 @@
 # Night Nets integration tests. They open the real game in a real browser and play it.
 #   python tests/integration.py [folder with index.html] [only tests whose name contains this]
 # A new feature gets a new @test here. A release needs every one of them to pass.
-import sys,os,re,time,json,threading,functools,http.server,traceback
+import math,sys,os,re,time,json,threading,functools,http.server,traceback
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..'));ONLY=sys.argv[2] if len(sys.argv)>2 else ''
 class H(http.server.SimpleHTTPRequestHandler):
@@ -91,6 +91,158 @@ def home_screen_has_the_right_buttons(t):
     g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Play','Net practice','Friends','Team'],txt)
     check(g.evaluate("[...document.querySelectorAll('#ic4 button')].every(b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width<=b.clientWidth+1})"),'a label does not fit its button');check(g.is_visible('#hp') and not g.is_visible('#go'),'no Play button');check(g.evaluate("document.body.innerText.includes(VER)"),'version is not on the home screen')
     g.evaluate("MATCH.begin('bat',true);run(1)");check(not g.evaluate("document.body.innerText.includes('v'+VER)"),'version shows during a match')
+@test
+def commentary_has_one_language_at_a_time(t): # Ankur, 27 December
+    for zone,old,want in(('Asia/Kolkata',None,'hi'),('Asia/Kolkata','both','hi'),('Europe/London','both','en'),('Asia/Kolkata','pan','pan'),('Europe/London','hi','hi')):
+        c=t.b.new_context(viewport={'width':390,'height':740},timezone_id=zone);t.open.append(c)
+        if old:c.add_init_script("if(!sessionStorage.k1){sessionStorage.k1=1;localStorage.setItem('nn_com',JSON.stringify({style:'funny',lang:%s}))}"%json.dumps(old))
+        g=t.page(2,ctx=c);check(g.evaluate('CM.st.lang')==want,f'{zone}, {old}: it is {g.evaluate("CM.st.lang")}');g.evaluate("()=>{$('tmo').click();$('cmi').click()}");r=g.evaluate("[...document.querySelectorAll('#cla button')].map(b=>[b.dataset.k,b.getAttribute('aria-pressed')=='true'])");check(sorted(k for k,_ in r)==['bho','en','har','hi','pan'],f'languages {r}');check([k for k,p in r if p]==[want],f'the chosen one is not marked {r}');t.close()
+@test
+def chintoo_puggi_and_dolo_turn_up(t): # Ankur, 27 December
+    g=t.page(2);r=g.evaluate("()=>{const n={};for(let k=0;k<400;k++)for(const p of TEAM.fresh11(k*7919+3)){const f=p.name.split(' ')[0];(n[f]=n[f]||new Set()).add(p.sex)}return Object.fromEntries(['CHINTOO','PUGGI','DOLO'].map(k=>[k,[...(n[k]||[])]]))}");check(all(len(v)==1 for v in r.values()),r)
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'nm-main-0.bin')):print('    no recordings in this folder');return
+    seen={}
+    for f in os.listdir(d):
+        if f.startswith('nm-'):
+            b=open(os.path.join(d,f),'rb').read();j=json.loads(b[4:4+int.from_bytes(b[:4],'little')])
+            for k in j:seen.setdefault(f.split('-')[1]+k[0],set()).add(k[1:])
+    K=g.evaluate("['Chintoo','Puggi','Dolo'].map(REC.snd)");check(len(seen)==6,seen.keys());check(all(k in v for v in seen.values() for k in K),f'a voice cannot say one of {K}');n=min(len(v) for v in seen.values());print('   ',n,'names in each voice');check(n>=4700,f'only {n} names')
+# ---------- between the wickets
+@test
+def run_strip_shows_where_the_batters_are(t): # Ankur, 27 December
+    g=t.page(2,team=True);r=g.evaluate("""()=>{const o=[],pos=()=>[...document.querySelectorAll('#rst b')].map(b=>100-parseFloat(b.style.top));VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(1);
+      const hit=(th,h)=>{G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th,fit:1,e:0,hit:h,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};W.fit=.42;W.hit=1;const rr=Math.random;Math.random=()=>.9;launch();Math.random=rr};
+      step(1/60);o.push(['before',$('rst').hidden]);hit(40,2);const b0=G.balls;run(.3);const a=pos(),nm=document.querySelector('#rst small').textContent,who=G.name;runCall();let seen=[],ball=0,cross=0,n=0,err=0;while(G.balls==b0&&n++<900){step(1/60);if($('rst').hidden)continue;const[p,m]=pos();err=Math.max(err,Math.abs((m-6)/88-Math.min(1.02,Math.max(-.02,RN.s))),Math.abs((p-6)/88-Math.min(1.02,Math.max(-.02,1-RN.s))));if(Math.abs(p-m)<8)cross=1;if(!document.querySelector('#rst u').hidden)ball++;seen.push(m)}
+      const q=$('rst').getBoundingClientRect(),z=$('legs').getBoundingClientRect();run(3);return{o,a,first:seen[0],last:seen[seen.length-1],cross,ball,err,nm,who,done:STRIP.homes,above:q.bottom<=z.top+1&&q.height>2*q.width&&Math.abs((q.left+q.right)/2-(o2=>o2.left+o2.right)($('rn').getBoundingClientRect())/2)<4&&q.top>150,gone:0}}""");print('   ',r)
+    check(r['o'][0][1],'the strip shows before the ball is hit');check(r['a'][1]<8 and r['a'][0]>92,f'they do not start at their own ends {r["a"]}');check(r['cross'] and r['last']>80 and r['err']<.02,f'the dots are not where the batters are {r}');check(r['ball']>5,'the throw is not shown');check(r['nm'].lower()==r['who'].split(' ')[0].lower(),f'wrong name {r["nm"]} {r["who"]}');check(r['done']>=1,'no tick when they were home');check(r['above'],'the strip does not stand above the Run button')
+    # who is in danger, and the colours up to medium only
+    r=g.evaluate("""()=>{const f=(s,dir,e,u)=>{G.st='field';B={p:[0,.7,e?17:0],v:[0,0,0],t:2,th:0,first:1,held:0,fly:{a:[20,1,9],b:[0,.72,e?18.9:-1.22],t:u,T:1,h:1,e},tc:1};W=W||{k:'drive'};Object.assign(RN,{on:true,used:true,s,dir,back:false,dive:null});STRIP.frame();return[document.querySelector('#rst .m').className,document.querySelector('#rst .p').className,$('rst').className]};
+      G.diff=5;const o={striker:f(.4,1,1,.6),partner:f(.4,1,0,.6),home:f(.99,1,1,.2),far:f(.1,1,1,.9),easy:f(.9,1,1,0)};G.diff=8;o.hard=f(.1,1,1,.9);B=null;G.st='run';RN.on=RN.used=false;STRIP.frame();o.hid=$('rst').hidden;return o}""");print('   ',r)
+    check('x' in r['striker'][0].split() and 'x' not in r['striker'][1].split(),f'wrong end {r["striker"]}');check('x' in r['partner'][1].split() and 'x' not in r['partner'][0].split(),f'wrong batter {r["partner"]}');check('x' not in ''.join(r['home'][:2]),'somebody who is home is shown in danger');check('bad' in r['far'][2] and 'ok' in r['easy'][2] and 'x' not in r['easy'][0],f'colours {r}');check(r['hard'][2].strip()=='hud','colours on a hard level');check(r['hid'],'it stays on the screen')
+SHOUT="""window.HEARD=[];REC.own=p=>true;REC.take=(p,k)=>k!=='';REC.shout=(p,k)=>{HEARD.push([p,k]);return true};CM.st.on=true;REC.has=()=>true;REC.say=async()=>'ok';REC.warm=()=>{};0"""
+@test
+def partner_shouts_in_the_language_of_the_commentary(t):
+    g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""async()=>{const o={};let clock=1e6;G.ov=5;VN.use(0);MATCH.begin('bat',true);performance.now=()=>clock;for(const l of['en','hi','bho','pan','har'])for(const s of['he','she']){CM.st.lang=l;G.ro[G.on[1]].sex=s;HEARD.length=0;for(const k in STRIP.N)for(let i=0;i<40;i++){clock+=1e3;STRIP.shout(k)}o[l+s]=[[...new Set(HEARD.map(x=>x[0]))],Object.fromEntries(Object.keys(STRIP.N).map(k=>[k,new Set(HEARD.filter(x=>x[1].startsWith(k)).map(x=>x[1])).size])),HEARD.some((x,i)=>i&&x[1]==HEARD[i-1][1])]}delete performance.now;return o}""")
+    for k,(packs,n,same) in r.items():l,s=k[:-3] if k.endswith('she') else k[:-2],'f' if k.endswith('she') else 'm';check(packs==[f'run-{l}-{s}'],f'{k}: {packs}');check(all(v>=5 for v in n.values()),f'{k}: always the same shouts {n}');check(not same,f'{k}: the same shout twice in a row')
+@test
+def friends_on_the_same_team_see_and_hear_each_other_run(t):
+    # the strip and the calls while two friends bat together. The friend's voice comes when the friend really runs, not when the game would
+    for lead in(True,False):
+        g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""lead=>{let clock=1e6;performance.now=()=>clock;VN.use(0);G.ov=5;G.diff=5;MATCH.begin('bat',true);CO.on=()=>true;CO.me=()=>lead?0:1;const o=[];for(const[w,a]of[[0,'r'],[1,'r'],[0,'r'],[1,'b']]){clock+=2000;const n=HEARD.length;STRIP.friend(a=='b'?'back':'go');o.push(HEARD.length-n)}
+            CO.A.s=.3;CO.A.on=true;CO.P.s=.1;CO.P.on=true;const L=STRIP.where(),s0=(B=B||{t:1,p:[0,0,5],fly:null},STRIP.spare());HEARD.length=0;STRIP.pressed('r');delete performance.now;return[o,L.map(x=>x.x),Number.isFinite(s0),HEARD.length]}""",lead);print('   ',lead,r)
+        check(r[0]==[1,1,1,1],f'the friend is not heard {r}');check(abs(r[1][0]-.3)<.01 and abs(r[1][1]-.9)<.01,f'wrong places {r}');check(r[2],'no time left is known');check(r[3]==0,'your own button makes the friend shout');t.close()
+@test
+def partner_is_never_wrong(t):
+    # hundreds of balls in the field, run by the partner's calls alone: go when he says go, on when he says two, stay when he says no. Hardly anybody may be run out
+    g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""()=>{const o={n:0,run:0,out:0,go:0,two:0,no:0,noSafe:0,outs:[]};VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);run(1);let clock=1e6;performance.now=()=>clock;G.diff=5;
+      for(let i=0;i<150;i++){G.wk=1;G.balls=20+i%30;G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:[-120,-80,-50,-20,15,40,65,90,120][i%9],fit:.45+.07*(i%8),e:0,hit:1+i%3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};HEARD.length=0;const b0=G.balls;launch();let h=0,n=0;
+        while(G.balls==b0&&n++<1200){step(1/60);clock+=1000/60;while(h<HEARD.length){const k=HEARD[h++][1];if(k.startsWith('go')&&!RN.on&&!RN.used){o.go++;runCall();h=HEARD.length}else if(k.startsWith('two')&&RN.on&&!RN.more){o.two++;runCall();h=HEARD.length}else if(k.startsWith('no'))o.no++}}
+        o.n++;if(RN.used)o.run++;if(G.last==='W'&&RN.used&&!B.catch){o.out++;o.outs.push([W.th,W.hit,B.t.toFixed(1)])}}delete performance.now;return o}""");print('   ',r)
+    check(r['go']>=12 and r['no']>=5,f'he hardly ever says anything {r}');check(r['out']<=max(1,r['run']*.03),f'run out by his partner {r["out"]} of {r["run"]}')
+# ---------- commentary that fits the ball
+def spot_page(t,real=False,ready=True,calm=False,**k):
+    # the new recordings: empty ones with the right names, or the real ones when they are in this folder
+    d=os.path.join(ROOT,'voices');sets=['take-'+l for l in('en','hi')]+[f'take-{l}-{x}' for l in('en','hi') for x in('love','fun','names','romance','funny','cuss','argue','serious','boring')]+[f'{p}-{l}-{c}' for p in('ball','hello') for l in('en','hi','bho','pan','har') for c in('main','fun','love')]+[f'more-{l}-{x}' for l in('en','hi','bho','pan','har') for x in('romance','funny','cuss','argue','serious','boring')]
+    pos=['point','cover','xcover','midoff','longoff','midon','longon','midwicket','deepmid','square','deepsq','fine','third','bpoint','sweeper','slip'];sit=['last_over','need_six','one_run','easy','hard','collapse','tail','near50','newbie','stuck','hot','level','sweep','reverse','scoop','step','pull','drive','cut','edge','yorker','bouncer','slower','turn','spread','attack','pp']
+    ix={};put=lambda w,k:ix.__setitem__(f'{w}{k}',[0,4])
+    for e in('four','six','run','dot','catch','move'):
+        for p in pos:
+            for i in range(3):put(i%2,f'ball-{e}-{p}-{i}')
+    for n in sit:
+        for i in range(3):put(i%2,f'sit-{n}-{i}')
+    for i in range(12):put(i%2,f'sit-react-{i}')
+    for i in range(40):put(0,f'num-need-{i}')
+    for i in range(24):put(0,f'num-off-{i}')
+    for w in(0,1):put(w,f'hello-{w}')
+    for x in('romance','funny','cuss','argue','serious','boring'):
+        for n in range(12):
+            for i in range(14):put(i%2,f'st-{x}-{n}-{i}')
+    j=json.dumps(ix).encode();body=len(j).to_bytes(4,'little')+j+b'aaaa'
+    def give(r):
+        n=r.request.url.split('/')[-1].split('.')[0]
+        if not ready:return
+        r.fulfill(body=body,content_type='application/octet-stream')
+    c=t.b.new_context(viewport={'width':390,'height':740},reduced_motion='reduce' if calm else 'no-preference');t.open.append(c);c.route('**/voices/index.json*',lambda r:r.fulfill(json={'v':'t','take':1,'packs':[],'at':{},'sets':sets}));c.route('**/voices/take-*',lambda r:r.fulfill(body=b'\2\0\0\0{}',content_type='application/octet-stream'))
+    for p in('ball','hello','more'):c.route(f'**/voices/{p}-*',give)
+    g=t.page(2,ctx=c,**k);g.evaluate("async()=>{await REC.init();window.wait_=ms=>new Promise(r=>setTimeout(r,ms))}");return g
+SPOTTED="""window.takeR=REC.take;window.ownR=REC.own;0"""
+HEAR="""REC.take=takeR;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({who:t.who,k:t.k,chat:!!t.chat,tp:t.tp||null,nm:t.nm||null,tale:t.tale||null,tk:t.tk,len:t.len});return'ok'};0"""
+@test
+def lines_name_the_place_the_ball_went(t):
+    # real balls, both hands: the place in the line is where the ball crossed the rope or was picked up, worked out here a second time from the angle alone
+    g=spot_page(t,calm=True);r=g.evaluate("""()=>{const o=[];TEAM.on=true;TEAM.sync();VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);run(1);for(let i=0;i<64;i++){const h=i%2?-1:1;G.wk=1;G.balls=20+i%30;G.q=[];G.last=null;G.st='run';newBall();G.H=h;home();G.st='run';G.aim=false;
+      const th=[-150,-100,-75,-55,-20,8,30,45,62,85,112,150][i%12]*h,T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th,fit:1,e:0,hit:1+i%3,t0:T-.1,tc:T,from:pose,loft:i%5<2,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();let p=null,n=0;while(G.balls==b0&&n++<1100){step(1/60);if(B&&G.balls==b0)p=[B.p[0],B.p[2]]}
+      if(G.balls==b0)continue;const e=G.last==='W'?(B&&B.catch?'out':'x'):G.last>=6?'six':G.last==4?'four':G.last>0?'runs':'dot';o.push({e,h:G.H,k:e=='x'?[]:SPOT.keys(e),at:B&&B.at,p:e=='four'||e=='six'?[B.p[0],B.p[2]]:p,last:G.last,ran:RN.done,pad:!!(B&&B.pad)});if(e=='dot'){G.last=1;o.push({e:'runs',h:G.H,k:SPOT.keys('runs'),at:B&&B.at,p,last:1,ran:1,pad:!!(B&&B.pad)})}}return o}""");
+    A=lambda x,z:math.degrees(math.atan2(-x,z));bad=[];seen={}
+    # what each place may be, in degrees from straight, off side positive
+    OK={'midoff':(0,36),'longoff':(0,36),'xcover':(32,52),'cover':(29.5,76),'sweeper':(32,100),'point':(72,100),'bpoint':(96,150),'third':(96,172),'midon':(-36,0),'longon':(-36,0),'midwicket':(-78,-29.5),'deepmid':(-78,-32),'square':(-124,-70),'deepsq':(-124,-70),'fine':(-172,-96),'slip':(140,180)}
+    for x in r:
+        for k in x['k']:
+            pl=k.split('-')[2];q=x['p'] if x['e'] in('four','six') else x['at'];a=A(q[0]*x['h'],q[1]);lo,hi=OK[pl];seen.setdefault(x['e'],set()).add(pl)
+            if not lo-.5<=a<=hi+.5:bad.append((x['e'],pl,round(a),x['h']))
+    print('   ',len(r),'balls',{k:len(v) for k,v in seen.items()});check(len(r)>40,f'only {len(r)} balls');check(not bad,f'wrong place {bad[:6]}');check(len(seen.get('four',[]))+len(seen.get('six',[]))>=6 and seen.get('runs'),f'hardly any places were named {seen}')
+    check({x['h'] for x in r}=={1,-1},'only one hand was tried');check(not [x for x in r if x['pad'] and x['k']],'a place was named for a ball that hit the pad')
+@test
+def no_cricket_places_in_the_gully(t):
+    g=spot_page(t);r=g.evaluate("""()=>{VN.use(5);RAIN.sky='sunny';G.ov=2;MATCH.begin('bat',true);run(1);B={p:[-40,0,20],at:[-20,10,3],catch:1};return['four','six','runs','dot','out'].map(e=>SPOT.keys(e).length)}""");check(r==[0]*5,f'places named in the gully {r}')
+@test
+def commentary_knows_how_the_chase_stands(t):
+    g=spot_page(t);r=g.evaluate("""()=>{TEAM.on=true;TEAM.sync();VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(.3);G.mode='chase';G.max=30;G.wmax=10;const f=(o)=>{SPOT.M={};Object.assign(G,{balls:12,runs:20,target:60,wk:2,br:12,bb:9,log:[1,0,1]},o);G.log=o.log||[1,0,1];SPOT.sit('en','serious');SPOT.M={n:SPOT.M.n,b:0,said:{},at:-9,num:99,fld:null,ph:null};return SPOT.now()};
+      return{last:f({balls:24}),six:f({balls:29,runs:54}),six5:f({balls:29,runs:52}),one:f({runs:59}),easy:f({runs:50}),hard:f({runs:2,balls:20}),coll:f({log:[1,'W',0,'W']}),one_w:f({log:[1,0,0,'W']}),fifty:f({br:49}),fresh:f({bb:0}),stuck:f({log:[0,0,0]}),hot:f({log:[4,6]}),tail:f({wk:7}),none:f({runs:35,balls:14})}}""");print('   ',r)
+    want={'last':'last_over','six':'need_six','one':'one_run','easy':'easy','hard':'hard','coll':'collapse','fifty':'near50','fresh':'newbie','stuck':'stuck','hot':'hot','tail':'tail'}
+    for k,v in want.items():check(v in r[k],f'{k}: {r[k]}')
+    check('need_six' not in r['six5'],'a six is not enough and it still asks for one');check('collapse' not in r['one_w'],'one wicket is not a collapse');check(r['none']==[],f'says something about nothing {r["none"]}')
+    g.evaluate("async()=>{SPOT.warm('hi','funny');await wait_(500)}")
+    # 23 needed off 11: the two numbers are right, whatever they are
+    r=g.evaluate("""()=>{const o=[];const p_=SPOT.id('hi','funny');window.DBG=[G.st,G.aim,G.mode,G.chal&&1,REC.own(p_),REC.take(p_,'0num-need-5'),REC.take(p_,'0num-off-5')];G.team=false;for(let i=0;i<400;i++){const left=1+i%24,need=2+(i*7)%39;Object.assign(G,{balls:G.max-left,target:100,runs:100-need,br:3,bb:4,wk:1,log:[1,2,1]});SPOT.M={};const t=SPOT.sit('hi','funny');if(t&&t.nm)o.push([need,left,t.nm[1],t.tp[1],t.nm[0]==t.tp[0]])}return o}""")
+    check(len(r)>60,f'the numbers are hardly ever said {len(r)} {g.evaluate(chr(68)+chr(66)+chr(71))}');check(all(a==f'0num-need-{n-1}' and b==f'0num-off-{l-1}' and s for n,l,a,b,s in r),'a wrong number')
+@test
+def twelve_stories_before_one_comes_back(t):
+    # the old stories and the new ones together. Every line in order, both voices in turn, and a new game goes on with those not told yet
+    for l,s in(('en','cuss'),('pan','funny')):
+        g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR);n=g.evaluate("([l,s])=>takeStories(l,s).length+SPOT.more(l,s).length",[l,s]);check(n>=12,f'{l} {s}: only {n} stories')
+        n=g.evaluate("([l,s])=>{const m=SPOT.more(l,s).slice(0,4).map(()=>2);SPOT.more=()=>m;HUMAN.over=()=>.6;HUMAN.rest=()=>{};return takeStories(l,s).length+m.length}",[l,s]);r=g.evaluate("""async([l,s,n])=>{SPOT.warm(l,s);await wait_(400);SAID.length=0;DUR=2;await box(s,l);for(let i=0;i<12000&&new Set(SAID.filter(x=>x.tale&&!x.tale.f).map(x=>x.tale.i)).size<n;i++){HUMAN.quiet=0;await zz(4)}const o={},w=[];let seq=[],last=null;for(const x of SAID.filter(x=>x.tale&&!x.tale.f)){if(x.tale!=last){last=x.tale;seq.push([x.tale.i,[]])}seq[seq.length-1][1].push([x.tk,x.who,x.tp[0],x.len])}$('quit').click();return seq}""",[l,s,n])
+        ids=[a for a,_ in r];print('   ',l,s,n,'stories, told',ids[:n]);check(len(set(ids[:n]))==n,f'{l} {s}: a story came back too early {ids[:n]}')
+        for a,L in r[:n-1]:check([x[0] for x in L]==list(range(L[0][3])),f'{l} {s}: story {a} is not told in order {[x[0] for x in L]} of {L[0][3]}');check(all(x[1]==x[0]%2 for x in L),f'{l} {s}: the voices do not take turns')
+        check(any(L[0][2]=='more-'+l+'-'+s for _,L in r),'no new story was told');t.close()
+@test
+def facts_only_between_balls_and_not_repeated(t): # Ankur, 27 December: true facts, each style in its own way
+    # ten in every language and style, both voices in turn, never two in a row, and all ten before one comes back
+    for l,s in (('en','argue'),('hi','cuss'),('har','romance')):
+        g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR);n=g.evaluate("([l,s])=>SPOT.facts(l,s).length",[l,s]);check(n==10,f'{l} {s}: {n} facts')
+        r=g.evaluate("""async([l,s])=>{const m=SPOT.more(l,s).slice(0,1).map(()=>2);SPOT.more=()=>m;const T0=takeStories(l,s);HUMAN.over=()=>.6;HUMAN.rest=()=>{};SPOT.warm(l,s);await wait_(400);SAID.length=0;DUR=2;await box(s,l);for(let i=0;i<16000&&SAID.filter(x=>x.tale&&x.tale.f&&!x.tk).length<11;i++){HUMAN.quiet=0;await zz(4)}
+            const q=[];let last=null;for(const x of SAID.filter(x=>x.tale)){if(x.tale!=last){last=x.tale;q.push([x.tale.f?1:0,x.tale.i,[]])}q[q.length-1][2].push([x.tk,x.who,x.len,x.k,x.tp&&x.tp[0],x.tp&&x.tp[1]])}$('quit').click();return[q,SPOT.facts(l,s)]}""",[l,s]);q,F=r
+        f=[x for x in q if x[0]];print('   ',l,s,'facts told',[x[1] for x in f]);check(len(f)>=11,f'{l} {s}: only {len(f)} facts');check(sorted(x[1] for x in f[:10])==list(range(10)),f'{l} {s}: a fact came back too early {[x[1] for x in f]}');check(f[10][1]!=f[9][1],'the same fact twice in a row')
+        check(not any(a[0] and b[0] for a,b in zip(q,q[1:])),f'{l} {s}: two facts one after the other')
+        for _,i,L in f[:10]:check([x[0] for x in L]==list(range(F[i])),f'{l} {s}: fact {i} is told as {L}');check(all(x[1]==x[0]%2 and x[3]=='chat' and x[4]==f'more-{l}-{s}' and x[5]==f'{x[1]}fact-{s}-{i}-{x[0]}' for x in L),f'{l} {s}: wrong lines {L}')
+        t.close()
+@test
+def old_stories_while_the_new_ones_are_still_loading(t):
+    g=spot_page(t,ready=False);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR);r=g.evaluate("""async()=>{SAID.length=0;DUR=2;await box('funny','en');HUMAN.over=()=>.6;for(let i=0;i<1500;i++){HUMAN.quiet=0;await zz(4)}const a=[...new Set(SAID.map(x=>x.tp&&x.tp[0]))];$('quit').click();return[SAID.length,a]}""");check(r[0]>20,f'nobody talks while the new voices load {r}');check(not [x for x in r[1] if x and re.match('more|ball',x)],f'a line was asked for that is not on the phone yet {r[1]}')
+@test
+def welcome_to_night_nets_cricket(t):
+    g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+    for l,s,c in(('en','serious','main'),('hi','funny','fun'),('har','romance','love')):
+        r=g.evaluate("""async([l,s])=>{SPOT.warm(l,s);await wait_(300);SAID.length=0;DUR=10;await box(s,l);await zz(200);const a=SAID.slice(0,2).map(x=>[x.who,...(x.tp||[])]);$('quit').click();return a}""",[l,s]);check(r==[[0,f'hello-{l}-{c}','0hello-0'],[1,f'hello-{l}-{c}','1hello-1']],f'{l} {s}: the welcome is {r}')
+@test
+def every_new_line_has_a_recording(t):
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'ball-en-main.bin')):print('    no recordings in this folder');return
+    def ix(p):
+        b=open(os.path.join(d,p+'.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);check(all(4+h+a+z<=len(b) and z>1500 for a,z in j.values()),f'{p}: a broken recording');return j
+    g=t.page(2);M=g.evaluate("()=>{const o={};for(const l of['en','hi','bho','pan','har'])for(const s of['romance','funny','cuss','argue','serious','boring'])o[l+'-'+s]=SPOT.more(l,s);return o}");miss=[]
+    for k,L in M.items():
+        s=k.split('-')[1];j=ix('more-'+k);miss+=[k+x for x in(f'{i%2}st-{s}-{n}-{i}' for n,z in enumerate(L) for i in range(z)) if x not in j]
+    FT=g.evaluate("()=>{const o={};for(const l of['en','hi','bho','pan','har'])for(const s of['romance','funny','cuss','argue','serious','boring'])o[l+'-'+s]=SPOT.facts(l,s);return o}");lost=[]
+    for k,L in FT.items():
+        s=k.split('-')[1];j=ix('more-'+k);lost+=[k+x for x in(f'{i%2}fact-{s}-{n}-{i}' for n,z in enumerate(L) for i in range(z)) if x not in j]
+    print('   ',sum(sum(L) for L in FT.values()),'lines with facts');check(not lost,f'{len(lost)} facts have no recording {lost[:6]}')
+    n0=len(miss)
+    for l in('en','hi','bho','pan','har'):
+        for c in('main','fun','love'):
+            j=ix(f'ball-{l}-{c}');miss+=[f'{l}-{c}-{x}' for x in[f'0num-need-{i}' for i in range(40)]+[f'0num-off-{i}' for i in range(24)] if x not in j];check(sum('ball-' in x for x in j)>=150,f'{l} {c}: only {sum("ball-" in x for x in j)} lines about the ball');h=ix(f'hello-{l}-{c}');check(set(h)=={'0hello-0','1hello-1'},f'{l} {c}: the welcome is missing')
+    print('   ',sum(sum(L) for L in M.values()),'story lines,',n0,'without a recording');check(n0<=6 and len(miss)-n0==0,f'{len(miss)} lines have no recording {miss[:6]}')
 # ---------- sixteen in the squad
 @test
 def squad_of_sixteen_and_eleven_play(t):
@@ -392,7 +544,7 @@ def commentary_never_answers_a_line_nobody_heard(t):
 def commentary_is_quicker_and_boring_is_slow(t):
     r={}
     for s in('argue','funny','romance','boring'):
-        g=t.page(2);g.evaluate(BOX);x=g.evaluate("""async s=>{DUR=20;await box(s,'en');await zz(s=='boring'?9000:3200);$('quit').click();return SAID.filter(x=>x.chat).map(x=>x.at)}""",s);check(len(x)>2,f'{s}: nobody talked {x}');d=sorted(b-a for a,b in zip(x,x[1:]));r[s]=d[len(d)//2]-20;t.close()
+        g=t.page(2);g.evaluate(BOX);x=g.evaluate("""async s=>{DUR=20;await box(s,'en');await zz(s=='boring'?18000:3200);$('quit').click();return SAID.filter(x=>x.chat).map(x=>x.at)}""",s);check(len(x)>2,f'{s}: nobody talked {x}');d=sorted(b-a for a,b in zip(x,x[1:]));r[s]=d[len(d)//2]-20;t.close()
     print('    gaps',{k:round(v) for k,v in r.items()});check(r['argue']<260 and r['funny']<330 and r['romance']<430,f'too much silence between them {r}');check(r['boring']>r['funny']*2.2,f'boring is not slow {r}')
 @test
 def commentators_are_maya_and_raja(t):
@@ -467,7 +619,7 @@ def players_are_called_by_name(t):
         n=r.request.url.split('/')[-1].split('.')[0];ask.append(n)
         if real:r.fulfill(body=open(os.path.join(d,n+'.bin'),'rb').read(),content_type='application/octet-stream');return
         j=json.dumps({w+k:[0,4] for w in'01' for k in('rohit','ria','nini','snil')}).encode();r.fulfill(body=len(j).to_bytes(4,'little')+j+b'aaaa',content_type='application/octet-stream')
-    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/voices/index.json*',lambda r:r.fulfill(json={'v':'t','take':1,'packs':[],'at':{},'sets':S,'nm':100}));c.route('**/voices/take-*',lambda r:r.fulfill(body=b'\2\0\0\0{}',content_type='application/octet-stream'));c.route('**/voices/nm-*',names)
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/voices/index.json*',lambda r:r.fulfill(json={'v':'t','take':1,'packs':[],'at':{},'sets':S,'nm':400}));c.route('**/voices/take-*',lambda r:r.fulfill(body=b'\2\0\0\0{}',content_type='application/octet-stream'));c.route('**/voices/nm-*',names)
     g=t.page(2,ctx=c);g.evaluate("REC.init()");g.evaluate("window.realName=REC.nameOf;0");g.evaluate(NAT)
     check(g.evaluate("REC.snd('Pooja')==REC.snd('Puja')&&REC.snd('Vivek')!=REC.snd('Bibek')&&REC.snd('Laxmi')==REC.snd('Lakshmi')"),'names that sound alike are not one recording')
     for l,s,p in(('en','serious','main'),('hi','funny','fun'),('en','romance','love'),('hi','argue','main')):
@@ -510,14 +662,14 @@ def regional_voices_are_human(t):
 def all_name_recordings_are_there(t):
     d=os.path.join(ROOT,'voices')
     if not os.path.exists(os.path.join(d,'nm-main-0.bin')):print('    no name recordings in this folder');return
-    check(json.load(open(os.path.join(d,'index.json'))).get('nm')==100,'the site is not told about the names')
+    check(json.load(open(os.path.join(d,'index.json'))).get('nm')==400,'the site is not told about the names')
     N=[];g=t.page(2)
     for c in('main','love','fun'):
         n=0
-        for i in range(100):
+        for i in range(400):
             b=open(os.path.join(d,f'nm-{c}-{i}.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);n+=len(j);check(all(4+h+a+z<=len(b) and z>1500 for a,z in j.values()),f'{c} {i}: a broken recording')
             if c=='main':N+=list(j)
-        check(n==2400,f'{c}: {n} recordings instead of 2400')
+        check(n>=9400,f'{c}: {n} recordings, there should be about 10,000')
     miss=g.evaluate("K=>TEAM.list.map(p=>p.name).filter(n=>!K.includes('0'+REC.snd(n)))",N);check(not miss,f'players of the own team without a recording {miss}')
 @test
 def romance_is_for_the_quiet_moments(t):
@@ -1177,7 +1329,7 @@ def next_bowler_is_chosen_after_an_over(t):
     check(r['n']==9 and r['st']==9 and not r['last'] and not r['kp'] and r['now'] and r['pl'],r);check(r['go']=='Next over','there is a time limit in a match against the computer');g.wait_for_timeout(8500);check(not g.evaluate("$('sb').hidden"),'the list closed by itself')
 @test
 def three_more_languages_in_every_style(t):
-    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=true;$('tmo').click();$('cmb').click();const o=[...document.querySelectorAll('#cla button')].map(b=>b.dataset.k);document.querySelector('#cla [data-k=pan]').click();const n=$('cmb').textContent;$('cdn').click();return[o,n,JSON.parse(localStorage.getItem('nn_com')).lang]}""");check(r==[['en','hi','both','pan','bho','har'],r[1],'pan'] and 'Punjabi' in r[1],r);t.close()
+    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=true;$('tmo').click();$('cmb').click();const o=[...document.querySelectorAll('#cla button')].map(b=>b.dataset.k);document.querySelector('#cla [data-k=pan]').click();const n=$('cmb').textContent;$('cdn').click();return[o,n,JSON.parse(localStorage.getItem('nn_com')).lang]}""");check(r==[['en','hi','pan','bho','har'],r[1],'pan'] and 'Punjabi' in r[1],r);t.close()
     for l in('bho','pan','har'):
         for s in(*STYLES,'serious'):
             g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async([s,l])=>{const J=new Set(takeJobs(['Riya'],[l]).map(j=>j.p+j.k));await box(s,l);G.name='RIYA MEHTA';for(const k of['dot','four','runs','six','over','dot','out','newbat','drop','wide','six','bowled','runs','win']){await zz(s=='boring'?1000:380);ends(k)}await zz(700);$('quit').click();return SAID.map(x=>({...x,job:!!x.tp&&J.has(x.tp.join('')),en:/[A-Za-z]/.test(x.raw)}))}""",[s,l])

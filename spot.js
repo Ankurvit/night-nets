@@ -1,0 +1,60 @@
+'use strict';
+// ---------- what the commentators see: where the ball went, who took it, what kind of shot it was, how the chase stands, and who has just been moved.
+// Every line is a recording. A pack holds one language and one pair of voices, and a line's name says what it is for: 'ball-four-cover-1', 'sit-last_over-0', 'num-need-11'
+const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'},cast=s=>CAST[s]||'main',id=(l,s)=>'ball-'+l+'-'+cast(s),hid=(l,s)=>'hello-'+l+'-'+cast(s);
+  // how many of the new stories there are, and how many lines each has. st-<style>-<story>-<line>
+  const MORE={"bho-argue":[10,10,10,10,10,10,10,10,10,10],"bho-boring":[10,10,10,10,10,10,10,10,10,10],"bho-cuss":[10,10,10,10,10,10,10,10,10,10],"bho-funny":[10,10,10,10,10,10,10,10,10,10],"bho-romance":[10,10,10,10,10,10,10,10,10,10],"bho-serious":[10,10,10,10,10,10,10,10,10,10],"en-argue":[12,12,12,12,12,12,12,12,12],"en-boring":[12,12,12,12,12,12,12,12,14],"en-cuss":[12,12,12,12,12],"en-funny":[12,12,12,12,12,12,12,14,12],"en-romance":[12,12,12,12,12,12,12,12,12],"en-serious":[12,12,12,12,12,12],"har-argue":[10,10,10,10,10,10,10,10,10,10],"har-boring":[10,10,10,10,10,10,10,10,10,10],"har-cuss":[10,10,10,10,10,10,10,10,10,10],"har-funny":[10,10,10,10,10,10,10,10,10,10],"har-romance":[10,10,10,10,10,10,10,10,10,10],"har-serious":[10,10,10,10,10,10,10,10,10,10],"hi-argue":[12,12,12,12,12,12,12,12,12],"hi-boring":[12,12,12,12,12,12,12,12,12],"hi-cuss":[12,12,12,12,12],"hi-funny":[12,12,12,14,12,12,12,12,12],"hi-romance":[12,12,12,12,12,12,12,12,12],"hi-serious":[12,12,12,12,12,12,12],"pan-argue":[10,10,10,10,10,10,10,10,10,10],"pan-boring":[10,10,10,10,10,10,10,10,10,10],"pan-cuss":[10,10,10,10,10,10,10,10,10,10],"pan-funny":[10,10,10,10,10,10,10,10,10,10],"pan-romance":[10,10,10,10,10,10,10,10,10,10],"pan-serious":[10,10,10,10,10,10,10,10,10,10]};
+  // true facts about cricket, ten in every language and style, told between two stories. fact-<style>-<fact>-<line>, in the same pack as the stories
+  const FACT={"bho-argue":[4,2,2,4,2,2,2,4,2,2],"bho-boring":[2,2,2,2,2,2,2,2,2,2],"bho-cuss":[2,2,2,2,2,2,2,2,2,2],"bho-funny":[2,2,2,2,2,2,2,2,2,2],"bho-romance":[2,2,2,2,2,2,2,2,2,2],"bho-serious":[2,2,2,2,2,2,2,2,2,2],"en-argue":[4,4,3,4,4,4,4,4,4,3],"en-boring":[4,3,4,3,3,4,3,4,3,4],"en-cuss":[3,2,3,2,4,2,2,3,2,2],"en-funny":[4,2,4,4,4,4,4,3,2,2],"en-romance":[2,3,2,3,3,2,2,3,2,2],"en-serious":[3,2,2,3,3,2,3,2,2,2],"har-argue":[4,2,2,4,2,2,2,4,2,2],"har-boring":[2,2,2,2,2,2,2,2,2,2],"har-cuss":[2,2,2,2,2,2,2,2,2,2],"har-funny":[2,2,2,2,2,2,2,2,2,2],"har-romance":[2,2,2,2,2,2,2,2,2,2],"har-serious":[2,2,2,2,2,2,2,2,2,2],"hi-argue":[4,4,3,4,4,4,4,4,4,3],"hi-boring":[4,3,4,3,3,4,3,4,3,4],"hi-cuss":[3,2,3,2,4,2,2,3,2,2],"hi-funny":[4,2,4,4,4,4,4,3,2,2],"hi-romance":[2,3,2,3,3,2,2,3,2,2],"hi-serious":[3,2,2,3,3,2,3,2,2,2],"pan-argue":[4,2,2,4,2,2,2,4,2,2],"pan-boring":[2,2,2,2,2,2,2,2,2,2],"pan-cuss":[2,2,2,2,2,2,2,2,2,2],"pan-funny":[2,2,2,2,2,2,2,2,2,2],"pan-romance":[2,2,2,2,2,2,2,2,2,2],"pan-serious":[2,2,2,2,2,2,2,2,2,2]};
+  const facts=(l,s)=>FACT[l+'-'+s]||[];
+  const more=(l,s)=>(MORE[l+'-'+s]||[]),moreId=(l,s)=>'more-'+l+'-'+s;
+  const tok=(pack,who,key,k,l)=>({raw:[''],text:'',who,hi:l!='en',tp:[pack,who+key],k,sp:key});
+  // the names the field screen uses, and the sixteen places the commentators know
+  const NM={'Long off':'longoff','Long on':'longon','Deep extra cover':'sweeper','Deep point':'sweeper','Deep midwicket':'deepmid','Deep square leg':'deepsq','Deep backward square':'deepsq','Deep backward point':'third','Third':'third','Short third':'third','Fine leg':'fine','Short fine leg':'fine','Mid off':'midoff','Mid on':'midon','Extra cover':'cover','Cover':'cover','Point':'point','Backward point':'bpoint','Gully':'bpoint','Midwicket':'midwicket','Square leg':'square','Backward square leg':'square','First slip':'slip','Second slip':'slip','Third slip':'slip'};
+  const place=(x,z)=>NM[FS.name(x,z,[[x,z]])]||null;
+  // a boundary goes past the fielders inside the circle, a six over the ones on the rope
+  const angle=(x,z)=>atan2(-x,z)/DG;
+  const four=(x,z)=>{const a=angle(x,z),q=abs(a);return q>168?null:a>=0?(q<34?'midoff':q<50?'xcover':q<74?'cover':q<98?'point':q<124?'bpoint':'third'):q<34?'midon':q<76?'midwicket':q<110?'square':'fine'};
+  const six=(x,z)=>{const a=angle(x,z),q=abs(a);return a>=0?(q<34?'longoff':q<98?'sweeper':null):q<34?'longon':q<74?'deepmid':q<122?'deepsq':q<168?'fine':null};
+  // the place this ball belongs to. In the gully there are walls and shops and no point or cover, so none of this there
+  function where(e){if(S.v==5||!B||B.pad)return null;const h=G.H;if(e=='four')return RN.done?null:four(B.p[0]*h,B.p[2]);if(e=='six')return six(B.p[0]*h,B.p[2]);const a=B.at;if(!a)return null;if(e=='out')return B.catch&&a[2]>1&&!G.pout?place(a[0]*h,a[1]):null;return a[2]==1&&place(a[0]*h,a[1])!='slip'?null:place(a[0]*h,a[1])}
+  const FAR=/^(cover|longoff|longon|deepmid|deepsq|third|bpoint)$/;
+  function keys(e){const p=where(e),o=[];if(p){if(e=='runs'){if(G.last==1||G.last==2&&FAR.test(p))for(let i=0;i<3;i++)o.push('ball-run-'+p+'-'+i)}else for(let i=0;i<3;i++)o.push('ball-'+(e=='out'?'catch':e)+'-'+p+'-'+i)}
+    return o}
+  function shot(e){const w=W,o=[],a=n=>o.push('sit-'+n+'-0','sit-'+n+'-1');if(!D)return o;if(e=='dot'||e=='bowled'){if(!w||w.hit)return o;if(D.lk=='york')a('yorker');else if(D.lk=='short'&&e=='dot')a('bouncer');else if(D.spin)a('turn');return o}
+    if(!w||!w.hit||!/^(four|six|runs)$/.test(e))return o;if(w.edge){a('edge');return o}if(w.hit<2)return o;if(w.st>.2&&!w.sp)a('step');const n={sweep:'sweep',rev:'reverse',scoop:'scoop',pull:'pull',drive:'drive',cut:'cut'}[w.k];if(n&&!(n=='drive'&&w.loft))a(n);return o}
+  // of these lines, the ones on the phone, said by this one if possible
+  function find(l,s,L,who,k,must){const p=id(l,s),a=[];if(!REC.own(p))return null;for(const w of[who,1-who]){for(const x of L)if(REC.take(p,w+x))a.push(tok(p,w,x,k,l));if(a.length)break}return a.length?HUMAN.choose(a,t=>l+t.sp,must):null}
+  const ODDS={four:.6,six:.55,runs:.55,dot:.4,out:.7,bowled:.5};
+  // something has just happened: a line that fits exactly this ball, or nothing
+  function ball(l,s,e,who,k){if(!ODDS[e]||G.mode=='nets'&&e=='dot')return null;if(s=='boring'&&!/^(runs|dot)$/.test(e))return null;if(R()>ODDS[e])return null;const a=keys(e),b=shot(e),L=a.length&&(!b.length||R()<.62)?a:b.length?b:a;return L.length?find(l,s,L,who,k,/^(four|six|out|bowled)$/.test(e)):null}
+  // the other one cannot keep quiet
+  const react=(l,s,e,who)=>s=='boring'||R()>.42?null:find(l,s,(/out|bowled/.test(e)?[1,4,6,9]:[0,1,2,3,4,5,6,7,8,9,10]).map(i=>'sit-react-'+i),who,'reply',false);
+  // ---------- between two balls: how the match stands
+  let M={};const fresh=()=>{const n=(G.mt?G.mt.inn+'/'+(G.mt.so?G.mt.so.n:0):'')+G.mode+G.target;if(M.n!=n||G.balls<M.b)M={n,b:0,said:{},at:-9,num:99,fld:null,ph:null};M.b=G.balls};
+  const men=()=>MEN.filter((q,i)=>i>1&&FI(i)).map(q=>[q.hx??q.x,q.hz??q.z]);
+  function now(){const c=G,left=c.max-c.balls,need=c.target-c.runs,ch=c.mode=='chase'&&!!c.target,L=c.log,z=L.slice(-3),o=[],p=(n,once=1)=>{const t=M.said[n];if(t==null||!once&&c.balls-t>10)o.push(n)};
+    if(ch&&need==1){p('level');p('one_run')}
+    if(ch&&left==1&&need>=5&&need<=6)p('need_six');
+    if(left==6&&c.max>6)p('last_over');
+    if(o.length)return o;
+    if(L.slice(-6).filter(x=>x==='W').length>1&&L[L.length-1]==='W')p('collapse',0);
+    if(c.br==49)p('near50',0);
+    if(z.length>2&&z.every(x=>x===0))p('stuck',0);
+    if(z.length>1&&z.slice(-2).every(x=>x>=4))p('hot',0);
+    if(o.length)return o;
+    if(c.team&&c.wmax>8&&c.wk>=c.wmax-3)p('tail');
+    if(c.team&&c.wk&&!c.bb)p('newbie',0);
+    if(ch&&left>6&&need>0){const r=need/left;if(r<.75&&c.balls>5)p('easy');if(r>2)p('hard')}
+    return o}
+  function sit(l,s){if(G.mode=='nets'||G.chal&&!G.chal.daily||!REC.own(id(l,s))||G.st!='run'&&!G.aim)return null;fresh();if(M.at==G.balls)return null;const go=(L,who,n,k='live')=>{const t=find(l,s,L,who,k,true);if(t){M.at=G.balls;if(n)M.said[n]=G.balls}return t},who=R()<.5?0:1;
+    if(S.v!=5){const ph=FS.phase().tag,was=M.ph;M.ph=ph;if(was==null&&ph&&!G.balls||was&&!ph){const t=go(['sit-pp-'+(ph?0:1)],0,'pp'+ph);if(t)return t}}
+    const a=now();if(a.length&&R()<.8){const n=a[Math.floor(R()*a.length)],t=go([0,1,2].map(i=>'sit-'+n+'-'+i),who,n);if(t)return t}
+    const left=G.max-G.balls,need=G.target-G.runs;if(G.mode=='chase'&&need>1&&need<=40&&left<=24&&left>0&&M.num-left>=(left>6?4:2)){const p=id(l,s),x='0num-need-'+(need-1),y='num-off-'+(left-1);if(REC.take(p,x)&&REC.take(p,'0'+y)){M.num=left;M.at=G.balls;return{...tok(p,0,y,'live',l),nm:[p,x]}}}
+    if(S.v!=5&&MEN.length){const F={};for(const[x,z]of men()){const n=place(x*G.H,z);if(n)F[n]=(F[n]||0)+1}const old=M.fld;M.fld=F;if(old&&G.balls-(M.mv??-9)>7){const out=men().filter(q=>FS.isOut(q)).length,d=out-(M.out??out);M.out=out;const n=Object.keys(F).filter(k=>!old[k]);if(n.length&&R()<.55){M.mv=G.balls;if(Math.abs(d)>2&&R()<.6){const t=go(['sit-'+(d>0?'spread':'attack')+'-0','sit-'+(d>0?'spread':'attack')+'-1'],who);if(t)return t}const k=n[Math.floor(R()*n.length)],t=go(['ball-move-'+k+'-0','ball-move-'+k+'-1'],who);if(t)return t}}else if(!old)M.out=men().filter(q=>FS.isOut(q)).length}
+    return null}
+  // the welcome
+  const hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l)]:null};
+  const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
+  return{ball,react,sit,hello,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.33.0

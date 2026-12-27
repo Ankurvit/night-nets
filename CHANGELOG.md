@@ -2,6 +2,23 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.33.0 (2026-12-27)
+
+**Commentators who watch the ball**
+
+- They now say where the ball went: past cover, over long on, straight to midwicket, taken at third man. All five languages, both hands.
+- They name the shot too: a reverse sweep, a scoop, a pull, an edge, a yorker, a ball that turned a mile.
+- They follow the chase: last over, only a six will do, back to back boundaries, three dots in a row, 23 needed off 11.
+- They notice when fielders are moved, and who has just gone out to long off.
+- 275 new stories, so every kind of commentary has at least twelve in every language. Your phone remembers which ones you have heard.
+- True cricket facts between the stories, each told in its own way: shouted when they argue, whispered when they flirt, sworn at when they cuss. Ten for every style and language, and all ten come round before one is repeated.
+- See your batters while you watch the ball: a small pitch standing above the Run button shows both of them, how far home is, and which end the throw is coming to. A batter in danger flashes red. Up to medium difficulty its edge is green, yellow or red.
+- Your partner shouts: run, two, wait, go back, hurry, and a sigh when it was close. More than thirty different shouts, in the language of your commentary.
+- A tick, and a small buzz on Android, each time a batter gets home.
+- The commentators can call 5,000 names now, up from 1,200, Chintoo, Puggi and Dolo among them, and all three can turn up in your team.
+- A new welcome to Night Nets Cricket from every pair of voices.
+- Commentary is in one language at a time. Both is gone: if you had it, you now hear Hindi in India and English elsewhere, and you can change it any time.
+
 ## 0.32.1 (2026-12-27)
 
 **Scan to join**

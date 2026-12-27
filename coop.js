@@ -13,8 +13,8 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   const open=()=>[0,1].some(e=>short(e).d>0),any=()=>A.on||P.on;
   function mirror(){RN.on=any()||(A.used||P.used)&&open();RN.used=A.used||P.used;RN.s=A.s;RN.sp=A.sp;RN.done=min(A.done,P.done);RN.dir=A.dir;RN.more=0;RN.dive=A.dive}
   // ---------- the three buttons, for either batter
-  function act(w,a){const r=R(w);if(G.st!='field'||!B||B.dead||W&&W.k=='x')return;if(a=='r'){if(r.down&&r.down<1.6||r.dive)return;r.down=0;if(!r.on){r.on=r.used=true;r.sp=r.sp||1;r.dir=r.s<.5?1:-1;r.back=false;if(w==me()){tone(660,.12,.08)}else{tone(520,.16,.12,700);el('wt').textContent=MP.name+' is running'}}else if(!r.more){r.more=1;tone(880,.1,.07)}}
-    else if(a=='b'){if(!r.on||r.back||r.dive)return;r.dir*=-1;r.back=true;r.more=0;r.sp*=.2;tone(330,.14,.1);if(w!=me())el('wt').textContent=MP.name+' has turned back'}
+  function act(w,a){const r=R(w);if(G.st!='field'||!B||B.dead||W&&W.k=='x')return;if(a=='r'){if(r.down&&r.down<1.6||r.dive)return;r.down=0;if(!r.on){r.on=r.used=true;r.sp=r.sp||1;r.dir=r.s<.5?1:-1;r.back=false;if(w==me()){tone(660,.12,.08)}else{tone(520,.16,.12,700);el('wt').textContent=MP.name+' is running';STRIP.friend('go')}}else if(!r.more){r.more=1;tone(880,.1,.07);if(w!=me())STRIP.friend('two')}}
+    else if(a=='b'){if(!r.on||r.back||r.dive)return;r.dir*=-1;r.back=true;r.more=0;r.sp*=.2;tone(330,.14,.1);if(w!=me()){el('wt').textContent=MP.name+' has turned back';STRIP.friend('back')}}
     else if(a=='d'){if(!r.on||r.dive)return;const m=(r.dir>0?1-r.s:r.s)*RL;r.dive={t:0,ok:m<5.2,m};r.more=0;tone(420,.16,.16,180);hitS(500,.35,.25);if(m>=5.2&&w==me())msg('Too early','','out',900)}
     mirror();ui()}
   function press(a){if(G.pause||G.hold||!MP.L.on||G.st!='field')return;if(MP.L.lead){if(MP.input(a,{w:0}))act(0,a)}else{MP.send('ask',{i:MP.L.i,a});if(a=='r'&&!P.on)el('rc').textContent='calling'}}
@@ -63,5 +63,5 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   function start(){reset();clear();G.ctl={0:'h',1:'g'};G.coE=null}
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
-  const settle0=()=>{const i=pk.opts[0];settle(i)};return{settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.32.1
+  const settle0=()=>{const i=pk.opts[0];settle(i)};return{me,settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
+//@0.33.0

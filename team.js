@@ -3,7 +3,7 @@
 const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no real person in it
   const el=i=>document.getElementById(i),N=512,K=N/1000,NP=1024,KP=NP/1000;
   // ---------- a new eleven, different on every device. Riya opens the batting. The first names are the ones the commentators can call out
-  const BOYS='Aarav Kartik Ishaan Nikhil Rohan Arjun Yash Manav Veer Rudra Parth Jai Kunal Aditya Karan'.split(' '),GIRLS='Nisha Tara Zoya Anika Diya Kavya Simran Isha Pooja Sneha Priya Aisha Neha Roshni'.split(' '),
+  const BOYS='Aarav Kartik Ishaan Nikhil Rohan Arjun Yash Manav Veer Rudra Parth Jai Kunal Aditya Karan Chintoo Dolo'.split(' '),GIRLS='Nisha Tara Zoya Anika Diya Kavya Simran Isha Pooja Sneha Priya Aisha Neha Roshni Puggi'.split(' '),
     LAST='Sen Bose Dutta Rane Pillai Nambiar Saxena Bhalla Tandon Ahuja Solanki Lamba Negi Thakkar Vaidya Goswami Khurana Bisht Dalal Bhatt Hegde Batra Lobo Sood'.split(' '),
     CLUB=()=>CLUBS.make(novel);
   const NAINY=()=>({name:'RIYA MEHTA',num:'26',sex:'she',hand:'r',hair:PUB?'cap':'curls',seed:5,face:null,own:!PUB,wear:PUB?'none':'shades',fx:{},nn:1,rb:4,rw:1,bt:'medium',bh:'r',kp:false});
@@ -168,4 +168,4 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
   const small=p=>{if(!p.img||p.img.width<=N)return p.face;const c=mk(N),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(p.img,0,0,N,N);return c.toDataURL('image/jpeg',.86)};
   return{small,shape,shapeOf,fromPhoto,dress,thumb,on:load('nn_teamon')??true,init:async()=>{await init();wire();sync()},sync,roster:()=>TEAM.on?playing():Array(12).fill(solo1()),get list(){return list},get bench(){return bench},get all(){return all()},gully5,lineup,pick11,pick5,more5,get club(){return club},fresh11,shift,get who(){return who},choose,typed,
     /* the batter first, then the rest of the eleven without a second copy */mine:X=>TEAM.on?byIds(X)||list:who<0?[solo1(),...list.slice(1)]:[list[who],...list.filter((_,i)=>i!=who)],fromPhoto,edit,_pick:c=>{photo=c;zoom(1)},_pts:p=>{pts=p;apply()},open,close}})();
-//@0.32.1
+//@0.33.0
