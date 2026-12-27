@@ -64,4 +64,4 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
   const settle0=()=>{const i=pk.opts[0];settle(i)};return{me,settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.33.0
+//@0.33.1

@@ -9,4 +9,4 @@ const OLD=['Chai Point Champs','Nukkad Knights','Terrace Tigers','Mohalla Maveri
 function make(r){for(;;){const n=F[r()%F.length]+' '+L[r()%L.length],w=n.split(' ');if(n.length<=22&&!OLD.includes(n)&&new Set(w).size==w.length&&w.at(-1).slice(0,5)!=w[0].slice(0,5))return n}}
 return{F,L,OLD,make}})();
 if(typeof module!='undefined')module.exports=CLUBS;
-//@0.33.0
+//@0.33.1

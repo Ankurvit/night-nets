@@ -5,7 +5,7 @@ const HUMAN=(()=>{const R=Math.random,rr=(a,b)=>a+(b-a)*R(),said=new Map();let f
   const WAY={argue:[.65,.20,.55,.05,.15,.35],cuss:[.55,.15,.45,.10,.15,.45],funny:[.42,.10,.32,.18,.25,.70],romance:[.10,.05,.18,.62,.30,.88],serious:[.20,.05,.20,.32,.20,.60],boring:[0,0,0,.85,.45,1.3]};
   const reset=()=>{said.clear();fxAt=-1e5;quiet=told=0};
   // a line nobody has said in this match. When they are all gone the oldest may come back, but a small remark only after five minutes
-  function choose(a,text,must){const now=performance.now();let f=a.filter(x=>!said.has(text(x)));if(!f.length){const old=a.reduce((p,q)=>said.get(text(q))<said.get(text(p))?q:p);if(!must&&now-said.get(text(old))<3e5)return null;f=[old]}const x=f[Math.floor(R()*f.length)];said.set(text(x),now);return x}
+  function choose(a,text,must){if(!a.length)return null;const now=performance.now();let f=a.filter(x=>!said.has(text(x)));if(!f.length){const old=a.reduce((p,q)=>said.get(text(q))<said.get(text(p))?q:p);if(!must&&now-said.get(text(old))<3e5)return null;f=[old]}const x=f[Math.floor(R()*f.length)];said.set(text(x),now);return x}
   // more than nothing: the next one starts that much too early. Less than nothing: a pause
   function over(style,t,next){const w=WAY[style]||WAY.funny;if(next&&next.who==t.who)return-.05;if(!t.chat&&next&&style!='boring')return R()<.7?rr(.18,.5):-rr(.02,.22);const r=R();return r<w[0]?rr(w[1],w[2]):r<w[0]+w[3]?-rr(w[4],w[5]):-rr(0,.09)}
   // a sound to go with this line: [what, who makes it, 'start' or 'end']
@@ -17,4 +17,4 @@ const HUMAN=(()=>{const R=Math.random,rr=(a,b)=>a+(b-a)*R(),said=new Map();let f
   function rest(style,len=16){const k=Math.min(1,len/14);told+=k;quiet=performance.now()+1e3*k*(style=='boring'?rr(5,9):rr(3.5,8)+Math.min(10,told*1.2))}
   const dull=(k,style)=>R()<(k=='dot'?{serious:.5,boring:.55}[style]??.45:.28);
   return{reset,choose,over,sound,rest,dull,get quiet(){return quiet},set quiet(v){quiet=v},get said(){return said}}})();
-//@0.33.0
+//@0.33.1

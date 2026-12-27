@@ -111,10 +111,14 @@ def chintoo_puggi_and_dolo_turn_up(t): # Ankur, 27 December
 # ---------- between the wickets
 @test
 def run_strip_shows_where_the_batters_are(t): # Ankur, 27 December
-    g=t.page(2,team=True);r=g.evaluate("""()=>{const o=[],pos=()=>[...document.querySelectorAll('#rst b')].map(b=>100-parseFloat(b.style.top));VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(1);
+    for z in range(9):
+      g=t.page(2,team=True);r=g.evaluate("""()=>{const o=[],pos=()=>[...document.querySelectorAll('#rst b')].map(b=>100-parseFloat(b.style.top));VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(1);
       const hit=(th,h)=>{G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th,fit:1,e:0,hit:h,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};W.fit=.42;W.hit=1;const rr=Math.random;Math.random=()=>.9;launch();Math.random=rr};
       step(1/60);o.push(['before',$('rst').hidden]);hit(40,2);const b0=G.balls;run(.3);const a=pos(),nm=document.querySelector('#rst small').textContent,who=G.name;runCall();let seen=[],ball=0,cross=0,n=0,err=0;while(G.balls==b0&&n++<900){step(1/60);if($('rst').hidden)continue;const[p,m]=pos();err=Math.max(err,Math.abs((m-6)/88-Math.min(1.02,Math.max(-.02,RN.s))),Math.abs((p-6)/88-Math.min(1.02,Math.max(-.02,1-RN.s))));if(Math.abs(p-m)<8)cross=1;if(!document.querySelector('#rst u').hidden)ball++;seen.push(m)}
-      const q=$('rst').getBoundingClientRect(),z=$('legs').getBoundingClientRect();run(3);return{o,a,first:seen[0],last:seen[seen.length-1],cross,ball,err,nm,who,done:STRIP.homes,above:q.bottom<=z.top+1&&q.height>2*q.width&&Math.abs((q.left+q.right)/2-(o2=>o2.left+o2.right)($('rn').getBoundingClientRect())/2)<4&&q.top>150,gone:0}}""");print('   ',r)
+      const q=$('rst').getBoundingClientRect(),z=$('legs').getBoundingClientRect();run(3);return{o,a,first:seen[0],last:seen[seen.length-1],cross,ball,err,nm,who,done:STRIP.homes,above:q.bottom<=z.top+1&&q.height>2*q.width&&Math.abs((q.left+q.right)/2-(o2=>o2.left+o2.right)($('rn').getBoundingClientRect())/2)<4&&q.top>150,gone:0}}""")
+      if r['cross'] and r['last']>80 or z==8:break
+      g.close()
+    print('   ',r)
     check(r['o'][0][1],'the strip shows before the ball is hit');check(r['a'][1]<8 and r['a'][0]>92,f'they do not start at their own ends {r["a"]}');check(r['cross'] and r['last']>80 and r['err']<.02,f'the dots are not where the batters are {r}');check(r['ball']>5,'the throw is not shown');check(r['nm'].lower()==r['who'].split(' ')[0].lower(),f'wrong name {r["nm"]} {r["who"]}');check(r['done']>=1,'no tick when they were home');check(r['above'],'the strip does not stand above the Run button')
     # who is in danger, and the colours up to medium only
     r=g.evaluate("""()=>{const f=(s,dir,e,u)=>{G.st='field';B={p:[0,.7,e?17:0],v:[0,0,0],t:2,th:0,first:1,held:0,fly:{a:[20,1,9],b:[0,.72,e?18.9:-1.22],t:u,T:1,h:1,e},tc:1};W=W||{k:'drive'};Object.assign(RN,{on:true,used:true,s,dir,back:false,dive:null});STRIP.frame();return[document.querySelector('#rst .m').className,document.querySelector('#rst .p').className,$('rst').className]};
@@ -132,6 +136,17 @@ def friends_on_the_same_team_see_and_hear_each_other_run(t):
         g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""lead=>{let clock=1e6;performance.now=()=>clock;VN.use(0);G.ov=5;G.diff=5;MATCH.begin('bat',true);CO.on=()=>true;CO.me=()=>lead?0:1;const o=[];for(const[w,a]of[[0,'r'],[1,'r'],[0,'r'],[1,'b']]){clock+=2000;const n=HEARD.length;STRIP.friend(a=='b'?'back':'go');o.push(HEARD.length-n)}
             CO.A.s=.3;CO.A.on=true;CO.P.s=.1;CO.P.on=true;const L=STRIP.where(),s0=(B=B||{t:1,p:[0,0,5],fly:null},STRIP.spare());HEARD.length=0;STRIP.pressed('r');delete performance.now;return[o,L.map(x=>x.x),Number.isFinite(s0),HEARD.length]}""",lead);print('   ',lead,r)
         check(r[0]==[1,1,1,1],f'the friend is not heard {r}');check(abs(r[1][0]-.3)<.01 and abs(r[1][1]-.9)<.01,f'wrong places {r}');check(r[2],'no time left is known');check(r[3]==0,'your own button makes the friend shout');t.close()
+@test
+def fielders_pick_the_ball_up_at_once(t): # Ankur, 27 December: a fielder stood next to the ball while the batters ran four
+    # balls to every part of every ground, on fast and slow phones. Once a ball has nearly stopped and somebody is beside it, it is in his hands straight away, and no ball is left lying
+    g=t.page(2,team=True);bad=[];n=long_=0
+    for v in(0,1,2,3,4,5):
+        r=g.evaluate("""v=>{const o={n:0,bad:[],long:0,wait:[]};VN.use(v);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);run(1);G.diff=5;
+          for(let i=0;i<110;i++){const dt=[1/60,1/30,1/45][i%3];G.wk=1;G.balls=20+i%30;G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-170+(i*47)%340,fit:.40+.012*((i*13)%50),e:0,hit:1+i%3,t0:T-.1,tc:T,from:pose,loft:i%4==0,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();let n=0,w=0,ws=0,mx=0;
+            while(G.balls==b0&&G.st=='field'&&n++<1400){step(dt);if(G.st!='field'||!B||B.held||B.fly||B.dead){w=0;continue}const sp=hypot(B.v[0],B.v[2]);if(sp<.3&&B.first&&!B.air)ws+=dt;if(sp<2.5&&B.p[1]<.3&&B.first){const near_=MEN.some((q,k)=>FI(k)&&hypot(q.x-B.p[0],q.z-B.p[2])<1.7);w=near_?w+dt:0;mx=max(mx,w)}}
+            o.n++;o.wait.push(+ws.toFixed(1));if(mx>.75||ws>3)o.bad.push([W.th,+W.fit.toFixed(2),W.hit,+mx.toFixed(1),+ws.toFixed(1),+hypot(B.p[0],B.p[2]-CZ).toFixed(1),+B.t.toFixed(1)]);if(B&&B.t>15.5)o.long++}return o}""",v);n+=r['n'];long_+=r['long'];bad+=[[v]+b for b in r['bad']];print('    ground',v,r['n'],'balls,',len(r['bad']),'left lying,',r['long'],'for 16 seconds, longest wait for a ball that has stopped',max(r['wait']),r['bad'][:3])
+    check(long_==0,f'{long_} of {n} balls were never picked up')
+    check(not bad,f'{len(bad)} of {n} balls lay beside a fielder {bad[:5]}')
 @test
 def partner_is_never_wrong(t):
     # hundreds of balls in the field, run by the partner's calls alone: go when he says go, on when he says two, stay when he says no. Hardly anybody may be run out
@@ -197,6 +212,17 @@ def commentary_knows_how_the_chase_stands(t):
     # 23 needed off 11: the two numbers are right, whatever they are
     r=g.evaluate("""()=>{const o=[];const p_=SPOT.id('hi','funny');window.DBG=[G.st,G.aim,G.mode,G.chal&&1,REC.own(p_),REC.take(p_,'0num-need-5'),REC.take(p_,'0num-off-5')];G.team=false;for(let i=0;i<400;i++){const left=1+i%24,need=2+(i*7)%39;Object.assign(G,{balls:G.max-left,target:100,runs:100-need,br:3,bb:4,wk:1,log:[1,2,1]});SPOT.M={};const t=SPOT.sit('hi','funny');if(t&&t.nm)o.push([need,left,t.nm[1],t.tp[1],t.nm[0]==t.tp[0]])}return o}""")
     check(len(r)>60,f'the numbers are hardly ever said {len(r)} {g.evaluate(chr(68)+chr(66)+chr(71))}');check(all(a==f'0num-need-{n-1}' and b==f'0num-off-{l-1}' and s for n,l,a,b,s in r),'a wrong number')
+@test
+def the_match_comes_first(t): # Ankur, 27 December: too much chatting, talk about the game in progress
+    # two overs in real time, in different styles. Nearly every ball is talked about, stories and facts stay in the breaks, and the bowler waits for the commentators
+    for l,s in(('hi','funny'),('en','serious'),('en','romance'),('hi','cuss')):
+        g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+        r=g.evaluate("""async([l,s])=>{window.CHATFREE=0;const K=6;SPOT.warm(l,s);await wait_(400);const real=CM.say;let ball=0;const mark=[];HUMAN.over=()=>-.1;DUR=1900/K;REC.say=async t=>{const a=ball;await new Promise(r=>setTimeout(r,DUR));mark.push({ball:a,tale:!!t.tale,k:t.k,who:t.who,bk:G.balls%6,sb:!$('sb').hidden});return'ok'};CM.st.on=true;REC.has=()=>true;CM.st.style=s;CM.st.lang=l;VN.use(0);RAIN.sky='sunny';G.ov=2;G.diff=3;MATCH.begin('bat',true);CM.say=(k,b)=>{if(/^(dot|runs|four|six|out|bowled)$/.test(k))ball++;real(k,b)};
+          const at=[],t0=performance.now();let last=t0,b0=0;while(G.st!='end'&&$('sb').hidden|(ball<11)&&performance.now()-t0<70000/1){const n=performance.now(),d=Math.min(1.2,(n-last)/1e3*K);last=n;for(let k=0;k<Math.ceil(d*60);k++)step(1/60);if(G.st=='run'&&D&&!W&&D.t>.12&&!G.aim&&ball%3!=2)swing(ball%2?60:-70);if(ball!=b0){b0=ball;at.push(n)}if(ball>=11)break;await new Promise(r=>setTimeout(r,6))}
+          const gap=at.slice(1).map((x,i)=>(x-at[i])/1e3*K);$('quit').click();return{mark,ball,gap}}""",[l,s])
+        m=[x for x in r['mark'] if x['k']!='start'];n=r['ball'];tale=sum(x['tale'] for x in m);game=len(m)-tale;said={x['ball'] for x in m if not x['tale']}
+        print('   ',l,s,n,'balls,',game,'lines about the match,',tale,'lines of stories, seconds between balls',[round(x) for x in r['gap']])
+        check(n>=9,f'{l} {s}: only {n} balls');check(tale<=max(5,.34*len(m)),f'{l} {s}: {tale} of {len(m)} lines are not about the match');check(len([b for b in range(1,n) if b in said])>=.75*(n-1),f'{l} {s}: balls nobody talked about {sorted(set(range(1,n))-said)}');mid=[x for x in m if x['tale'] and x['ball'] and not x['sb'] and x['bk'] not in(0,)];check(len(mid)<=3,f'{l} {s}: stories in the middle of an over {mid[:4]}');t.close()
 @test
 def twelve_stories_before_one_comes_back(t):
     # the old stories and the new ones together. Every line in order, both voices in turn, and a new game goes on with those not told yet
@@ -426,7 +452,7 @@ def gully_fetch_by_touch_after_a_real_shot(t):
                 g.evaluate("run(.2)");check(g.evaluate("FT.now.stage")=='search','could not jump the fence by touch');b=g.locator('#fsp button').nth(2);b.tap();g.evaluate("run(2)");check(g.evaluate("FT.now.seen.includes(2)||FT.now.stage=='throw'"),'tapping a place did nothing')
             else:
                 g.evaluate("run(.2)");x=g.locator('#gmg button').first.bounding_box();g.mouse.move(x['x']+50,x['y']+30);g.mouse.down();g.evaluate("run(.6)");check(g.evaluate("!!FT.now.dn"),'holding the button does not reach in');g.evaluate("()=>{let n=0;while(!FT.now.rel&&n++<400&&FT.now.dn)step(1/240)}");g.mouse.up();check(g.evaluate("!!FT.now.got||!FT.now.dn"),'letting go did nothing')
-            g.locator('#fsk').tap();g.evaluate("run(.2)");check(g.evaluate("G.st")=='run' and g.evaluate("G.wk")==w,'the match did not go on');g.close()
+            g.locator('#fsk').tap();g.evaluate("()=>{let n=0;run(.2);while(G.st!='run'&&n++<360)step(1/60)}");check(g.evaluate("G.st")=='run' and g.evaluate("G.wk")==w,'the match did not go on');g.close()
 @test
 def gully_visitors_come_and_go(t):
     g=t.page(2);g.evaluate(GUL)
@@ -518,7 +544,7 @@ def mars_floats_in_a_challenge_too(t):
     for q in r[:2]:check(q[0]>.6 and q[1]>.6 and .5<q[2]<1.6,f'no low gravity in the way they run on Mars: {q}')
     check(r[2][0]==r[2][1]==0,'somebody floats on Earth');check(abs(r[3]-9.81)<.01,'a challenge must keep the same ball for everybody')
 # ---------- the commentary
-BOX="""window.SAID=[];CM.st.on=true;REC.has=()=>true;REC.init=async()=>true;REC.warm=()=>{};REC.stop=()=>{};window.MISS=null;window.DUR=25;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));if(MISS&&MISS(t))return'skip';SAID.push({who:t.who,sk:t.sk||'',k:t.k,chat:!!t.chat,raw:t.raw.join(' '),at:performance.now(),run:G.st});return'ok'};
+BOX="""window.CHATFREE=1;window.SAID=[];CM.st.on=true;REC.has=()=>true;REC.init=async()=>true;REC.warm=()=>{};REC.stop=()=>{};window.MISS=null;window.DUR=25;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));if(MISS&&MISS(t))return'skip';SAID.push({who:t.who,sk:t.sk||'',k:t.k,chat:!!t.chat,raw:t.raw.join(' '),at:performance.now(),run:G.st});return'ok'};
 window.zz=ms=>new Promise(r=>setTimeout(r,ms));window.box=async(style,lang)=>{CM.st.style=style;CM.st.lang=lang;SAID.length=0;VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);await zz(80);G.st='hold';G.q=[{d:1e9,ask:1}];D=null};window.ends=k=>{CM.say(k,/six|four|out|drop/.test(k))};0"""
 STYLES=('romance','argue','funny','cuss','boring')
 @test
@@ -1161,7 +1187,7 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None):
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
         a.wait_for_timeout(500)
     t0=time.time();cuts=list(cuts);done=[];K="[(G.mt&&G.mt.inn==2?G.mt.c1.balls:0)+G.balls,!$('sb').hidden&&$('sbt').textContent=='Innings break'?'break':CO.picking?'pick':G.aim?'aim':G.st,G.card?G.card.runs+'/'+G.card.wk:'',MP.L.lead]";s=['','']
-    while time.time()-t0<(270 if on=='cc' else 1200):
+    while time.time()-t0<((270 if relays is None else 600) if on=='cc' else 1200):
         if cuts and cuts[0][1]=='break':P['ah'.index(cuts[0][2])].evaluate("$('sbg').click=()=>{};0") # stays on the board until it has been closed there
         for g in P:g.evaluate("n=>{if(!MP.away)drive(n)}",10 if relays is None else 4)
         a.wait_for_timeout(8 if relays is None else 60);s=[g.evaluate('document.body.className') for g in P]

@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.33.1 (2026-12-28)
+
+**The match comes first**
+
+- Fixed: a fielder could stand next to the ball, or a step or two from it, while the batters kept running. Now the nearest one goes straight to a slow ball, picks it up and throws it, on every ground.
+- The commentators talk about the match first. Every ball gets a call, and usually a second line about it in the style of the pair you chose.
+- Stories and cricket facts have moved to the breaks: after an over, after a wicket and before the first ball.
+- The bowler waits up to three seconds for the commentators to finish with a ball, so the game is a little slower and they are not cut off.
+
 ## 0.33.0 (2026-12-27)
 
 **Commentators who watch the ball**

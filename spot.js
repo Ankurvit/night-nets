@@ -27,7 +27,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   function find(l,s,L,who,k,must){const p=id(l,s),a=[];if(!REC.own(p))return null;for(const w of[who,1-who]){for(const x of L)if(REC.take(p,w+x))a.push(tok(p,w,x,k,l));if(a.length)break}return a.length?HUMAN.choose(a,t=>l+t.sp,must):null}
   const ODDS={four:.6,six:.55,runs:.55,dot:.4,out:.7,bowled:.5};
   // something has just happened: a line that fits exactly this ball, or nothing
-  function ball(l,s,e,who,k){if(!ODDS[e]||G.mode=='nets'&&e=='dot')return null;if(s=='boring'&&!/^(runs|dot)$/.test(e))return null;if(R()>ODDS[e])return null;const a=keys(e),b=shot(e),L=a.length&&(!b.length||R()<.62)?a:b.length?b:a;return L.length?find(l,s,L,who,k,/^(four|six|out|bowled)$/.test(e)):null}
+  function ball(l,s,e,who,k,sure){if(!ODDS[e]||G.mode=='nets'&&e=='dot')return null;if(s=='boring'&&!/^(runs|dot)$/.test(e))return null;if(!sure&&R()>(window.CHATFREE?ODDS[e]:min(.95,ODDS[e]*1.4)))return null;const a=keys(e),b=shot(e),L=a.length&&(!b.length||R()<.62)?a:b.length?b:a;return L.length?find(l,s,L,who,k,/^(four|six|out|bowled)$/.test(e)):null}
   // the other one cannot keep quiet
   const react=(l,s,e,who)=>s=='boring'||R()>.42?null:find(l,s,(/out|bowled/.test(e)?[1,4,6,9]:[0,1,2,3,4,5,6,7,8,9,10]).map(i=>'sit-react-'+i),who,'reply',false);
   // ---------- between two balls: how the match stands
@@ -57,4 +57,4 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
   return{ball,react,sit,hello,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.33.0
+//@0.33.1
