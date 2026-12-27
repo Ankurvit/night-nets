@@ -1,0 +1,22 @@
+name: Place lines by sound
+on:
+  push:
+    branches: [voices-el-in]
+    paths: ['tools/el/**']
+permissions: {contents: write}
+jobs:
+  mms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.11'}
+      - run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q uroman numpy soundfile
+      - run: python tools/el/mms.py
+      - run: |
+          cp out/mms.json /tmp/mms.json
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git fetch -q origin main; git checkout -q -f -B voices-mms-out FETCH_HEAD
+          mkdir -p tools/el; cp /tmp/mms.json tools/el/mms.json; git add tools/el; git commit -qm "Line places"; git push -qf origin voices-mms-out
