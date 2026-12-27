@@ -1,0 +1,23 @@
+name: Gather line places
+on:
+  push:
+    branches: [voices-el-in]
+    paths: ['.github/workflows/gather-mms.yml']
+permissions: {contents: write, actions: read}
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: gh run download 52115674788 -D /tmp/m
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - run: |
+          python3 -c "
+          import json,glob
+          O={}
+          for f in glob.glob('/tmp/m/*/mms.json'):O.update(json.load(open(f)))
+          json.dump(O,open('/tmp/mms.json','w'),ensure_ascii=False);print(len(O))"
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git fetch -q origin main; git checkout -q -f -B voices-mms-out FETCH_HEAD
+          mkdir -p tools/el; cp /tmp/mms.json tools/el/mms.json; git add tools/el; git commit -qm "Line places"; git push -qf origin voices-mms-out
