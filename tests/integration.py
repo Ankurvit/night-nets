@@ -344,6 +344,22 @@ def new_shots_by_touch(t):
         r=swipe(pts);print('   ',name,r);check(r and r[0] in want,f'{name} played {r}')
     r=g.evaluate("()=>{setB(6,85);upTo(-1);return[D.st]}");g.mouse.click(200,330);r1=g.evaluate("()=>{const a=D.st!=null;upTo(D.t+.1);return a}");g.mouse.click(200,330);r2=g.evaluate("()=>{const a=D.st!=null,z0=pose.pel[2];upTo(.45);return[a,pose.pel[2]-z0,!!W]}");print('    double tap',r1,r2);check(not r1,'one tap was enough');check(r2[0] and 1.1<r2[1]<1.6 and not r2[2],f'a double tap did not bring the batter down the ground {r2}')
     r=g.evaluate("()=>{setB(6,85);upTo(.1);return 1}");g.mouse.click(200,330);check(g.evaluate("W&&W.k")=='block','a tap after the ball is bowled should still defend')
+# ---------- the new gully
+@test
+def gully_models_arrive_and_the_simple_street_waits_for_them(t):
+    names=['house1','house3','car','neighbour','pots','tree','shop','aunty','dog','rider','scooter','mum','uncle','kid','chai','auto']
+    g=t.page(1,w=440,h=760);r=g.evaluate("""async n=>{VN.use(5);const a=GLY.full();await MD.need(n);G.ov=2;MATCH.begin('bat',true);run(1);fr=0;render();const L=GLY.models();return{miss:n.filter(k=>!MD.has(k)),full:GLY.full(),n:L.length,err:gl.getError(),kinds:[...new Set(L.map(x=>x[0]))].length}}""",names);print('   ',r);check(not r['miss'] and r['full'] and r['n']>50 and r['kinds']>10 and r['err']==0,str(r))
+    for e in('scooter','dog','aunty','mum'):
+        r=g.evaluate("""e=>{home();G.st='hold';G.t=0;G.q=[GLY.EV[e](2)];G.fin=()=>{};run(1.2);fr=0;render();const L=GLY.models().map(x=>x[0]);const o=[L.includes(e=='scooter'?'rider':e),gl.getError()];G.t=99;run(.1);return o}""",e);check(r==[True,0],f'{e}: {r}')
+    t.close();c=t.b.new_context(viewport={'width':440,'height':760});t.open.append(c);c.route(re.compile(r'/g_\w+\.js'),lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','1')");g=t.page(ctx=c);r=g.evaluate("()=>{VN.use(5);G.ov=2;MATCH.begin('bat',true);run(2);fr=0;render();return[GLY.full(),GLY.models().length,gl.getError(),!!VN.cur.old]}");check(r==[False,0,0,True],f'without the models the old street should play {r}')
+@test
+def fetch_commentary_follows_the_player_and_sometimes_misleads(t):
+    g=t.page(2);g.evaluate(NAT);g.evaluate(FETCH.replace('window.run=','window.run0='));r=g.evaluate("""async()=>{VN.use(5);await box('funny','en');VN.use(5);const at=[];const real=CM.fetch;let T=0,F=0,E=[];CM.fetch=e=>{E.push(e);if(/^at/.test(e)){const n=FT.now;+e.slice(2)==n.ball?T++:F++}real(e)};
+      for(let k=0;k<8;k++){toFetch('house');let n=0;while(FT.now&&n++<4000){const m=FT.now;if(m.stage=='ask')m.tap();else if(m.stage=='search'){if(n%700==0)m.good&&m.pick()}else if(m.good)m.tap();step(1/60)}}
+      toFetch('naali');fetchPlay('well');const heard=SAID.filter(x=>x.tp).length;return{E:[...new Set(E)],T,F,chat:SAID.filter(x=>x.chat).length}}""");print('   ',r)
+    for e in('f_go','f_jump','f_look','f_found','f_throw','f_good','f_reach','f_got','f_dry','f_dried'):check(e in r['E'],f'nothing is said for {e} {r["E"]}')
+    check(r['F']>=3 and r['T']>=1,f'the tips should be right sometimes and wrong more often {r}')
+    q=g.evaluate("()=>{const bad=[];for(const l in TAKE)for(const k in TAKE.en.quick){const a=TAKE[l].quick[k];if(!a||a.length!=TAKE.en.quick[k].length)bad.push(l+' '+k);else for(const s of a)if(l!='en'!=/[\u0900-\u097f]/.test(s))bad.push(s)}return bad}");check(not q,f'lines missing in a language {q[:5]}')
 # ---------- the team editor
 @test
 def face_preview_is_seen_and_follows_every_change(t):

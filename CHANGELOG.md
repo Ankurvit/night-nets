@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.26.0 (2026-12-27)
+
+**A prettier gully**
+
+- Gullu Cricket is rebuilt: painted houses in many colours, trees in flower, a chai stall, a corner shop, an auto, festival flags and a paved lane under a blue sky.
+- Aunty, uncle, mum, the kid, the neighbours, the street dog, the scooter and the motorbike rider are new.
+- The yard where you look for the ball has new houses, flower pots and a scooter too.
+- When you fetch the ball, Maya and Raja talk about exactly what you are doing.
+- They also tell you where they think the ball is. They are often wrong, and sometimes on purpose. The kid on the wall is always right.
+
 ## 0.25.0 (2026-12-26)
 
 **New shots, and livelier commentary**
