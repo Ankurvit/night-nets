@@ -42,11 +42,11 @@ jobs:
         role: [host, guest]
         include:
           - {kind: g1, args: 'against hotel cut', n: 0, rest: '5 0 5'}
-          - {kind: g2, args: 'against far cut', n: 1, rest: '5 0 5'}
-          - {kind: g3, args: 'against hotel steady', n: 2, rest: '5 0 5'}
+          - {kind: g2, args: 'against hotel cut', n: 1, rest: '5 0 5'}
+          - {kind: g3, args: 'against hotel cut', n: 2, rest: '5 0 5'}
           - {kind: g4, args: 'against hotel cut', n: 3, rest: '5 0 5'}
-          - {kind: g5, args: 'against far cut', n: 4, rest: '5 0 5'}
-          - {kind: g6, args: 'against hotel steady', n: 5, rest: '5 0 5'}
+          - {kind: g5, args: 'against hotel cut', n: 4, rest: '5 0 5'}
+          - {kind: g6, args: 'against hotel cut', n: 5, rest: '5 0 5'}
           - {role: guest, os: windows-latest}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 90

@@ -79,7 +79,7 @@ button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46
 </style>
 <section id="com" hidden aria-label="Commentary settings"><button id="con"></button>
 <h2>Style</h2><div class="ch" id="cst" role="group" aria-label="Style"><button data-k="funny">Funny</button><button data-k="serious">Serious</button><button data-k="boring">Boring</button><button data-k="argue">Arguing</button><button data-k="cuss">Cussing</button><button data-k="romance">Romantic</button></div>
-<h2>Language</h2><div class="ch" id="cla" role="group" aria-label="Language"><button data-k="en">English</button><button data-k="hi">Hindi</button><button data-k="both">Both</button></div>
+<h2>Language</h2><div class="ch" id="cla" role="group" aria-label="Language"><button data-k="en">English</button><button data-k="hi">Hindi</button><button data-k="both">Both</button><button data-k="pan">Punjabi</button><button data-k="bho">Bhojpuri</button><button data-k="har">Haryanvi</button></div>
 <div id="frb" hidden><button id="fr">New chat written by Claude</button><p>Claude writes new small talk for each match. It uses your own Claude usage and asks you first.</p></div>
 <p id="cnote" role="status"></p><button id="cdn">Done</button></section>
 <style>
@@ -215,7 +215,7 @@ body[data-cls] #side{pointer-events:none}body[data-cls] :is(#rad,#rn,#bk,#chg,#c
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.27.0';window.STAMP=1;window.MH='7c0d84eb'</script>
+<script>window.VER='0.28.1';window.STAMP=1;window.MH='7c0d84eb'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -232,7 +232,7 @@ window.bootFail=e=>{if(failed++)return;console.error(e);let b=$('load');if(!b){b
 const wire=()=>{$('lr').onclick=()=>location.reload();$('ll').onclick=()=>{ls('nn_tier','2');ls('nn_boot',null);location.reload()}};wire();
 addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
 try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
-const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','hindi.js','human.js','voice.js','commentary.js','body.js','skill.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
+const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','commentary.js','body.js','skill.js','clubs.js','team.js','fields.js','rain.js','match.js','share.js','relay.js','mp.js','coop.js','releases.js','game.js'],
  SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
 // models keep one address until they change, so an update never downloads them again
 const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];

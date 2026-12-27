@@ -22,6 +22,8 @@ window.CUT=ms=>{until=Date.now()+ms;for(const s of S)try{s.close()}catch{}S.clea
 if(window.RTCPeerConnection){const f=RTCPeerConnection.prototype.createDataChannel;RTCPeerConnection.prototype.createDataChannel=function(...a){const c=f.apply(this,a);c.addEventListener('message',()=>NET.dc++);return c};const O=RTCPeerConnection;O.prototype.addEventListener&&(window.RTCPeerConnection=class extends O{constructor(...a){super(...a);this.addEventListener('datachannel',e=>e.channel.addEventListener('message',()=>NET.dc++))}})}})()"""
 GO="""()=>{let l=performance.now(),c=0;window.STALL={ms:0,max:0,run:0,balls:0};setInterval(()=>{const t=performance.now(),d=t-l;l=t;if(document.body.className!='play')return;const L=MP.L,st=L.on&&!L.lead&&L.n>=L.last&&L.last<1e8;if(st){STALL.ms+=d;STALL.run+=d;STALL.max=Math.max(STALL.max,STALL.run)}else STALL.run=0;drive(Math.max(1,Math.min(7,Math.round(d*.06))))},16)}"""
 CARD="JSON.stringify([G.mt.c1,G.card].filter(Boolean).map(c=>[c.runs,c.wk,c.balls,c.ex,Object.values(c.bat).map(b=>b.r+'/'+b.b+b.how).join(';')]))"
+STUCK="""()=>{const t=f=>{try{return f()}catch(e){return 'x '+e.message}},L=MP.L,k=CO.picking;return JSON.stringify({st:G.st,t:G.t,q:t(()=>G.q.map(q=>[q.d,q.ask||0,String(q.f).slice(0,80)])),aim:G.aim,hold:G.hold,pause:G.pause,side:G.side,mode:G.mode,on:G.on,wk:G.wk,wmax:G.wmax,balls:G.balls,max:G.max,phase:t(()=>MATCH.phase),pick:k&&{w:k.w,md:k.md,turn:k.turn,opts:k.opts,left:k.left},got:t(()=>CO.got),fetch:t(()=>FT.now&&FT.now.stage),rain:t(()=>RAIN.live&&{k:RAIN.live.k}),L:{on:L.on,lead:L.lead,i:L.i,n:L.n,last:L.last,res:L.res,pend:L.pend,pz:L.pz},ready:t(()=>MP.peerReady()),board:!$('sb').hidden,lost:!$('lost').hidden,wait:$('wt').textContent,msg:t(()=>$('msg').textContent),body:document.body.className,errs:window.ERRS||0})}"""
+same=0
 ok=False
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-features=WebRtcHideLocalIpsWithMdns'])
@@ -54,6 +56,11 @@ with sync_playwright() as p:
         while time.time()-t<1000:
             g.wait_for_timeout(1000);s=g.evaluate("[document.body.className,G.balls,G.card&&G.card.runs+'/'+G.card.wk,G.mt&&G.mt.inn,$('lost').hidden]")
             if (s[1],s[3])!=last:last=(s[1],s[3]);log('innings',s[3],'ball',s[1],'score',s[2])
+            if (s[1],s[3])==last and s[0]=='play':
+                same=globals().get('same',0)+1
+                if same==150:
+                    R['stuck']=g.evaluate(STUCK);log('STUCK',R['stuck'])
+            else:same=0
             if cut=='cut' and role=='guest' and not done and s[1]>=3:done=True;g.evaluate("CUT(20000)");log('internet cut for 20 seconds')
             if not s[4]:log('LOST:',g.text_content('#lsm'));break
             if s[0]=='menu end':ok=True;break

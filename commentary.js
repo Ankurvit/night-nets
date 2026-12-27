@@ -59,7 +59,7 @@ const CM=(()=>{
   function salty(l,k){const share=st.style!='cuss'||st.lang=='en'?0:st.lang=='hi'?.25:.20;if(!share)return null;ration.n++;ration.since++;
     if(ration.n>120){ration.n/=2;ration.used/=2}
     if(l!='hi'||!BC[k]||ration.since<2)return null;const due=share*ration.n-ration.used;if(due<=0||Math.random()>(due>1?.9:st.lang=='hi'?.45:.7))return null;ration.used++;ration.since=0;return pick('bc'+k,BC[k])}
-  function exchange(k,who=1-lastWho){const l=TL()?storyL():nextL(),z=k=='out'&&G.pout?null:salty(l,k);if(TL()&&EV[k]&&!z)return reacts(k);
+  function exchange(k,who=1-lastWho){const l=TL()?storyL():nextL(),z=k=='out'&&G.pout?null:salty(l,k);if(TL()&&EV[k]&&!z)return reacts(k);if(st.style=='romance'&&!(k=='start'&&G.mt)&&!whole(l)&&TAKE[l].quick[k])return game2(l,k,who);
     if(whole(l)){const pure=a=>a.filter(x=>!/\{/.test(x));if(k=='over')return deliver(G.mode=='chase'&&G.target-G.runs>0&&G.target-G.runs<=60&&Math.random()<.5?[...turns(HC.score[who],who,1),...turns(HC.need[1-who],1-who,1)]:[...turns(HC.score[who],who,1),...turns(HC.wk[1-who],1-who,1)],k);
       if(k=='start'){const d=G.mt?(G.mt.inn==1?(MATCH.toss1&&MATCH.toss1.won?'won':'lost')+G.mt.first:'inn2'+G.side):'start',r=G.mt?TOSS_IN.hi[d][0].split('|').slice(1).join('|'):'';return hindi(d,r,0)}
       const kk=k=='out'&&G.pout?'pout':k,bw=G.side=='bowl'&&BOWLX.hi[st.style][k=='six'||k=='four'?'hit':k=='out'||k=='bowled'?'wkt':'-'],pool=pure([...(LINES.hi[st.style][k]||[]),...(bw||[]),...(LINES.hi[st.style][k]?[]:EVERY.hi[k]||[]).map(x=>x.split('|').slice(1).join('|')).filter(Boolean)]);
@@ -80,27 +80,31 @@ const CM=(()=>{
   function onward(){if(!tale||tale.done||tale.s!=st.style||!langs().includes(tale.l))openTale();const T_=tale,a=STORY[T_.l][T_.s].st[T_.i],x=a[T_.k],who=T_.k%2,o=[];if(T_.cut&&T_.k&&T_.l=='en'&&st.style!='boring'&&Math.random()<.4)o.push({...turns(pick('enlink',LINK.en),who,1)[0]});T_.cut=false;o.push({...line1(T_.l,'s'+T_.i+'-'+T_.k,x,who),tale:T_,at:T_.k});return deliver(o,'chat').map((t,i)=>({...t,tk:o[i].at,tale:o[i].tale}))}
   // Maya calls the ball with the batter's name, and Raja answers the call
   const EV={six:'six',four:'four',out:'out',bowled:'out',pout:'out',drop:'drop',runs:'runs',dot:'dot'};
+  const game2=(l,k,who)=>deliver([...quick(l,k,who),...quick(l,k,1-who)].map(({tp,...t})=>t),k);
   function reacts(k){const l=storyL(),e=EV[k],kk=k=='out'&&G.pout?'pout':k,V=STORY[l][st.style].ev[e],big=e!='runs'&&e!='dot';let call;
     if(whole(l))call=turns(pick('hc0'+kk,HC[kk].filter((_,i)=>i%2==0)),0,1).slice(0,1);
     else if(CALL[l][k])call=turns(pick(l+'call'+k,CALL[l][k]),0,1).slice(0,1);
     else{const L=(LINES[l][st.style][k]||EVERY[l][k]||[]).map(x=>x.split('|')[0]).filter(x=>!TGT.test(x)&&!/\{k\}/.test(x)&&starts(x)!=1),hd=pick(l+'lead'+kk,LEAD_IN[l][kk]||LEAD_IN[l].live),x=L.length&&kk!='pout'?pick(l+st.style+k+'1',L):'';const t=named(x)?turns(x,0,1)[0]:turns(hd,0,1)[0];call=[named(x)||!x?t:{...t,raw:[hd,x],all:1,text:t.text+' '+(l=='hi'?dev(fill(x,true)):fill(x,false))}]}
-    const o=[...call];if(big||Math.random()<(st.style=='boring'?.5:.4)){const i=pick(l+st.style+'ev'+e,[0,1]);o.push(line1(l,e+i,V[i],1))}return deliver(o,k)}
+    const o=[...call];if(big||Math.random()<(st.style=='boring'?.5:.4)){const i=pick(l+st.style+'ev'+e,[0,1]);if(st.style=='romance')o.push(...quick(l,k=='bowled'?k:e,1).map(({tp,...t})=>t));else o.push(line1(l,e+i,V[i],1))}return deliver(o,k)}
   // ---------- whole takes. Every line was recorded in one breath, so there is nothing to join: no names or numbers inside a sentence, and a name only at a four, a six or a wicket
-  const nat=()=>be=='rec'&&REC.nat&&typeof TAKE!='undefined',QK={pout:'out',mwin:'win',mlose:'lose'},BIG=/^(six|four|out|bowled)$/,by=(a,who)=>a.map((s,i)=>[s,i]).filter(x=>x[1]%2==who).map(x=>x[0]);
+  // Bhojpuri, Punjabi and Haryanvi were only ever written as whole lines, so they are spoken that way by any voice
+  const OWNL=()=>/^(bho|pan|har)$/.test(st.lang),nat=()=>typeof TAKE!='undefined'&&(be=='rec'&&REC.nat||OWNL()),QK={pout:'out',mwin:'win',mlose:'lose'},BIG=/^(six|four|out|bowled)$/,by=(a,who)=>a.map((s,i)=>[s,i]).filter(x=>x[1]%2==who).map(x=>x[0]);
   const packOf=(l,p)=>REC.duo&&(p==''||p=='-names')?REC.duo(l,p,st.style):'take-'+l+p;
-  const whole1=(l,pack,who,s,k)=>{const x=him(s,l!='en',G.sex);return{raw:[x],text:x,who,hi:l!='en',tp:[packOf(l,pack),takeKey(who,x)],k}};
+  const whole1=(l,pack,who,s,k)=>{const x=him(s,l=='hi',G.sex);return{raw:[x],text:x,who,hi:l!='en',tp:[packOf(l,pack),takeKey(who,x)],k}};
   const quick=(l,e,who)=>{const a=by(TAKE[l].quick[e]||[],who);const x=HUMAN.choose(a,q=>q,!/^(dot|runs|wide|air)$/.test(e));return x==null?[]:[whole1(l,'',who,x,e)]};
   function natural(k){const l=storyL(),s=st.style,who=1-lastWho,run=!!tale&&!tale.done&&tale.k>0,e=QK[k]||k,L=Object.fromEntries(takeLines(l,s)),pair=()=>{const a=L[e]||L[e=='bowled'?'out':e]||[];const x=a.length?HUMAN.choose(a,q=>q[0][1],BIG.test(e)):null;return x?x.map(([w,x])=>whole1(l,'-'+s,w,x,k)):[]};
     if(s=='cuss'&&SALT[l]&&SALT[l][e=='bowled'?'out':e]&&Math.random()<.75){const b=by(SALT[l][e=='bowled'?'out':e],who).map(x=>({raw:[x],text:x,who,hi:true,tp:['take-'+l+'-cuss',takeKey(who,x)],k})).filter(t=>REC.take(...t.tp)),t=HUMAN.choose(b,q=>q.text,true);if(t)return deliver([t],k)}
-    if(s=='boring'){if((e=='dot'||e=='runs')&&run&&Math.random()<.6)return[];return deliver(pair(),k)}
+    if(s=='boring'){if((e=='dot'||e=='runs')&&run&&Math.random()<.6)return[];const p=pair(),V=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];return deliver(p.length?p:V?[whole1(l,'-'+s,who,V[who],k)]:quick(l,e,who),k)}
     // Riya by her full name: when she opens, comes in, gets to fifty or a hundred, and when she is out
     const rk=e=='bowled'?'out':e,rn=k=='newbat'?G.nb&&G.nb.name:k=='start'?G.side=='bat'&&G.ro&&G.ro[0]&&G.ro[0].name:k=='out'&&G.pout?G.oname:G.name,rx=(e!='start'||G.mode!='nets')&&/^riya mehta$/i.test(rn||'')&&RIYA[l]&&RIYA[l][rk],full=w=>{const x=rx&&rx[w],t=x&&{raw:[x],text:x,who:w,hi:l=='hi',tp:[packOf(l,'-names'),takeKey(w,x)],k};return t&&REC.take(...t.tp)?[t]:[]};
     if(e=='start'){if(!G.mt||G.mt.inn==1)HUMAN.reset();HUMAN.quiet=performance.now()+2500;return deliver([...quick(l,'start',0),...(rx&&full(1).length?full(1):quick(l,'start',1))],k)}
     if(rx&&(e=='fifty'||e=='ton'||Math.random()<.6)){const f=full(who);if(f.length)return deliver(f,k)}
-    if(e=='dot'||e=='runs'){const r=Math.random();if(run&&r<.4||HUMAN.dull(e,s))return[];return deliver(r>.86?pair():quick(l,e,who),k)}
+    if(e=='dot'||e=='runs'){const r=Math.random();if(run&&r<.4||HUMAN.dull(e,s))return[];const p=r>.86&&s!='romance'?pair():[];return deliver(p.length?p:quick(l,e,who),k)}
     if(e=='over'&&Math.random()<.4)return[];
     if(!BIG.test(e))return deliver(quick(l,e,who),k);
-    if((s=='serious'&&Math.random()<.7||Math.random()<.3)&&L[e]&&L[e].length)return deliver(pair(),k);
+    if(s!='romance'&&(s=='serious'&&Math.random()<.7||Math.random()<.3)&&L[e]&&L[e].length)return deliver(pair(),k);
+    // the romantic pair: while the ball is in play both of them talk about the cricket. The flirting waits for the quiet between balls
+    if(s=='romance')return deliver([...quick(l,e,who),...quick(l,e,1-who)],k);
     // the shout, with the name when there is a take of it, and the other one answers
     const nm=(k=='out'&&G.pout?G.oname:G.name)||'',n0=nm.split(' ')[0].toLowerCase(),n1=n0&&n0[0].toUpperCase()+n0.slice(1),sh=n1&&TAKE[l].shout[e=='bowled'?'out':e].map((x,i)=>[whole1(l,'-names',i%2,x.replace(/\{n\}/g,l!='en'?dev(n1):n1),k),i%2]).filter(x=>x[1]==who&&REC.take(x[0].tp[0],x[0].tp[1]))||[];
     const a=sh.length&&Math.random()<.6?[sh[0][0]]:quick(l,e,who),ev=STORY[l][s]&&STORY[l][s].ev[e=='bowled'?'out':e];
@@ -182,25 +186,27 @@ const CM=(()=>{
   // phones keep sound off until the player taps the app's own button, so the match waits for that tap
   function gate(on){if(on==!el('gate').hidden)return;el('gate').hidden=!on;G.hold=on}
   async function slot(){if(!T||!T.soundButton||slot.b)return;slot.b=1;try{drawn=await T.soundButton(el('snd'),{tone:'dark'});el('mute').hidden=drawn;if(live&&st.on&&drawn&&!sndOn){be='off';ep++;fly=0;gate(true)}}catch{slot.b=0}}
-  async function begin(){live=true;if(!REC.has()){const r=REC.init();await Promise.race([r,new Promise(z=>setTimeout(z,window.claude||!/^http/.test(location.protocol)?0:1200))]);if(!live)return}rest=[];coolT=talkAt=0;paused=false;needTap=false;quiet=false;fails=0;heard=performance.now();if(!st.on)return;if(synth&&be=='syn')hush();const lim=retry>performance.now();chooseBackend();if(lim&&be=='tts'&&synth)be='syn';ep++;fly=0;Q=[];const m=ep;
+  // net practice is for practising: no romance there. The chosen style comes back with the next match
+  let kept='';const nets=()=>{if(G.mode=='nets'&&st.style=='romance'){st.style='serious';kept='romance'}else if(kept&&G.mode!='nets'){st.style=kept;kept=''}};
+  async function begin(){nets();live=true;sync();if(!REC.has()){const r=REC.init();await Promise.race([r,new Promise(z=>setTimeout(z,window.claude||!/^http/.test(location.protocol)?0:1200))]);if(!live)return}rest=[];coolT=talkAt=0;paused=false;needTap=false;quiet=false;fails=0;heard=performance.now();if(!st.on)return;if(synth&&be=='syn')hush();const lim=retry>performance.now();chooseBackend();if(lim&&be=='tts'&&synth)be='syn';ep++;fly=0;Q=[];const m=ep;
     if(drawn&&!sndOn){gate(true);return}if(be=='off'){note(denied?'':'No voice is available on this device.');return}
     if(stopping){await stopping;if(m!=ep||!live)return} // let the last match finish going quiet before this one speaks
     if(be=='tts')T.resume().catch(()=>{});warm();say('start',true);if(st.fresh)fresh();slot()}
   async function restart(k){note('');paused=false;quiet=false;needTap=false;fails=0;hiMode=noTag?'guess':'tag';noHi=false;heard=performance.now();stop();const m=ep;if(!live||!st.on)return;await stopping;await new Promise(r=>setTimeout(r,60));if(m!=ep||!live||!st.on)return;
     chooseBackend();if(retry>performance.now()&&synth&&be=='tts')be='syn';if(drawn&&!sndOn){gate(true);return}if(be=='tts')await T.resume().catch(()=>{});if(m!=ep)return;lastCut=0;warm();say(k,true);if(st.fresh)fresh()}
-  function end(){live=false;el('gate').hidden=true;stop()}
+  function end(){live=false;if(kept){st.style=kept;kept=''}sync();el('gate').hidden=true;stop()}
   const pause=p=>{if(paused==p)return;paused=p;if(!live||!st.on)return;if(be=='rec'){if(p){const t=fly?now_:null;ep++;fly=0;REC.stop();if(t)Q.unshift({...t,at:performance.now()})}else pump();return}if(p){if(be=='tts')T.pause().catch(()=>{});else if(be=='syn')synth.pause()}else{if(be=='tts'&&T.active()){T.resume().catch(()=>{});if(!fly)pump()}else if(be=='syn'){synth.resume();if(!synth.speaking){ep++;fly=0;pump()}}else{if(be=='tts'){ep++;fly=0}pump()}}};
   // ---------- optional: Claude writes new small talk for this match, on the viewer's own usage
-  async function fresh(){const key=st.style+st.lang;if(!sample||(own[key]&&own[key].length>3)||fresh.b)return;fresh.b=1;note('Claude is writing new chat for this match.');
+  async function fresh(){const key=st.style+st.lang;if(!sample||OWNL()||(own[key]&&own[key].length>3)||fresh.b)return;fresh.b=1;note('Claude is writing new chat for this match.');
     const S={funny:'warm, silly and quick, like two old friends',serious:'expert, calm and analytical',boring:'painfully dull and flat, obsessed with trivial details, which is the joke',romance:'gently and playfully flirting with each other, two colleagues of many years who are clearly in love, warm, witty, wholesome, never explicit',argue:'constantly bickering and contradicting each other, never hateful',cuss:'extremely sweary, filthy and loud (fuck, shit, bastard, arsehole, chutiyapa, saala and similar in every turn), aimed at the game, the ball, the weather or each other, never a slur, never about family, bodies or backgrounds'}[st.style]+(st.style=='cuss'&&st.lang!='en'?'. In Hindi, use बहनचोद as an exclamation in one or two of them':''),L={en:'Indian English',hi:'conversational Hindi written in Devanagari',both:'a mix: some exchanges fully in Indian English, some fully in conversational Hindi in Devanagari, never both in one turn'}[st.lang];
     try{const a=await sample.json(`Two cricket commentators, Maya and Raja, are filling the time between balls in a night match. Write ${G.ov>=20?36:G.ov>=5?22:14} separate bits of small talk about cricket life: gully cricket, tea, umpires, pitches, weather, kit, old club stories, food at the ground, odd rules. Style: ${S}. Language: ${L}. Each bit is 3 or 4 short turns meant to be spoken aloud, alternating speakers. Keep Hindi free of first person verb endings that show gender. Do not name real people or teams, do not describe the current ball or score, use no stage directions and no dashes. Reply with only a JSON array of strings, turns separated by the character |, for example ["First turn.|Reply.|Answer."]`,{cache:false});
       const ok=(Array.isArray(a)?a:[]).filter(x=>typeof x=='string'&&x.includes('|')&&x.length<700).map(x=>x.replace(/[{}<>]/g,''));if(ok.length){own[key]=ok;note('Claude has written '+ok.length+' new conversations for this match.')}else note('')}catch(e){if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e&&e.code)){sample=null;st.fresh=false;el('frb').hidden=true;sync()}note('No new chat this time. The usual lines carry on.')}fresh.b=0}
   // ---------- settings
-  function sync(){document.querySelectorAll('#cst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.style));document.querySelectorAll('#cla button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.lang));el('con').setAttribute('aria-pressed',st.on);el('con').textContent=st.on?'Commentary on':'Commentary off';el('fr').setAttribute('aria-pressed',st.fresh);el('mute').setAttribute('aria-pressed',!st.on||quiet);
-    const N={funny:'Funny',serious:'Serious',boring:'Boring',argue:'Arguing',cuss:'Cussing',romance:'Romantic'}[st.style],M={en:'English',hi:'Hindi',both:'English and Hindi'}[st.lang];el('cmb').textContent=st.on?`Commentary: ${N}, ${M}`:'Commentary: off';try{localStorage.setItem('nn_com',JSON.stringify(st))}catch{}}
-  let before='';function open(o){el('com').hidden=!o;if(o){before=JSON.stringify(st);if(document.body.className=='play'){G.pause=true;pause(true)}el('cdn').focus({preventScroll:true})}else{G.pause=false;const ch=before!=JSON.stringify(st);if(live){if(ch)restart('start');else pause(false)}}}
-  function init(){try{Object.assign(st,JSON.parse(localStorage.getItem('nn_com')||'{}'))}catch{}if(!LINES.en[st.style])st.style='funny';if(!['en','hi','both'].includes(st.lang))st.lang='both';
-    document.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{st.style=b.dataset.k;sync()});document.querySelectorAll('#cla button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.k;sync()});
+  function sync(){document.querySelector('#cst [data-k=romance]').hidden=live&&G.mode=='nets'||SIR.on;document.querySelectorAll('#cst button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.style));document.querySelectorAll('#cla button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.lang));el('con').setAttribute('aria-pressed',st.on);el('con').textContent=st.on?'Commentary on':'Commentary off';el('fr').setAttribute('aria-pressed',st.fresh);el('mute').setAttribute('aria-pressed',!st.on||quiet);
+    const N={funny:'Funny',serious:'Serious',boring:'Boring',argue:'Arguing',cuss:'Cussing',romance:'Romantic'}[st.style],M={en:'English',hi:'Hindi',both:'English and Hindi',bho:'Bhojpuri',pan:'Punjabi',har:'Haryanvi'}[st.lang];el('cmb').textContent=st.on?`Commentary: ${N}, ${M}`:'Commentary: off';try{localStorage.setItem('nn_com',JSON.stringify(kept?{...st,style:kept}:st))}catch{}}
+  let before='';function open(o){el('com').hidden=!o;if(o){sync();before=JSON.stringify(st);if(document.body.className=='play'){G.pause=true;pause(true)}el('cdn').focus({preventScroll:true})}else{G.pause=false;const ch=before!=JSON.stringify(st);if(live){if(ch)restart('start');else pause(false)}}}
+  function init(){try{Object.assign(st,JSON.parse(localStorage.getItem('nn_com')||'{}'))}catch{}if(!LINES.en[st.style])st.style='funny';if(!['en','hi','both','bho','pan','har'].includes(st.lang))st.lang='both';
+    document.querySelectorAll('#cst button').forEach(b=>b.onclick=()=>{kept='';st.style=b.dataset.k;sync()});document.querySelectorAll('#cla button').forEach(b=>b.onclick=()=>{st.lang=b.dataset.k;sync()});
     el('con').onclick=()=>{st.on=!st.on;sync()};el('fr').onclick=()=>{st.fresh=!st.fresh;sync()};el('cmb').onclick=()=>open(true);el('com2').onclick=()=>open(true);el('cdn').onclick=()=>open(false);
     el('gno').onclick=()=>{quiet=true;sync();gate(false)};
     el('mute').onclick=()=>{if(SIR.on){SIR.mute();return}const on=st.on&&!quiet;quiet=false;st.on=!on;sync();if(st.on)restart('start');else stop()};
@@ -213,4 +219,4 @@ const CM=(()=>{
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
   return{pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.27.0
+//@0.28.1
