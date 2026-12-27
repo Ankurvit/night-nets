@@ -39,6 +39,6 @@ const DAILY=(()=>{const el=i=>document.getElementById(i),RANK=[['Gully Kid',0],[
   const open=()=>{el('dy').hidden=false;document.body.classList.add('sheet1');ui();el('dyx').focus({preventScroll:true})},shut=()=>{el('dy').hidden=true;document.body.classList.remove('sheet1')};
   function init(){const s=store('nn_day');if(s&&typeof s=='object'){for(const k in st)if(s[k]!=null)st[k]=s[k];st.pts=max(0,+st.pts||0);st.streak=max(0,st.streak|0)}
     if(st.day&&st.day.on&&!st.day.done&&st.day.n)settle(false,0,0,0); // the game was closed in the middle of a try
-    el('day').onclick=open;el('pts').onclick=open;el('dyx').onclick=shut;el('dyg').onclick=play;addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('dy').hidden){e.preventDefault();shut()}});setInterval(()=>{if(document.body.className.includes('menu')&&!document.hidden)ui()},2e4);ui()}
+    el('day').onclick=open;el('pts').onclick=open;el('dyx').onclick=shut;el('dyg').onclick=()=>GUIDE.before(play);addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('dy').hidden){e.preventDefault();shut()}});setInterval(()=>{if(document.body.className.includes('menu')&&!document.hidden)ui()},2e4);ui()}
   return{init,plan,today,play,done,leave,ball,match,fetched,begin,told,add,ui,open,shut,rank,RANK,worth,words,alive,get mode(){return mode},get st(){return st}}})();
-//@0.29.0
+//@0.30.0

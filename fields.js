@@ -36,7 +36,7 @@ const FS=(()=>{const el=i=>document.getElementById(i);
   function clean(a){if(!Array.isArray(a)||a.length!=9)return null;const F=[];for(const p of a){if(!Array.isArray(p)||!Number.isFinite(+p[0])||!Number.isFinite(+p[1]))return null;F.push([99,99])}for(let i=0;i<9;i++)if(!put(F,i,clamp(+a[i][0],-64,64),clamp(+a[i][1],-55,73)))return null;return F}
   const saved=()=>clean(store('nn_fld'));let ball=null;
   // the nine who can be placed, for the ball about to be bowled
-  function now(){if(S.v==5)return GLY.field();const lim=phase().lim,k=G.side=='bat'&&(!G.mp||G.co)?'normal':G.fld;if(k=='custom'&&(ball||G.fp))return fit(ball||G.fp,lim,ball?[]:G.fk||[]);return preset(k,lim)}
+  function now(){if(S.v==5)return GLY.field();const lim=phase().lim;if(G.side=='bat'&&(!G.mp||G.co)&&G.mode!='nets'&&G.seed==null&&!SIR.on&&G.st!='menu')return SM.field(lim,preset,fit);const k=G.side=='bat'&&(!G.mp||G.co)?'normal':G.fld;if(k=='custom'&&(ball||G.fp))return fit(ball||G.fp,lim,ball?[]:G.fk||[]);return preset(k,lim)}
   // ---------- names of the positions
   function name(x,z,F=[]){const r=hypot(x,z),a=atan2(-x,z)/DG,q=abs(a),off=a>=0,o=isOut([x,z]);
     if(o)return q<34?(off?'Long off':'Long on'):q<74?(off?'Deep extra cover':'Deep midwicket'):q<98?(off?'Deep point':'Deep square leg'):q<122?(off?'Deep backward point':'Deep backward square'):q<166?(off?'Third':'Fine leg'):'Long stop';
@@ -66,4 +66,4 @@ const FS=(()=>{const el=i=>document.getElementById(i);
     el('fex').onclick=close;el('feu').onclick=use;el('fez').onclick=()=>{zoom=!zoom;ui()};document.querySelectorAll('#fes button').forEach(b=>b.onclick=()=>{F=preset(b.dataset.k,phase().lim).map(p=>[...p]);sel=-1;mine=[];moved='';ui()});addEventListener('resize',()=>F&&draw());
     addEventListener('keydown',e=>{if(e.key=='Escape'&&F){e.preventDefault();close()}})}
   return{phase,check,fit,clean,preset,now,name,saved,open,close,pick,init,ground,isOut,get busy(){return!!F},get F(){return F},set ball(v){ball=v}}})();
-//@0.29.0
+//@0.30.0

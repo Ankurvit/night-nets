@@ -54,15 +54,22 @@ jobs:
           - {kind: gully-against, args: 'against hotel cut', n: 10, rest: '5 0 5'}
           - {kind: gully-team, args: 'team hotel steady', n: 11, rest: '5 0 2'}
           - {role: guest, os: windows-latest}
+          - {kind: beach-against, role: guest, os: macos-latest, browser: webkit}
+          - {kind: mars-against, role: host, os: macos-latest, browser: webkit}
+          - {kind: gully-team, role: host, os: ubuntu-latest, browser: webkit}
+          - {kind: gully-team, role: guest, os: macos-latest, browser: webkit}
+          - {kind: village-team, role: guest, os: ubuntu-latest, browser: webkit}
+          - {kind: himalaya-team, role: host, os: ubuntu-latest, browser: webkit}
+          - {kind: himalaya-team, role: guest, os: ubuntu-latest, browser: webkit}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 90
-    env: {PYTHONUTF8: "1"}
+    env: {PYTHONUTF8: "1", BROWSER: "${{ matrix.browser || 'chromium' }}"}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - run: pip install -q playwright && python -m playwright install --with-deps ${{ matrix.browser || 'chromium' }}
       - run: python tools/internet-match/play.py ${{ matrix.role }} ${{ matrix.args }} $(( ${{ github.run_number }} * 13 + ${{ matrix.n }} )) ${{ github.event.inputs.site || 'branch' }} ${{ matrix.rest }}
         shell: bash
       - if: always()

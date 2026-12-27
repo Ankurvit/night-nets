@@ -74,4 +74,4 @@ function takeJobs(names,LG){const J=new Map(),add=(l,pack,who,t,f)=>{const k=tak
 // the two line exchanges of a style that need no name or number, with who says what
 const takeLines=(l,st)=>st=='cuss'||!LINES[l]?[]:Object.entries(LINES[l][st]).filter(([e])=>e!='chat'&&!/^roast/.test(e)).map(([e,a])=>[e,a.filter(s=>!/\{/.test(s)).map(s=>{const w=Math.max(0,CM.starts(s));return s.split('|').map((x,i)=>[(w+i)%2,x.trim()])})]);
 const takeStories=(l,st)=>STORY[l][st]&&STORY[l][st].st?STORY[l][st].st:LINES[l][st].chat.filter(s=>!/\{/.test(s)&&CM.starts(s)!=1).map(s=>s.split('|').map(x=>x.trim()));
-//@0.29.0
+//@0.30.0

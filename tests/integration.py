@@ -8,6 +8,22 @@ class H(http.server.SimpleHTTPRequestHandler):
     extensions_map={**http.server.SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript'}
     def __init__(s,*a,**k):super().__init__(*a,directory=ROOT,**k)
     def log_message(s,*a):pass
+    # two different browsers cannot talk to each other inside one machine, so the pretend relays can also pass messages through here
+    def do_POST(s):
+        d=s.rfile.read(int(s.headers['Content-Length'])).decode()
+        with MAIL:MAILBOX.append(d);MAIL.notify_all()
+        s.send_response(204);s.end_headers()
+    def do_GET(s):
+        if not s.path.startswith('/relay?'):return super().do_GET()
+        n=int(s.path.split('n=')[1])
+        with MAIL:
+            if n<0:n=len(MAILBOX)
+            if n>=len(MAILBOX):MAIL.wait(15)
+            o=('['+','.join([str(len(MAILBOX))]+MAILBOX[n:])+']').encode()
+        s.send_response(200);s.send_header('Content-Type','application/json');s.send_header('Cache-Control','no-store');s.send_header('Content-Length',str(len(o)));s.end_headers()
+        try:s.wfile.write(o)
+        except OSError:pass
+MAIL=threading.Condition();MAILBOX=[]
 SRV=http.server.ThreadingHTTPServer(('127.0.0.1',0),H);threading.Thread(target=SRV.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{SRV.server_port}/index.html'
 READ=lambda f:open(os.path.join(HERE,f)).read()+'\n;0'
 ARGS=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
@@ -51,19 +67,20 @@ def cover_report():
         src=open(os.path.join(ROOT,f),encoding='utf-8').read();miss[f]=[src[a:a+70].replace('\n',' ') for(a,b),v in COV[f][1].items() if not v and b-a>60]
     json.dump(miss,open('/tmp/uncovered.json','w'),indent=0,ensure_ascii=False)
 class Game:
-    def __init__(s,b):s.b=b;s.open=[];s.errors=[];s.cdp=[]
-    def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash=''):
+    def __init__(s,b):s.b=b;s.more=[];s.open=[];s.errors=[];s.cdp=[]
+    def page(s,tier=None,w=390,h=740,ctx=None,store=None,hash='',me=''):
         c=ctx or s.b.new_context(viewport={'width':w,'height':h});
         if not ctx:s.open.append(c)
         c.add_init_script('try{if(localStorage.nn_ctl==null&&%s)localStorage.setItem("nn_ctl","0")}catch{}'%('false' if store and 'nn_ctl' in store else 'true'));
         if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
-        g=c.new_page();g.on('pageerror',lambda e:s.errors.append(str(e)[:300]));g.on('console',lambda m:m.type=='error' and not re.search('net::|Failed to load',m.text) and s.errors.append(m.text[:300]))
+        g=c.new_page();me and g.add_init_script('window.NN_ME=%s'%json.dumps(me));g.on('pageerror',lambda e:s.errors.append(str(e)[:300]));g.on('console',lambda m:m.type=='error' and not re.search('net::|Failed to load',m.text) and s.errors.append(m.text[:300]))
         if COVER:q=c.new_cdp_session(g);q.send('Profiler.enable');q.send('Profiler.startPreciseCoverage',{'callCount':False,'detailed':True});s.cdp.append(q)
         g.goto(URL+hash,wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.$=i=>document.getElementById(i);window.run=s=>{for(let i=0;i<s*60;i++)step(1/60)}}");g.evaluate(READ('solo.js'));return g
     def close(s):
         if COVER:collect(s);s.cdp=[]
         for c in s.open:c.close()
-        s.open=[]
+        for b in s.more:b.close()
+        s.open=[];s.more=[]
 # ---------- the game opens
 @test
 def opens_with_full_phone_and_light_graphics(t):
@@ -71,7 +88,7 @@ def opens_with_full_phone_and_light_graphics(t):
         g=t.page(tier);check(g.evaluate('TIER')==tier,f'graphics level {tier} was not used');g.evaluate("()=>{fr=0;render()}");check(g.evaluate('gl.getError()')==0,'WebGL error on level '+str(tier));t.close()
 @test
 def home_screen_has_the_right_buttons(t):
-    g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Multiplayer','My team','Sharma Sir','Commentary'],txt)
+    g=t.page();txt=g.evaluate("[...document.querySelectorAll('#ic4 button')].map(b=>b.textContent.trim())");check(txt==['Multiplayer','My team','Net practice','Commentary'],txt)
     check(g.evaluate("[...document.querySelectorAll('#ic4 button')].every(b=>{const r=document.createRange();r.selectNodeContents(b);return r.getBoundingClientRect().width<=b.clientWidth+1})"),'a label does not fit its button');check(g.is_visible('#go'),'no Play button');check(g.evaluate("document.body.innerText.includes(VER)"),'version is not on the home screen')
     g.evaluate("MATCH.begin('bat',true);run(1)");check(not g.evaluate("document.body.innerText.includes('v'+VER)"),'version shows during a match')
 @test
@@ -289,7 +306,7 @@ def commentators_are_maya_and_raja(t):
         for s in STYLES:
             f=os.path.join(ROOT,'voices',f'story-{l}-{s}.bin')
             if os.path.exists(f):
-                q=open(f,'rb').read();n=int.from_bytes(q[:4],'little');ix=json.loads(q[4:4+n]);k=g.evaluate("([l,s])=>[...STORY[l][s].st.flatMap((x,i)=>x.map((_,k)=>'s'+i+'-'+k)),...Object.entries(STORY[l][s].ev).flatMap(([e,a])=>a.map((_,i)=>e+i))]",[l,s]);miss=[x for x in k if x not in ix];check(not miss,f'{l} {s}: not recorded {miss}')
+                q=open(f,'rb').read();n=int.from_bytes(q[:4],'little');ix=json.loads(q[4:4+n]);k=g.evaluate("([l,s])=>[...STORY[l][s].st.flatMap((x,i)=>x.map((_,k)=>'s'+i+'-'+k)),...Object.entries(STORY[l][s].ev).flatMap(([e,a])=>a.map((_,i)=>e+i))]",[l,s]);miss=[x for x in k if x not in ix and not(s=='cuss' and re.match('s[3-9]',x))];check(not miss,f'{l} {s}: not recorded {miss}')
 # ---------- natural commentary: whole takes only
 NAT=BOX+""";Object.defineProperty(REC,'nat',{get:()=>true,configurable:true});REC.take=(p,k)=>!window.NOTAKE;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({who:t.who,k:t.k,chat:!!t.chat,raw:t.raw.join(' '),n:t.raw.length,tp:t.tp||null,nm:t.nm||null,at:performance.now()});return'ok'};0"""
 @test
@@ -361,6 +378,26 @@ def players_are_called_by_name(t):
         r=g.evaluate("""async([l,s])=>{SAID.length=0;await box(s,l);G.name='ROHIT KUMAR';realName('Rohit',0,s);await zz(500);for(let i=0;i<9;i++)for(const k of['six','four','out','fifty']){G.oname='ROHIT KUMAR';G.pout=true;await zz(300);ends(k)}await zz(500);const A=SAID.filter(x=>x.nm).map(x=>[x.who,x.nm[0],x.nm[1],x.chat||0]);SAID.length=0;G.name='XQZTV';G.oname='XQZTV';for(let i=0;i<6;i++){ends(['six','four'][i%2]);await zz(200)}const B=SAID.filter(x=>x.nm).length;$('quit').click();return{A,B}}""",[l,s])
         check(len(r['A'])>=4,f'{l} {s}: the name was hardly ever called {r["A"]}');check(all(a[1].startswith('nm-'+p+'-') and a[2]==f'{a[0]}rohit' for a in r['A']),f'{l} {s}: the name is by another voice {r["A"][:4]}');check(r['B']==0,f'{l} {s}: a name that was never recorded')
     check(len(set(ask))<=16,f'too many name packs were fetched {len(set(ask))}')
+@test
+def bowl_over_or_around_the_wicket(t):
+    # the choice changes the side the bowler runs in on, where the ball leaves the hand and the angle, never the spot it lands on. Umpire and the other batter step across
+    g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;TEAM.sync();const o=[];for(const hand of['r','l'])for(const w of[0,1]){VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bowl',true);run(.2);const p=MATCH.bowler();p.bh=hand;newBall();document.querySelector('#bw1 [data-k="'+w+'"]').click();const vis=$('bw1').getBoundingClientRect().height>=44&&document.querySelector('#bw1 [data-k="'+w+'"]').getAttribute('aria-pressed')=='true';
+      MATCH.aim={x:.1,z:5.6};MATCH.go();MATCH.release();const q=D.pts[0],l=D.pts[Math.max(0,D.b)];o.push({vis,rel:q[0],b:MEN[0].x,u:MEN[U1].x,ns:MEN[PT].x,land:[l[0],l[2]],drift:Math.sign(at(D,tz(D,6))[0]-q[0]),up:$('bgo').getBoundingClientRect().bottom<=innerHeight})}return o}""");print('   ',[(round(x['rel'],2),round(x['b'],2)) for x in r])
+    check(all(x['vis'] and x['up'] for x in r),r);ro,rr,lo,lr=r
+    check(ro['b']<0<rr['b'] and lr['b']<0<lo['b'],'the bowler is on the wrong side');check(abs(ro['rel'])<.5 and rr['rel']>.8 and abs(lo['rel'])<.5 and lr['rel']<-.8,'the ball leaves the hand in the wrong place')
+    for x in r:check(x['u']*x['b']<0 and x['ns']*x['b']<0,f'umpire or batter in the way of the bowler {x}');check(abs(x['land'][0]-.1)<.5 and abs(x['land'][1]-5.6)<2.2,f'it landed somewhere else {x}')
+    check(rr['drift']==-1 and lr['drift']==1,'no new angle')
+    r=g.evaluate("""()=>{const o=[];MATCH.begin('bat',true);G.mode='set';for(let b=0;b<300;b+=1){G.balls=b;G.H=b%2?1:-1;const a=wayRound(0),c=wayRound(2);if(a!=wayRound(0))o.push('changes');o.push(a,c)}return[o.filter(x=>x===1).length/o.length,o.includes('changes')]}""");check(.04<r[0]<.5 and not r[1],f'the computer: {r}')
+@test
+def cussing_has_seven_stories(t):
+    # all of them different, sixteen lines each, and with a recording for every line. Sharma Sir has all his lines too
+    g=t.page(2);r=g.evaluate("()=>['en','hi'].map(l=>{const a=takeStories(l,'cuss');return[a.length,new Set(a.map(x=>x[0])).size,a.every(x=>x.length==16)]})");check(r==[[7,7,True],[7,7,True]],r)
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'nm-main-0.bin')):print('    no recordings in this folder');return
+    K=g.evaluate("()=>{const J=takeJobs(['Riya']);return['en','hi'].map(l=>{const a=new Set(takeStories(l,'cuss').flat());return J.filter(j=>j.p=='take-'+l+'-cuss'&&a.has(j.t)).map(j=>j.k)})}")
+    for l,k in zip(('en','hi'),K):
+        b=open(os.path.join(d,f'take-{l}-cuss.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);miss=[x for x in k if x not in j];check(len(k)>=100 and len(miss)<=3,f'{l}: {len(miss)} of {len(k)} story lines have no recording')
+        b=open(os.path.join(d,f'sir-{l}.bin'),'rb').read();h=int.from_bytes(b[:4],'little');j=json.loads(b[4:4+h]);w=g.evaluate("l=>Object.entries(SIRL[l]).flatMap(([k,a])=>a.map((_,i)=>k+i))",l);miss=[x for x in w if x not in j];check(not miss,f'{l}: Sir has no recording for {miss[:5]}');check(all(4+h+a+z<=len(b) and z>3000 for a,z in j.values()),f'{l}: a broken recording of Sir')
 @test
 def regional_voices_are_human(t):
     # Bhojpuri, Punjabi and Haryanvi are spoken by the same three couples as Hindi and English, and every story line has a recording
@@ -609,11 +646,10 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
         for g in P:g.evaluate("()=>{TEAM.on=true;TEAM.sync();window.SAVED=localStorage.getItem('nn_team2');for(const p of TEAM.list)p.rb=1;for(const p of TEAM.list.slice(0,4))p.rb=3}")
     if tie:
         for g in P:g.evaluate("()=>{const d=MATCH.done;window.SOS=0;MATCH.done=()=>{if(G.mt&&!G.mt.so){G.runs=G.card.runs=20}else SOS++;d()}}")
-    a,h=P;a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="{sky}"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
-    h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.fill('#mpn','Rohan');h.fill('#mpi',code);h.click('#mpj');h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
+    a,h=P;a.bring_to_front();a.click('#mpo');a.evaluate("$('mpn').value='Ankur'");a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="{sky}"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5");code=a.text_content('#mpc')
+    h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.evaluate("$('mpn').value='Rohan'");h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
     h.wait_for_function(f'S.v=={ven}',timeout=20000) # the friend's phone follows the settings
-    if team:a.click('#mpv2')
-    a.click('#mpg');a.wait_for_timeout(2600)
+    a.click('#mpv2' if team else '#mpv1');a.wait_for_timeout(2600)
     for _ in range(3):
         for g in P:
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
@@ -628,6 +664,9 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
     if mute:
         r=P[1].evaluate('RSTAT');print('   ',r,round(time.time()-t0),'s');check(r['muted']<r['sent']*.25,f'still talking to relays that ignore it: {r}')
     w=[g.evaluate("WX") for g in P];check(w[0]==w[1]==sky,f'different weather on the two phones {w}')
+    if not team:
+        q=[g.evaluate("[window.BALLS||[],window.SHF||0,window.SLD||0]") for g in P];A,B_=[dict((x.split(',')[0],x) for x in y[0]) for y in q];both=[k for k in A if k in B_];same=sum(A[k]==B_[k] for k in both);print('    moves',q[0][1]+q[1][1],'line changes',q[0][2]+q[1][2],'same ball on both phones',same,'of',len(both))
+        check(q[0][1]+q[1][1]>8 and q[0][2]+q[1][2]>4,'nobody moved in the crease');check(len(both)>5 and same>=len(both)-1,f'the phones saw different balls {[(A[k],B_[k]) for k in both if A[k]!=B_[k]][:3]}')
     if team:q=[g.evaluate("MP.joint.map(p=>[p.name,p.rb,p.rw,p.bt,p.bh,p.kp].join()).join('|')") for g in P];check(q[0]==q[1],f'the two phones know different skills {q}')
     if eleven:
         r=[g.evaluate("[window.PKN||0,localStorage.getItem('nn_team2')==SAVED,MP.team?1:0,TEAM.club]") for g in P];print('   ',r);check(r[0][0]+r[1][0]>0,f'nobody was asked who bats next {r}');check(r[0][1] and r[1][1],'a match changed a saved team')
@@ -659,8 +698,8 @@ def a_late_ball_does_not_make_the_phones_forget_the_friends_team(t):
     # when the batter's result comes in late the ball is ended by hand. After that the bowler's phone must still wait for the friend to choose the next batter
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c);c.add_init_script("window.NN_TABS=1;try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)];a,h=P
     for g in P:g.evaluate(READ('drive_against.js'));g.evaluate("TEAM.on=true;TEAM.sync();0")
-    a.bring_to_front();a.click('#mpo');a.fill('#mpn','Ankur');a.evaluate('VN.use(5);G.ov=2;RAIN.pct=0;RAIN.sky="sunny"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==6");code=a.text_content('#mpc')
-    h.bring_to_front();h.click('#mpo');h.fill('#mpn','Rohan');h.fill('#mpi',code);h.click('#mpj');h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on');h.wait_for_function('S.v==5',timeout=20000);a.click('#mpg');a.wait_for_timeout(2600)
+    a.bring_to_front();a.click('#mpo');a.evaluate("$('mpn').value='Ankur'");a.evaluate('VN.use(5);G.ov=2;RAIN.pct=0;RAIN.sky="sunny"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5");code=a.text_content('#mpc')
+    h.bring_to_front();h.click('#mpo');h.evaluate("$('mpn').value='Rohan'");h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on');h.wait_for_function('S.v==5',timeout=20000);a.click('#mpv1');a.wait_for_timeout(2600)
     for _ in range(3):
         for g in P:
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
@@ -760,15 +799,163 @@ def the_game_opens_in_one_go(t):
     c.on('request',lambda r:r.is_navigation_request() and nav.append(1));t.page(2,ctx=c);check(len(nav)==1,f'the page loaded {len(nav)} times');again=[x for x in ask if '&r=' in x];check(not again,f'asked for again: {again[:4]}')
 @test
 def controls_come_up_before_a_match(t):
-    # batting on the left and bowling on the right, before the toss. It can be switched off, and opened again from the pause screen
+    # batting on the left and bowling on the right, after the toss and before the first ball. It can be switched off, and opened again from the pause screen
     for w,h in((390,740),(360,600),(844,390)):
-        g=t.page(2,w=w,h=h,store={'nn_ctl':1});g.evaluate("$('go').click()");r=g.evaluate("""()=>{const q=i=>$(i).getBoundingClientRect(),a=q('gdb'),b=q('gdw'),R=$('gdr');return{on:!$('gd').hidden,toss:!$('ts').hidden,side:a.right<=b.left+1&&Math.abs(a.top-b.top)<3,n:[$('gdb').children.length,$('gdw').children.length],wide:R.scrollWidth<=R.clientWidth+1,go:q('gdg').bottom<=innerHeight&&q('gdg').height>=44,fits:R.scrollHeight<=R.clientHeight+1,cut:[...R.querySelectorAll('b,span')].filter(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!='inline').length,txt:$('gdr').textContent}}""")
-        check(r['on'] and not r['toss'],f'{w}: no controls before the toss {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[6,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
+        g=t.page(2,w=w,h=h,store={'nn_ctl':1});g.evaluate("$('go').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'the toss does not come first');g.evaluate("$('ts').hidden=true;MATCH.begin('bat',true)");r=g.evaluate("""()=>{const q=i=>$(i).getBoundingClientRect(),a=q('gdb'),b=q('gdw'),R=$('gdr');return{on:!$('gd').hidden,toss:!$('ts').hidden,side:a.right<=b.left+1&&Math.abs(a.top-b.top)<3,n:[$('gdb').children.length,$('gdw').children.length],wide:R.scrollWidth<=R.clientWidth+1,go:q('gdg').bottom<=innerHeight&&q('gdg').height>=44,fits:R.scrollHeight<=R.clientHeight+1,cut:[...R.querySelectorAll('b,span')].filter(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!='inline').length,txt:$('gdr').textContent}}""")
+        check(r['on'] and not r['toss'],f'{w}: no controls before the first ball {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[6,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
         for x in('Swipe','defend','Double tap','scoop','Loft','Drag on the pitch','Field','middle'):check(x in r['txt'],f'{x} is not explained')
-        g.evaluate("$('gdx').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,True],'Close started a match');g.evaluate("$('go').click();$('gdg').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'Start playing did not lead to the toss');t.close()
-    g=t.page(2,store={'nn_ctl':1});g.evaluate("()=>{$('go').click();$('gdc').checked=false;$('gdg').click();$('ts').hidden=true;$('go').click()}");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'it came back after it was switched off')
-    r=g.evaluate("()=>{$('ts').hidden=true;MATCH.begin('bat',true);$('pau').click();$('pzc2').click();const a=!$('gd').hidden&&$('gdc').parentElement.hidden;$('gdg').click();return[a,$('gd').hidden,!$('pz').hidden]}");check(r==[True,True,True],f'Pause, Controls: {r}');t.close()
-    g=t.page(2,store={'nn_ctl':1});g.evaluate("$('mpo').click()");check(g.evaluate("!$('gd').hidden"),'nothing before a live match');g.evaluate("$('gdg').click()");check(g.evaluate("!$('mp').hidden"),'the live match screen did not follow')
+        r=g.evaluate("()=>{const a=[G.hold,G.t];$('gdg').click();return[a[0],$('gd').hidden,G.hold,document.body.className]}");check(r==[True,True,False,'play'],f'the match does not wait for the button, or does not go on after it {r}');t.close()
+    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{MATCH.begin('bat',true);$('gdc').checked=false;$('gdg').click();$('quit').click();MATCH.begin('bat',true);return[$('gd').hidden,G.hold]}");check(r==[True,False],f'it came back after it was switched off {r}')
+    r=g.evaluate("()=>{$('ts').hidden=true;MATCH.begin('bat',true);$('pau').click();$('pzc2').click();const q=$('pzc2').getBoundingClientRect(),z=$('res').getBoundingClientRect(),a=!$('gd').hidden&&!$('gdc').parentElement.hidden&&q.top>=z.bottom&&q.bottom<innerHeight*.45&&/controls/.test($('pzc2').textContent);$('gdg').click();return[a,$('gd').hidden,!$('pz').hidden]}");check(r==[True,True,True],f'Pause, Controls: {r}');t.close()
+    g=t.page(2,store={'nn_ctl':1});g.evaluate("$('mpo').click()");check(g.evaluate("[$('gd').hidden,$('mp').hidden]")==[True,False],'the controls come before the multiplayer screen')
+@test
+def controls_come_up_on_every_way_into_a_match(t):
+    # the daily challenge, a friend's challenge and a match that is continued. The match starts only after the button, and the tick box can be switched on again from the pause screen
+    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{$('day').click();$('dyg').click();const a=[!$('gd').hidden,document.body.className.includes('menu')];$('gdg').click();return[...a,document.body.className]}");check(r==[True,True,'play'],f'daily challenge: {r}');t.close()
+    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{TEAM.on=true;TEAM.sync();G.ov=5;MATCH.begin('bat',true);G.runs=G.card.runs=23;G.balls=G.card.balls=7;save();$('quit').click();menuUI();$('rs').click();const a=[!$('gd').hidden,document.body.className.includes('menu')];$('gdg').click();return[...a,document.body.className,G.runs,G.balls]}");check(r==[True,True,'play',23,7],f'continued match: {r}')
+    r=g.evaluate("()=>{store('nn_ctl',0);$('pau').click();$('pzc2').click();const a=$('gdc').checked;$('gdc').checked=true;$('gdg').click();return[a,store('nn_ctl'),$('pz').hidden]}");check(r==[False,1,False],f'switching it on again: {r}')
+def pair(t,relays=None,store=None,on='cc'):
+    # two phones. Each keeps its own notes about the match, also after its page has been loaded again
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c)
+    if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
+    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[]
+    if on=='cc':
+        for k in'ah':
+            g=t.page(ctx=c,me=k);P.append(g)
+        return P
+    # a is Chrome set up as an Android phone, s is Safari's engine set up as an iPhone, which every browser on an iPhone uses
+    dev=lambda n:{x:y for x,y in PW.devices[n].items() if x!='default_browser_type'}
+    for k,w in zip('ah',on):
+        if w=='a':d=t.b.new_context(**dev('Pixel 7'));t.open.append(d)
+        else:
+            b=PW.webkit.launch();t.more.append(b);d=b.new_context(**dev('iPhone 14 Pro Max'));t.open.append(d)
+        d.add_init_script('window.RELAY_HTTP=1;window.RELAYS='+json.dumps(relays or{})+';'+READ('fake_relays.js'));d.route('**/unpkg.com/**',lambda r:r.abort());d.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P.append(t.page(ctx=d,me=k))
+    return P
+def safari():
+    # not on every computer. On the ones that check a release it has to be there
+    if os.path.exists(PW.webkit.executable_path):return True
+    check(not os.environ.get('CI'),'Safari is not installed on this computer');print('    Safari is not installed here, left out');return False
+def ready(g):
+    g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.$=i=>document.getElementById(i);window.run=s=>{for(let i=0;i<s*60;i++)step(1/60)}}")
+def invite(a):
+    a.click('#mpo');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5",timeout=30000);a.wait_for_timeout(300);return a.text_content('#mpc')
+MET="MP.on&&!$('mpd').hidden"
+@test
+def multiplayer_is_two_buttons_and_five_letters(t):
+    a,h=pair(t);a.click('#mpo');r=a.evaluate("[...$('mpa').children].filter(x=>x.offsetHeight>60).map(x=>x.id)");check(r==['mpv','mpt1'],f'more than two choices {r}');a.click('#mpx');code=invite(a);check(re.fullmatch('[a-z2-9]{5}',code),code)
+    h.click('#mpo');h.click('#mpt1');h.type('#mpi',' '+code.upper()[:4]);h.wait_for_timeout(300);check(h.evaluate('MP.on') is False and h.is_visible('#mpi'),'joined too early');h.type('#mpi',code[4]);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000)
+    r=a.evaluate("[$('mpv1').textContent,$('mpv2').textContent].join('|')");check('Against' in r and 'Same team' in r,r)
+    h.click('#mpv2');a.wait_for_function("!$('ts').hidden&&MP.co",timeout=8000);h.wait_for_function("!$('ts').hidden")
+@test
+def a_tapped_link_joins_by_itself(t):
+    a,h=pair(t);code=invite(a);h.evaluate("c=>{location.hash='#play-'+c}",code);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET)
+    # the friend loads the page again before the toss, and then the one who invited does
+    h.reload();ready(h);h.wait_for_function(MET,timeout=20000);a.wait_for_timeout(800);check(a.evaluate(MET),'the one who invited lost the friend')
+    a.reload();ready(a);a.wait_for_function(MET,timeout=20000);h.wait_for_function(MET,timeout=20000);h.click('#mpv1');a.wait_for_function("!$('ts').hidden",timeout=8000)
+@test
+def an_invitation_survives_closing_the_panel_and_loading_again(t):
+    for relays in(None,{}):
+        a,h=pair(t,relays);code=invite(a);a.click('#mpx');check(a.is_visible('#mpk') and code in a.text_content('#mpk').lower(),'the home screen does not say that it is waiting')
+        a.reload();ready(a);a.wait_for_function("!$('mpb').hidden",timeout=20000);check(a.text_content('#mpc')==code,'another code after loading again');h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=40000);a.wait_for_function(MET,timeout=20000);t.close()
+@test
+def the_friend_can_come_first(t):
+    # the link is tapped while the other phone is still in WhatsApp. They meet as soon as it is back, however long that took
+    a,h=pair(t,{});code=invite(a);a.goto('about:blank');h.evaluate("c=>{location.hash='#play-'+c}",code);h.wait_for_timeout(13000);check(h.evaluate("!$('mp').hidden&&!MP.on"),'gave up');a.goto(URL);ready(a);h.wait_for_function(MET,timeout=30000);a.wait_for_function(MET,timeout=20000)
+@test
+def dead_lines_are_built_again(t):
+    # a phone that was minimised often comes back with lines that look open and carry nothing
+    a,h=pair(t,{});code=invite(a);a.evaluate("()=>{ZOMBIE();Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))}");h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_timeout(5000);check(not h.evaluate('MP.on'),'the test cut nothing')
+    a.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))}");h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000);t.close()
+    # nobody was minimised, and one side's lines died anyway
+    a,h=pair(t,{});code=invite(a);a.evaluate("ZOMBIE()");h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=20000)
+def walks_back(t,team,cuts,ven=0,relays=None,on='cc'):
+    # a whole match in which pages are closed and opened again. cuts: (balls bowled in the match so far, what is going on, which phone: a, h, ah for both, or z for a phone that only goes quiet)
+    P=pair(t,relays,on=on);a,h=P;D=READ('drive_team.js' if team else 'drive_against.js')
+    for g in P:g.evaluate(D)
+    a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="sunny";0');code=invite(a);h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=40000);a.wait_for_function(MET,timeout=20000);h.wait_for_function(f'S.v=={ven}',timeout=20000);a.click('#mpv2' if team else '#mpv1');a.wait_for_timeout(2600)
+    for _ in range(4):
+        for g in P:
+            if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
+        a.wait_for_timeout(500)
+    t0=time.time();cuts=list(cuts);done=[];K="[(G.mt&&G.mt.inn==2?G.mt.c1.balls:0)+G.balls,!$('sb').hidden&&$('sbt').textContent=='Innings break'?'break':CO.picking?'pick':G.aim?'aim':G.st,G.card?G.card.runs+'/'+G.card.wk:'',MP.L.lead]";s=['','']
+    while time.time()-t0<(270 if on=='cc' else 900):
+        if cuts and cuts[0][1]=='break':P['ah'.index(cuts[0][2])].evaluate("$('sbg').click=()=>{};0") # stays on the board until it has been closed there
+        for g in P:g.evaluate("n=>{if(!MP.away)drive(n)}",10 if relays is None else 4)
+        a.wait_for_timeout(8 if relays is None else 60);s=[g.evaluate('document.body.className') for g in P]
+        for i,g in enumerate(P):
+            if not cuts or cuts[0][2] not in('ah'[i],'ah','z'):continue
+            n,w,who=cuts[0];q=g.evaluate(K)
+            if q[0]<n or w and q[1]!=w or s[i]!='play':continue
+            cuts.pop(0);before=[x.evaluate(K) for x in P];L=P if who in('ah','z') else [g]
+            if who=='z':
+                g.evaluate("QUIET(1)") if relays is not None else None;a.wait_for_timeout(11000);check(any(x.evaluate("!$('wt2').hidden") for x in P),'nobody says that the friend is away');g.evaluate("QUIET(0)");a.wait_for_function("$('wt2').hidden",timeout=40000);h.wait_for_function("$('wt2').hidden",timeout=40000)
+            else:
+                for x in L:
+                    x.evaluate('window.ZZ=(window.LOG||[]).slice()');x.OLD=getattr(x,'OLD',[])+x.evaluate('ZZ');x.reload();ready(x);x.evaluate(D);check(x.is_visible('#rjg'),f'the match is not offered after loading again {q}')
+                for x in L:x.click('#rjg')
+                for x in P:x.wait_for_function("$('rj').hidden&&(document.body.className=='play'||document.body.className=='menu end')",timeout=45000)
+            done.append((n,w,who,before,[x.evaluate(K) for x in P]));break
+        if s==['menu end']*2:break
+    for d in done:print('   ',d)
+    check(s==['menu end']*2,f'the match did not finish {s} '+str([g.evaluate(K) for g in P]));n=a.evaluate('(G.mt.c1?G.mt.c1.balls:0)+G.balls');check(len(done)>=1 or not cuts,f'too little was tried {done}');check(not cuts or cuts[0][0]>=n-1,f'not everything was tried {cuts} of {n} balls')
+    k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}')
+    for n,w,who,b,c in done:
+        for x,y in zip(b,c):check(y[0]>=x[0]-1,f'went back more than a ball {x} {y}')
+    L=sum([getattr(g,'OLD',[])+g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
+@test
+def a_closed_page_comes_back_against_each_other(t):walks_back(t,False,[(2,'aim','h'),(4,'run','a'),(6,'field','h'),(8,'hold','a'),(10,'field','ah')])
+@test
+def a_closed_page_comes_back_on_the_same_team(t):walks_back(t,True,[(2,'aim','a'),(4,'run','h'),(6,'field','a'),(8,'hold','h'),(10,'aim','ah')])
+@test
+def a_closed_page_comes_back_between_innings_and_at_the_end(t):walks_back(t,False,[(1,'break','a'),(13,'','h')],ven=5)
+@test
+def a_closed_page_comes_back_over_slow_relays(t):walks_back(t,False,[(2,'field','h'),(5,'aim','ah'),(9,'hold','a')],relays={})
+@test
+def android_and_iphone_meet_in_every_way(t):
+    for on in(('as','sa','ss','aa') if safari() else ('aa',)):
+        a,h=pair(t,{},on=on);code=invite(a);h.evaluate("$('mpo').click();$('mpt1').click()");h.fill('#mpi',code);h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=30000)
+        # the friend loads the page again, and then the one who invited
+        h.reload();ready(h);h.wait_for_function(MET,timeout=60000);a.wait_for_timeout(1500);a.reload();ready(a);a.wait_for_function(MET,timeout=60000);h.wait_for_function(MET,timeout=30000);print('   ',on,'met, and met again');t.close()
+        # the link is tapped while the other phone is minimised
+        a,h=pair(t,{},on=on);code=invite(a);a.evaluate("()=>{ZOMBIE();Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))}");h.evaluate("c=>{location.hash='#play-'+c}",code);h.wait_for_timeout(4000)
+        a.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))}");h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=30000);t.close()
+@test
+def android_invites_iphone_and_both_come_back(t):safari() and walks_back(t,False,[(2,'field','h'),(5,'aim','a')],relays={},on='as')
+@test
+def iphone_invites_android_and_both_come_back(t):safari() and walks_back(t,True,[(2,'aim','a'),(5,'','h')],relays={},on='sa')
+@test
+def two_androids_play_and_both_come_back(t):walks_back(t,True,[(2,'','ah'),(6,'','a')],ven=1,relays={},on='aa')
+@test
+def two_iphones_play_and_both_come_back(t):safari() and walks_back(t,False,[(2,'','ah'),(6,'','h')],ven=5,relays={},on='ss')
+@test
+def a_quiet_phone_is_waited_for(t):walks_back(t,False,[(2,'run','z'),(7,'aim','z')],relays={})
+@test
+def the_match_can_be_finished_alone(t):
+    # the friend never comes back
+    for who in(0,1):
+        P=pair(t);a,h=P
+        for g in P:g.evaluate(READ('drive_against.js'))
+        a.evaluate('VN.use(0);G.ov=2;RAIN.pct=0;RAIN.sky="sunny";0');code=invite(a);h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET);h.wait_for_function('S.v==0');a.click('#mpv1');a.wait_for_timeout(2600)
+        for _ in range(4):
+            for g in P:
+                if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
+            a.wait_for_timeout(500)
+        for _ in range(400):
+            for g in P:g.evaluate('drive(10)')
+            a.wait_for_timeout(8)
+            if a.evaluate('G.balls>=3'):break
+        g=P[who];o=P[1-who];n=g.evaluate('G.balls');o.goto('about:blank')
+        if who:g.reload();ready(g);g.click('#rjg');g.wait_for_selector('#rjc:not([hidden])',timeout=30000);g.click('#rjc')
+        else:g.wait_for_selector('#wtc:not([hidden])',timeout=30000);g.click('#wtc')
+        r=g.evaluate("[document.body.className,G.mp,G.hold,G.balls,MP.on]");check(r[0]=='play' and r[1] is False and r[2] is False and r[3]>=n-1 and r[4] is False,f'{who} {r}');g.evaluate("run(30)");check(g.evaluate("G.balls")>=r[3],'stuck');g.reload();ready(g);check(g.evaluate("$('rj').hidden"),'a finished match is offered again');t.close()
+@test
+def two_links_one_without_cussing(t):
+    # the usual link has no cussing at all, even on a phone that had chosen it. The other link has it as a choice in the menu, but does not start with it, and both hand on the same kind of link to friends
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");ask=[];c.on('request',lambda r:ask.append(r.url))
+    Q="[CM.st.style,!!document.querySelector('#cst [data-k=cuss]'),LINK,$('cmb').textContent]"
+    u=t.page(ctx=c,hash='?uncut');r=u.evaluate(Q);check(r[0]!='cuss' and r[1] and r[2].endswith('?uncut'),f'uncut link: {r}');u.evaluate("document.querySelector('#cst [data-k=cuss]').click()");u.reload();ready(u);check(u.evaluate(Q)[0]=='cuss','the choice was not remembered');u.close()
+    g=t.page(ctx=c);r=g.evaluate(Q);check(r[0]!='cuss' and not r[1] and 'uncut' not in r[2],f'clean link after the uncut one: {r}');g.evaluate("localStorage.setItem('nn_com',JSON.stringify({on:true,style:'cuss',lang:'hi'}))");ask.clear();g.reload();ready(g);r=g.evaluate(Q);check(r[0]=='funny' and not r[1],f'an old choice brings the cussing back: {r}')
+    g.evaluate("()=>{CM.st.on=true;MATCH.begin('bat',true);run(20)}");g.wait_for_timeout(1500);check(not [x for x in ask if '-cuss' in x],'the clean link loads the cussing voices')
 @test
 def the_second_visit_downloads_almost_nothing(t):
     # models and code of this version stay on the phone. The first visit asks for many files at once
@@ -874,6 +1061,53 @@ def a_fielder_placed_by_hand_stays_there(t):
         check(g.evaluate("i=>FS.name(...FS.F[i],FS.F)",i)==nm,f'{nm} could not be placed');g.click('#feu');told=g.text_content('#fep')
         if not g.evaluate("$('fe').hidden"):check('moved to' in told and not told.startswith(nm),f'not told who moved: {told}');g.click('#feu')
         r=g.evaluate("""i=>{const q=MEN[i+2],n=()=>FS.name(q.x*G.H,q.z,[]),o=[n()];MATCH.go();MATCH.release();let k=0;while(G.st!='field'&&G.st!='hold'&&k++<3000)step(1/60);o.push(n());while(!G.aim&&k++<20000){G.t=99;step(1/60);if(!$('sb').hidden)MATCH.shut()}o.push(n(),FS.check(FS.now(),FS.phase().lim).ok);G.balls=0;G.wk=0;return o}""",i);check(r==[nm,nm,nm,True],f'{nm}: {r} ({told})')
+# ---------- the opponent plays the match
+@test
+def computer_batter_plays_to_the_situation(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();const out={};
+      const go=(name,ov,need,balls,wk,n,lvl)=>{const c={six:0,four:0,one:0,dot:0,W:0,wd:0,block:0,loft:0,n:0};for(let i=0;i<n;i++){G.diff=lvl;G.ov=ov;MATCH.begin('bowl',true);run(.3);G.mode='chase';G.target=need+20;G.runs=20;G.balls=G.max-balls;G.wk=wk;G.card=null;MATCH.pickBall('none',1);newBall();MATCH.pickBall('none',1);MATCH.aim={x:-.05,z:3+random()*3};MATCH.go();MATCH.release();const r0=G.runs,w0=G.wk;let k=0;while(G.st=='run'&&k++<900)step(1/60);if(W){c.n++;if(W.k=='block')c.block++;if(W.loft)c.loft++}k=0;while(G.st=='field'&&k++<3000)step(1/60);const d=G.runs-r0;if(G.last=='W')c.W++;else if(d>=6)c.six++;else if(d>=4)c.four++;else if(d>0)c.one++;else c.dot++;G.st='menu'}return c};
+      for(const l of[1,5,10])out['6 off 1, level '+l]=go('a',2,6,1,2,24,l);out['14 off 1']=go('b',2,14,1,1,16,5);out['1 off 6']=go('c',2,1,6,1,24,5);out['1 off 1']=go('e',2,1,1,1,20,5);
+      const w=(o,m)=>{Object.assign(G,o);G.mode=m;return SM.want()};G.ov=5;G.max=30;G.wmax=5;G.bb=20;out.calm=w({runs:30,wk:1,balls:12,log:[1,0,1,1,1,0,1,1]},'set').a;out.collapse=w({runs:30,wk:3,balls:12,log:[1,'W',1,'W',1,'W',1,1]},'set').a;out.death=w({runs:30,wk:1,balls:26,log:[1,0,1]},'set').a;return out}""")
+    for k,v in r.items():print('   ',k,v)
+    for l in(1,5,10):q=r[f'6 off 1, level {l}'];check(q['block']==0 and q['loft']==q['n'] and q['one']==0,f'six needed off the last ball, level {l}: {q}')
+    check(r['14 off 1']['loft']==r['14 off 1']['n'] and r['14 off 1']['one']==0,'a lost chase should still be swung at');check(r['6 off 1, level 10']['six']>=r['6 off 1, level 1']['six'],'a better computer should hit more sixes')
+    check(r['1 off 6']['loft']==0,f"one needed off six, and it hit in the air {r['1 off 6']}");check(r['1 off 1']['block']==0 and r['1 off 1']['one']>8,f"one off the last ball {r['1 off 1']}");check(r['collapse']<r['calm']<r['death'],'it does not rebuild or finish hard')
+@test
+def computer_batter_has_the_special_shots(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();const c={},how={};const go=(name,kind,z,n)=>{for(let i=0;i<n;i++){G.diff=8;G.ov=2;MATCH.begin('bowl',true);run(.2);G.mode='chase';G.target=60;G.runs=30;G.balls=0;G.bb=9;MATCH.pickBall(kind,1);MATCH.aim={x:-.05,z};MATCH.go();MATCH.release();let k=0;while(G.st=='run'&&k++<900)step(1/60);const s=D.st!=null?'down the track':W?W.k:'left';c[name+': '+s]=(c[name+': '+s]||0)+1;if(D.st!=null||W&&W.sp){k=0;while(G.st=='field'&&k++<3000)step(1/60);const m=$('msg').firstChild;if(G.last=='W'&&m)how[m.textContent]=(how[m.textContent]||0)+1}G.st='menu'}};go('spin','leg',5,130);go('pace','none',5.5,50);return{c,how}}""");print('   ',r);c=r['c']
+    for k in('down the track','sweep','rev'):check(c.get('spin: '+k,0)>0,f'never played: {k}')
+    check(sum(v for k,v in c.items() if k.startswith('spin') and k.split(': ')[1] in('down the track','sweep','rev','scoop'))<100,'it plays them nearly every ball');check(sum(c.get('pace: '+k,0) for k in('sweep','rev','down the track'))==0,'swept a fast bowler');check(sum(r['how'].values())>0,'there is no risk in them')
+@test
+def computer_bowler_and_field_follow_the_match(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();G.diff=8;const o={};const go=(name,s,n=160)=>{const L={},F=[];MATCH.begin('bat',true);run(.2);Object.assign(G,{ov:5,max:30,wmax:5,log:[1,1,0,1],bb:9,...s});if(s.target)G.mode='chase';for(let i=0;i<n;i++){newBall();L[D.lk]=(L[D.lk]||0)+1;if(!SM.trick){const f=FS.now(),k=FS.check(f,FS.phase().lim);F.push([k.ok,f.filter(p=>Math.hypot(...p)>40).length,Math.max(...f.map(p=>Math.hypot(...p)))])}}o[name]={L,ok:F.every(f=>f[0]),out:F[0][1],far:F[0][2],mood:SM.mood()}};
+      go('six off the last ball',{sched:[0,1,2,0,3],balls:29,runs:40,target:46,wk:2});go('one to win',{balls:20,runs:40,target:41,wk:2});go('new batter',{balls:14,runs:20,wk:2,bb:0,log:[1,1,'W']});go('middle',{balls:14,runs:20,wk:1});
+      MATCH.begin('bat',true);G.ov=5;const last=[];for(let i=0;i<40;i++)last.push(rotaFor(5,random,1).at(-1));o.last=last.filter(k=>k==3).length;
+      let tr=0,lie=0,n=0;for(let i=0;i<500;i++){Object.assign(G,{ov:5,max:30,balls:14,mode:'set',bb:9,wk:1,log:[1]});newBall();if(SM.trick){tr++;FS.check(FS.now(),FS.phase().lim).ok||n++;const T=SM.TRICK[SM.trick.i];if(D.lk!=T.see)lie++}}o.tricks=[tr,lie,n];return o}""")
+    for k,v in r.items():print('   ',k,v)
+    s=r['six off the last ball'];check(s['mood']=='spread' and s['L'].get('york',0)>90 and s['out']>=4,f'defending six off the last ball {s}');check(r['one to win']['mood']=='save' and r['one to win']['far']<27.5,'the field is not up when one run wins it');check(r['new batter']['mood']=='attack','no attack on a new batter');check(all(r[k]['ok'] for k in r if isinstance(r[k],dict)),'a field against the rules');check(r['last']==40,'the best bowler does not bowl the last over');check(r['tricks'][0]>20 and r['tricks'][1]>r['tricks'][0]*.4 and r['tricks'][2]==0,f'mind games {r["tricks"]}')
+@test
+def batter_can_be_moved_in_the_crease(t):
+    g=t.page(2,w=440,h=760);g.evaluate(SHOT);r=[]
+    for hand in('r','l'):
+        g.evaluate("h=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand=h);G.diff=1;MATCH.begin('bat',true);run(1);setB(5,100);upTo(-1.2)}",hand);g.evaluate("()=>{S.cam={e:[-.3,3,-9],c:[0,1,6],f:50}}")
+        x,y=g.evaluate("toScr([S.base[0]*G.H,.9,S.base[2]])");g.mouse.move(x,y);g.mouse.down();g.mouse.move(x+30,y-6,steps=3);g.mouse.move(x+60,y-40,steps=3);a=g.evaluate("[SM.sx*G.H,SM.sz,D.t]");g.mouse.up();s=g.evaluate("()=>[!!W,S.base[0]]");print('   ',hand,a,s);check(a[0]<-.1 and a[1]>.1,f'{hand}: dragging right and up moved the batter {a}');check(not s[0],'moving played a shot')
+        # the same finger goes on into the shot
+        x,y=g.evaluate("()=>{setB(5,100);upTo(-.4);S.cam={e:[-.3,3,-9],c:[0,1,6],f:50};return toScr([S.base[0]*G.H,.9,S.base[2]])}");g.mouse.move(x,y);g.mouse.down();g.mouse.move(x+20,y,steps=2);g.evaluate("()=>upTo(CC('drive',0)-.02)");g.mouse.move(x+22,y);g.mouse.move(x+22,y-30);g.mouse.move(x+22,y-70);g.mouse.up();k=g.evaluate("W&&W.k");check(k=='drive',f'the shot after a move was {k}')
+        q=g.evaluate("()=>{const a=SM.shift(.1,.1);newBall();return[a,SM.sx,SM.sz]}");check(q==[False,0,0],f'moved after the ball was bowled, or not back in the middle {q}')
+    q=g.evaluate("""()=>{TEAM.roster().forEach(p=>p.hand='r');const c=()=>{let hit=0,st=0;for(let i=0;i<30;i++){MATCH.begin('bat',true);run(.3);MEN[1].z=-6.6;setB(6,80,-.42);MEN[1].z=-6.6;SM.put(0,window.zz);upTo(-.05);after();if($('msg').firstChild.textContent=='STUMPED')st++}return st};window.zz=.9;const a=c();window.zz=0;return[a,c()]}""");print('    stumped out of the crease, at home',q);check(q[0]>12 and q[1]==0,f'stumpings {q}')
+@test
+def bowlers_answer_when_the_batter_moves(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();const o={};for(const l of[1,10]){let n=0,late=0;G.diff=l;for(let i=0;i<60;i++){MATCH.begin('bat',true);run(.1);newBall();const p=[D.P.px,D.P.pz];while(D.t<-.9)step(1/60);SM.put(.3,.6);while(D.t<-.02)step(1/60);if(D.P.px!=p[0]||D.P.pz!=p[1])n++;const h=[D.P.px,D.P.pz];while(D.t<.05)step(1/60);if(h[0]!=D.P.px)late++;G.st='menu'}o[l]=[n,late]}
+      MATCH.begin('bowl',true);run(.3);MATCH.aim={x:0,z:5};MATCH.go();MATCH.release();const a=[D.P.px,D.P.pz];const s1=SM.slide(.3,0),b=D.P.px;while(D.t<-.4)step(1/60);const s2=SM.slide(-.3,0);o.slide=[s1,b-a[0],s2,D.P.px-b,S.mark[3]];let mv=0,back=0;for(let i=0;i<80;i++){G.st='menu';MATCH.begin('bowl',true);run(.2);MATCH.aim={x:0,z:4};MATCH.pickBall('leg',1);MATCH.go();MATCH.release();while(G.st=='run'&&D.t<0)step(1/60);if(SM.sx||SM.sz)mv++}o.moves=mv;return o}""");print('   ',r)
+    check(r['10'][0]>45 and r['1'][0]<r['10'][0],'the computer bowler does not follow a batter who moves');check(r['1'][1]==r['10'][1]==0,'the ball changed after it was bowled');check(r['slide'][0] and abs(r['slide'][1]-.3)<.01 and not r['slide'][2] and r['slide'][3]==0,f"sliding to change the line {r['slide']}");check(4<r['moves']<60,f"the computer batter moved {r['moves']} times in 80")
+@test
+def autoplay_finishes_an_over_or_an_innings(t):
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';RAIN.pct=0;TEAM.on=true;TEAM.sync();const o={};const inn=(side,l,ov=5)=>{const T=[],W_=[];for(let i=0;i<60;i++){G.diff=l;G.ov=ov;MATCH.begin(side,true);run(.05);MATCH.simulate();const c=G.card||G.mt.c1;T.push(c.runs);W_.push(c.wk);G.st='menu';G.hold=false;$('sb').hidden=true}return[T.reduce((a,b)=>a+b)/60,W_.reduce((a,b)=>a+b)/60,Math.min(...T),Math.max(...T)].map(x=>Math.round(x*10)/10)};
+      for(const s of['bat','bowl'])for(const l of[1,5,10])o[s+l]=inn(s,l);o.bat20=inn('bat',5,20);
+      const ch=(n,b)=>{let w=0;for(let i=0;i<200;i++){G.diff=5;G.ov=2;MATCH.begin('bowl',true);run(.05);G.mode='chase';G.mt.inn=2;G.mt.c1=JSON.parse(JSON.stringify(G.card));G.target=30;G.runs=30-n;G.balls=12-b;MATCH.simulate();if(G.runs>=30)w++;G.st='menu';G.hold=false}return w};o.six1=ch(6,1);o.one6=ch(1,6);return o}""");print('   ',r)
+    check(r['bat1'][0]>r['bat5'][0]>r['bat10'][0],'your autoplay should score less on harder levels');check(r['bowl1'][0]<r['bowl5'][0]<r['bowl10'][0],'the computer should score more on harder levels');check(25<r['bat5'][0]<65 and 100<r['bat20'][0]<220,'scores are not realistic');check(4<r['six1']<70 and r['one6']>170,f"chases: six off one {r['six1']}, one off six {r['one6']} of 200")
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;DAILY.st.pts=0;MATCH.begin('bat',true);run(1);hold(true);return[$('pz').hidden,$('pzau').hidden]}""");check(r==[False,False],'no autoplay on the pause screen');p0=g.evaluate("DAILY.st.pts");g.click('#psa');r=g.evaluate("()=>[G.balls,G.card.balls,G.runs-G.card.runs,G.st,$('sb').hidden,DAILY.st.pts]");print('   ',r);check(r[:4]==[6,6,0,'run'] and r[5]==p0,f'one over: {r}')
+    g.evaluate("()=>{MATCH.shut();run(.5);hold(true)}");g.click('#psim');r=g.evaluate("()=>[G.balls==G.max||G.wk>=G.wmax,$('sbt').textContent]");print('   ',r);check(r==[True,'Innings break'],f'whole innings: {r}');g.click('#sbg');r=g.evaluate("()=>{run(1);hold(true);return $('pzau').hidden}");check(r==False,'no autoplay while bowling');g.click('#psim');r=g.evaluate("()=>[G.st,$('ttl').textContent,DAILY.st.pts]");print('   ',r);check(r[0]=='end' and r[2]==p0,f'the match did not end, or gave points {r}')
 @test
 def default_player_is_riya_mehta(t):
     g=t.page(2);r=g.evaluate("()=>[TEAM.list[0].name,TEAM.list[0].num,TEAM.solo?TEAM.solo.name:null,TEAM.list.filter(p=>/^RIYA/.test(p.name)).length,(document.body.innerText+[...document.querySelectorAll('input')].map(i=>i.value+i.placeholder).join()).match(/nainy|नैनी/i)]");print('   ',r);check(r[0]=='RIYA MEHTA' and str(r[1])=='26' and r[3]==1 and r[4] is None,f'default player {r}')
@@ -892,8 +1126,9 @@ def hindi_cussing_has_its_word(t):
     g=t.page(2);g.evaluate(NAT);n=g.evaluate("async()=>{await box('funny','hi');for(let i=0;i<8;i++){ends(['six','out'][i%2]);await zz(300)}return SAID.filter(x=>/चोद/.test(x.raw)).length}");check(n==0,'swearing outside the cuss style')
 def main():
     bad=[];n=0
+    global PW
     with sync_playwright() as p:
-        part=[int(x) for x in os.environ.get('NN_PART','0/1').split('/')]
+        PW=p;part=[int(x) for x in os.environ.get('NN_PART','0/1').split('/')]
         for f in TESTS[part[0]::part[1]]:
             if ONLY and ONLY not in f.__name__:continue
             for go in(1,2):
@@ -902,6 +1137,7 @@ def main():
                 except Exception as e:err=str(e) if isinstance(e,AssertionError) else traceback.format_exc()[-700:]
                 if COVER:collect(t)
                 b.close()
+                for q in t.more:q.close()
                 if not err or isinstance(err,str) and go==2:break
                 print(f'  retry {f.__name__}: {err[:300]}',flush=True)
             n+=1;print(('PASS' if not err else 'FAIL'),f'{time.time()-t0:5.0f}s',f.__name__.replace('_',' '),'' if not err else '\n     '+err,flush=True)

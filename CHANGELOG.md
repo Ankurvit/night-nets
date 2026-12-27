@@ -2,6 +2,32 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.30.0 (2026-12-27)
+
+**Multiplayer that holds, and an opponent that thinks**
+
+- Multiplayer is two buttons now: Start a match, or Join a match with a code of 5 letters and numbers. It joins by itself at the fifth one. Tapping an invitation joins straight away.
+- Fixed: two phones with the same code could sit waiting for each other. A line that has gone dead is noticed and built again, and there are more servers to meet on.
+- An invitation stays open when you go to WhatsApp, close the panel or load the page again. Your friend can also come first and wait for you.
+- If a phone is minimised or closed during a live match, the match waits, and goes on from the same ball when it is back. If the friend does not come back you can finish against the computer.
+- The batting and bowling controls come up after the toss, right before the first ball, in every kind of match. In the pause screen they have their own button right under Resume.
+- There are two links. The usual one has no cussing. The other one, with ?uncut at the end, has it as a choice under Commentary.
+- Sharma Sir's class is called Net practice on the menu.
+- When you bowl, choose over the wicket or around the wicket. The ball comes from a different angle, and a change of angle makes the batter's timing harder. The computer's bowlers do it too.
+- Four new cussing stories in Hindi and four in English, so there are seven of each.
+- Sharma Sir has a new, human voice in English and Hindi.
+- The computer now plays to the match. Six needed off the last ball and it swings for six. One needed off six and it takes the single. It rebuilds after a collapse and goes hard in the last overs.
+- The computer bowler does the same: yorkers and slower balls at the end, attacking balls to a new batter, and its fastest bowler kept for the last over.
+- Its fielders move with the match: back when you need boundaries, close when one run wins it.
+- Mind games: a fielder moves to make you expect one ball, and then another one comes. Usually.
+- The computer comes down the track, sweeps, reverse sweeps and scoops when it makes sense. From difficulty 5 it looks for the gaps in your field. Tailenders try too, badly.
+- Move your batter: drag her left, right, forward or back until the ball is bowled. She is back in the middle for the next ball.
+- Bowlers answer. The computer changes its line and length when you move, and good ones notice more. When you bowl, slide your finger as the bowler runs in to change yours, up to half a second before the ball.
+- In live matches you see each other move, and the landing mark moves on both phones.
+- Autoplay: pause a match and let the computer finish this over or the whole innings for you, at once. The score depends on the stars of your players, the level and the match. No points for that part.
+- Easy levels make the right choice too. They just miss more.
+- New names for the grounds: City Lights Stadium, Sunny Beach Stadium, Snow Mountain Stadium, Village Farm Ground, Mars Stadium and Gullu's Street.
+
 ## 0.29.0 (2026-12-27)
 
 **Daily challenge, a new home screen, and names out loud**
