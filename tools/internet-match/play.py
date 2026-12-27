@@ -36,7 +36,7 @@ with sync_playwright() as p:
         g.click('#mpo');g.fill('#mpn','Ankur' if role=='host' else 'Rohan')
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
-            g.wait_for_selector('#mpd:not([hidden])',timeout=2700000)
+            g.wait_for_selector('#mpd:not([hidden])',timeout=900000)
         else:
             for k in range(6):
                 g.fill('#mpi',code);g.click('#mpj')
@@ -59,7 +59,7 @@ with sync_playwright() as p:
             if s[0]=='menu end':ok=True;break
         g.wait_for_timeout(8000)
         R.update(weather=g.evaluate("G.mt&&G.mt.rn?G.mt.rn.log.map(o=>o.k).join():''"),finished=ok,cut=done,minutes=round((time.time()-t)/60,1),title=g.evaluate("$('ttl').textContent+' | '+$('sub').textContent"),card=g.evaluate(CARD),stall=g.evaluate("STALL"),net=g.evaluate("NET"))
-        L=g.evaluate("LOG");R['copied']=len(L);R['different']=[x for x in L if x.startswith('DIFF')]
+        R["trace"]=g.evaluate("TR");L=g.evaluate("LOG");R['copied']=len(L);R['different']=[x for x in L if x.startswith('DIFF')]
     except Exception as e:R['errors'].append(repr(e)[:600]);R['screen']=g.evaluate("document.body.innerText").strip()[:400]
     b.close()
 print(json.dumps(R,indent=1,ensure_ascii=False));json.dump(R,open(os.environ.get('RESULT','result.json'),'w'))

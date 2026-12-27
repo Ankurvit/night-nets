@@ -2,7 +2,7 @@
 name: Real match over the internet
 on:
   push:
-    branches: [internet-test]
+    branches: [hunt-real]
   workflow_dispatch:
     inputs:
       site: {description: 'live or branch', default: live}
@@ -38,21 +38,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [arena-against, arena-team, beach-against, beach-team, himalaya-against, himalaya-team, village-against, village-team, mars-against, mars-team, gully-against, gully-team]
+        kind: [g1, g2, g3, g4, g5, g6]
         role: [host, guest]
         include:
-          - {kind: arena-against, args: 'against far cut', n: 0, rest: '0 0 2'}
-          - {kind: arena-team, args: 'team hotel steady', n: 1, rest: '0 100 2'}
-          - {kind: beach-against, args: 'against any steady', n: 2, rest: '1 100 2'}
-          - {kind: beach-team, args: 'team hotel cut', n: 3, rest: '1 0 5'}
-          - {kind: himalaya-against, args: 'against wall steady', n: 4, rest: '2 0 5'}
-          - {kind: himalaya-team, args: 'team any steady', n: 5, rest: '2 100 2'}
-          - {kind: village-against, args: 'against hotel cut', n: 6, rest: '3 100 2'}
-          - {kind: village-team, args: 'team far cut', n: 7, rest: '3 0 2'}
-          - {kind: mars-against, args: 'against hotel steady', n: 8, rest: '4 0 2'}
-          - {kind: mars-team, args: 'team wall cut', n: 9, rest: '4 100 5'}
-          - {kind: gully-against, args: 'against hotel cut', n: 10, rest: '5 0 5'}
-          - {kind: gully-team, args: 'team hotel steady', n: 11, rest: '5 0 2'}
+          - {kind: g1, args: 'against hotel cut', n: 0, rest: '5 0 5'}
+          - {kind: g2, args: 'against far cut', n: 1, rest: '5 0 5'}
+          - {kind: g3, args: 'against hotel steady', n: 2, rest: '5 0 5'}
+          - {kind: g4, args: 'against hotel cut', n: 3, rest: '5 0 5'}
+          - {kind: g5, args: 'against far cut', n: 4, rest: '5 0 5'}
+          - {kind: g6, args: 'against hotel steady', n: 5, rest: '5 0 5'}
           - {role: guest, os: windows-latest}
     runs-on: ${{ matrix.os || 'ubuntu-latest' }}
     timeout-minutes: 90
@@ -70,13 +64,3 @@ jobs:
         with:
           name: ${{ matrix.role }}-${{ matrix.kind }}
           path: result.json
-  compare:
-    needs: play
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with:
-          path: r
-      - run: python3 tools/internet-match/compare.py arena-against arena-team beach-against beach-team himalaya-against himalaya-team village-against village-team mars-against mars-team gully-against gully-team
