@@ -300,13 +300,13 @@ function mood(w){let P0,O=OUTS[floor(random()*OUTS.length)];return{d:w?2.9:1.9,r
 function bowlerJoy(){const q=MEN[0];return{d:1.7,on:()=>{q.t=0},f:(t,dt)=>{S.star=false;solo=0;q.st='up';S.dof=1;q.yw=PI;return{e:[q.x-.4+t*.25,1.55,q.z-3.3],c:[q.x,1.42,q.z],f:port()?33:30,o:[q.x,1.5,q.z]}}}}
 // ---------- closing off a ball
 function result(r,txt,sub,cls,fast,ran=0){if(SIR.on){G.balls++;G.bb++;G.st='hold';G.t=0;G.last=r;RN.on=false;$('tip').className='';S.mark=[0,0,0,0];G.q=[SIR.hold()];G.fin=SIR.next;SIR.after(r=='W');runUI();return}if(G.mp){const z=MP.settleUp([r,txt,sub,cls,fast,ran]);if(!z)return;if(z[0]=='Wd'){MATCH.wide();return}[r,txt,sub,cls,fast,ran]=z}{const z=GLY.trial(r,txt,ran);if(z)[r,txt,sub,cls,fast,ran]=z}const w=r=='W',nets=G.mode=='nets',b0=G.br;G.balls++;G.bb++;G.odd=(RN.done%2)&&!(r>=4&&!RN.done);G.log.push(r);if(G.log.length>12)G.log.shift();if(w){if(!nets)G.wk++;G.runs+=ran;G.br+=ran;G.streak=0}else{G.runs+=r;G.br+=r;G.streak=r>=4?G.streak+1:0}G.pr[G.on[0]]=G.br;G.pb[G.on[0]]=G.bb;if(G.mp&&MP.L.over)G.odd=MP.L.over.odd;G.mile=w?0:b0<100&&G.br>=100?100:b0<50&&G.br>=50?50:0;G.newBat=w
-  G.bad=w?(G.bad||0)+2:r===0&&txt!='NOT OUT'?(G.bad||0)+(W&&!W.hit?1.5:W&&W.k=='block'?.5:1):r>=4?0:max(0,(G.bad||0)-1);G.st='hold';G.t=0;G.last=r;if(r===6)G.m=parseInt(sub)||70;G.pout=w&&txt=='RUN OUT'&&G.po&&!S.lone;MATCH.note(r,txt,ran);DAILY.ball(r,ran);$('tip').className='';CM.say(G.mile?(G.mile==100?'ton':'fifty'):w?(txt=='BOWLED'?'bowled':'out'):r>=6?'six':r==4?'four':r>0?'runs':txt=='NOT OUT'?'notout':'dot',w||r>=4||txt=='NOT OUT'||G.mile);if(G.mile)setTimeout(()=>msg(G.mile==100?'HUNDRED':'FIFTY',first()+', '+G.br+' off '+G.bb,'big',2200),1100);msg(txt,ran?sub+', '+ran+' scored':sub,cls,w||r>=4?2200:1300);hud();S.mark=[0,0,0,0];RN.more=0;runUI();CLIP.mark(r,txt,sub);
+  G.how=w?String(txt):'';G.bad=w?(G.bad||0)+2:r===0&&txt!='NOT OUT'?(G.bad||0)+(W&&!W.hit?1.5:W&&W.k=='block'?.5:1):r>=4?0:max(0,(G.bad||0)-1);G.st='hold';G.t=0;G.last=r;if(r===6)G.m=parseInt(sub)||70;G.pout=w&&txt=='RUN OUT'&&G.po&&!S.lone;MATCH.note(r,txt,ran);DAILY.ball(r,ran);$('tip').className='';CM.say(G.mile?(G.mile==100?'ton':'fifty'):w?(txt=='BOWLED'?'bowled':'out'):r>=6?'six':r==4?'four':r>0?'runs':txt=='NOT OUT'?'notout':'dot',w||r>=4||txt=='NOT OUT'||G.mile);if(G.mile)setTimeout(()=>msg(G.mile==100?'HUNDRED':'FIFTY',first()+', '+G.br+' off '+G.bb,'big',2200),1100);msg(txt,ran?sub+', '+ran+' scored':sub,cls,w||r>=4?2200:1300);hud();S.mark=[0,0,0,0];RN.more=0;runUI();CLIP.mark(r,txt,sub);
   if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
   MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:nets?.85:1.25)];
   if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push(batReplay());q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
   if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());GLY.after(txt,q);FUN.after(r,q);if(!nets)q.push(listen());G.q=q;G.fin=next}
 // the bowler waits for the commentators to finish with this ball, but not for ever. Two phones wait equally long
-const listen=()=>G.mp?wait(.8):{d:3.2,f:t=>{if(t>.35&&!CM.busy)G.t=99;return null}};
+const listen=()=>G.mp?wait(.8):{d:8,on:()=>{G.sk=0},f:t=>{if(G.sk||t>.35&&!CM.busy||t>3.2&&!CM.duo||t>4.5&&!CM.mid)G.t=99;return null}};
 const store=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||'null'):v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
 const KEEP=['sched','who','diff','ov','max','wmax','target','runs','wk','balls','log','rev','frev','top','lvl','bad','on','nx','pr','pb','team','odd','mode','mt','side','card','fld','fp','fk','ven'];
 function save(){if(G.mode=='nets'||G.chal||G.mp||G.mt&&G.mt.co||G.seed!=null)return;const o={};for(const k of KEEP)o[k]=G[k];store('nn_inn',o)}
@@ -441,4 +441,6 @@ CM.init();
 $('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));
-//@0.33.1
+// a tap while the bowler waits for the commentators: he comes in now
+addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
+//@0.34.0

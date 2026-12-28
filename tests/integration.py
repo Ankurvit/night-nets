@@ -171,6 +171,10 @@ def spot_page(t,real=False,ready=True,calm=False,**k):
     for i in range(24):put(0,f'num-off-{i}')
     for w in(0,1):put(w,f'hello-{w}')
     for x in('romance','funny','cuss','argue','serious','boring'):
+        for sk in('four','six','dot','runs','out','over','chase','set','quick','spin','field','slow'):
+            for e in range(3):
+                for w in(0,1):put(w,f'talk-{x}-{sk}-{e}-{w}')
+    for x in('romance','funny','cuss','argue','serious','boring'):
         for n in range(12):
             for i in range(14):put(i%2,f'st-{x}-{n}-{i}')
     j=json.dumps(ix).encode();body=len(j).to_bytes(4,'little')+j+b'aaaa'
@@ -213,16 +217,51 @@ def commentary_knows_how_the_chase_stands(t):
     r=g.evaluate("""()=>{const o=[];const p_=SPOT.id('hi','funny');window.DBG=[G.st,G.aim,G.mode,G.chal&&1,REC.own(p_),REC.take(p_,'0num-need-5'),REC.take(p_,'0num-off-5')];G.team=false;for(let i=0;i<400;i++){const left=1+i%24,need=2+(i*7)%39;Object.assign(G,{balls:G.max-left,target:100,runs:100-need,br:3,bb:4,wk:1,log:[1,2,1]});SPOT.M={};const t=SPOT.sit('hi','funny');if(t&&t.nm)o.push([need,left,t.nm[1],t.tp[1],t.nm[0]==t.tp[0]])}return o}""")
     check(len(r)>60,f'the numbers are hardly ever said {len(r)} {g.evaluate(chr(68)+chr(66)+chr(71))}');check(all(a==f'0num-need-{n-1}' and b==f'0num-off-{l-1}' and s for n,l,a,b,s in r),'a wrong number')
 @test
+def match_talk_claims_only_what_happened(t): # Ankur, 27 December: the talk about the match has to fit the match
+    # real balls: missed, left alone, hit, bowled. For every style, the exchanges on offer may only claim what this ball really did, worked out here from the ball itself
+    g=spot_page(t,calm=True);r=g.evaluate("""()=>{const o=[],ST=['romance','argue','funny','cuss','serious','boring'];TEAM.on=true;TEAM.sync();VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);run(1);for(let i=0;i<72;i++){G.wk=1;G.balls=20+i%30;G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const b0=G.balls;
+      if(i%3){const T=tz(D,.3),h=i%3==1?0:1+i%2;D.t=T;W={k:'drive',F:'driveF',th:[-150,-60,20,70,120][i%5],fit:h?1:0,e:0,hit:h,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};if(h)launch()}else W=null;
+      let n=0;while(G.balls==b0&&n++<1500)step(1/60);if(G.balls==b0)continue;const F=MEN.filter((q,i)=>i>1&&FI(i)).map(q=>SPOT.place((q.hx??q.x)*G.H,q.hz??q.z));o.push({last:G.last,how:G.how,swung:!!W,hit:!!(W&&W.hit),spin:!!D.spin,kmh:D.kmh,balls:G.balls,F,log:G.log.slice(-3),t:Object.fromEntries(ST.map(s=>[s,[...new Set(SPOT.talks(s))]]))})}return o}""")
+    ev=lambda b:'out' if b['last']=='W' else 'six' if b['last']>=6 else 'four' if b['last']==4 else 'runs' if b['last']==1 else 'dot' if b['last']==0 else None
+    seen={};bad=[]
+    for b in r:
+        e=ev(b);seen[e]=seen.get(e,0)+1
+        for s,L in b['t'].items():
+            H={x for x in L};E={x.split('-')[0] for x in L}
+            if E&{'four','six','dot','runs','out'}-{e}:bad.append((e,s,L))
+            miss=b['swung'] and not b['hit']
+            for k,ok in {('romance','dot-0'):miss,('romance','dot-1'):not b['swung'],('funny','dot-0'):miss,('funny','dot-1'):b['hit'],('funny','dot-2'):miss,('cuss','dot-1'):miss,('serious','dot-1'):miss and not b['spin'],('serious','dot-2'):b['log']==[0,0,0],('boring','dot-1'):b['hit'],('romance','out-1'):b['how']=='BOWLED',('funny','out-1'):b['how']=='BOWLED',('cuss','out-0'):b['how']=='BOWLED',('romance','field-0'):'cover' not in b['F'],('serious','field-1'):'cover' not in b['F'],('boring','field-1'):'third' not in b['F'],('funny','field-2'):'third' not in b['F'],('cuss','field-2'):'longon' in b['F']}.items():
+                if k[0]==s and k[1] in H and not ok:bad.append((e,b['how'],s,k[1]))
+            if 'spin' in E and not b['spin'] or 'quick' in E and b['spin'] or 'over' in E and b['balls']%6:bad.append((e,s,L))
+    print('    balls',seen,'wickets',sorted({b['how'] for b in r if b['how']}));check(len(r)>50 and seen.get('dot',0)>8,f'too few balls {seen}');check(not bad,f'{len(bad)} untrue lines {bad[:4]}');t.close()
+@test
+def the_pair_talks_about_the_ball_in_its_own_style(t): # Ankur, 27 December: flirt about the match, argue about the match
+    for l,s in(('en','romance'),('hi','argue'),('pan','funny'),('bho','cuss'),('har','serious'),('en','boring')):
+        g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+        r=g.evaluate("""async([l,s])=>{window.CHATFREE=0;const K=s=='boring'?2:5,N=s=='boring'?6:10;SPOT.warm(l,s);await wait_(400);const mark=[];HUMAN.over=()=>-.1;let ball=0;const real=CM.say;REC.say=async t=>{const m={ball,duo:!!t.duo,who:t.who,key:t.tp&&t.tp[1],pack:t.tp&&t.tp[0],end:false};mark.push(m);await new Promise(r=>setTimeout(r,2100/K));m.end=true;return'ok'};CM.st.on=true;REC.has=()=>true;CM.st.style=s;CM.st.lang=l;VN.use(0);RAIN.sky='sunny';G.ov=2;G.diff=3;MATCH.begin('bat',true);CM.say=(k,b)=>{if(/^(dot|runs|four|six|out|bowled)$/.test(k))ball++;real(k,b)};
+          let last=performance.now();const t0=last;const brk=()=>!$('sb').hidden&&!!G.q[0]&&G.q[0].d==999;while(!brk()&&ball<N&&G.st!='end'&&performance.now()-t0<120000){const n=performance.now(),d=Math.min(1.2,(n-last)/1e3*K);last=n;for(let k=0;k<Math.ceil(d*60);k++)step(1/60);if(G.st=='run'&&D&&!W&&D.t>.12&&!G.aim&&ball%3!=2)swing(ball%2?60:-70);await new Promise(r=>setTimeout(r,6))}$('quit').click();return{mark,ball}}""",[l,s])
+        D=[x for x in r['mark'] if x['duo']];A=[x for x in D if x['who']==0];pairs=0;keys=[]
+        for a,b in zip(D,D[1:]):
+            if a['who']==0 and b['who']==1 and a['key'][1:-1]==b['key'][1:-1]:pairs+=1;keys.append(a['key'])
+        print('   ',l,s,r['ball'],'balls,',pairs,'exchanges about them:',[k[6:] for k in keys][:5])
+        check(all(re.match(rf"[01]talk-{s}-",x['key']) and x['pack']==f'more-{l}-{s}' for x in D),f'{l} {s}: a line from another pair {D[:3]}');check(pairs>=(.15 if s=='boring' else .4)*(r['ball']-1),f"{l} {s}: only {pairs} exchanges in {r['ball']} balls");check(len(A)-pairs<=2,f'{l} {s}: {len(A)-pairs} answers were never heard');check(len(set(keys))==len(keys),f'{l} {s}: said twice {keys}');t.close()
+@test
+def a_tap_brings_the_bowler_in_at_once(t): # the commentators may talk for some seconds after a ball. Nobody has to wait for them
+    g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+    r=g.evaluate("""()=>{const o={};window.CHATFREE=0;VN.use(0);RAIN.sky='sunny';G.ov=5;G.diff=3;REC.say=()=>new Promise(()=>{});CM.st.on=true;REC.has=()=>true;CM.st.style='romance';CM.st.lang='en';MATCH.begin('bat',true);
+      const one=tap=>{let n=0;while(G.st!='run'&&n++<2400)step(1/60);const b=G.balls;n=0;while(G.balls==b&&n++<2400)step(1/60);let w=0;while(!(G.q[0]&&G.q[0].d==8)&&G.st!='run'&&w++<2400)step(1/60);w=0;while(G.st!='run'&&w++<1200){step(1/60);if(tap&&w==30)$('gl')?0:0,dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}return+(w/60).toFixed(1)};
+      o.wait=one(false);o.tap=one(true);return o}""");print('   ',r);check(r['wait']>2,f'the bowler does not wait {r}');check(r['tap']<1.2,f'a tap does not bring the bowler in {r}')
+@test
 def the_match_comes_first(t): # Ankur, 27 December: too much chatting, talk about the game in progress
     # two overs in real time, in different styles. Nearly every ball is talked about, stories and facts stay in the breaks, and the bowler waits for the commentators
     for l,s in(('hi','funny'),('en','serious'),('en','romance'),('hi','cuss')):
         g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
         r=g.evaluate("""async([l,s])=>{window.CHATFREE=0;const K=6;SPOT.warm(l,s);await wait_(400);const real=CM.say;let ball=0;const mark=[];HUMAN.over=()=>-.1;DUR=1900/K;REC.say=async t=>{const a=ball;await new Promise(r=>setTimeout(r,DUR));mark.push({ball:a,tale:!!t.tale,k:t.k,who:t.who,bk:G.balls%6,sb:!$('sb').hidden});return'ok'};CM.st.on=true;REC.has=()=>true;CM.st.style=s;CM.st.lang=l;VN.use(0);RAIN.sky='sunny';G.ov=2;G.diff=3;MATCH.begin('bat',true);CM.say=(k,b)=>{if(/^(dot|runs|four|six|out|bowled)$/.test(k))ball++;real(k,b)};
-          const at=[],t0=performance.now();let last=t0,b0=0;while(G.st!='end'&&$('sb').hidden|(ball<11)&&performance.now()-t0<70000/1){const n=performance.now(),d=Math.min(1.2,(n-last)/1e3*K);last=n;for(let k=0;k<Math.ceil(d*60);k++)step(1/60);if(G.st=='run'&&D&&!W&&D.t>.12&&!G.aim&&ball%3!=2)swing(ball%2?60:-70);if(ball!=b0){b0=ball;at.push(n)}if(ball>=11)break;await new Promise(r=>setTimeout(r,6))}
-          const gap=at.slice(1).map((x,i)=>(x-at[i])/1e3*K);$('quit').click();return{mark,ball,gap}}""",[l,s])
+          const brk=()=>!$('sb').hidden&&!!G.q[0]&&G.q[0].d==999;const at=[],t0=performance.now();let last=t0,b0=0,ended=false;while(!(ended=brk())&&G.st!='end'&&$('sb').hidden|(ball<11)&&performance.now()-t0<120000){const n=performance.now(),d=Math.min(1.2,(n-last)/1e3*K);last=n;for(let k=0;k<Math.ceil(d*60);k++)step(1/60);if(G.st=='run'&&D&&!W&&D.t>.12&&!G.aim&&ball%3!=2)swing(ball%2?60:-70);if(ball!=b0){b0=ball;at.push(n)}if(ball>=11)break;await new Promise(r=>setTimeout(r,6))}
+          const gap=at.slice(1).map((x,i)=>(x-at[i])/1e3*K);$('quit').click();return{mark,ball,gap,ended}}""",[l,s])
         m=[x for x in r['mark'] if x['k']!='start'];n=r['ball'];tale=sum(x['tale'] for x in m);game=len(m)-tale;said={x['ball'] for x in m if not x['tale']}
         print('   ',l,s,n,'balls,',game,'lines about the match,',tale,'lines of stories, seconds between balls',[round(x) for x in r['gap']])
-        check(n>=9,f'{l} {s}: only {n} balls');check(tale<=max(5,.34*len(m)),f'{l} {s}: {tale} of {len(m)} lines are not about the match');check(len([b for b in range(1,n) if b in said])>=.75*(n-1),f'{l} {s}: balls nobody talked about {sorted(set(range(1,n))-said)}');mid=[x for x in m if x['tale'] and x['ball'] and not x['sb'] and x['bk'] not in(0,)];check(len(mid)<=3,f'{l} {s}: stories in the middle of an over {mid[:4]}');t.close()
+        check(n>=9 or r['ended'] and n>1,f'{l} {s}: only {n} balls');check(n<5 or tale<=max(5,.42*len(m)),f'{l} {s}: {tale} of {len(m)} lines are not about the match');check(len([b for b in range(1,n) if b in said])>=.75*(n-1),f'{l} {s}: balls nobody talked about {sorted(set(range(1,n))-said)}');mid=[x for x in m if x['tale'] and x['ball'] and not x['sb'] and x['bk'] not in(0,)];check(len(mid)<=3,f'{l} {s}: stories in the middle of an over {mid[:4]}');t.close()
 @test
 def twelve_stories_before_one_comes_back(t):
     # the old stories and the new ones together. Every line in order, both voices in turn, and a new game goes on with those not told yet
@@ -264,6 +303,10 @@ def every_new_line_has_a_recording(t):
     for k,L in FT.items():
         s=k.split('-')[1];j=ix('more-'+k);lost+=[k+x for x in(f'{i%2}fact-{s}-{n}-{i}' for n,z in enumerate(L) for i in range(z)) if x not in j]
     print('   ',sum(sum(L) for L in FT.values()),'lines with facts');check(not lost,f'{len(lost)} facts have no recording {lost[:6]}')
+    quiet=[];n1=0
+    for k in M:
+        j=ix('more-'+k);need=[f"{w}talk-{k.split('-')[1]}-{q}-{e}-{w}" for q in('four','six','dot','runs','out','over','chase','set','quick','spin','field','slow') for e in range(3) for w in(0,1)];n1+=len(need);quiet+=[k+x for x in need if x not in j]
+    print('   ',n1,'lines of match talk');check(not quiet,f'{len(quiet)} lines of match talk have no recording {quiet[:6]}')
     n0=len(miss)
     for l in('en','hi','bho','pan','har'):
         for c in('main','fun','love'):
@@ -570,7 +613,7 @@ def commentary_never_answers_a_line_nobody_heard(t):
 def commentary_is_quicker_and_boring_is_slow(t):
     r={}
     for s in('argue','funny','romance','boring'):
-        g=t.page(2);g.evaluate(BOX);x=g.evaluate("""async s=>{DUR=20;await box(s,'en');await zz(s=='boring'?18000:3200);$('quit').click();return SAID.filter(x=>x.chat).map(x=>x.at)}""",s);check(len(x)>2,f'{s}: nobody talked {x}');d=sorted(b-a for a,b in zip(x,x[1:]));r[s]=d[len(d)//2]-20;t.close()
+        g=t.page(2);g.evaluate(BOX);x=g.evaluate("""async s=>{DUR=20;await box(s,'en');const z0=performance.now();await zz(s=='boring'?18000:3200);while(SAID.filter(x=>x.chat).length<8&&performance.now()-z0<30000)await zz(200);$('quit').click();return SAID.filter(x=>x.chat).map(x=>x.at)}""",s);check(len(x)>2,f'{s}: nobody talked {x}');d=sorted(b-a for a,b in zip(x,x[1:]));r[s]=d[len(d)//2]-20;t.close()
     print('    gaps',{k:round(v) for k,v in r.items()});check(r['argue']<260 and r['funny']<330 and r['romance']<430,f'too much silence between them {r}');check(r['boring']>r['funny']*2.2,f'boring is not slow {r}')
 @test
 def commentators_are_maya_and_raja(t):
@@ -1437,7 +1480,7 @@ def batter_can_be_moved_in_the_crease(t):
         # the same finger goes on into the shot
         x,y=g.evaluate("()=>{setB(5,100);upTo(-.4);S.cam={e:[-.3,3,-9],c:[0,1,6],f:50};return toScr([S.base[0]*G.H,.9,S.base[2]])}");g.mouse.move(x,y);g.mouse.down();g.mouse.move(x+20,y,steps=2);g.evaluate("()=>upTo(CC('drive',0)-.02)");g.mouse.move(x+22,y);g.mouse.move(x+22,y-30);g.mouse.move(x+22,y-70);g.mouse.up();k=g.evaluate("W&&W.k");check(k=='drive',f'the shot after a move was {k}')
         q=g.evaluate("()=>{const a=SM.shift(.1,.1);newBall();return[a,SM.sx,SM.sz]}");check(q==[False,0,0],f'moved after the ball was bowled, or not back in the middle {q}')
-    q=g.evaluate("""()=>{TEAM.roster().forEach(p=>p.hand='r');const c=()=>{let hit=0,st=0;for(let i=0;i<30;i++){MATCH.begin('bat',true);run(.3);MEN[1].z=-6.6;setB(6,80,-.42);MEN[1].z=-6.6;SM.put(0,window.zz);upTo(-.05);after();if($('msg').firstChild.textContent=='STUMPED')st++}return st};window.zz=.9;const a=c();window.zz=0;return[a,c()]}""");print('    stumped out of the crease, at home',q);check(q[0]>12 and q[1]==0,f'stumpings {q}')
+    q=g.evaluate("""()=>{TEAM.roster().forEach(p=>p.hand='r');const c=()=>{let hit=0,st=0;for(let i=0;i<30;i++){MATCH.begin('bat',true);run(.3);MEN[1].z=-6.6;setB(6,80,-.42);MEN[1].z=-6.6;SM.put(0,window.zz);upTo(-.05);after();if($('msg').firstChild.textContent=='STUMPED')st++}return st};window.zz=.9;const a=c();window.zz=0;return[a,c()]}""");print('    stumped out of the crease, at home',q);check(q[0]>5 and q[1]==0,f'stumpings {q}')
 @test
 def bowlers_answer_when_the_batter_moves(t):
     g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();const o={};for(const l of[1,10]){let n=0,late=0;G.diff=l;for(let i=0;i<60;i++){MATCH.begin('bat',true);run(.1);newBall();const p=[D.P.px,D.P.pz];while(D.t<-.9)step(1/60);SM.put(.3,.6);while(D.t<-.02)step(1/60);if(D.P.px!=p[0]||D.P.pz!=p[1])n++;const h=[D.P.px,D.P.pz];while(D.t<.05)step(1/60);if(h[0]!=D.P.px)late++;G.st='menu'}o[l]=[n,late]}

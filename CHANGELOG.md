@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.34.0 (2026-12-28)
+
+**Match talk in every style**
+
+- After the call, the two commentators talk about that ball in their own way. The romantic pair flirts about it, the arguing pair argues about it, the funny pair jokes about it.
+- 2,160 newly recorded lines: all six styles in all five languages, each language with its own jokes.
+- They talk about what just happened: a four, a six, a miss, a quick single, a wicket, the end of an over, a tight chase, a batter who is set, a quick bowler, a spinner, the field or a slow spell.
+- A line is only used when it is true. Nobody says cover is empty when there is a fielder at cover.
+- The bowler waits for the second commentator to answer before he starts his run. In a hurry? Tap the screen and he comes in at once.
+
 ## 0.33.1 (2026-12-28)
 
 **The match comes first**

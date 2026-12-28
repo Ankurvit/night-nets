@@ -53,8 +53,24 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     const left=G.max-G.balls,need=G.target-G.runs;if(G.mode=='chase'&&need>1&&need<=40&&left<=24&&left>0&&M.num-left>=(left>6?4:2)){const p=id(l,s),x='0num-need-'+(need-1),y='num-off-'+(left-1);if(REC.take(p,x)&&REC.take(p,'0'+y)){M.num=left;M.at=G.balls;return{...tok(p,0,y,'live',l),nm:[p,x]}}}
     if(S.v!=5&&MEN.length){const F={};for(const[x,z]of men()){const n=place(x*G.H,z);if(n)F[n]=(F[n]||0)+1}const old=M.fld;M.fld=F;if(old&&G.balls-(M.mv??-9)>7){const out=men().filter(q=>FS.isOut(q)).length,d=out-(M.out??out);M.out=out;const n=Object.keys(F).filter(k=>!old[k]);if(n.length&&R()<.55){M.mv=G.balls;if(Math.abs(d)>2&&R()<.6){const t=go(['sit-'+(d>0?'spread':'attack')+'-0','sit-'+(d>0?'spread':'attack')+'-1'],who);if(t)return t}const k=n[Math.floor(R()*n.length)],t=go(['ball-move-'+k+'-0','ball-move-'+k+'-1'],who);if(t)return t}}else if(!old)M.out=men().filter(q=>FS.isOut(q)).length}
     return null}
+  // ---------- the match in their own way: the pair that flirts flirts about the shot, the pair that argues argues about it. Two lines, her then him: talk-<style>-<what>-<which>-<who>
+  // a line that claims something may only be said when it is so
+  let snap=null;
+  function truth(){const w=W,hit=!!(w&&w.hit),swung=!!w,F=new Set(MEN.length&&S.v!=5?men().map(([x,z])=>place(x*G.H,z)).filter(Boolean):[]),far=men().filter(q=>FS.isOut(q)).length,key=[...F].sort().join(),was=snap;snap={key,balls:G.balls};
+    return{hit,miss:swung&&!hit,left:!swung,swung,fast:!!D&&!D.spin,bowled:/BOWLED/i.test(G.how||'')&&!/caught/i.test(G.how||''),caught:/caught/i.test(G.how||''),moved:!!was&&was.balls<G.balls&&was.key!=key,has:n=>F.has(n),far,ring:far<=3,dots:G.log.slice(-3).length==3&&G.log.slice(-3).every(x=>x===0),field:S.v!=5&&F.size>4}}
+  const CLAIM={dot:{romance:[t=>t.miss,t=>t.left,0],argue:[0,t=>t.swung,0],funny:[t=>t.miss,t=>t.hit,t=>t.miss],cuss:[t=>t.swung,t=>t.miss,t=>t.swung],serious:[0,t=>t.miss&&t.fast,t=>t.dots],boring:[0,t=>t.hit,t=>!t.hit]},
+    out:{romance:[0,t=>t.bowled,0],argue:[t=>t.bowled||t.caught,0,t=>t.bowled||t.caught],funny:[0,t=>t.bowled,0],cuss:[t=>t.bowled,0,0],serious:[t=>t.bowled||t.caught,t=>t.bowled||t.caught,0],boring:[0,0,0]},
+    field:{romance:[t=>!t.has('cover')&&!t.has('xcover'),t=>t.far>6,t=>t.has('slip')&&t.far<5],argue:[t=>!t.has('cover')&&t.has('midwicket'),0,0],funny:[t=>t.far>6,t=>t.moved,t=>!t.has('third')],cuss:[0,t=>t.moved&&!t.has('cover'),t=>t.has('longon')],serious:[t=>t.moved&&t.has('midwicket'),t=>!t.has('cover')&&!t.has('xcover'),t=>t.ring],boring:[t=>t.moved,t=>!t.has('third'),t=>t.far>1]},
+    quick:{serious:[0,0,t=>t.has('deepsq')]},spin:{funny:[0,t=>t.miss,0]}};
+  function talks(s){const t=truth(),o=[],put=(k,n)=>{const c=(CLAIM[k]||{})[s]||[];for(let e=0;e<3;e++)if(!c[e]||c[e](t))for(let i=0;i<n;i++)o.push(k+'-'+e)},left=G.max-G.balls,need=G.target-G.runs,L=G.log;
+    const e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last==1?'runs':G.last===0?'dot':null;if(e&&!(W&&W.edge&&/four|six/.test(e)))put(e,4);
+    if(G.balls&&G.balls%6==0&&left>0)put('over',5);if(e=='out')return o;
+    if(G.mode=='chase'&&G.target&&need>1&&left>0&&left<=Math.max(6,G.max/3)&&need/left>.7&&need/left<2.6)put('chase',3);
+    if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
+    if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
+  function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,'talk-'+s+'-'+k+'-'+w,'live',l),duo:1})):null}
   // the welcome
   const hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{ball,react,sit,hello,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.33.1
+  return{ball,talk,talks,truth,react,sit,hello,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.34.0
