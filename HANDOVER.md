@@ -119,23 +119,22 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 00:10 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 01:55 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
-| **0.40.1** | Every film has its sound | **Live.** `PV` is 22 |
-| **0.40.2** | Restart the tournament at any point, watch the intro at any time, a Tournament button in Pause. In the gully a ball inside a home is a dot ball every time | Built. Candidate 2 is on `internet-test`, both checks running. `PV` is 23. If both are green it goes to `main` as it is |
-| **0.41** | Sleek look, plus more grip in close finishes | Chosen by the owner. A first version of the look exists as `unfinished/sleek-look.patch` |
+| **0.40.2** | Restart the tournament at any point, watch the intro at any time, a Tournament button in Pause. In the gully a ball inside a home is a dot ball every time | **Live.** `PV` is 23 |
+| **0.41.0** | Sleek look, plus the free part of the close finishes | Built. Candidate 1 is on `internet-test`, both checks running. If both are green it goes to `main` as it is |
 | 0.42 to 0.48 | See section 19 | Not started |
 
-### The two checks of 0.40.2
+### The two checks of 0.41.0
 
-- integration tests: https://github.com/Ankurvit/night-nets/actions/runs/52357438862
-- Real match over the internet: https://github.com/Ankurvit/night-nets/actions/runs/52357438726
+- integration tests: https://github.com/Ankurvit/night-nets/actions/runs/52378143267
+- Real match over the internet: https://github.com/Ankurvit/night-nets/actions/runs/52378143227
 
-If `main` still says 0.40.1 when you start and both are green, releasing 0.40.2 is your first job (section 6, from step 7).
+If `main` still says 0.40.2 when you start and both are green, releasing 0.41.0 is your first job (section 6, from step 7).
 
-### `unfinished/sleek-look.patch`
+### `unfinished/sleek-look.patch` (already part of 0.41.0, kept only as a record)
 
 Made against 0.40.0. It has been tried against 0.40.2 with `patch -p1 --dry-run` and fits. It contains:
 
@@ -144,13 +143,7 @@ Made against 0.40.0. It has been tried against 0.40.2 with `patch -p1 --dry-run`
 - `game.js`: the batting camera is lower and closer (the line that sets `ce`, `cc` and `cf`)
 - `index.html`: the small map, the tip and the sound buttons fade while the ball is on its way
 
-Still missing: a cleaner ball trail, matching kits for the other teams, a look at all six grounds, both hands, upright and sideways phones, small phones, lighter graphics, and tests. **No helmet:** the owner said so. It must be our own design: he showed a screenshot of another cricket game as a feeling, not as something to copy.
-
-```bash
-git switch -c gemini/sleek-look origin/main     # after 0.40.2 is live
-patch -p1 --dry-run < sleek-look.patch
-patch -p1 < sleek-look.patch
-```
+**No helmet:** the owner said so. It must be our own design: he showed a screenshot of another cricket game as a feeling, not as something to copy.
 
 ### More grip in close finishes (asked for on 28 December)
 
@@ -161,7 +154,7 @@ The owner wants the commentary to become as exciting as real cricket once a matc
 - The only recordings made for a tight chase are `sit-last_over`, `sit-need_six`, `sit-one_run` and `sit-level` (two or three lines each, the same for every style) and `talk-<style>-chase`.
 - After an over the pair may still tell a story or a fact in the middle of a tight finish (`gossip` and `BREAK` in `commentary.js`).
 
-**Part 1, free, belongs in 0.41.** While `tension()` is above about .45: no stories, facts or flirting about anything but the match; every ball gets a call; before every ball of the last over they say what is needed (the recordings `num-need-*` and `num-off-*` in `spot.js` exist); the crowd goes quiet in the run-up and loud afterwards; the second voice comes in sooner. Write a test for each.
+**Part 1, free, is built in 0.41.0** (`tight()` in `game.js`). While `tension()` is above about .45: no stories, facts or flirting about anything but the match; every ball gets a call; before every ball of the last over they say what is needed (the recordings `num-need-*` and `num-off-*` in `spot.js` exist); the crowd goes quiet in the run-up and loud afterwards; the second voice comes in sooner.
 
 **Part 2 needs new paid recordings.** The owner was asked and had not answered when this was written. Record nothing until he says yes.
 
@@ -540,7 +533,7 @@ In `sessionStorage`: `nn_mix` and `nn_up`, against endless reloads. Browser cach
 
 ## 16. The tests
 
-`tests/integration.py` opens the real game in a real browser and plays it. In 0.40.2 it has 228 tests.
+`tests/integration.py` opens the real game in a real browser and plays it. In 0.41.0 it has 232 tests.
 
 ```bash
 python3 tests/integration.py                       # all, more than an hour on a small machine
@@ -628,7 +621,7 @@ If a match failed only because a partner came too late, use `gh run rerun <id> -
 
 | Version | What | Planned |
 |---|---|---|
-| 0.41 | Sleek look, more grip in close finishes (part without new recordings) | Tue 29 Dec |
+| 0.41 | Sleek look, more grip in close finishes (part without new recordings). Built, being checked | Tue 29 Dec |
 | 0.42 | Players who move like people: real movement for batting, bowling and fielding. **First show one bowling action as a before and after video and say what it costs** | Thu 31 Dec |
 | 0.43 | Confidence meter | Fri 1 Jan |
 | 0.44 | Faces that react, real ground sound, afternoon light that turns into floodlights | Sat 2 Jan |
@@ -760,7 +753,7 @@ Accounts, passwords, keys and payment belong to the owner alone. Never ask him t
 
 ## 24. First task, and a prompt to start with
 
-**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then, if 0.40.2 is not live and both checks are green, release it (section 6, step 7). Then begin 0.41.
+**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then, if 0.41.0 is not live and both checks are green, release it (section 6, step 7). Then ask the owner whether to begin 0.42.
 
 **Prompt for the owner to paste into Gemini:**
 
