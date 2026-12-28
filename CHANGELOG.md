@@ -2,7 +2,21 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
-## 0.36.0 (2026-12-29)
+## 0.37.0 (2026-12-28)
+
+**More replays, and a video to share**
+
+- Bat camera: a perfect shot seen from just behind the bat.
+- Ball camera: fly with the ball on the big sixes.
+- Freeze: the picture stops as the bat meets the ball, and the camera walks round your batter. Once or twice in a match.
+- The last ball of a match is shown twice, from behind the bowler and from the side.
+- In the gully somebody films it on a phone, with a thumb in the corner.
+- Funny wickets run forwards and backwards.
+- Watch it again: a round button shows between balls, and there is one in Pause too. Drag with your finger to look at the ball from any side.
+- Best moments video: after a match, up to five of your best moments in about 20 seconds, ready to share.
+- At most one replay for a ball and about two in an over. A tap skips it.
+
+## 0.36.0 (2026-12-28)
 
 **DRS and Hawk-Eye**
 

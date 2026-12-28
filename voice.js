@@ -97,4 +97,4 @@ const REC=(()=>{
   return{init,has,take,own,duo,snd,nameOf,cut,fx,shout,get nat(){return!!(on&&man&&man.take)},say,stop,warm,all,parts,get man(){return man},get packs(){return packs}}})();
 // the crowd steps back a little while somebody is talking
 const HUSHED=.36;function duck(on,near){if(!AC||!crowdM)return;crowdM.gain.setTargetAtTime(on?HUSHED*(near?.86:.6):HUSHED,AC.currentTime,on?.12:.5)}
-//@0.36.0
+//@0.37.0

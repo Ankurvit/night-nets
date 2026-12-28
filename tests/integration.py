@@ -1201,6 +1201,33 @@ def welcome_names_the_ground(t): # 0.36: all grounds, styles and languages, and 
     r=g.evaluate("""()=>{const o=[];for(const tap of[0,1]){let b=1;const g0=Object.getOwnPropertyDescriptor(CM,'busy');Object.defineProperty(CM,'busy',{configurable:true,get:()=>!!b});$('quit').click();VN.use(1);G.ov=5;MATCH.begin('bat',true);let n=0,st={};while(n++<1500){if(n>400)b=0;if(tap&&n>120)G.sk=1;step(1/60);if(document.body.classList.contains('tour'))st.tour=(st.tour||0)+1;if(st.tour&&G.st=='run')break}o.push([n,st.tour||0,G.balls,document.body.classList.contains('tour'),D.t<0]);if(g0)Object.defineProperty(CM,'busy',g0)}return o}""");print('   ',r)
     check(r[0][1]>300 and r[1][1]<200 and all(x[2]==0 and not x[3] and x[4] for x in r),f'the look round the ground {r}')
 
+RPJ="""()=>{window.oneBall=(want,sw)=>{for(let g=0;g<80;g++){let n=0;while((G.st!='run'||!D||D.t<-.2)&&n++<4000){if(CO.picking)$('pkl').children[0].click();G.sk=1;step(1/60);G.wk=0;G.balls=Math.min(G.balls,8)}G.loft=true;const T=tz(D,.3);if(sw=='miss'){while(D.t<T-.02)step(1/60);swing(70)}else{while(D.t<T-.115)step(1/60);swing([20,-35,60,5][g%4])}n=0;while(G.st=='run'&&n++<300)step(1/60);n=0;while(G.st=='field'&&n++<900)step(1/60);if(want())return true}return false}}"""
+@test
+def every_replay_runs_and_tidies_up(t): # 0.37
+    for w,h in((393,690),(740,390)):
+        g=t.page(2,w=w,h=h);g.evaluate(RPJ);r=g.evaluate("""()=>{const o=[];for(const[k,v,sw]of[['bat',1],['ball',0],['spin',2],['two',3],['phone',5],['back',1,'miss']]){$('quit').click();VN.use(v);G.ov=5;G.diff=2;MATCH.begin('bat',true);const ok=oneBall(sw?()=>/BOWLED/.test(G.how):v==5?()=>G.last>=1||G.last==='W':()=>G.last>=4&&W&&W.hit>=2,sw);for(let i=0;i<55;i++)step(1/60);RPL.L=RPL.mk();const x=RPL.L&&RPL.P[k](RPL.L);if(!x){o.push([k,ok,'none']);continue}let bad=0,end=0,n=0,off=0;G.st='scene';G.t=0;G.q=[{...x,end(){x.end();end=1}}];G.fin=()=>{};while(!end&&n++<600){step(1/60);const c=S.cam;if([...c.e,...c.c,c.f,...S.ball.p].some(q=>!isFinite(q)))bad++;if(c.e[1]<.1)bad++;const a=toScr(S.ball.p);if(!a||a[0]<-20||a[0]>innerWidth+20||a[1]<-20||a[1]>innerHeight+20)off++}o.push([k,ok,n,bad,Math.round(off/n*100),$('tv').hidden,$('dc').hidden,S.star,solo])}return o}""");print('   ',w,r)
+        for x in r:check(x[2]!='none' and 120<x[2]<360 and x[3]==0 and x[5] and x[6] and x[8]==-1,f'{w}x{h} {x}')
+        for x in r:
+            check(x[0]=='back' and not x[1] or x[4]<(20 if x[0] in('bat','ball') else 45),f'the ball is out of the picture {w}x{h} {x}')
+@test
+def one_replay_a_ball_and_two_an_over(t): # 0.37
+    g=t.page(2);r=g.evaluate("""()=>{const o={per:0,over:0,w:0,wn:0,kinds:{},end:''};for(const v of[0,3,5]){$('quit').click();VN.use(v);G.ov=5;G.mode='set';MATCH.begin('bat',true);G.wmax=99;const seen={};const A=RPL.after;for(let b=0;b<24;b++){let n=0;while((G.st!='run'||!D||D.t<-.3)&&n++<4000){if(CO.picking)$('pkl').children[0].click();G.sk=1;step(1/60)}if(G.st!='run')break;const w=b%5==4,x=w?'W':b%2?6:4;W=W||{hit:3,k:'drive'};if(!w){B={p:[0,5,60],v:[0,0,0],t:0};}G.st='field';result(x,w?'CAUGHT':x==6?'SIX':'FOUR',x==6?'95 metres':'','big');W=null;const k=G.q.filter(q=>q.rp||q.usual).length;o.per=Math.max(o.per,k);G.q.forEach(q=>{if(q.rp)o.kinds[q.rp]=1});if(!w&&x!=6){const ov=(G.balls-1)/6|0;seen[ov]=(seen[ov]||0)+k}if(w)o.wn++}o.over=Math.max(o.over,...Object.values(seen))}o.kinds=Object.keys(o.kinds);return o}""");print('   ',r)
+    check(r['per']<=1,f'more than one replay for a ball {r}');check(r['over']<=2,f'too many in an over {r}');check(len(r['kinds'])>=3,f'always the same replay {r}')
+@test
+def replay_you_turn_with_a_finger(t): # 0.37
+    g=t.page(2);g.evaluate(RPJ);g.evaluate("()=>{VN.use(1);G.ov=5;G.diff=2;MATCH.begin('bat',true);oneBall(()=>G.last>=4);G.st='hold';G.t=0;G.q=[wait(99)];for(let i=0;i<20;i++)step(1/60);frozen=0}")
+    g.wait_for_function("!$('rpb').hidden",timeout=30000);b=g.evaluate("()=>{const r=$('rpb').getBoundingClientRect(),p=$('pau').getBoundingClientRect();return[r.width,r.height,r.top>=p.bottom,innerWidth-r.right]}");check(b[0]>=44 and b[1]>=44 and b[2] and b[3]>=0,f'the replay button {b}')
+    s0=g.evaluate("[G.balls,G.runs,G.st,G.hold]");g.click('#rpb');check(g.evaluate("RPL.on&&G.hold&&!$('rpv').hidden"),'the replay did not open')
+    a=g.evaluate("RPL.ang");g.mouse.move(100,300);g.mouse.down();g.mouse.move(260,360,steps=6);g.mouse.up();z=g.evaluate("RPL.ang");check(abs(z[0]-a[0])>.8 and z[1]>a[1]+.1,f'dragging does not turn it {a} {z}');g.wait_for_timeout(600)
+    check(g.evaluate("[...S.cam.e,...S.cam.c].every(isFinite)"),'a broken camera');g.click('#rpx');s1=g.evaluate("[G.balls,G.runs,G.st,G.hold]");check(s1==s0 and not g.evaluate("RPL.on"),f'closing the replay changed the match {s0} {s1}')
+    g.click('#pau');g.wait_for_function("!$('pzr').hidden",timeout=20000);g.click('#pzr');check(g.evaluate("[RPL.on,$('pz').hidden]")==[True,True],'Pause: watch again');g.click('#rpx');check(g.evaluate("[RPL.on,$('pz').hidden,G.hold]")==[False,False,True],'back to Pause');g.click('#res')
+    g.click('#pau');g.evaluate("$('quit').click()");check(g.evaluate("[RPL.can(),$('rpb').hidden]")==[False,True] or g.evaluate("RPL.can()")==False,'the replay is offered on the home screen')
+@test
+def best_moments_video(t): # 0.37
+    g=t.page(2);g.evaluate(RPJ);r=g.evaluate("""()=>{VN.use(1);G.ov=5;G.diff=2;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const n0=CLIP.TOP.length;for(let i=0;i<20&&CLIP.TOP.length<5;i++)oneBall(()=>G.last>=4);oneBall(()=>G.last>=4);for(let i=0;i<60;i++)step(1/60);CLIP.close();const T=CLIP.TOP,s0=[star.pl.name,G.side,G.bw,S.v];$('cl').hidden=false;const o=CLIP.begin('top');let bad=0,at={};for(let t=0;t<o.c.end;t+=.4){CLIP.topFrame(o,t);at[o.at]=1;if([...S.cam.e,...S.cam.c].some(q=>!isFinite(q)))bad++}const d=document.getElementById('clc').getContext('2d').getImageData(0,0,720,1280).data;let sum=0;for(let i=0;i<d.length;i+=4000)sum+=d[i];$('cl').hidden=true;return{n0,n:T.length,len:o.c.end,seen:Object.keys(at).length,bad,sum,frames:T.map(q=>q.fr.length),order:o.top.map(q=>q.n)}}""");print('   ',r)
+    check(r['n0']==0 and r['n']==5 and r['seen']==5 and r['bad']==0 and 18<r['len']<24 and r['sum']>5000,f'{r}');check(r['order']==sorted(r['order']),'not in the order they happened');check(max(r['frames'])<=165,'too many frames kept')
+    g.evaluate("()=>{$('quit').click();MATCH.begin('bat',true)}");check(g.evaluate("CLIP.TOP.length")==0,'moments of the last match are still there')
+
 @test
 def controls_come_up_before_a_match(t):
     # batting on the left and bowling on the right, after the toss and before the first ball. It can be switched off, and opened again from the pause screen
