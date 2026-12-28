@@ -8,14 +8,14 @@ jobs:
   mms:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]}}
+    strategy: {fail-fast: false, matrix: {part: [0,1,2,3]}}
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - uses: actions/setup-python@v6
         with: {python-version: '3.11'}
       - run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q uroman numpy soundfile
-      - run: PART=${{matrix.part}} PARTS=14 python tools/el/mms.py
+      - run: PART=${{matrix.part}} PARTS=4 python tools/el/mms.py
       - run: |
           cp out/mms.json /tmp/mms.json
           git config user.name bot; git config user.email bot@users.noreply.github.com
