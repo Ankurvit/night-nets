@@ -21,7 +21,7 @@ Then open http://localhost:8000.
 
 ## Put it on the web
 
-In the repository, open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save. The game appears at `https://ankurvit.github.io/night-nets/` a minute or two later.
+In the repository, open Settings, then Pages. Under Branch choose `main` and `/ (root)`, then Save. The game appears at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/` a minute or two later.
 
 ## Files
 

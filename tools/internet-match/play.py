@@ -42,10 +42,10 @@ with sync_playwright() as p:
         if role=='host':
             g.evaluate(f"window.FIX={(ch+.5)/len(A)}");g.click('#mpv');g.wait_for_selector('#mpb:not([hidden])',timeout=60000);g.evaluate("window.FIX=null");assert g.text_content('#mpc')==code,g.text_content('#mpc');log('invite ready',code)
             g.wait_for_timeout(4000);g.reload(wait_until='domcontentloaded',timeout=150000);g.wait_for_function("!document.getElementById('load')&&typeof G!='undefined'",timeout=180000);DRIVE(g);log('the page was loaded again, code',g.text_content('#mpc'));assert g.text_content('#mpc')==code
-            g.wait_for_selector('#mpd:not([hidden])',timeout=1200000)
+            g.wait_for_selector('#mpd:not([hidden])',timeout=2700000)
         else:
             # tapped once and left alone, however late the other one comes
-            g.click('#mpt1');g.fill('#mpi',code);g.wait_for_function("!$('mpd').hidden||!$('ts').hidden||document.body.className=='play'",timeout=1200000)
+            g.click('#mpt1');g.fill('#mpi',code);g.wait_for_function("!$('mpd').hidden||!$('ts').hidden||document.body.className=='play'",timeout=2700000)
         log('met:',g.text_content('#mpw2'))
         if role=='host':
             g.wait_for_timeout(1500)
