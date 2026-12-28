@@ -129,8 +129,8 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 01:55
 
 ### The two checks of 0.41.0
 
-- integration tests: https://github.com/Ankurvit/night-nets/actions/runs/52378143267
-- Real match over the internet: https://github.com/Ankurvit/night-nets/actions/runs/52378143227
+- integration tests: https://github.com/Ankurvit/night-nets/actions/runs/52389472016
+- Real match over the internet: https://github.com/Ankurvit/night-nets/actions/runs/52389472058
 
 If `main` still says 0.40.2 when you start and both are green, releasing 0.41.0 is your first job (section 6, from step 7).
 
