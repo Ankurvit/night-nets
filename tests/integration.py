@@ -1269,11 +1269,22 @@ def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a
         g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
 @test
 def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard
-    g=t.page(2);check(g.evaluate("AC==null||AC.state!='running'"),'there is sound already, so this proves nothing');g.click('#tnb');g.click('#cpb');g.wait_for_function("TALE.cur=='mpl-open'",timeout=60000);g.wait_for_function("!!TALE.voice&&AC.state=='running'",timeout=15000);r=g.evaluate("()=>[TALE.voice.buffer.duration,$('cup').hidden,$('cu0').hidden]");print('   ',r);check(r[0]>20 and r[1] and r[2],r)
+    g=t.page(2);check(g.evaluate("AC==null||AC.state!='running'"),'there is sound already, so this proves nothing');g.click('#tnb');g.click('#cpb');g.wait_for_function("TALE.cur=='mpl-open'",timeout=60000);g.wait_for_function("!!TALE.voice&&TALE.voice.at>.2",timeout=15000);r=g.evaluate("()=>[TALE.voice.len,$('cup').hidden,$('cu0').hidden]");print('   ',r);check(r[0]>20 and r[1] and r[2],r)
     g.evaluate("()=>{TALE.skip();run(.5)}");check(g.is_visible('#cup') and g.evaluate("CUP.st().seen.includes('mpl-open')&&!TALE.voice&&document.body.className=='menu'"),'the league does not come up after the film');g.click('#cpx');g.click('#cpb');check(g.is_visible('#cup') and g.evaluate("!TALE.cur"),'the film comes every time')
 @test
 def fielders_in_the_lane_take_their_time(t): # 0.40, asked for by the owner: it was hard to score in the gully and in the Mohalla Premier League. The same shots, with their fielders as they were and as they are. Yours are not slower
     g=t.page(2);r=g.evaluate("""()=>{VN.use(5);RAIN.sky='sunny';G.ov=5;G.diff=4;const go=(side,f,l)=>{window.GF=f;window.GL=l;MATCH.begin(side,true);G.open=false;run(.3);const o=[];for(let i=0;i<40;i++){G.wk=0;G.balls=8+i%12;G.q=[];G.st='run';newBall();home();G.st='run';G.aim=false;let z=.37*i%1;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-14+i*.7,fit:1,e:0,hit:3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();RN.on=true;RN.used=true;RN.sp=1;let t=0,x=0;while(G.balls==b0&&t<8){step(1/60);t+=1/60;if(!x&&MEN.some(q=>q.st=='throw'))x=t}if(x)o.push(x);G.st='menu';G.hold=false}o.sort((a,b)=>a-b);return[o.length,+o[o.length>>1].toFixed(2)]};const r=[go('bat',.6,1.0001),go('bat',0,0),go('bowl',0,0)];$('quit').click();VN.use(0);G.side='bat';return[...r,LAZY()]}""");print('   ',r);check(r[0][0]>12 and r[1][0]>12 and r[2][0]>12,r);check(r[1][1]>r[0][1]*1.25,f'not much slower {r}');check(r[2][1]<r[0][1]*1.15,f'your own fielders are slower too {r}');check(r[3]==1,'slower on other grounds as well')
+@test
+def every_film_of_the_league_is_heard(t): # 0.40.1, reported by the owner: the second film had no sound. All seven, in both languages, one after the other, with the sound of the page asleep before each, and once more with the first way of playing them broken
+    for broken in(0,1):
+        g=t.page(2);broken and g.evaluate("()=>{HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('no'))}");g.evaluate("()=>{document.addEventListener('click',()=>{const k=window.NEXT;if(k){NEXT=null;TALE.play(k,()=>{})}},true)}");o=[]
+        for l in('hi','en'):
+            for k in g.evaluate("Object.keys(TALE.FILMS)"):
+                g.evaluate("([k,l])=>{CM.st.lang=l;window.NEXT=k;return AC?AC.suspend().then(()=>1):0}",[k,l]);g.mouse.click(5,300);g.wait_for_function("k=>TALE.cur==k",arg=k,timeout=60000)
+                try:g.wait_for_function("!!TALE.voice",timeout=8000);a=g.evaluate("TALE.voice");g.wait_for_timeout(350);b=g.evaluate("TALE.voice")
+                except Exception:a=b=None
+                o.append([k,l,a and a['way'],bool(a and b and b['at']>a['at']+.1),a and round(a['len'])]);g.evaluate("()=>{TALE.skip();run(.3)}");check(not g.evaluate("TALE.voice"),f'{k} goes on after the film')
+        print('   ',o);check(len(o)==14 and all(x[3] and x[4]>20 and x[2]==('mixer' if broken else 'player') for x in o),o);t.close()
 @test
 def every_man_has_a_neck_and_riya_her_own_body(t): # 0.40, from a screenshot of the owner: shirt red where the neck should be, and Riya with the body of a man
     g=t.page(2);g.evaluate("BD.ready");g.wait_for_function("BD.live('mbat')&&BD.live('mbowl')&&BD.live('fbat')",timeout=60000)

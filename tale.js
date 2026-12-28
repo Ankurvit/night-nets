@@ -110,10 +110,15 @@ const TALE=(()=>{const el=i=>document.getElementById(i);let ev=null,cook=null,au
     // the pile of exercise books is almost as tall as Gullu
     'mpl-lost':()=>talkFilm('mpl-lost',{sad:1,off:1,cap:['raja0','chacha0','pinku0'],shots:{raja0:[[1.9,1.1,10.2],[-.9,1.2,12.9],[1.4,1.0,10.8],[-.6,1.1,13.0],40],chacha1:[[.15,1.0,12.4],[-.2,1.0,14.4],[.05,1.25,12.8],[-.4,1.5,14.6],32],raja1:WIDE},f(x){W_(x);x.put(stool(),T(SX,0,SZ));x.put(books(),mm(T(SX,.665,SZ),RY(.4)));x.put(books(),mm(T(1.35,0,12.55),RY(1.1),SC(1.2,1.3,1.2)));if(x.s.w=='pinku')byPinku(x,cooker(),1.25)}})};
   const NEED=['kid','uncle','aunty','mum','neighbour','house1','house3','tree','shop','chai','auto','car','scooter','pots'],FILMS={'mpl-open':{f:mplOpen,need:NEED,v:5}};for(const k in SCENES)FILMS[k]={f:SCENES[k],need:NEED,v:5};
-  const stop=()=>{if(au){try{au.stop()}catch{}au=null}cur=null};
-  // ready first, then the picture and the voices start together
-  async function play(k,done){/* inside the tap: a phone lets a page make a sound only then */audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const F=FILMS[k];VN.use(F.v);await MD.need(F.need);let b=null;try{b=await AC?.decodeAudioData(await(await fetch('tales/'+k+'-'+(CUES[k][lang()]?lang():'hi')+'.mp3?v='+VER)).arrayBuffer())}catch{}cur=k;document.body.className='play';HOME.close();document.body.className='play';const s=F.f();G.st='hold';G.t=0;G.q=[s];G.fin=()=>{stop();done&&done()};if(b&&AC){au=AC.createBufferSource();au.buffer=b;au.connect(AC.destination);if(AC.state!='running')await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,400))]);if(cur==k)au.start()}}
+  // two ways to be heard. First a media player of its own, which an iPhone wakes up again after a locked screen or another app. If that fails, the way the game makes its other sounds
+  const SIL='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';let snd=null,way='';
+  const wake=()=>{audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{snd=snd||new Audio();snd.loop=false;snd.src=SIL;const p=snd.play();p&&p.catch(()=>{})}catch{}};
+  const stop=()=>{way='';if(snd)try{snd.pause()}catch{}if(au){try{au.stop()}catch{}au=null}cur=null};
+  async function sound(k,b){if(b&&snd){const u=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));try{snd.src=u;snd.currentTime=0;const ok=await Promise.race([snd.play().then(()=>1),new Promise(r=>setTimeout(r,1200,0))]);if(cur!=k){snd.pause();return}if(ok&&!snd.paused){way='player';return}snd.pause()}catch{}}
+    if(b&&AC)try{const d=await AC.decodeAudioData(b.slice(0));if(AC.state!='running')await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,400))]);if(cur!=k)return;au=AC.createBufferSource();au.buffer=d;au.connect(AC.destination);au.start(0,Math.min(d.duration,Math.max(0,G.t)));way='mixer'}catch{}}
+  // ready first, then the picture and the voices start together. The sound is woken inside the tap: a phone lets a page make a sound only then
+  async function play(k,done){wake();const F=FILMS[k];VN.use(F.v);let b=null;const get=fetch('tales/'+k+'-'+(CUES[k][lang()]?lang():'hi')+'.mp3?v='+VER).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);await MD.need(F.need);b=await get;cur=k;HOME.close();document.body.className='play';const s=F.f();G.st='hold';G.t=0;G.q=[s];G.fin=()=>{stop();done&&done()};sound(k,b)}
   const leave=()=>{if(!cur)return;const s=G.q&&G.q[0];stop();if(s&&s.end)s.end();G.q=[]};const skip=()=>{if(cur&&G.q[0]){G.q[0].d=0;G.t=99}};
   const models=o=>{if(ev)for(const x of ev)if(typeof x[0]=='string')o.push(x)},draw=g=>{if(ev)for(const x of ev)if(typeof x[0]!='string')g(x[0],x[1])};
-  return{ump:null,cues,play,skip,leave,models,draw,FILMS,CUES,mplOpen,set cur(v){cur=v},get cur(){return cur},get voice(){return au},get ev(){return ev}}})();
-//@0.40.0
+  return{ump:null,cues,play,skip,leave,models,draw,FILMS,CUES,mplOpen,set cur(v){cur=v},get cur(){return cur},get voice(){return way?{way,at:way=='player'?snd.currentTime:AC.currentTime,len:way=='player'?snd.duration:au.buffer.duration}:null},get ev(){return ev}}})();
+//@0.40.1

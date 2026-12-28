@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.40.1 (2026-12-28)
+
+**Every film has its sound**
+
+- The films of the Mohalla Premier League are heard on every phone, also after the screen was locked or another app was open in between.
+
 ## 0.40.0 (2026-12-28)
 
 **A scoreboard on every ground**
