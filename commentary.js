@@ -238,4 +238,4 @@ const CM=(()=>{
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
   return{begun,restart,get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.39.0
+//@0.40.0

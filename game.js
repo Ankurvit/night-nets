@@ -23,7 +23,9 @@ function roar(k){if(S.v==6)return;roarEnd=S.t+1.6+1.6*k;if(crowdF){const t=AC.cu
 // 1 to 10. Each row is the value at levels 1, 5, 8 and 10, with a straight line in between
 const LV=(a,b,c,d,l=G.diff)=>l<=5?mix(a,b,(l-1)/4):l<=8?mix(b,c,(l-5)/3):mix(c,d,(l-8)/2),lvlOf=d=>({easy:2,medium:5,hard:8})[d]||(d>=1&&d<=10?Math.round(d):5);
 // in the gully everybody fields in chappals and the runs are quick ones
-const DF=()=>{const d=DF1(),p=G.ro&&G.on&&G.mode!='nets'&&G.ro[G.on[0]];if(STARS.has(p)){d.win*=STARS.win(p);d.run*=STARS.legs(p)}if(S.v==5){d.fld*=.60;d.run*=1.30;d.hands*=.84}return d};
+// in the lane the other side takes its time: slower legs, and a longer look at the ball before the throw. Your own fielders stay as quick as they were, so that their score does not go up as well
+const LAZY=()=>S.v==5&&(G.mp||G.side=='bat')&&G.mode!='nets'?window.GL||1.6:1;
+const DF=()=>{const d=DF1(),p=G.ro&&G.on&&G.mode!='nets'&&G.ro[G.on[0]];if(STARS.has(p)){d.win*=STARS.win(p);d.run*=STARS.legs(p)}if(S.v==5){d.fld*=LAZY()>1?window.GF||.45:.60;d.run*=1.30;d.hands*=.84}return d};
 const DF1=()=>{const l=G.mp&&!G.co?5:G.diff;return G.side=='bowl'?{win:1,ts:1,tgt:1,fld:LV(1.08,1,.95,.86,l),hands:LV(1.12,1,.91,.74,l),run:LV(.95,1,1.04,1.09,l)}:{win:LV(1.5,1,.78,.50,l),ts:LV(.84,1,1.12,1.30,l),fld:LV(.86,1,1.08,1.20,l),hands:LV(.70,1,1.08,1.12,l),tgt:LV(.80,.94,1.07,1.32,l),run:LV(1.06,1,1,.96,l)}};
 // overs: balls, wickets, first target, reviews. Every batter in the order is her
 const FMT={1:{w:2,t:9,r:1},2:{w:3,t:20,r:1},5:{w:5,t:45,r:2},10:{w:11,t:85,r:2},20:{w:11,t:160,r:2},50:{w:11,t:300,r:3}};
@@ -251,8 +253,8 @@ function field(dt){const st=4,h=dt/st;B.t+=dt;if(B.re&&B.t>B.re){B.re=0;if(!B.he
         // it is dying in the grass: the nearest man goes to the ball itself, not to the place where it was expected to end
         if(w<2.5&&B.t>(B.nx||0)){B.nx=B.t+.2;let n=null,nd=1e9;MEN.forEach((k,i)=>{if(FI(i)){const e=hypot(p[0]-k.x,p[2]-k.z)+(i<2?5:0);if(e<nd){nd=e;n=k}}});if(n){n.st='go';n.air=0;n.tx=p[0]+v[0]*.35;n.tz=p[2]+v[2]*.35;n.sp=6.6*DF().fld;B.who=n.i;B.live=true;B.tc=max(B.tc,B.t+nd/n.sp)}}}}}}}
   // gather, look up, throw
-  const q=B.held?MEN[B.held-1]:null;if(q&&q.st=='pick'&&q.t>(S.v==5?.95:.42)){const a=short(0),b=short(1);B.end=RN.on?(b>a+.01?1:0):(q.z>9?1:0);q.aim=[0,1,B.end?18.9:-1.22];q.st='hold';q.t=0;if(!RN.on&&hypot(q.x,q.z-(B.end?18.9:-1.22))<4){arrive(B.end,1);return}}
-  else if(q&&q.st=='hold'&&q.t>(S.v==5?.42:.24)){q.st='throw';q.t=0}
+  const q=B.held?MEN[B.held-1]:null;if(q&&q.st=='pick'&&q.t>(S.v==5?.95*LAZY():.42)){const a=short(0),b=short(1);B.end=RN.on?(b>a+.01?1:0):(q.z>9?1:0);q.aim=[0,1,B.end?18.9:-1.22];q.st='hold';q.t=0;if(!RN.on&&hypot(q.x,q.z-(B.end?18.9:-1.22))<4){arrive(B.end,1);return}}
+  else if(q&&q.st=='hold'&&q.t>(S.v==5?.42*LAZY():.24)){q.st='throw';q.t=0}
   else if(q&&q.st=='throw'&&q.t>.14){const e=B.end,a=q.o.gr.slice(12,15),b=[0,.72,e?18.9:-1.22],d=len(sub(b,a)),r=recvAt(e);if(r!=q&&r.st!='recv'){r.st='go';r.tx=e?-.3:.3;r.tz=e?19.45:-1.8;r.sp=7}B.held=0;B.fly={a,b,t:0,T:max(.12,d/(S.v==5?15:24)),h:d*d*(S.v==5?.0050:.0021),e};B.p=a;q.st='idle';hitS(1100,.2,.12)}
   if(B.dead){B.dead+=dt;if(!RN.on&&B.dead>.35)settle()}}
 function take(q,dd){const p=B.p,c=!B.first;B.at=[p[0],p[2],q.i];if(!c&&S.v==5&&GLY.tip&&!B.low&&B.tip==1&&B.air&&p[1]>.22&&RND()<.55*min(1.1,DF().hands)*(dd>.85?.7:1)){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;B.catch=1;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});result('W','CAUGHT','one tip, one hand','out');return}if(c&&p[1]>.12){const hard=dd>.85||(near(q)&&len(B.v)>19);if(RND()<min(.985,(hard?.82:.97)*(q.i==1?STARS.gloves(MATCH.gloveman()):1)*(DF().hands<1?1-(1-DF().hands)*.45:DF().hands))){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;const low=p[1]<.42;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});B.catch=1;
@@ -299,7 +301,7 @@ function result(r,txt,sub,cls,fast,ran=0){if(SIR.on){G.balls++;G.bb++;G.st='hold
   if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
   MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:nets?.85:1.25)];
   if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push({...batReplay(),usual:1});q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
-  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());LIFE.after(r,txt);if(!RPL.after(r,txt,q))DRS.after(r,txt,q);GLY.after(txt,q);FUN.after(r,q);if(!nets)q.push(listen());G.q=q;G.fin=next}
+  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());LIFE.after(r,txt);if(!RPL.after(r,txt,q))DRS.after(r,txt,q);GLY.after(txt,q);FUN.after(r,q);if(!nets){BRD.after(r,q);q.push(listen())}G.q=q;G.fin=next}
 // the bowler waits for the commentators to finish with this ball, but not for ever. Two phones wait equally long
 const listen=()=>G.mp?wait(.8):{d:8,on:()=>{G.sk=0;TVC.start()},end:()=>TVC.end(),f:t=>{if(G.sk||t>.35&&!CM.busy||t>3.2&&!CM.duo||t>4.5&&!CM.mid)G.t=99;return TVC.cam(t)}};
 const store=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||'null'):v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
@@ -428,7 +430,7 @@ let last=0,acc=[],frozen=0,up=0,calmF=0,tries=0;function loop(n){const r=(n-last
   if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold&&!MP.away){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else{const q=clamp(r,.001,.15),k=q>.05?3:1;for(let i=0;i<k&&!G.hold;i++)step(q/k)}}if(RPL.on)RPL.tick(clamp(r,.001,.1));render()}}catch(e){bootFail(e);return}
     // drop resolution quickly when frames are slow, very slow ones above all
     // and give it back once they are quick again. The first seconds do not count: the phone is still busy loading
-    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&HQ&&QG>0){QG=a>.045?0:QG-1;calmF=0;}else if(a>.024&&scale>.5){if(HQ&&scale<.75)try{localStorage.setItem('nn_hq','0')}catch{}scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a>.04&&!S.slow){S.slow=1;try{localStorage.setItem('nn_tier','2');localStorage.setItem('nn_hq','0')}catch{}}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
+    if(!document.hidden&&r<4&&up>90){acc.push(r);if(acc.length>=(r>.09?12:50)){const a=acc.sort((x,y)=>x-y)[acc.length>>1];if(a>.024&&HQ&&QG>0){QG=a>.045?0:QG-1;calmF=0;}else if(a>.024&&scale>.5){if(HQ&&scale<.75)try{GOLIGHT(0)}catch{}scale=max(.5,scale*(a>.09?.66:a>.045?.8:.9));calmF=0;tries++}else if(a>.04&&!S.slow){S.slow=1;try{GOLIGHT(1)}catch{}}else if(a<.0195&&scale<1&&++calmF>=(tries>3?14:4)){scale=min(1,scale*1.12);calmF=0}acc=[]}}}
   if(++up==40)bootOK();requestAnimationFrame(loop)}
 let booted=0;async function boot(d){if(booted++)return;try{
   if(d&&d.name){$('fn').value=d.name;$('fnum').value=d.num;G.lvl=d.lvl||1;G.kmh=d.kmh||PRE[d.pace??1];G.len=d.len||'mix';G.mov=d.mov||'mix';syncBowl()}
@@ -438,9 +440,9 @@ let booted=0;async function boot(d){if(booted++)return;try{
   await paint('Letting the crowd in');MEN.forEach((q,i)=>{q.P=pp({})});home();MEN.forEach(placeMan);crowdSheet();
   GUIDE.init();CLIP.init();DUEL.init();DAILY.init();MATCH.init();MP.init();NEWS.init();VN.init();SQ.init();RAIN.init();await paint('Players walking out');step(.016);render();$('load').remove();setTimeout(window.BODYGO,60);requestAnimationFrame(n=>{last=n;loop(n)})}catch(e){bootFail(e)}}
 CM.init();
-$('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
+$('gfx').textContent=TIER>1?'Use full graphics':'Use lighter graphics';$('gfx').onclick=()=>{try{localStorage.setItem('nn_tier',TIER>1?'0':'2');localStorage.setItem('nn_gfx','1');localStorage.removeItem('nn_auto');localStorage.removeItem('nn_boot');localStorage.removeItem('nn_hq')}catch{}location.reload()};
 const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$('fnum').value,lvl:G.lvl,kmh:G.kmh,len:G.len,mov:G.mov}))}catch{}
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.39.0
+//@0.40.0

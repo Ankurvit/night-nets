@@ -10,6 +10,8 @@ const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=docu
       [[['Retired Uncles XI','Hamare time mein aise shot nahi hote the.'],['Gullu','Uncle, aapke time mein ball hoti thi?'],['Mummy','GULLU.'],['Chacha','Semi final! Sab log subah haldi doodh peeyenge.']],[['Retired Uncles XI','Experience, beta. Experience.'],['Gullu','Uncle ne chai peete peete catch le liya'],['Chacha','Koi baat nahi. Agla match dekhte hain.'],['Mummy','Homework dekha kya?']]],
       [[['Kirana Kings','Udhaar band.'],['Gullu','FINAL FINAL FINAL 🎉'],['Pinku (Gali 5)','Rajma bhigo diye hain.'],['Kanta Aunty','Maine bhi bhigo diye hain. Hamari taraf se.']],[['Kirana Kings','Udhaar khaata khula hai 🙂'],['Gullu','😭'],['Chacha','Agle saal.'],['Mummy','Copy nikaalo.']]],
       [[['Mummy','COOKER KAHAN HAI? Abhi laao.'],['Kanta Aunty','400 rupaye maaf. Rajma bhejna.'],['Pinku (Gali 5)','left the group'],['Chacha','Seeti agle saal.']],[['Pinku (Gali 5)','Rajma bahut achhe bane hain 📷'],['Gullu','Isko remove karo please'],['Chacha','Admin main hoon par karna nahi aata.'],['Mummy','Homework. Abhi.']]]]}};
+  // the ones that are still being made. They stand in the list, but cannot be opened yet
+  const SOON=[['Shaadi Cup','The baraat cannot leave until somebody wins'],['Office Cup','Accounts against HR, with a KPI for every over'],['Gali se Mars Tak','From the street to the stadium to space'],['Bhoot League','Night matches against a team that is a little transparent']];
   let S_={},keep=null,cur='mpl',ask=0;const st=(k=cur)=>S_[k]||(S_[k]={n:0,res:[],out:0,won:0,seen:[],cups:0}),save=()=>store('nn_cup',S_);
   const lvl=g=>clamp((st().base||(st().base=G.diff))+g.d,1,10),lives=s=>s.res.filter((r,i)=>!r.w&&i<3).length;
   // the ground, the overs and the level belong to the tournament. What you had set for yourself comes back afterwards
@@ -29,10 +31,13 @@ const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=docu
     const m=el('cpm');m.textContent='';const last=s.res.length-1;m.hidden=last<0;if(last>=0){m.append(mk('h3','Family group'));for(const[w,x]of C.chat[last][s.res[last].w?0:1]){const p=mk('p',null,w=='Gullu'?'me':'');p.append(mk('b',w),mk('span',x));m.append(p)}}
     const c=el('cpc');c.hidden=!s.cups;c.textContent=s.cups?'Trophy shelf: '+(s.cups>1?s.cups+' cookers':'one cooker')+', no whistle'+(s.cups>1?'s':''):'';
     el('cpg').hidden=!!(s.out||s.won);el('cpg').textContent=mid?'Continue '+C.G[s.n].r.toLowerCase():s.n<C.G.length?'Play '+C.G[s.n].r.toLowerCase():'';el('cpa').textContent=s.out||s.won?'Play the tournament again':ask?'Tap again to start over':'Start over';el('cpa').hidden=!s.n&&!mid;el('cpa').className=s.out||s.won?'y':'';el('cpr').hidden=!s.seen.length;
-    const q=el('cpb');q.replaceChildren(mk('b',C.t),mk('span',s.won?'Champions. The cooker is yours':s.out?'Out this time. Try again':s.n||mid?C.G[s.n].r+' is next, against '+C.G[s.n].vs:C.s))}
-  function open(k=cur){cur=k;ask=0;ui();el('cup').hidden=false;el('cup').scrollTop=0;el('cpx').focus({preventScroll:true})}
+    const q=el('cpb');q.replaceChildren(mk('b',C.t),mk('span',s.won?'Champions. The cooker is yours':s.out?'Out this time. Try again':s.n||mid?C.G[s.n].r+' is next, against '+C.G[s.n].vs:C.s));el('tnb').lastElementChild.textContent=s.won?'You are the champions':s.out?'Play it again':s.n||mid?C.G[s.n].r+' is next':C.t}
+  // the league starts with its film: the first time it is opened, and after starting over
+  function begin(){const s=st(),k=LIST[cur].tales[0];if(s.n||s.out||s.won||s.seen.includes(k)||!TALE.FILMS[k]){open();return}s.base=s.base||G.diff;save();shut();list(0);dress();document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})}
+  function list(on){el('cu0').hidden=!on;if(on){ui();el('cu1').focus({preventScroll:true})}}
+  function open(k=cur){cur=k;ask=0;ui();list(0);el('cup').hidden=false;el('cup').scrollTop=0;el('cpx').focus({preventScroll:true})}
   const shut=()=>{el('cup').hidden=true;ask=0};
-  function init(){S_=store('nn_cup')||{};el('cpb').onclick=()=>open();el('cpx').onclick=shut;el('cpg').onclick=go;el('cpn').onclick=after;el('cpa').onclick=()=>{const s=st();if(s.out||s.won||ask){ask=0;again()}else{ask=1;ui()}};
-    el('cpr').onclick=()=>{const s=st(),k=s.seen[s.seen.length-1];shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut()}});ui()}
-  return{LIST,live:null,init,go,done,after,tag,open,shut,ui,again,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
-//@0.39.0
+  function init(){S_=store('nn_cup')||{};el('cpb').onclick=begin;el('cpx').onclick=()=>{shut();list(1)};el('tnb').onclick=()=>list(1);el('cu1').onclick=()=>list(0);SOON.forEach(([t,s])=>{const b=mk('button',null,'tr');b.disabled=true;b.append(mk('b',t),mk('span',s),mk('small','Coming soon'));el('cu2').append(b)});el('cpg').onclick=go;el('cpn').onclick=after;el('cpa').onclick=()=>{const s=st();if(s.out||s.won||ask){ask=0;again();begin()}else{ask=1;ui()}};
+    el('cpr').onclick=()=>{const s=st(),k=s.seen[s.seen.length-1];shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut();list(1)}else if(e.key=='Escape'&&!el('cu0').hidden){e.preventDefault();list(0)}});ui()}
+  return{LIST,live:null,init,go,done,after,tag,open,shut,ui,again,begin,list,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
+//@0.40.0

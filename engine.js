@@ -130,6 +130,7 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   N=bump(N,vW,n,.00022*(1.-eye));w=.5;ao=mix(ao,1.,.25);
   vec3 V=normalize(uEye-vW);extra=a*vec3(.55,.16,.08)*pow(1.-max(dot(N,V),0.),2.5)*.5;}
  else if(uMat==30){vec2 ha=vec2(clamp(vT.x,.002,.998)*.5,vT.y),qx=dFdx(ha),qy=dFdy(ha);vec3 q=textureGrad(uBody,ha,qx,qy).rgb,q2=textureGrad(uBody,ha+vec2(.5,0.),qx,qy).rgb;float sd=q.r*2.;float ks=q2.r,kt=q2.g,kr=q2.b,kn=q.g;float cloth=ks+kt+kr;
+  /* the neck inside the open collar was painted like the shirt: it is skin */{float nk=smoothstep(1.376,1.386,B.y)*smoothstep(.094,.084,abs(B.x))*smoothstep(-.03,-.01,B.z)*ks;ks-=nk;kn=max(kn,nk);sd=mix(sd,.93,nk);}
   vec3 raw=pow(vec3(sd),vec3(2.2))*vec3(.92,.89,.83);a=mix(raw,uKit[0],ks);a=mix(a,uKit[1],kt);a=mix(a,uKit[4],kr);a=mix(a,uKit[3],kn);a*=mix(1.,pow(clamp(sd,.4,1.5),1.6),min(1.,cloth+kn));
   float ax=abs(B.x);if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)*uMir/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a*ks);}
   N=bump(N,vW,texture(uNoise,B.xy*60.).g*.10+weave(B),.0006*cloth);r=mix(.62,.78,cloth);r=mix(r,.5,kn);w=mix(.05,.3,kn);vec3 V=normalize(uEye-vW);extra=a*pow(1.-max(dot(N,V),0.),3.)*.35*cloth;}
@@ -345,4 +346,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
-//@0.39.0
+//@0.40.0

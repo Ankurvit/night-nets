@@ -112,8 +112,8 @@ const TALE=(()=>{const el=i=>document.getElementById(i);let ev=null,cook=null,au
   const NEED=['kid','uncle','aunty','mum','neighbour','house1','house3','tree','shop','chai','auto','car','scooter','pots'],FILMS={'mpl-open':{f:mplOpen,need:NEED,v:5}};for(const k in SCENES)FILMS[k]={f:SCENES[k],need:NEED,v:5};
   const stop=()=>{if(au){try{au.stop()}catch{}au=null}cur=null};
   // ready first, then the picture and the voices start together
-  async function play(k,done){const F=FILMS[k];VN.use(F.v);await MD.need(F.need);let b=null;try{b=await AC?.decodeAudioData(await(await fetch('tales/'+k+'-'+(CUES[k][lang()]?lang():'hi')+'.mp3?v='+VER)).arrayBuffer())}catch{}cur=k;document.body.className='play';HOME.close();document.body.className='play';const s=F.f();G.st='hold';G.t=0;G.q=[s];G.fin=()=>{stop();done&&done()};if(b&&AC){au=AC.createBufferSource();au.buffer=b;au.connect(AC.destination);au.start()}}
+  async function play(k,done){/* inside the tap: a phone lets a page make a sound only then */audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const F=FILMS[k];VN.use(F.v);await MD.need(F.need);let b=null;try{b=await AC?.decodeAudioData(await(await fetch('tales/'+k+'-'+(CUES[k][lang()]?lang():'hi')+'.mp3?v='+VER)).arrayBuffer())}catch{}cur=k;document.body.className='play';HOME.close();document.body.className='play';const s=F.f();G.st='hold';G.t=0;G.q=[s];G.fin=()=>{stop();done&&done()};if(b&&AC){au=AC.createBufferSource();au.buffer=b;au.connect(AC.destination);if(AC.state!='running')await Promise.race([AC.resume(),new Promise(r=>setTimeout(r,400))]);if(cur==k)au.start()}}
   const leave=()=>{if(!cur)return;const s=G.q&&G.q[0];stop();if(s&&s.end)s.end();G.q=[]};const skip=()=>{if(cur&&G.q[0]){G.q[0].d=0;G.t=99}};
   const models=o=>{if(ev)for(const x of ev)if(typeof x[0]=='string')o.push(x)},draw=g=>{if(ev)for(const x of ev)if(typeof x[0]!='string')g(x[0],x[1])};
-  return{ump:null,cues,play,skip,leave,models,draw,FILMS,CUES,mplOpen,set cur(v){cur=v},get cur(){return cur},get ev(){return ev}}})();
-//@0.39.0
+  return{ump:null,cues,play,skip,leave,models,draw,FILMS,CUES,mplOpen,set cur(v){cur=v},get cur(){return cur},get voice(){return au},get ev(){return ev}}})();
+//@0.40.0

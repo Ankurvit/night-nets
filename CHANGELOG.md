@@ -2,6 +2,20 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.40.0 (2026-12-28)
+
+**A scoreboard on every ground**
+
+- Tournament has its own button on the home page. Mohalla Premier League is in there now, and the next ones will be too.
+- A big scoreboard stands at the edge of every ground with the full scorecard: every batter, how they got out, runs, balls, fours and sixes, who is still to come, and every bowler.
+- It is electronic at City Lights and on Mars, painted wood at the beach and on Snow Mountain, a black board on the village ground, and chalk on the wall in Gullu's Street.
+- Now and then the camera looks at it: after a wicket, and about once an over. A tap takes you straight back.
+- Gullu's Street and the Mohalla Premier League: their fielders run slower and take longer to pick up and throw. Yours are as quick as before.
+- Mohalla Premier League starts with its film by itself. Fixed: the film had no sound if you went there straight from the home page.
+- Fixed: the neck of the men in the team was covered by the shirt, so the head looked cut off. Riya always has her own body now.
+- Fixed: after one bad moment, such as closing the page while it was loading, a good phone stayed on lighter graphics for ever. It goes back to full graphics by itself now.
+- Fixed: if both friends left a live match right after a wicket, one phone could wait for the next batter forever.
+
 ## 0.39.0 (2026-12-28)
 
 **Mohalla Premier League**

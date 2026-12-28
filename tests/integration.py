@@ -72,7 +72,7 @@ class Game:
         c=ctx or s.b.new_context(viewport={'width':w,'height':h});c.add_init_script('try{if(localStorage.nn_teamon==null&&!%s)localStorage.setItem("nn_teamon","false")}catch{}'%('true' if team else 'false'));
         if not ctx:s.open.append(c)
         c.add_init_script('try{if(localStorage.nn_ctl==null&&%s)localStorage.setItem("nn_ctl","0")}catch{}'%('false' if store and 'nn_ctl' in store else 'true'));
-        if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
+        if tier is not None or store:c.add_init_script('try{if(!sessionStorage.t0){sessionStorage.t0=1;localStorage.setItem("nn_dl","1");'+(f'localStorage.setItem("nn_gfx","1");localStorage.setItem("nn_tier","{tier}");' if tier is not None else '')+''.join(f'localStorage.setItem({json.dumps(k)},{json.dumps(json.dumps(v))});' for k,v in(store or{}).items())+'}}catch{}')
         g=c.new_page();me and g.add_init_script('window.NN_ME=%s'%json.dumps(me));g.on('pageerror',lambda e:s.errors.append(str(e)[:300]));g.on('console',lambda m:m.type=='error' and not re.search('net::|Failed to load',m.text) and s.errors.append(m.text[:300]))
         if COVER:q=c.new_cdp_session(g);q.send('Profiler.enable');q.send('Profiler.startPreciseCoverage',{'callCount':False,'detailed':True});s.cdp.append(q)
         g.goto(URL+hash,wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.$=i=>document.getElementById(i);window.run=s=>{for(let i=0;i<s*60;i++)step(1/60)}}");g.evaluate(READ('solo.js'));return g
@@ -393,10 +393,10 @@ def match_keeps_the_players_it_began_with(t):
 def home_page_is_one_button_and_four_tabs(t): # option B, chosen by Ankur on 27 December: the old page was too crowded
     for w,h in((390,740),(360,640),(430,932),(844,390)):
         g=t.page(2,w=w,h=h);V=lambda:g.evaluate("[...document.querySelectorAll('#menu button')].filter(b=>b.offsetParent).map(b=>b.id||b.dataset.p||b.dataset.k)")
-        check(V()==['hl','hp','qk','hpt','nets','mpo','tmo'],f'{w}: the home page shows {V()}');check('10 overs' in g.text_content('#hl') or 'overs each' in g.text_content('#hl'),'the line does not say what will be played')
-        fit=g.evaluate("[...document.querySelectorAll('#ttl,#hp,#ic4 button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)");check(fit,f'{w}: something is cut off '+str(g.evaluate("[...document.querySelectorAll('#ttl,#hp,#ic4 button')].map(b=>[b.id,b.scrollWidth,b.clientWidth,b.getBoundingClientRect().right])")))
+        check(V()==['hl','hp','qk','tnb','hpt','nets','mpo','tmo'],f'{w}: the home page shows {V()}');check('10 overs' in g.text_content('#hl') or 'overs each' in g.text_content('#hl'),'the line does not say what will be played')
+        fit=g.evaluate("[...document.querySelectorAll('#ttl,#hp,#qk,#tnb,#ic4 button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)");check(fit,f'{w}: something is cut off '+str(g.evaluate("[...document.querySelectorAll('#ttl,#hp,#qk,#tnb,#ic4 button')].map(b=>[b.id,b.scrollWidth,b.clientWidth,b.getBoundingClientRect().right])")))
         for b in('#hp','#hpt','#hl'):
-            g.click(b);check(V()==['pmx','gnd','len','lvl','wx','xi','t','s','go','day','cpb'],f'{w}: the play menu shows {V()}');g.click('#pmx');check('hp' in V(),'did not go back to the home page')
+            g.click(b);check(V()==['pmx','gnd','len','lvl','wx','xi','t','s','go','day'],f'{w}: the play menu shows {V()}');g.click('#pmx');check('hp' in V(),'did not go back to the home page')
         g.evaluate("G.ov=5;MATCH.begin('bat',true);run(2);G.runs=7;G.balls=3;save();$('quit').click()");check('hp' in V() and 'finish' in g.text_content('#hl'),'the home page does not say there is a match to finish');g.click('#hp');check(V()[:2]==['pmx','rs'],f'no way to go on with the match {V()}');t.close()
 @test
 def loading_page_has_the_picture_and_the_name(t):
@@ -508,7 +508,7 @@ def gully_kid_tells_the_truth(t):
     g=t.page(2);g.evaluate(GUL);g.evaluate(FETCH);r=g.evaluate("""()=>{const bad=[];for(let k=0;k<6;k++){toFetch('house');fetchPlay('well','search');step(1/60);const m=FT.now,b=FT.SPOT[m.ball];for(let i=0;i<FT.SPOT.length&&FT.now&&FT.now.stage=='search';i++){m.go(i);let n=0;while(FT.now&&m.busy&&n++<400&&!m.told)step(1/60);const d=hypot(FT.SPOT[i][1]-b[1],FT.SPOT[i][2]-b[2]),h=m.hint;if(i==m.ball?h!='Found it!':(d<2.7)!=/Hot/.test(h)||(d>=4.6)!=/Cold/.test(h))bad.push([i,m.ball,d.toFixed(1),h]);step(1/60);const e=$('fht'),sg=e.hidden?'':e.innerText.trim(),q=i==m.ball?'FOUND IT!':d<2.7?'HOT!':d<4.6?'WARM':'COLD',bt=$('fsp').children[i];const R=e.getBoundingClientRect(),over=[...$('fsp').children].some(b=>{const r=b.getBoundingClientRect();return r.left<R.right&&r.right>R.left&&r.top<R.bottom&&r.bottom>R.top});if(sg!=q||R.width<50||over||i!=m.ball&&bt.textContent.toUpperCase()!=q.replace('!',''))bad.push(['sign',i,sg,q,bt.textContent]);n=0;while(FT.now&&m.busy&&!m.found&&n++<200)step(1/60);if(m.found)break}FT.now.skip();run(.1)}return bad}""");check(not r,f'wrong hints {r}')
 @test
 def gully_fetch_by_touch_after_a_real_shot(t):
-    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')")
     for trial in(True,False):
         for k in('naali','house'):
             g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([k,trial])=>{if(!trial)G.balls=1;while(D.t<tz(D,.56)-LEAD)step(1/60);swing(0);let n=0;while(G.st!='field'&&n++<300)step(1/60);if(G.st!='field')return'missed';if(k=='naali'){B.p=[-3.2,.05,14];B.v=[-6,0,0];B.air=false;B.first=1}else{B.p=[GLY.X-.3,GLY.roof(1,16)+1,16];B.v=[9,3,1]}n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);return FT.now?'on':'no choice, '+$('msg').innerText}""",[k,trial])
@@ -835,7 +835,7 @@ def gully_models_arrive_and_the_simple_street_waits_for_them(t):
     g=t.page(1,w=440,h=760);r=g.evaluate("""async n=>{VN.use(5);const a=GLY.full();await MD.need(n);G.ov=2;MATCH.begin('bat',true);run(1);fr=0;render();const L=GLY.models();return{miss:n.filter(k=>!MD.has(k)),full:GLY.full(),n:L.length,err:gl.getError(),kinds:[...new Set(L.map(x=>x[0]))].length}}""",names);print('   ',r);check(not r['miss'] and r['full'] and r['n']>50 and r['kinds']>10 and r['err']==0,str(r))
     for e in('scooter','dog','aunty','mum'):
         r=g.evaluate("""e=>{home();G.st='hold';G.t=0;G.q=[GLY.EV[e](2)];G.fin=()=>{};run(1.2);fr=0;render();const L=GLY.models().map(x=>x[0]);const o=[L.includes(e=='scooter'?'rider':e),gl.getError()];G.t=99;run(.1);return o}""",e);check(r==[True,0],f'{e}: {r}')
-    t.close();c=t.b.new_context(viewport={'width':440,'height':760});t.open.append(c);c.route(re.compile(r'/g_\w+\.js'),lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','1')");g=t.page(ctx=c);r=g.evaluate("()=>{VN.use(5);G.ov=2;MATCH.begin('bat',true);run(2);fr=0;render();return[GLY.full(),GLY.models().length,gl.getError(),!!VN.cur.old]}");check(r==[False,0,0,True],f'without the models the old street should play {r}')
+    t.close();c=t.b.new_context(viewport={'width':440,'height':760});t.open.append(c);c.route(re.compile(r'/g_\w+\.js'),lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','1')");g=t.page(ctx=c);r=g.evaluate("()=>{VN.use(5);G.ov=2;MATCH.begin('bat',true);run(2);fr=0;render();return[GLY.full(),GLY.models().length,gl.getError(),!!VN.cur.old]}");check(r==[False,0,0,True],f'without the models the old street should play {r}')
 @test
 def fetch_commentary_follows_the_player_and_sometimes_misleads(t):
     g=t.page(2);g.evaluate(NAT);g.evaluate(FETCH.replace('window.run=','window.run0='));r=g.evaluate("""async()=>{VN.use(5);await box('funny','en');VN.use(5);const at=[];const real=CM.fetch;let T=0,F=0,E=[];CM.fetch=e=>{E.push(e);if(/^at/.test(e)){const n=FT.now;+e.slice(2)==n.ball?T++:F++}real(e)};
@@ -952,7 +952,7 @@ def new_bodies_arrive_and_draw_everywhere(t):
         check(not r,f'level {tier}: {r}');t.close()
 @test
 def game_plays_without_the_new_bodies(t):
-    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/b_*.js*',lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')");g=t.page(ctx=c);g.evaluate("BD.ready");r=g.evaluate("()=>{MATCH.begin('bat',true);run(2);fr=0;render();return[Object.keys(BD.M).length,gl.getError(),G.st]}");check(r[0]==0 and r[1]==0,f'{r}')
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.route('**/b_*.js*',lambda r:r.abort());c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')");g=t.page(ctx=c);g.evaluate("BD.ready");r=g.evaluate("()=>{MATCH.begin('bat',true);run(2);fr=0;render();return[Object.keys(BD.M).length,gl.getError(),G.st]}");check(r[0]==0 and r[1]==0,f'{r}')
 @test
 def ball_stays_in_the_bowlers_hand(t):
     g=t.page(2);g.evaluate("BD.ready");g.wait_for_function("['mbowl','fbowl'].every(k=>BD.live(k))",timeout=20000)
@@ -965,7 +965,7 @@ def funny_gestures_are_all_there(t):
     check(r[0]>=9 and r[1]>=14,f'gestures are missing {r[:2]}');check(r[2]==r[0]+r[1],f'some gestures look the same {r[2]}');check(not r[3] and r[4]==0,f'{r[3:]}')
 @test
 def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
-    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+    c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')")
     for txt,where in(('IN THE HOUSE','house'),('IN THE NAALI','naali')):
         g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([txt,k])=>{G.balls=7;G.wk=1;home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};result(k=='naali'?0:'W',txt,'x','out');let n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);const wait=n/60,o={wait};$('fco').click();step(1/60);o.early=!!FT.now&&FT.now.stage;$('gmg').querySelector('button').click();step(1/60);o.early2=!!FT.now&&FT.now.stage;return o}""",[txt,where])
         check(r['wait']<1.8,f'{txt}: the choice took {r["wait"]:.1f} seconds');check(r['early']=='ask' and r['early2']=='ask',f'{txt}: an old tap answered for the player {r}')
@@ -984,7 +984,7 @@ def photo_asks_man_or_woman(t):
 def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False,drs=False):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
-    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
+    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
     if mute:P[1].evaluate('m=>{window.RMUTE=m}',mute)
     for g in P:g.evaluate(READ('drive_team.js' if team else 'drive_against.js'))
     if eleven:
@@ -1049,7 +1049,7 @@ def match_survives_relays_that_drop_one_side_in_silence(t):two(t,5,False,{'rate'
 @test
 def a_late_ball_does_not_make_the_phones_forget_the_friends_team(t):
     # when the batter's result comes in late the ball is ended by hand. After that the bowler's phone must still wait for the friend to choose the next batter
-    c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c);c.add_init_script("window.NN_TABS=1;try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)];a,h=P
+    c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c);c.add_init_script("window.NN_TABS=1;try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)];a,h=P
     for g in P:g.evaluate(READ('drive_against.js'));g.evaluate("TEAM.on=true;TEAM.sync();0")
     a.bring_to_front();a.click('#mpo');a.evaluate("$('mpn').value='Ankur'");a.evaluate('VN.use(5);G.ov=2;RAIN.pct=0;RAIN.sky="sunny"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5");code=a.text_content('#mpc')
     h.bring_to_front();h.click('#mpo');h.evaluate("$('mpn').value='Rohan'");h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on');h.wait_for_function('S.v==5',timeout=20000);a.click('#mpv1');a.wait_for_timeout(2600)
@@ -1111,7 +1111,7 @@ def never_mixes_files_from_two_versions(t):
     # an old copy of the gully code is handed out at first, the way a phone gets it in the minutes after a release
     ver=re.search(r"window\.VER='([^']+)'",open(os.path.join(ROOT,'index.html')).read())[1];hits={'n':0}
     for bad in(2,6):
-        hits['n']=0;c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')")
+        hits['n']=0;c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')")
         def code(r):
             f=r.request.url.split('?')[0].split('/')[-1];p=os.path.join(ROOT,f)
             if not os.path.exists(p):return r.continue_()
@@ -1262,6 +1262,44 @@ def an_attacking_field_still_guards_the_rope(t): # 0.39, reported by the owner: 
     g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,1,2,3,4])for(const ov of[5,10,20,50]){VN.use(v);RAIN.sky='sunny';G.diff=5;G.ov=ov;MATCH.begin('bat',true);G.open=false;run(.2);for(const p of['early','late']){const L=ov>20?G.max*.5:G.max*.6;Object.assign(G,{balls:p=='early'?2:floor(L),runs:20,wk:2,bb:0,log:[1,1,'W']});const f=SM.field(FS.phase().lim,FS.preset,FS.fit),c=FS.check(f,FS.phase().lim);o[v+' '+ov+' '+p]=[SM.mood(),FS.phase().lim,c.out,c.ok,f.filter(q=>Math.hypot(...q)<13).length]}$('quit').click()}return o}""");print('   ',r)
     for k,x in r.items():check(x[0]=='attack' and x[3] and x[4]>=1,f'{k} {x}');check(x[2]<=2 if k.endswith('early') else x[2]>=4,f'{k}: {x[2]} outside the circle')
 @test
+def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a menu of its own for this tournament and the ones to come
+    for w,h in((390,740),(320,568),(844,390),(667,375)):
+        g=t.page(2,w=w,h=h);r=g.evaluate("()=>['qk','tnb'].map(i=>{const e=$(i),r=e.getBoundingClientRect();return[r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1,r.height>=44]})");check(all(all(x) for x in r),f'{w}: {r}');ids=g.evaluate("()=>{const s={};document.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))s[e.id]=(s[e.id]||0)+1});return Object.keys(s).filter(k=>s[k]>1)}");check(not ids,f'two things with one name {ids}')
+        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==4 and all(x==[True,True] for x in r),r)
+        g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
+@test
+def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard
+    g=t.page(2);check(g.evaluate("AC==null||AC.state!='running'"),'there is sound already, so this proves nothing');g.click('#tnb');g.click('#cpb');g.wait_for_function("TALE.cur=='mpl-open'",timeout=60000);g.wait_for_function("!!TALE.voice&&AC.state=='running'",timeout=15000);r=g.evaluate("()=>[TALE.voice.buffer.duration,$('cup').hidden,$('cu0').hidden]");print('   ',r);check(r[0]>20 and r[1] and r[2],r)
+    g.evaluate("()=>{TALE.skip();run(.5)}");check(g.is_visible('#cup') and g.evaluate("CUP.st().seen.includes('mpl-open')&&!TALE.voice&&document.body.className=='menu'"),'the league does not come up after the film');g.click('#cpx');g.click('#cpb');check(g.is_visible('#cup') and g.evaluate("!TALE.cur"),'the film comes every time')
+@test
+def fielders_in_the_lane_take_their_time(t): # 0.40, asked for by the owner: it was hard to score in the gully and in the Mohalla Premier League. The same shots, with their fielders as they were and as they are. Yours are not slower
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(5);RAIN.sky='sunny';G.ov=5;G.diff=4;const go=(side,f,l)=>{window.GF=f;window.GL=l;MATCH.begin(side,true);G.open=false;run(.3);const o=[];for(let i=0;i<40;i++){G.wk=0;G.balls=8+i%12;G.q=[];G.st='run';newBall();home();G.st='run';G.aim=false;let z=.37*i%1;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-14+i*.7,fit:1,e:0,hit:3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();RN.on=true;RN.used=true;RN.sp=1;let t=0,x=0;while(G.balls==b0&&t<8){step(1/60);t+=1/60;if(!x&&MEN.some(q=>q.st=='throw'))x=t}if(x)o.push(x);G.st='menu';G.hold=false}o.sort((a,b)=>a-b);return[o.length,+o[o.length>>1].toFixed(2)]};const r=[go('bat',.6,1.0001),go('bat',0,0),go('bowl',0,0)];$('quit').click();VN.use(0);G.side='bat';return[...r,LAZY()]}""");print('   ',r);check(r[0][0]>12 and r[1][0]>12 and r[2][0]>12,r);check(r[1][1]>r[0][1]*1.25,f'not much slower {r}');check(r[2][1]<r[0][1]*1.15,f'your own fielders are slower too {r}');check(r[3]==1,'slower on other grounds as well')
+@test
+def every_man_has_a_neck_and_riya_her_own_body(t): # 0.40, from a screenshot of the owner: shirt red where the neck should be, and Riya with the body of a man
+    g=t.page(2);g.evaluate("BD.ready");g.wait_for_function("BD.live('mbat')&&BD.live('mbowl')&&BD.live('fbat')",timeout=60000)
+    g.set_viewport_size({'width':400,'height':400});r=g.evaluate("""()=>{const o=[];VN.use(3);const cam=(p,h,b)=>{TEAM.dress(p);star.pl=p;star.bare=b;S.star=true;S.men=false;S.dof=0;S.ball.on=0;const f=star.fwd,e=star.eye;S.cam={e:[e[0]+f[0]*1.1,e[1]-.05,e[2]+f[2]*1.1],c:[e[0]+f[0]*.05,e[1]-.101,e[2]+f[2]*.05],f:14};scale=1;fr=0;render();const w=gl.drawingBufferWidth,H=gl.drawingBufferHeight,m=Math.floor(H*.08),px=new Uint8Array(4*m*m);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);gl.readPixels((w-m)/2,(H-m)/2,m,m,gl.RGBA,gl.UNSIGNED_BYTE,px);let c=0;for(let i=0;i<px.length;i+=4)if(px[i]>110&&px[i+1]<px[i]*.36)c++;return+(c/m/m).toFixed(2)};
+      for(const[sex,bare]of[['he',0],['he',1],['she',0]])o.push(cam({name:'A B',num:'7',sex,hand:'r',hair:'short',seed:77,face:null,own:false,wear:'none',fx:{}},0,bare));star.bare=0;const q={name:'RIYA MEHTA',num:'26',sex:'he',hand:'r',hair:'curls',seed:5,face:null,own:true,wear:'shades',fx:{}};TEAM.dress(q);return[o,q.sex]}""");print('   ',r);os.environ.get('PIC') and g.screenshot(path=os.environ['PIC']);check(max(r[0])<.15,f'shirt where the neck should be {r}');check(r[1]=='she','Riya still has the body of a man')
+@test
+def a_good_phone_does_not_stay_on_lighter_graphics(t): # 0.40, reported by the owner on an iPhone 17 Pro Max: one bad moment put it on lighter graphics for ever
+    UA='Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0 Mobile/15E148 Safari/604.1'
+    def go(store,ua=UA,w=440,h=956):
+        c=t.b.new_context(viewport={'width':w,'height':h},screen={'width':w,'height':h},user_agent=ua,has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("try{if(!sessionStorage.s0){sessionStorage.s0=1;const o="+json.dumps({'nn_dl':'1',**store})+";for(const k in o)localStorage.setItem(k,o[k])}}catch{}")
+        c.route(re.compile(r'\.js(\?|$)'),lambda r:r.abort());g=c.new_page();g.goto(URL,wait_until='domcontentloaded');r=g.evaluate("[TIER,HQ,localStorage.getItem('nn_tier'),!!GOLIGHT]");c.close();return r
+    now=int(time.time()*1000);V=re.search(r"VER='([0-9.]+)'",open(os.path.join(ROOT,'index.html')).read())[1];OLD='Mozilla/5.0 (Linux; Android 9; SM-J400F) AppleWebKit/537.36 Chrome/86.0 Mobile Safari/537.36'
+    r={k:go(s,*a) for k,s,*a in(('stuck on light',{'nn_tier':'2','nn_hq':'0','nn_pick':'-1'}),('chosen',{'nn_tier':'2','nn_gfx':'1'}),('closed once',{'nn_boot':'1'}),('failed twice',{'nn_boot':'2'}),('just now',{'nn_tier':'2','nn_hq':'0','nn_auto':f'{V}|{now-60000}'}),('two hours ago',{'nn_tier':'2','nn_hq':'0','nn_auto':f'{V}|{now-7200000}'}),('old phone',{'nn_tier':'2','nn_hq':'0','nn_auto':f'0.1.0|{now-7200000}'},OLD,360,740),('old phone failed',{'nn_boot':'1'},OLD,360,740))};print('   ',r)
+    check(all(r[k][:2]==[1,True] for k in('stuck on light','closed once','two hours ago')),r);check(all(r[k][0]==2 for k in('chosen','failed twice','just now','old phone','old phone failed')),r)
+@test
+def a_scoreboard_stands_on_every_ground(t): # 0.40, asked for by the owner: the full scorecard on the ground, always up to date
+    for w,h in((390,690),(844,390)):
+        g=t.page(2,w=w,h=h);r=g.evaluate("""()=>{const o=[];for(const v of[0,1,2,3,4,5]){$('quit').click();VN.use(v);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);G.open=false;run(.2);BRD.fresh();const n0=BRD.n;Object.assign(G,{balls:8,runs:9});G.card.balls=8;G.card.runs=9;BRD.fresh();const n1=BRD.n;BRD.fresh();const c=BRD.shot(3),V=lookM(c.e,c.c),VP=mm(persp(c.f*DG,innerWidth/innerHeight,.1,400),V),a=BRD.AT[v],y=a.y??Math.atan2(-a.p[0],CZ-a.p[2]),q=[];for(const i of[-1,1])for(const j of[-1,1]){const p=[a.p[0]+Math.cos(y)*i*a.w/2,a.p[1]+j*a.w*1180/1024/2,a.p[2]-Math.sin(y)*i*a.w/2],W=VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15];q.push((VP[0]*p[0]+VP[4]*p[1]+VP[8]*p[2]+VP[12])/W,(VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13])/W)}G.q=[{d:1e9,f:t=>BRD.shot(t)}];G.st='scene';G.t=0;run(.1);render();o.push([v,n1-n0,BRD.n-n1,Math.max(...q.map(Math.abs)),gl.getError()])}return o}""");print('   ',w,[[*x[:3],round(x[3],2),x[4]] for x in r]);check(len(r)==6 and all(x[1]==1 and x[2]==0 and .6<x[3]<1 and x[4]==0 for x in r),r);t.close()
+@test
+def the_scoreboard_has_room_for_everybody(t): # 0.40: eleven batters and seven bowlers with long names, and nothing runs off the board
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(3);G.ov=20;MATCH.begin('bat',true);G.open=false;run(.2);const c=G.card,T=[],f=CanvasRenderingContext2D.prototype.fillText;for(let i=0;i<11;i++)c.bat[i]={n:'Venkatanarasimha '+i,r:100+i,b:88,f:10,s:9,how:i<9?'st, b Subramaniam':''};for(let i=0;i<7;i++)c.bowl['Balasubramanian '+i]={b:23,r:104,w:i};c.runs=399;c.wk=9;c.balls=119;G.on=[9,10];CanvasRenderingContext2D.prototype.fillText=function(s,x,y){const w=this.measureText(s).width,l=this.textAlign=='right'?x-w:x;T.push([s,l,y,l+w]);f.apply(this,arguments)};BRD.fresh();CanvasRenderingContext2D.prototype.fillText=f;const has=k=>T.some(q=>String(q[0]).startsWith(k));let hit=0;for(const a of T)for(const b of T)if(a!=b&&Math.abs(a[2]-b[2])<8&&a[1]<b[3]-1&&b[1]<a[3]-1)hit++;return{end:BRD.end,n:T.length,out:T.filter(q=>q[1]<20||q[3]>1004||q[2]>1165).length,hit,all:[...Array(11)].every((_,i)=>T.some(q=>q[0]==100+i)),score:has('399/9'),bowl:T.filter(q=>q[0]=='3.5').length}}""");print('   ',r);check(r['end']<=1180 and r['out']==0 and r['hit']==0 and r['all'] and r['score'] and r['bowl']==7,r)
+@test
+def the_camera_looks_at_the_scoreboard_now_and_then(t): # 0.40: after a wicket and about once an over, never at the end of an over or in a live match, and a tap ends it
+    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);G.ov=20;MATCH.begin('bat',true);G.open=false;run(.2);const o={n:0,over:0,near:9};let l=-99;BRD.last=-9;for(let k=0;k<30;k++){BRD.last=-9;l=-99;for(let b=1;b<120;b++){G.balls=b;if(BRD.due(1,[0])){o.n++;if(b%6==0)o.over++;o.near=Math.min(o.near,b-l);l=b}}}o.n/=30*20;BRD.last=-9;G.balls=8;o.w=BRD.due('W',[0,0]);BRD.last=-9;o.rep=BRD.due(1,[0,0],()=>1);G.mp=true;BRD.last=-9;o.mp=BRD.due('W',[0]);G.mp=false;G.mode='nets';o.nets=BRD.due('W',[0]);G.mode='set';
+      const Q=[];BRD.last=-9;BRD.after('W',Q);G.balls=8;G.st='scene';G.t=0;G.sk=0;G.q=[...Q,{d:9,f:()=>null}];run(.7);o.on=G.q[0]&&G.q[0].brd||0;G.sk=1;run(.1);o.off=G.q[0]&&G.q[0].brd||0;return o}""");print('   ',r);check(.4<r['n']<1.1 and r['over']==0 and r['near']>=5 and r['w'] is True and not r['rep'] and not r['mp'] and not r['nets'] and r['on']==1 and r['off']==0,r)
+@test
 def a_ground_shot_stays_on_the_ground(t): # 0.38, asked for by the owner: with Ground chosen the ball never lobs to a fielder, however bad the timing. Loft still goes up, and a thin edge behind the wicket can still be caught
     if 1:
         g=t.page(2);r=g.evaluate("""()=>{const o={};for(const ven of[0,1,2,3,4,5])for(const loft of[0,1])for(const hit of[3,2,1]){VN.use(ven);RAIN.sky='sunny';G.ov=20;G.diff=5;MATCH.begin('bat',true);G.open=false;run(.5);let front=0,edge=0,high=0,far=0,air=0,n=0;
@@ -1345,7 +1383,7 @@ def pair(t,relays=None,store=None,on='cc'):
     # two phones. Each keeps its own notes about the match, also after its page has been loaded again
     c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
-    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[]
+    c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");P=[]
     if on=='cc':
         for k in'ah':
             g=t.page(ctx=c,me=k);P.append(g)
@@ -1357,7 +1395,7 @@ def pair(t,relays=None,store=None,on='cc'):
         elif w=='o':d=old_phone(t)
         else:
             b=PW.webkit.launch();t.more.append(b);d=b.new_context(**dev('iPhone 14 Pro Max'));t.open.append(d)
-        d.add_init_script('window.RELAY_HTTP=1;window.RELAYS='+json.dumps(relays or{})+';'+READ('fake_relays.js'));d.route('**/unpkg.com/**',lambda r:r.abort());d.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P.append(t.page(ctx=d,me=k))
+        d.add_init_script('window.RELAY_HTTP=1;window.RELAYS='+json.dumps(relays or{})+';'+READ('fake_relays.js'));d.route('**/unpkg.com/**',lambda r:r.abort());d.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");P.append(t.page(ctx=d,me=k))
         if w=='o':d.new_cdp_session(P[-1]).send('Emulation.setCPUThrottlingRate',{'rate':4})
     return P
 def safari():
@@ -1438,7 +1476,7 @@ def dead_lines_are_built_again(t):
     a.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))}");h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000);t.close()
     # nobody was minimised, and one side's lines died anyway
     a,h=pair(t,{});code=invite(a);a.evaluate("ZOMBIE()");h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=20000)
-def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None):
+def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False):
     # a whole match in which pages are closed and opened again. cuts: (balls bowled in the match so far, what is going on, which phone: a, h, ah for both, or z for a phone that only goes quiet)
     P=pair(t,relays,on=on);a,h=P;D=READ('drive_team.js' if team else 'drive_against.js')
     for g in P:g.evaluate(D)
@@ -1449,6 +1487,8 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None):
         for g in P:
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
         a.wait_for_timeout(500)
+    if deaf: # the first phone never hears who comes in next, and the second one misses everything until somebody is out
+        a.evaluate("CO.heard=(f=>m=>{if(m.k!='nb')f(m)})(CO.heard);0");h.evaluate("window.swing=(f=>(...q)=>{if(G.wk)f(...q)})(swing);0")
     t0=time.time();cuts=list(cuts);done=[];K="[(G.mt&&G.mt.inn==2?G.mt.c1.balls:0)+G.balls,!$('sb').hidden&&$('sbt').textContent=='Innings break'?'break':CO.picking?'pick':G.aim?'aim':G.st,G.card?G.card.runs+'/'+G.card.wk:'',MP.L.lead]";s=['','']
     while time.time()-t0<((270 if relays is None else 600) if on=='cc' else 1200):
         if cuts and cuts[0][1]=='break':P['ah'.index(cuts[0][2])].evaluate("$('sbg').click=()=>{};0") # stays on the board until it has been closed there
@@ -1458,6 +1498,7 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None):
             if not cuts or cuts[0][2] not in('ah'[i],'ah','z'):continue
             n,w,who=cuts[0];q=g.evaluate(K)
             if q[0]<n or w and q[1]!=w or s[i]!='play':continue
+            if deaf and h.evaluate(K)[1]!='aim':continue
             cuts.pop(0);before=[x.evaluate(K) for x in P];L=P if who in('ah','z') else [g]
             if who=='z':
                 g.evaluate("QUIET(1)") if relays is not None else None;a.wait_for_timeout(11000);check(any(x.evaluate("!$('wt2').hidden") for x in P),'nobody says that the friend is away');g.evaluate("QUIET(0)");a.wait_for_function("$('wt2').hidden",timeout=40000);h.wait_for_function("$('wt2').hidden",timeout=40000)
@@ -1483,6 +1524,9 @@ def a_closed_page_comes_back_between_innings_and_at_the_end(t):walks_back(t,Fals
 @test
 def a_team_and_one_batter_come_back_in_the_gully(t):
     for q in((True,False),(False,True)):walks_back(t,False,[(2,'aim','ah'),(4,'hold','h'),(7,'aim','a')],ven=5,squads=q);t.close()
+@test
+def the_next_batter_is_not_forgotten_when_both_leave(t): # 0.40, found by the repeat run of 0.38: both phones are closed right after a wicket, and only one of them knows who was chosen
+    walks_back(t,False,[(1,'pick','ah')],ven=5,squads=(False,True),deaf=True)
 @test
 def a_closed_page_comes_back_over_slow_relays(t):walks_back(t,False,[(2,'field','h'),(5,'aim','ah'),(9,'hold','a')],relays={})
 @test
@@ -1526,7 +1570,7 @@ def the_match_can_be_finished_alone(t):
 @test
 def two_links_one_without_cussing(t):
     # the usual link has no cussing at all, even on a phone that had chosen it. The other link has it as a choice in the menu, but does not start with it, and both hand on the same kind of link to friends
-    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");ask=[];c.on('request',lambda r:ask.append(r.url))
+    c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);c.add_init_script("try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");ask=[];c.on('request',lambda r:ask.append(r.url))
     Q="[CM.st.style,!!document.querySelector('#cst [data-k=cuss]'),LINK,$('cmb').textContent]"
     u=t.page(ctx=c,hash='?uncut');r=u.evaluate(Q);check(r[0]!='cuss' and r[1] and r[2].endswith('?uncut'),f'uncut link: {r}');u.evaluate("document.querySelector('#cst [data-k=cuss]').click()");u.reload();ready(u);check(u.evaluate(Q)[0]=='cuss','the choice was not remembered');u.close()
     g=t.page(ctx=c);r=g.evaluate(Q);check(r[0]!='cuss' and not r[1] and 'uncut' not in r[2],f'clean link after the uncut one: {r}');g.evaluate("localStorage.setItem('nn_com',JSON.stringify({on:true,style:'cuss',lang:'hi'}))");ask.clear();g.reload();ready(g);r=g.evaluate(Q);check(r[0]=='funny' and not r[1],f'an old choice brings the cussing back: {r}')

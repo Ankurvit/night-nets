@@ -65,7 +65,7 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
   const cosx=Math.cos;
   let list=[];
   let ownC=null;const ownBase=()=>{if(!ownC){ownC=mk(1024);ownC.getContext('2d').drawImage(FACEIMG,0,0,1024,1024)}return ownC};
-  function dress(p){if(p.tex){gl.deleteTexture(p.tex);p.tex=null}p.fx=p.fx||{};const same=LOOK.plain(p.fx);p.star=!!p.own&&same;if(p.star){p.cv=null;p.skin=SKIN0;return}
+  function dress(p){if(p.own)p.sex='she';/* her own face belongs on her own body */if(p.tex){gl.deleteTexture(p.tex);p.tex=null}p.fx=p.fx||{};const same=LOOK.plain(p.fx);p.star=!!p.own&&same;if(p.star){p.cv=null;p.skin=SKIN0;return}
     let base;if(p.own)base=ownBase();else if(p.face&&p.img)base=p.img;else{const k=p.seed+p.sex;if(p.invK!=k){p.inv=invented(p.seed,p.sex);p.invK=k}base=p.inv}
     p.cv=same?base:LOOK.paint(base,p.fx,LOOK.hc(p));p.skin=skinOf(p.cv);if(p.own){const a=skinOf(base);p.skin=SKIN0.map((v,i)=>v*p.skin[i]/a[i])}}
   const save=()=>{const ok=put('nn_team2',list.map(slim))&&put('nn_bench',bench.map(slim))&&put('nn_five',five)&&put('nn_solo',slim(solo));if(!ok)el('ten').textContent='This device is not letting the game save photos, so they last until you close it.';return ok};
@@ -152,7 +152,7 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
     el('pn2').oninput=()=>{pc().name=(el('pn2').value.trim()||(cur<0?'RIYA MEHTA':'PLAYER '+(cur+1))).toUpperCase().slice(0,18);if(cur==who)el('fn').value=pc().name};el('pnm').oninput=()=>{pc().num=(el('pnm').value.replace(/\D/g,'')||'0').slice(0,2);if(cur==who)el('fnum').value=pc().num};el('pn2').onchange=el('pnm').onchange=save;
     document.querySelectorAll('#phd button').forEach(b=>b.onclick=()=>{pc().hand=b.dataset.k;marks();save();preview()});
     document.querySelectorAll('#phl button').forEach(b=>b.onclick=()=>{const p=pc();p.sex=b.dataset.k;if(p.sex=='he'&&['curls','long','bob','pony','bun'].includes(p.hair))p.hair='short';if(p.sex=='she'&&['short','buzz','quiff','bald'].includes(p.hair))p.hair='long';dress(p);tab=0;lookUI();preview();marks();save();el('phl').hidden=true;el('lkt').scrollIntoView({block:'center'})});
-    document.querySelectorAll('#psx button').forEach(b=>b.onclick=()=>{const p=pc();p.sex=b.dataset.k;if(!p.face&&!p.own)dress(p);marks();save()});
+    document.querySelectorAll('#psx button').forEach(b=>b.onclick=()=>{const p=pc();p.sex=b.dataset.k;if(p.sex=='he'&&p.own){p.own=false;p.hair='short';p.wear='none';p.fx={};dress(p);preview()}else if(!p.face&&!p.own)dress(p);marks();save()});
     el('ped').onclick=()=>{save();back()};el('tbk').onclick=()=>{if(!el('pal').hidden){endAlign();return}save();back()};el('tdn').onclick=close;el('c').addEventListener('pointerdown',()=>{if(!el('team').hidden)close()});addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('team').hidden){e.preventDefault();close()}});el('edt').onclick=()=>{open();if(!TEAM.on)edit(who)};el('bat').onclick=picks;el('bpx').onclick=()=>{el('bp').hidden=true};if(who>=0)fields();document.querySelectorAll('#who button').forEach(b=>b.onclick=()=>{TEAM.on=b.dataset.k=='t';put('nn_teamon',TEAM.on);sync()})}
   const open=()=>{document.body.classList.add('teaming');el('team').hidden=false;back()},close=()=>{document.body.classList.remove('facing');el('ted').hidden=true;endAlign();save();document.body.classList.remove('teaming');el('team').hidden=true;sync()};
   let who=load('nn_pick');if(!(who>=0&&who<11)||who===null)who=-1;
@@ -168,4 +168,4 @@ const TEAM=(()=>{const PUB=!!window.OPEN_BUILD; // the public web copy has no re
   const small=p=>{if(!p.img||p.img.width<=N)return p.face;const c=mk(N),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(p.img,0,0,N,N);return c.toDataURL('image/jpeg',.86)};
   return{small,shape,shapeOf,fromPhoto,dress,thumb,on:load('nn_teamon')??true,init:async()=>{await init();wire();sync()},sync,roster:()=>TEAM.on?playing():Array(12).fill(solo1()),get list(){return list},get bench(){return bench},get all(){return all()},gully5,lineup,pick11,pick5,more5,get club(){return club},fresh11,shift,get who(){return who},choose,typed,
     /* the batter first, then the rest of the eleven without a second copy */mine:X=>TEAM.on?byIds(X)||list:who<0?[solo1(),...list.slice(1)]:[list[who],...list.filter((_,i)=>i!=who)],fromPhoto,edit,_pick:c=>{photo=c;zoom(1)},_pts:p=>{pts=p;apply()},open,close}})();
-//@0.39.0
+//@0.40.0
