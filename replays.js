@@ -3,7 +3,7 @@ const RPL=(()=>{const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],$i=i=>document.getElemen
   const F=()=>L?L.F:[],mk=()=>{const r=CLIP.reel;if(!r||r.fr.length<20)return null;return{F:r.fr.map(q=>q.f),st:r.fr.map(q=>q.st),u:r.fr.map(q=>q.u),hit:r.hit,brk:r.brk,pad:r.pad,res:r.res<0?r.fr.length-1:r.res,meta:r.meta,H:G.H,v:S.v}};
   const key=l=>l.brk>=0&&l.meta&&l.meta.r=='W'?l.brk:l.hit>=0?l.hit:l.brk>=0?l.brk:l.pad>=0?l.pad:Math.max(8,l.res-30);
   // every replay: a title, a tap ends it, and in a match with a friend it is shorter
-  const make=(name,a,b,d,g)=>({...DRS.slow({d:G.mp?Math.min(d,2.6):d,on:()=>{DRS.head(a,b);last=name},f:g}),rp:name});
+  const make=(name,a,b,d,g)=>{let up=0;/* the title comes a moment after the picture, so that a slow phone never shows it over the ball that is still in the field */return{...DRS.slow({d:G.mp?Math.min(d,2.6):d,on:()=>{last=name;up=0},f:(t,dt)=>{const r=g(t,dt);if(!up&&t>.12){up=1;DRS.head(a,b)}return r}}),rp:name}};
   const go=(l,i)=>{S.star=true;solo=-1;S.dof=0;trail=[];fi=i;DRS.between(l.F,clamp(i,0,l.F.length-1.01))};
   // once the ball is on its way the camera turns after it
   let fi=0;const i0=(l,k)=>l.hit<0?0:ss(4,22,fi-k);
@@ -44,4 +44,4 @@ const RPL=(()=>{const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],$i=i=>document.getElemen
   function init(){const v=$i('rpv');v.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;D0=[e.clientX,e.clientY];try{v.setPointerCapture(e.pointerId)}catch{}});v.addEventListener('pointermove',e=>{if(!D0)return;A-=(e.clientX-D0[0])*.009;U=clamp(U+(e.clientY-D0[1])*.006,-.05,1.35);D0=[e.clientX,e.clientY]});for(const k of['pointerup','pointercancel'])v.addEventListener(k,()=>{D0=null});$i('rpx').onclick=close;$i('rpb').onclick=e=>{e.stopPropagation();open()};$i('pzr').onclick=open;
     addEventListener('keydown',e=>{if(!on)return;if(e.key=='Escape')close();else if(/^Arrow/.test(e.key)){A+=e.key=='ArrowLeft'?.15:e.key=='ArrowRight'?-.15:0;U=clamp(U+(e.key=='ArrowUp'?.1:e.key=='ArrowDown'?-.1:0),-.05,1.35)}else return;e.preventDefault();e.stopImmediatePropagation()},true)}
   return{P,pick,after,fresh,open,close,tick,init,mk,key,can,get on(){return!!on},get last(){return last},get L(){return L},set L(v){L=v},get ang(){return[A,U]}}})();
-//@0.37.0
+//@0.38.0

@@ -23,4 +23,4 @@ const SQ=(()=>{const el=i=>document.getElementById(i),nice=n=>n.toLowerCase().re
   function shut(){if(!TEAM.on||!why()||MP.on)return true;note=why()+' Or tap Put it back.';ui();el('sqs').scrollIntoView({block:'nearest'});return false}
   function init(){document.querySelectorAll('#sqw button').forEach(b=>b.onclick=()=>{TEAM.on=b.dataset.k=='t';store('nn_teamon',TEAM.on);TEAM.sync();VN.ui()});el('sqa').onclick=()=>{if(!MP.on)best()};el('sqr').onclick=()=>{load();ui()}}
   return{init,who,open,shut,ui,why,best,label,order,get pick(){return pick},tap}})();
-//@0.37.0
+//@0.38.0

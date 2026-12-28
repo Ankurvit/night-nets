@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.38.0 (2026-12-28)
+
+**The ground comes alive**
+
+- The Commentary button is back on the match screen, under Pause: change the style, the language or the voices at any time.
+- Fixed: with Ground chosen, a badly timed shot could still go up in the air and get you caught. Now Ground stays on the ground. A bad shot is slower and goes the wrong way. A thin edge behind the wicket can still be caught, and Loft is as risky as before. In the gully, one tip and one hand no longer counts for a Ground shot.
+- Players look alive between balls. They breathe, and harder after a run, they blink, look round at each other and the stands, clap, rub their hands, stretch, and put their hands on their knees when they are out of breath. The funny moves are still there.
+- Your batter taps the bat on the pitch while the bowler gets ready.
+- The pitch wears. Every ball leaves a mark, the cracks open up, and the crease gets rough. It lasts through both innings, and a new match gets a new pitch. It does not change how the ball behaves.
+- The crowd reacts. A wave goes round the ground, people jump up where a six comes down, runs and wickets get applause, and there is a slow handclap when a chase is tight.
+- New at City Lights Stadium: TV cameramen, photographers, a dugout, dhol players, flag wavers and fans in rainbow wigs. The lightest graphics leave them out.
+
 ## 0.37.0 (2026-12-28)
 
 **More replays, and a video to share**

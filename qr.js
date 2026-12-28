@@ -24,4 +24,4 @@ const QRC=(()=>{
   // black on white with a white edge, whole pixels, so that every camera can read it
   function draw(c,text){const m=make(text);if(!m)return false;const n=m.length+8,k=Math.max(4,Math.ceil(560/n));c.width=c.height=n*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n*k,n*k);x.fillStyle='#000';m.forEach((r,i)=>r.forEach((q,j)=>{if(q)x.fillRect((j+4)*k,(i+4)*k,k,k)}));return true}
   return{make,draw}})();
-//@0.37.0
+//@0.38.0
