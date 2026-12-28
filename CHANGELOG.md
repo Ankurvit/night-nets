@@ -2,6 +2,26 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.39.0 (2026-12-28)
+
+**Mohalla Premier League**
+
+- A tournament with a story. Five matches in Gullu's Street, and first prize is a pressure cooker without a whistle.
+- You may lose one of the first three matches. Lose the semi final or the final and you are out.
+- Seven short films between the matches, with Kanta Aunty, Chacha, Gullu and Pinku from lane number five, in Hindi and English. The other languages get the Hindi films. A tap on Skip takes you straight to the match.
+- A family group with new messages after every match, and a shelf for the cookers you win.
+- Everything is saved, also in the middle of a match. You find it under Play.
+- One over: six balls and a small target, straight from the home screen. About two minutes. Win and the next target is two higher, lose and you get the very same over again.
+- Rematch: after a lost chase one tap brings back the same chase, with no menu and no toss.
+- The toss names the team you are playing in a tournament.
+- Fixed: on shorter screens the result under You won or You lost was missing.
+- Playing with a friend: choose Against each other or Same team right on the QR code screen. The toss starts by itself when your friend joins.
+- The pitch stays fresh for the whole match. No cracks, no rough patches and no ball marks.
+- Fixed: on a phone held sideways, all the buttons of the home page and the Play panel can be reached.
+- Fixed: changing the commentary in the middle of a match no longer brings the welcome back.
+- Fixed: the title of a replay sometimes stayed on the screen while the next ball was bowled.
+- Fixed: after a wicket the computer captain brought nearly everybody inside the circle, even after the powerplay. He still attacks, but four fielders guard the rope.
+
 ## 0.38.0 (2026-12-28)
 
 **The ground comes alive**

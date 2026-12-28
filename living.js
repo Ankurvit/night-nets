@@ -28,10 +28,10 @@ const LIFE=(()=>{
   let bt=0;function bat(P,dt=0){if(calm||S.v==6||!(G.st=='run'&&D&&D.t<-.9))return P;bt+=dt;const k=ss(-.9,-1.3,D.t),c=fr(bt/3.7)*3.7,tp=c<1.3?abs(sin(c/1.3*PI*2))*.035:0;return{...breathe(P,bt*1.9,.005),pel:add(P.pel,[.010*sin(bt*1.1)*k,.0,0]),grip:add(P.grip,[0,tp*k+.004*sin(bt*1.9),0])}}
   // a blink every few seconds, each to his own clock
   const blink=i=>{const T=2.6+1.9*fr(i*.377+.2),p=fr((S.t+i*1.71)/T)*T;return p<.17?sin(p/.17*PI):0};
-  // ---------- the pitch: every ball leaves a mark, and the feet of the bowlers and batters dig it up. New match, new pitch
+  // ---------- the pitch stays as it was at the first ball: no marks, no cracks, no rough
   function fresh(){wear=0;n=0;marks=[];seen=null;W_.t=99;H_[3]=0;clap=[0,0];still=0;last=-60}
   function ball(d){if(!d||d===seen)return;seen=d;n++;const p=d.pts&&d.pts[d.b];if(p&&d.b>0&&p[2]>-1){marks.push([p[0],p[2],R()]);if(marks.length>12)marks.shift()}}
-  const worn=()=>S.v<5?1-exp(-n/42):0;
+  const worn=()=>0; // the owner wants a pitch that stays as good as new, 28 December
   // ---------- the crowd: a wave round the ground, people on their feet where a six comes down, applause, a slow clap in a tight finish
   const W_={t:99,a:0,d:1},H_=[0,0,0,0];let clap=[0,0],still=0,last=-60;
   const wave=()=>{if(S.v>3)return;W_.t=0;W_.a=R()*6.28;W_.d=R()<.5?1:-1;last=S.t};
@@ -41,6 +41,6 @@ const LIFE=(()=>{
   const tight=()=>G.target&&G.st=='run'&&D&&D.t<0&&G.max-G.balls<=12&&G.target-G.runs>0&&G.target-G.runs<=2.2*(G.max-G.balls);
   function tick(dt){W_.t+=dt;H_[3]=max(0,H_[3]-dt*.26);still=max(0,still-dt);clap[1]=max(0,clap[1]-dt);if(D&&D.t>0&&G.st!='menu'&&G.st!='end')ball(D);wear=worn();MEN.forEach((q,i)=>{if(q.on)man(q,i,dt)})}
   function crowd(u){const k=W_.t<12?min(1,W_.t*1.2,(12-W_.t)*.8):0,c=tight()?.85:clap[1]>0?clap[0]*min(1,clap[1]):0;gl.uniform4f(u.uWv,W_.a+W_.d*W_.t*1.08,max(0,k),c,tight()?1:0);gl.uniform4fv(u.uHt,H_);gl.uniform1f(u.uSt,still>0?1:0)}
-  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(S.v<5)marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
+  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
   return{of,bat,blink,fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
-//@0.38.0
+//@0.39.0

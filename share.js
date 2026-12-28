@@ -103,7 +103,7 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],
   function lock(c){if(!prev)prev={ov:G.ov,diff:G.diff,kmh:G.kmh,len:G.len,mov:G.mov};G.ov=c.ov;G.diff=c.diff;G.kmh=c.kmh;G.len=G.mov='mix';syncBowl();arm=true}
   // called at the start of every innings: anything that is not a challenge gets the player's own settings back
   function enter(){if(arm){arm=false;return}leaveIt()}
-  function leaveIt(){DAILY.leave();G.chal=null;G.seed=null;if(prev){Object.assign(G,prev);prev=null;syncBowl()}ui(false)}
+  function leaveIt(){DAILY.leave();if(G.chal&&G.chal.quick)RAIN.day='';G.chal=null;G.seed=null;if(prev){Object.assign(G,prev);prev=null;syncBowl()}ui(false)}
   const ui=on=>{el('side').disabled=on;el('chg').hidden=on};
   function set(o=ov){const d=prev?prev.diff:G.diff;lock({ov:o,diff:d,kmh:clamp(G.kmh,60,160)});G.chal=null;G.seed=floor(random()*1679616);mine=null;close();start('set');ui(true)}
   function take(c){lock(c);G.chal=c;G.seed=c.seed;offer=null;mine=null;close();card();start('chase');ui(true)}
@@ -115,7 +115,7 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],
   function open(send){el('du').hidden=false;el('dsend').hidden=!send;el('dset').hidden=!!send;el('dn').textContent='';el('duh').textContent=send?'Send your score':'Challenge a friend';if(send){if(!me())el('dme').value=store('nn_me')||'';el('dms').textContent=mine.runs+' off '+mine.balls;refresh()}else{document.querySelectorAll('#dov button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k==ov));el('dgo').textContent='Bat '+ov+' overs';el('dpa').value=''}el('dux').focus({preventScroll:true})}
   const close=()=>{el('du').hidden=true};
   // what the end screen says after a challenge innings
-  function done(){if(G.chal&&G.chal.daily)return DAILY.done();mine={ov:G.ov,diff:G.diff,runs:G.runs,balls:G.balls,wk:G.wk,kmh:G.kmh,seed:G.seed,name:nice(G.name.split(' ')[0])};const c=G.chal,sc=G.runs+' off '+G.balls;if(!c)return[sc,G.runs?'Send it to a friend. They face the same bowling.':'Nothing on the board. Have another go before you send it.'];
+  function done(){if(G.chal&&G.chal.daily)return DAILY.done();if(G.chal&&G.chal.quick)return QK.done();mine={ov:G.ov,diff:G.diff,runs:G.runs,balls:G.balls,wk:G.wk,kmh:G.kmh,seed:G.seed,name:nice(G.name.split(' ')[0])};const c=G.chal,sc=G.runs+' off '+G.balls;if(!c)return[sc,G.runs?'Send it to a friend. They face the same bowling.':'Nothing on the board. Have another go before you send it.'];
     return G.runs>c.runs?['You beat '+c.name,sc+' against '+c.runs+' off '+c.balls+'. Send it back and see if they can answer.']:G.runs==c.runs?['Level with '+c.name,'You both made '+c.runs+'. One more would have won it.']:[c.name+' still leads',sc+' against '+c.runs+' off '+c.balls+'.']}
   function init(){el('dl').onclick=()=>open(false);el('dux').onclick=close;el('dgo').onclick=()=>set();document.querySelectorAll('#dov button').forEach(b=>b.onclick=()=>{ov=+b.dataset.k;open(false)});
     el('dpg').onclick=()=>{const c=read(el('dpa').value);if(c)take(c);else el('dn').textContent=el('dpa').value.trim()?'That does not have a working challenge in it. Copy the whole message and paste it again.':'Paste the message your friend sent you first.'};
@@ -123,4 +123,4 @@ const DUEL=(()=>{const el=i=>document.getElementById(i),D1=l=>'abcdfgijkl'[l-1],
     el('chg0').onclick=()=>offer&&GUIDE.before(()=>offer&&take(offer));el('chn').onclick=()=>{offer=null;card()};el('snd2').onclick=()=>mine?open(true):open(false);el('home').onclick=()=>el('quit').click();
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('du').hidden){e.preventDefault();close()}});el('c').addEventListener('pointerdown',()=>{if(!el('du').hidden)close()});addEventListener('hashchange',hash);hash()}
   return{init,enter,leave:leaveIt,set,take,read,pack,done,message,open,close,get mine(){return mine},get offer(){return offer}}})();
-//@0.38.0
+//@0.39.0

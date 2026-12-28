@@ -1,0 +1,38 @@
+// ---------- tournaments: five matches with a story in between. Everything is saved, so the phone can be put away at any point, also in the middle of a match
+const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+  const LIST={mpl:{t:'Mohalla Premier League',s:'Eight teams, one pressure cooker',prize:'Five litre pressure cooker, no whistle',
+    G:[{r:'Match 1',vs:'Dhobi Ghat Dashers',d:-2},{r:'Match 2',vs:'Tuition Class Tigers',d:-1},{r:'Match 3',vs:'Retired Uncles XI',d:0},{r:'Semi final',vs:'Kirana Kings',d:1,ko:1},{r:'Final',vs:'Gali Number Five',d:1,ko:1}],
+    ov:2,ven:5,open:'mpl-open',won:'mpl-won',lost:'mpl-lost',tales:['mpl-open','mpl-2','mpl-3','mpl-semi','mpl-final'],
+    // the family group on the phone, after every match: [who, what], when you won and when you lost
+    chat:[
+      [[['Gullu','JEET GAYE 🏏🏏🏏'],['Kanta Aunty','Khidki ke 400 rupaye abhi baaki hain.'],['Chacha','Pehla match jeetna shubh hota hai. Haarna bhi.'],['Mummy','Khana thanda ho raha hai.']],[['Gullu','Hawa left hander nikli 😔'],['Kanta Aunty','Achha hua. Khidki ke 400 rupaye?'],['Chacha','Ek haar maaf hai. Doosri par seedha ghar.'],['Mummy','Khana thanda ho gaya.']]],
+      [[['Gullu','Tuition waale formula bhool gaye 😂'],['Chacha','Cooker maine almari mein chhupa diya hai.'],['Kanta Aunty','Kaun si almari?'],['Chacha','Ye message delete kaise karte hain']],[['Gullu','Unhone angle nikaal ke catch pakda'],['Chacha','Beta, bat seedha rakho. Phone bhi.'],['Pinku (Gali 5)','😎'],['Gullu','Isko group mein kisne add kiya?']]],
+      [[['Retired Uncles XI','Hamare time mein aise shot nahi hote the.'],['Gullu','Uncle, aapke time mein ball hoti thi?'],['Mummy','GULLU.'],['Chacha','Semi final! Sab log subah haldi doodh peeyenge.']],[['Retired Uncles XI','Experience, beta. Experience.'],['Gullu','Uncle ne chai peete peete catch le liya'],['Chacha','Koi baat nahi. Agla match dekhte hain.'],['Mummy','Homework dekha kya?']]],
+      [[['Kirana Kings','Udhaar band.'],['Gullu','FINAL FINAL FINAL 🎉'],['Pinku (Gali 5)','Rajma bhigo diye hain.'],['Kanta Aunty','Maine bhi bhigo diye hain. Hamari taraf se.']],[['Kirana Kings','Udhaar khaata khula hai 🙂'],['Gullu','😭'],['Chacha','Agle saal.'],['Mummy','Copy nikaalo.']]],
+      [[['Mummy','COOKER KAHAN HAI? Abhi laao.'],['Kanta Aunty','400 rupaye maaf. Rajma bhejna.'],['Pinku (Gali 5)','left the group'],['Chacha','Seeti agle saal.']],[['Pinku (Gali 5)','Rajma bahut achhe bane hain 📷'],['Gullu','Isko remove karo please'],['Chacha','Admin main hoon par karna nahi aata.'],['Mummy','Homework. Abhi.']]]]}};
+  let S_={},keep=null,cur='mpl',ask=0;const st=(k=cur)=>S_[k]||(S_[k]={n:0,res:[],out:0,won:0,seen:[],cups:0}),save=()=>store('nn_cup',S_);
+  const lvl=g=>clamp((st().base||(st().base=G.diff))+g.d,1,10),lives=s=>s.res.filter((r,i)=>!r.w&&i<3).length;
+  // the ground, the overs and the level belong to the tournament. What you had set for yourself comes back afterwards
+  function dress(){const C=LIST[cur],g=C.G[st().n];if(!keep)keep={ov:G.ov,diff:G.diff,v:S.v,sky:RAIN.sky,team:TEAM.on};G.lvl=1;G.ov=C.ov;G.diff=lvl(g);VN.use(C.ven);RAIN.sky='sunny';if(!TEAM.on){TEAM.on=true;TEAM.sync()}}
+  function undress(){if(!keep)return;const k=keep;keep=null;G.ov=k.ov;G.diff=k.diff;RAIN.sky=k.sky;if(S.v!=k.v)VN.use(k.v);if(TEAM.on!=k.team){TEAM.on=k.team;TEAM.sync()}menuUI()}
+  const film=(k,then)=>{const s=st();if(!TALE.FILMS[k]||s.seen.includes(k)&&!film.again){then();return}if(!s.seen.includes(k)){s.seen.push(k);save()}film.again=0;TALE.play(k,then)};
+  // the next match: its story, then the toss
+  function go(){const C=LIST[cur],s=st();if(s.out||s.won)return;const i=store('nn_inn');if(i&&i.mt&&i.mt.cup&&i.mt.cup.k==cur&&i.mt.cup.n==s.n&&(i.balls>0||i.mt.inn==2)){shut();dress();el('rs').onclick();return}s.base=s.base||G.diff;save();shut();dress();film(C.tales[s.n],()=>{CUP.live={k:cur,n:s.n};G.mt=null;G.st='menu';document.body.className='menu';MATCH.toss()})}
+  // MATCH.begin asks what it is part of, and the match carries that until it is over, through an innings break, a super over and a closed page
+  const tag=()=>{const l=CUP.live;CUP.live=null;return l?{cup:l,vs:LIST[l.k].G[l.n].vs}:{}};
+  function done(win,line){const c=G.mt&&G.mt.cup;if(!c||!LIST[c.k]||G.mp)return null;cur=c.k;const C=LIST[cur],s=st();if(c.n!=s.n||s.out||s.won)return null;const g=C.G[c.n];s.res.push({w:win?1:0,l:line});s.n++;
+    if(!win&&(g.ko||lives(s)>1))s.out=1;else if(s.n==C.G.length){s.won=1;s.cups=(s.cups||0)+1;s.day=new Date().toISOString().slice(0,10)}save();const x=el('cpn');x.hidden=false;x.textContent=s.won?'Collect the cooker':s.out?'See what happens at home':'Back to the tournament';return{title:s.won?'Champions!':s.out?'You are out':win?g.r+' won':g.r+' lost'}}
+  function after(){el('cpn').hidden=true;const s=st(),C=LIST[cur],k=s.won?C.won:s.out?C.lost:null,home=()=>{el('quit').onclick();undress();open()};if(k&&TALE.FILMS[k]&&!s.seen.includes(k)){const keepMt=G.mt;G.mt=null;document.body.className='play';film(k,home);G.mt=null}else home()}
+  const again=()=>{const c=st().cups||0,h=st().hist||[];S_[cur]={n:0,res:[],out:0,won:0,seen:[],cups:c,hist:h};const i=store('nn_inn');if(i&&i.mt&&i.mt.cup)store('nn_inn',null);save();ui()};
+  function ui(){const C=LIST[cur],s=st(),b=el('cpl'),i=store('nn_inn'),mid=i&&i.mt&&i.mt.cup&&i.mt.cup.k==cur&&i.mt.cup.n==s.n&&(i.balls>0||i.mt.inn==2);el('cpt').textContent=C.t;el('cps').textContent=s.won?'You won it.':s.out?'You are out.':'First prize: '+C.prize.toLowerCase()+'.';b.textContent='';
+    C.G.forEach((g,n)=>{const r=s.res[n],d=mk('li',null,r?r.w?'w':'l':n==s.n&&!s.out?'now':'');d.append(mk('b',g.r+' v '+g.vs),mk('small',r?(r.w?'Won. ':'Lost. ')+r.l:g.ko?'Lose this one and you are out':n==s.n?lives(s)?'One lost. Lose again and you are out':'You may lose one of the first three':''));b.append(d)});
+    const m=el('cpm');m.textContent='';const last=s.res.length-1;m.hidden=last<0;if(last>=0){m.append(mk('h3','Family group'));for(const[w,x]of C.chat[last][s.res[last].w?0:1]){const p=mk('p',null,w=='Gullu'?'me':'');p.append(mk('b',w),mk('span',x));m.append(p)}}
+    const c=el('cpc');c.hidden=!s.cups;c.textContent=s.cups?'Trophy shelf: '+(s.cups>1?s.cups+' cookers':'one cooker')+', no whistle'+(s.cups>1?'s':''):'';
+    el('cpg').hidden=!!(s.out||s.won);el('cpg').textContent=mid?'Continue '+C.G[s.n].r.toLowerCase():s.n<C.G.length?'Play '+C.G[s.n].r.toLowerCase():'';el('cpa').textContent=s.out||s.won?'Play the tournament again':ask?'Tap again to start over':'Start over';el('cpa').hidden=!s.n&&!mid;el('cpa').className=s.out||s.won?'y':'';el('cpr').hidden=!s.seen.length;
+    const q=el('cpb');q.replaceChildren(mk('b',C.t),mk('span',s.won?'Champions. The cooker is yours':s.out?'Out this time. Try again':s.n||mid?C.G[s.n].r+' is next, against '+C.G[s.n].vs:C.s))}
+  function open(k=cur){cur=k;ask=0;ui();el('cup').hidden=false;el('cup').scrollTop=0;el('cpx').focus({preventScroll:true})}
+  const shut=()=>{el('cup').hidden=true;ask=0};
+  function init(){S_=store('nn_cup')||{};el('cpb').onclick=()=>open();el('cpx').onclick=shut;el('cpg').onclick=go;el('cpn').onclick=after;el('cpa').onclick=()=>{const s=st();if(s.out||s.won||ask){ask=0;again()}else{ask=1;ui()}};
+    el('cpr').onclick=()=>{const s=st(),k=s.seen[s.seen.length-1];shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut()}});ui()}
+  return{LIST,live:null,init,go,done,after,tag,open,shut,ui,again,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
+//@0.39.0

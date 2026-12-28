@@ -207,8 +207,10 @@ const CM=(()=>{
     if(drawn&&!sndOn){gate(true);return}if(be=='off'){note(denied?'':'No voice is available on this device.');return}
     if(stopping){await stopping;if(m!=ep||!live)return} // let the last match finish going quiet before this one speaks
     if(be=='tts')T.resume().catch(()=>{});warm();say('start',true);if(st.fresh)fresh();slot()}
-  async function restart(k){note('');paused=false;quiet=false;needTap=false;fails=0;hiMode=noTag?'guess':'tag';noHi=false;heard=performance.now();stop();const m=ep;if(!live||!st.on)return;await stopping;await new Promise(r=>setTimeout(r,60));if(m!=ep||!live||!st.on)return;
-    chooseBackend();if(retry>performance.now()&&synth&&be=='tts')be='syn';if(drawn&&!sndOn){gate(true);return}if(be=='tts')await T.resume().catch(()=>{});if(m!=ep)return;lastCut=0;warm();say(k,true);if(st.fresh)fresh()}
+  // the welcome belongs to the first ball only: whoever changes the commentary later must not hear the match begin again
+  const begun=()=>G.balls>0||G.log.length>0||G.mt&&G.mt.inn>1;
+  async function restart(k){if(k=='start'&&begun())k=null;note('');paused=false;quiet=false;needTap=false;fails=0;hiMode=noTag?'guess':'tag';noHi=false;heard=performance.now();stop();const m=ep;if(!live||!st.on)return;await stopping;await new Promise(r=>setTimeout(r,60));if(m!=ep||!live||!st.on)return;
+    chooseBackend();if(retry>performance.now()&&synth&&be=='tts')be='syn';if(drawn&&!sndOn){gate(true);return}if(be=='tts')await T.resume().catch(()=>{});if(m!=ep)return;lastCut=0;warm();if(k)say(k,true);if(st.fresh)fresh()}
   function end(){live=false;if(kept){st.style=kept;kept=''}sync();el('gate').hidden=true;stop()}
   const pause=p=>{if(paused==p)return;paused=p;if(!live||!st.on)return;if(be=='rec'){if(p){const t=fly?now_:null;ep++;fly=0;REC.stop();if(t)Q.unshift({...t,at:performance.now()})}else pump();return}if(p){if(be=='tts')T.pause().catch(()=>{});else if(be=='syn')synth.pause()}else{if(be=='tts'&&T.active()){T.resume().catch(()=>{});if(!fly)pump()}else if(be=='syn'){synth.resume();if(!synth.speaking){ep++;fly=0;pump()}}else{if(be=='tts'){ep++;fly=0}pump()}}};
   // ---------- optional: Claude writes new small talk for this match, on the viewer's own usage
@@ -235,5 +237,5 @@ const CM=(()=>{
       t.onSound?.(({drawn:d,on})=>{const was=sndOn;drawn=d;sndOn=on;el('mute').hidden=d;if(!d)return;if(on&&!was){st.on=true;quiet=false;fails=0;heard=performance.now();sync();if(live){gate(false);note('');be='tts';if(synth)synth.cancel();ep++;fly=0;Q=[];if(!slot.s){slot.s=1;say('start',true);if(st.fresh)fresh()}else pump()}}else if(!on&&was){be='off';ep++;fly=0;if(synth)synth.cancel()}});slot();
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
-  return{get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.38.0
+  return{begun,restart,get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
+//@0.39.0
