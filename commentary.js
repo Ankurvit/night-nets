@@ -177,7 +177,7 @@ const CM=(()=>{
     again_=()=>{if(window.CHATFREE||more_<=0||G.mode=='nets'||!G.balls)return null;more_--;const l=storyL(),s=st.style,e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last>0?'runs':'dot';if(G.last==null)return null;const y=SPOT.talk(l,s);if(y)return y;/* in their own way first: the pair that flirts flirts about the shot, the pair that argues argues about it */const L=Object.fromEntries(takeLines(l,s)),a=L[e]||[],x=a.length?HUMAN.choose(a,q=>q[0][1],false):null;if(x)return x.map(([w,x])=>whole1(l,'-'+s,w,x,'live'));const b=SPOT.ball(l,s,e,1-lastWho,'live',true);return b?[b]:null};
   const busy=()=>!!(live&&st.on&&!quiet&&!paused&&be=='rec'&&(fly&&now_&&!now_.tale||Q.some(t=>!t.tale)||/* the pair is about to add something */more_>0&&!G.mp&&!window.CHATFREE&&performance.now()<talkAt+(st.style=='boring'?1900:900)));
   function pump(){if(!live||paused||quiet||!st.on||be=='off')return;const now=performance.now();if(now<coolT)return;const depth=be=='tts'?2:1;while(fly<depth){
-      while(Q.length&&old(Q[0]))Q.shift();
+      while(Q.length&&(old(Q[0])||Q[0].gnd&&REC.take(Q[0].tp[0],'')===null))Q.shift();/* praise for the ground is left out when its voices have not arrived yet */
       if(!Q.length&&typeof FT!='undefined'&&FT.now&&FT.now.stage!='ask')return;
       if(!Q.length){if(fly||inPlay()||now<talkAt+(st.style=='boring'?1100:st.style=='argue'?60:140))return;
         if(rest.length&&now-restAt<30000){Q=rest;rest=[];if(Math.random()<.6){const j=pick(Q[0].hi?'hilink':'enlink',LINK[Q[0].hi?'hi':'en']);Q[0]={...Q[0],raw:[j,...(Q[0].raw||[])],text:j+' '+Q[0].text}}}else{const duo=nat()&&be=='rec'&&more_>0&&!window.CHATFREE&&Math.random()<.72?again_():null;const z=!duo&&nat()&&be=='rec'&&SPOT.sit(storyL(),st.style);const y=duo||(!z&&nat()&&be=='rec'?again_():null);if(z||y&&y.length){rest=[];Q=tag(deliver(z?[z]:y,'live'),'chat',true)}else{if(nat()&&(now<HUMAN.quiet||!free()))return;rest=[];Q=tag(chatter(),'chat',true);if(!Q.length)return;gossip--}}}
@@ -236,4 +236,4 @@ const CM=(()=>{
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
   return{get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.35.0
+//@0.36.0

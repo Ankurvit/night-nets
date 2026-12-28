@@ -70,7 +70,9 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
   function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,'talk-'+s+'-'+k+'-'+w,'live',l),duo:1})):null}
   // the welcome
-  const hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l)]:null};
+  // the welcome, and then a word of praise for the ground they are sitting in: ground-<style>-<ground>-<which>-<who>, her then him
+  const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
+  const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{ball,talk,talks,truth,react,sit,hello,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.35.0
+  return{ball,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.36.0

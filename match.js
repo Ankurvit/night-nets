@@ -53,7 +53,7 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   function overtime(){next=soNext;soNext=null;G.card=null;MATCH.toss1=null;G.ov=1;start('set')}
   // ---------- called while an innings is being set up
   function enter(from){auto=null;G.mt=from?from.mt||null:next;next=null;G.side=from?from.side||'bat':sideNow();G.mp=!!(G.mt&&MP.on);G.co=!!(G.mp&&G.mt.co);document.body.dataset.side=G.side;sides(G.side=='bowl');star.bare=false}
-  function setup(from){CO.clear();if(G.side=='bowl'){G.ro=theirs();if(!from)G.wmax=min(10,WK())}else if(G.co){G.ro=MP.joint;G.team=true;G.wmax=min(10,WK());CO.start()}else if(G.mp)G.wmax=min(TEAM.on?10:11,WK());if(G.mp)MP.fresh();if(G.mp)G.rev=G.frev=0;
+  function setup(from){CO.clear();if(G.side=='bowl'){G.ro=theirs();if(!from)G.wmax=min(10,WK())}else if(G.co){G.ro=MP.joint;G.team=true;G.wmax=min(10,WK());CO.start()}else if(G.mp)G.wmax=min(TEAM.on?10:11,WK());if(G.mp)MP.fresh();
     if(G.mt){if(G.mt.inn==2&&!from)G.target=G.mt.c1.runs+1;if(G.side=='bowl'&&G.mt.bwl==null)G.mt.bwl=many()?canBowl()[0]:10;dressBowler()}if(!from){G.fld='normal';G.fp=G.side=='bowl'?FS.saved():null}
     if(!from||!G.card)G.card=G.mode=='nets'?null:fresh(G.side=='bowl'?theirName():mine());if(from&&G.card&&!G.card.balls&&G.balls){G.card.balls=G.balls;G.card.runs=G.runs;G.card.wk=G.wk}aim={x:-.08,z:5.6};kind='none';spd=1;hist=[];phase=''}
   const title=()=>G.mt&&G.mt.so?['Super over',G.side=='bat'?(G.mt.inn==1?'you bat first, 6 balls and 2 wickets':'get '+G.target+' from 6 balls'):G.mt.inn==1?'you bowl first, 6 balls':'defend '+(G.target-1)]:G.mt?G.side=='bat'?(G.mt.inn==1?['Set a target',G.ov+' overs, '+G.wmax+' wickets, as many as you can']:['Chase '+G.target,G.max+' balls, '+G.wmax+' wickets']):(G.mt.inn==1?['You are bowling','keep '+theirName()+' down']:['Defend '+(G.target-1),theirName()+' need '+G.target+' from '+G.max]):null;
@@ -139,4 +139,4 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   const gloveman=()=>G.mode=='nets'||G.co?null:STARS.keeper((G.side=='bowl'?many()?squad():[]:theirs())||[]);
   return{noBoard,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-//@0.35.0
+//@0.36.0

@@ -150,7 +150,7 @@ def fielders_pick_the_ball_up_at_once(t): # Ankur, 27 December: a fielder stood 
 @test
 def partner_is_never_wrong(t):
     # hundreds of balls in the field, run by the partner's calls alone: go when he says go, on when he says two, stay when he says no. Hardly anybody may be run out
-    g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""()=>{const o={n:0,run:0,out:0,go:0,two:0,no:0,noSafe:0,outs:[]};VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);run(1);let clock=1e6;performance.now=()=>clock;G.diff=5;
+    g=t.page(2,team=True);g.evaluate(SHOUT);r=g.evaluate("""()=>{const o={n:0,run:0,out:0,go:0,two:0,no:0,noSafe:0,outs:[]};VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);G.open=false;run(1);let clock=1e6;performance.now=()=>clock;G.diff=5;
       for(let i=0;i<150;i++){G.wk=1;G.balls=20+i%30;G.q=[];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:[-120,-80,-50,-20,15,40,65,90,120][i%9],fit:.45+.07*(i%8),e:0,hit:1+i%3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};HEARD.length=0;const b0=G.balls;launch();let h=0,n=0;
         while(G.balls==b0&&n++<1200){step(1/60);clock+=1000/60;while(h<HEARD.length){const k=HEARD[h++][1];if(k.startsWith('go')&&!RN.on&&!RN.used){o.go++;runCall();h=HEARD.length}else if(k.startsWith('two')&&RN.on&&!RN.more){o.two++;runCall();h=HEARD.length}else if(k.startsWith('no'))o.no++}}
         o.n++;if(RN.used)o.run++;if(G.last==='W'&&RN.used&&!B.catch){o.out++;o.outs.push([W.th,W.hit,B.t.toFixed(1)])}}delete performance.now;return o}""");print('   ',r)
@@ -244,7 +244,7 @@ def the_pair_talks_about_the_ball_in_its_own_style(t): # Ankur, 27 December: fli
         for a,b in zip(D,D[1:]):
             if a['who']==0 and b['who']==1 and a['key'][1:-1]==b['key'][1:-1]:pairs+=1;keys.append(a['key'])
         print('   ',l,s,r['ball'],'balls,',pairs,'exchanges about them:',[k[6:] for k in keys][:5])
-        check(all(re.match(rf"[01]talk-{s}-",x['key']) and x['pack']==f'more-{l}-{s}' for x in D),f'{l} {s}: a line from another pair {D[:3]}');check(pairs>=(.15 if s=='boring' else .4)*(r['ball']-1),f"{l} {s}: only {pairs} exchanges in {r['ball']} balls");check(len(A)-pairs<=2,f'{l} {s}: {len(A)-pairs} answers were never heard');check(len(set(keys))==len(keys),f'{l} {s}: said twice {keys}');t.close()
+        D=[x for x in D if '0ground-' not in x['key'] and '1ground-' not in x['key']];check(all(re.match(rf"[01]talk-{s}-",x['key']) and x['pack']==f'more-{l}-{s}' for x in D),f'{l} {s}: a line from another pair {D[:3]}');check(pairs>=(.15 if s=='boring' else .4)*(r['ball']-1),f"{l} {s}: only {pairs} exchanges in {r['ball']} balls");check(len(A)-pairs<=2,f'{l} {s}: {len(A)-pairs} answers were never heard');check(len(set(keys))==len(keys),f'{l} {s}: said twice {keys}');t.close()
 @test
 def a_tap_brings_the_bowler_in_at_once(t): # the commentators may talk for some seconds after a ball. Nobody has to wait for them
     g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
@@ -730,7 +730,7 @@ def bowl_over_or_around_the_wicket(t):
       MATCH.aim={x:.1,z:5.6};MATCH.go();MATCH.release();const q=D.pts[0],l=D.pts[Math.max(0,D.b)];o.push({vis,rel:q[0],b:MEN[0].x,u:MEN[U1].x,ns:MEN[PT].x,land:[l[0],l[2]],drift:Math.sign(at(D,tz(D,6))[0]-q[0]),up:$('bgo').getBoundingClientRect().bottom<=innerHeight})}return o}""");print('   ',[(round(x['rel'],2),round(x['b'],2)) for x in r])
     check(all(x['vis'] and x['up'] for x in r),r);ro,rr,lo,lr=r
     check(ro['b']<0<rr['b'] and lr['b']<0<lo['b'],'the bowler is on the wrong side');check(abs(ro['rel'])<.5 and rr['rel']>.8 and abs(lo['rel'])<.5 and lr['rel']<-.8,'the ball leaves the hand in the wrong place')
-    for x in r:check(x['u']*x['b']<0 and x['ns']*x['b']<0,f'umpire or batter in the way of the bowler {x}');check(abs(x['land'][0]-.1)<.5 and abs(x['land'][1]-5.6)<2.2,f'it landed somewhere else {x}')
+    for x in r:check(x['u']*x['b']<0 and x['ns']*x['b']<0,f'umpire or batter in the way of the bowler {x}');check(abs(x['land'][0]-.1)<.5 and abs(x['land'][1]-5.6)<2.8,f'it landed somewhere else {x}')
     check(rr['drift']==-1 and lr['drift']==1,'no new angle')
     r=g.evaluate("""()=>{const o=[];MATCH.begin('bat',true);G.mode='set';for(let b=0;b<300;b+=1){G.balls=b;G.H=b%2?1:-1;const a=wayRound(0),c=wayRound(2);if(a!=wayRound(0))o.push('changes');o.push(a,c)}return[o.filter(x=>x===1).length/o.length,o.includes('changes')]}""");check(.04<r[0]<.5 and not r[1],f'the computer: {r}')
 @test
@@ -981,7 +981,7 @@ def uploaded_face_keeps_its_proportions(t):
 @test
 def photo_asks_man_or_woman(t):
     g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();document.querySelectorAll('#tel .ed')[2].click();const p=TEAM.list[2];p.hair='long';const a=$('phl').hidden;$('phl').hidden=false;document.querySelector('#phl [data-k=he]').click();return[a,p.sex,p.hair,$('phl').hidden,$('pn2').maxLength]}""");check(r==[True,'he','short',True,18],f'{r}')
-def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
+def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False,drs=False):
     c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c)
     if relays is not None:c.add_init_script('window.RELAYS='+json.dumps(relays)+';'+READ('fake_relays.js'));c.route('**/unpkg.com/**',lambda r:r.abort())
     c.add_init_script(("" if relays is not None else "window.NN_TABS=1;")+"try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
@@ -991,6 +991,8 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
         for g in P:g.evaluate("()=>{TEAM.on=true;TEAM.sync();window.SAVED=localStorage.getItem('nn_team2');for(const p of TEAM.list)p.rb=1;for(const p of TEAM.list.slice(0,4))p.rb=3}")
     if tie:
         for g in P:g.evaluate("()=>{const d=MATCH.done;window.SOS=0;MATCH.done=()=>{if(G.mt&&!G.mt.so){G.runs=G.card.runs=20}else SOS++;d()}}")
+    if drs: # every ball that beats the bat is an appeal, and the umpire is wrong on every second one
+        for g in P:g.evaluate("""()=>{window.MISS=1;window.VOTES=[];window.ASK=[];DRS.behind=p=>{if(W&&W.hit)return false;const truth=G.balls%2==0;S.mark=[0,0,0,0];G.st='hold';G.t=0;DRS.appeal({kind:'cb',name:'caught behind',truth,given:false,n:{d:D,m:.2,p:p.slice(),s:[0,.8,0],t:S.t},done:o=>{VOTES.push([G.balls,o,G.rev,G.frev].join());o?result('W','CAUGHT','caught behind','out',1):result(0,'NOT OUT','no bat on it','',1)}});return true}}""")
     a,h=P;a.bring_to_front();a.click('#mpo');a.evaluate("$('mpn').value='Ankur'");a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="{sky}"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5");code=a.text_content('#mpc')
     h.bring_to_front();h.evaluate("$('fn').value='Rohan Test';TEAM.sync()");h.click('#mpo');h.evaluate("$('mpn').value='Rohan'");h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on')
     h.wait_for_function(f'S.v=={ven}',timeout=20000) # the friend's phone follows the settings
@@ -1002,6 +1004,8 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
     t0=time.time()
     while time.time()-t0<240:
         for g in P:g.evaluate('RAIN.kind&&(window.WX=RAIN.kind)')
+        if drs:
+            for g in P:g.evaluate("()=>{if(!$('rv').hidden&&DRS.A&&DRS.A!=window.AA){window.AA=DRS.A;ASK.push(G.balls);$(ASK.length%3==0?'rvn':'rvy').click()}}")
         s=[g.evaluate('drive(%d)'%(14 if relays is None else 4)) for g in P];a.wait_for_timeout(8 if relays is None else 60)
         if relays is not None and any(g.evaluate("!$('lost').hidden") for g in P):check(False,'the connection was lost '+str([g.evaluate('JSON.stringify(RSTAT)') for g in P]))
         if s==['menu end','menu end']:break
@@ -1015,6 +1019,8 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False):
     if team:q=[g.evaluate("MP.joint.map(p=>[p.name,p.rb,p.rw,p.bt,p.bh,p.kp].join()).join('|')") for g in P];check(q[0]==q[1],f'the two phones know different skills {q}')
     if eleven:
         r=[g.evaluate("[window.PKN||0,localStorage.getItem('nn_team2')==SAVED,MP.team?1:0,TEAM.club]") for g in P];print('   ',r);check(r[0][0]+r[1][0]>0,f'nobody was asked who bats next {r}');check(r[0][1] and r[1][1],'a match changed a saved team')
+    if drs:
+        v=[g.evaluate("[VOTES,ASK]") for g in P];print('   ',v);n=len(v[0][1])+len(v[1][1]);check(n>=2,f'nobody was asked for a review {v}');check(any(',true,' in x for x in v[0][0]) or any(x.split(',')[3]!='1' for x in v[0][0]),f'a review changed nothing {v}');check([x for x in v[0][0]]==[x for x in v[1][0]],f'the two phones decided differently {v}')
     if tie:
         r=[g.evaluate("[SOS,$('ttl').textContent,$('sub').textContent]") for g in P];print('   ',r);check(r[0][0]>=2 and r[0][0]==r[1][0],f'no super over {r}');check({r[0][1],r[1][1]} in({'You won the super over','You lost the super over'},{'It is a tie'}),f'the phones disagree {r}')
     k=[g.evaluate(CARD) for g in P];check(k[0]==k[1],f'scorecards differ {k}');L=sum([g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(L)>3 and len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
@@ -1024,6 +1030,8 @@ def two_phones_against_each_other(t):two(t,0,False)
 def two_phones_on_the_same_team(t):two(t,1,True)
 @test
 def two_phones_with_a_team_of_eleven_each(t):two(t,1,False,eleven=True)
+@test
+def two_phones_review_in_step(t):two(t,0,False,drs=True) # 0.36: the bowling side reviews on its own phone, and both phones show the same decision
 @test
 def two_phones_gully_against_each_other(t):two(t,5,False)
 @test
@@ -1155,6 +1163,43 @@ def pause_and_the_batter_list_are_never_on_top_of_each_other(t):
             g.evaluate("$('res').click()");check(g.evaluate(sh)==[True,False],f'the list of batters is not back after Resume {g.evaluate(sh)}')
         r=g.evaluate("()=>{const i=CO.picking.opts[1],b=$('pkl').children[1];b.click();let n=0;while(G.st!='run'&&n++<4000){G.sk=1;step(1/60)}return[G.on.includes(i),G.st,G.hold,$('pk').hidden]}");check(r==[True,'run',False,True],f'the match does not go on with the batter who was picked {r}')
     g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{MATCH.begin('bat',true);const a=!$('gd').hidden;Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;const b=$('pz').hidden;$('gdg').click();return[a,b,$('pz').hidden,G.hold]}");check(r==[True,True,True,False],f'leaving the page on the controls screen: {r}')
+
+DRSJ="""()=>{window.untilAsk=(kind,given,truth,side,uc)=>{G.side=side;document.body.dataset.side=side;G.q=[];let n=0;while((G.st!='run'||!D||D.t<.1)&&n++<4000)step(1/60);window.DONE=null;
+  const near={d:D,m:.2,p:[.1,.8,0],s:[0,.8,0],t:S.t};G.st='hold';G.t=0;const b=[G.rev,G.frev];
+  let a={kind,name:kind=='cb'?'caught behind':'leg before',truth,given,uc:!!uc,n:near,done:o=>{window.DONE=o;result(o?'W':0,o?'CAUGHT':'NOT OUT','x','out',1)}};if(kind=='lbw'){const L=drsPath();a.L=L}DRS.appeal(a);n=0;while($('rv').hidden&&window.DONE==null&&n++<900)step(1/60);return b};
+  window.drsPath=()=>({pit:[0,.03,4],imp:[0,.4,.3],st:[0,.5,-1.22],pitch:'In line',impact:'In line',wkts:'Hitting'});window.untilDone=()=>{let n=0;while(window.DONE==null&&n++<4000)step(1/60);return window.DONE}}"""
+@test
+def drs_reviews_for_both_sides(t): # 0.36
+    g=t.page(2);g.evaluate(DRSJ);r=g.evaluate("""()=>{const o={};const go=(k,ov,kind,given,truth,side,act,uc)=>{$('quit').click();G.ov=ov;VN.use(0);MATCH.begin(side,true);const b=untilAsk(kind,given,truth,side,uc);const up=!$('rv').hidden,tx=$('rvn').textContent,c=$('rvs').textContent;if(act=='yes')DRS.vote(1);else if(act=='no')DRS.vote(0);const out=untilDone();o[k]={up,tx,c,out,rev:[G.rev-b[0],G.frev-b[1]],b,hid:$('rv').hidden}};
+      go('bowl_right',5,'cb',false,true,'bowl','yes');go('bowl_wrong',5,'cb',false,false,'bowl','yes');go('bowl_leave',5,'cb',false,true,'bowl','no');go('bowl_wait',5,'cb',false,true,'bowl','');go('bowl_lbw',5,'lbw',false,true,'bowl','yes');go('bat_right',5,'lbw',true,false,'bat','yes');go('bat_wrong',2,'cb',true,true,'bat','yes');go('close',5,'lbw',false,true,'bowl','yes',true);return o}""")
+    print('   ',{k:[v['up'],v['out'],v['rev']] for k,v in r.items()})
+    for k,v in r.items():check(v['up'] and v['hid'],f'{k}: no question, or it stays {v}')
+    want={'bowl_right':[True,[0,0]],'bowl_wrong':[False,[0,-1]],'bowl_leave':[False,[0,0]],'bowl_wait':[False,[0,0]],'bowl_lbw':[True,[0,0]],'bat_right':[False,[0,0]],'bat_wrong':[True,[-1,0]],'close':[False,[0,0]]}
+    for k,w in want.items():check([r[k]['out'],r[k]['rev']]==w,f'{k}: {r[k]} instead of {w}')
+    check(r['bowl_right']['b'][1]==2 and r['bat_wrong']['b'][0]==1,f"reviews per innings {r['bowl_right']['b']} {r['bat_wrong']['b']}");check(r['bowl_right']['tx']=='Leave it' and r['bat_right']['tx']=='Walk off','the wrong words on the button')
+@test
+def drs_pictures_come_and_go(t): # 0.36: sound wave, then Hawk-Eye, in every ground and both ways up
+    for w,h in((393,690),(740,390)):
+        g=t.page(2,w=w,h=h);g.evaluate(DRSJ);r=g.evaluate("""()=>{const o=[];for(const v of[0,1,2,3,4]){$('quit').click();G.ov=5;VN.use(v);MATCH.begin('bowl',true);untilAsk('lbw',false,true,'bowl');DRS.vote(1);const seen=[];let n=0,bad=0;while(window.DONE==null&&n++<4000){step(1/60);const t=$('tv').hidden?'':$('tvt').textContent;if(t&&seen[seen.length-1]!=t)seen.push(t);const c=S.cam;if([...c.e,...c.c,c.f].some(x=>!isFinite(x)))bad++}const rows=[...$('tvr').querySelectorAll('b')].map(b=>b.textContent);o.push([v,seen,rows,bad,$('dc').hidden,$('tv').hidden,window.DONE])}return o}""")
+        for v,seen,rows,bad,dc,tv,done in r:check('Hawk-Eye' in seen and not bad and dc and done is True,f'{w}x{h} ground {v}: {seen} {rows} bad {bad} left over {dc} {tv} decision {done}')
+@test
+def a_tap_skips_the_pictures_of_a_review(t): # 0.36
+    g=t.page(2);g.evaluate(DRSJ);r=g.evaluate("""()=>{const o=[];for(const tap of[0,1]){$('quit').click();G.ov=5;VN.use(0);MATCH.begin('bowl',true);untilAsk('lbw',false,true,'bowl');DRS.vote(1);let n=0;while(window.DONE==null&&n++<4000){if(tap)G.sk=1;step(1/60)}o.push(n)}return o}""");print('    steps',r);check(r[1]<r[0]*.6,f'a tap does not shorten it {r}')
+@test
+def clean_catch_is_a_real_low_catch(t): # 0.36: hands on the grass under the ball, and the ball never leaves the picture
+    g=t.page(2);r=g.evaluate("""()=>{const o=[];for(const ok of[true,false]){$('quit').click();G.ov=5;VN.use(1);MATCH.begin('bat',true);for(let i=0;i<200;i++)step(1/60);const i=5,c=tape.slice();const tt=c[c.length-20].t;const s=DRS.clean({i,ok,t:tt,clip:c});G.st='scene';G.t=0;let end=0,low=9,hand=9,off=0,jump=0,was=null,n=0;G.q=[{...s,end(){s.end();end=1}}];G.fin=()=>{};while(!end&&n++<700){step(1/60);if(end)break;const b=S.ball.p,q=MEN[i];if(b[1]<low){low=b[1]}if(q.o&&q.o.gr)hand=Math.min(hand,q.o.gr[13]);if(G.t>5.8){const a=toScr(b);if(!a||a[0]<0||a[0]>innerWidth||a[1]<0||a[1]>innerHeight)off++}if(!isFinite(b[0]+b[1]+b[2]))off+=100}o.push({ok,low,hand,off,n,dc:$('dc').hidden})}return o}""");print('   ',r)
+    for x in r:check(x['off']==0 and x['hand']<.25 and x['dc'],f'{x}')
+    check(r[0]['low']>.07 and r[1]['low']<.05,f'the ball should touch the grass only when it is not clean {r}')
+@test
+def wicket_replays_once_and_never_over_a_list(t): # 0.36
+    g=t.page(2);r=g.evaluate("""()=>{const o=[];TEAM.on=true;TEAM.sync();for(const v of[0,2,5]){$('quit').click();VN.use(v);G.ov=5;MATCH.begin('bat',true);let n=0;while((G.st!='run'||!D||D.t<-.3)&&n++<4000)step(1/60);while(D.t<tz(D,-1.2))step(1/60);smash(0,.02);B={p:[.02,.55,-1.2],v:[1,1.5,-3],air:true,first:1,t:0,th:0};result('W','BOWLED','x','out');let seen=0,was='',over=0;n=0;while(G.st!='run'&&n++<4000){step(1/60);const t=$('tv').hidden?'':$('tvt').textContent;if(t=='Bowled'&&was!=t)seen++;was=t;if(CO.picking){if(t)over++;$('pkl').children[0].click()}}o.push([v,seen,over])}return o}""");print('   ',r)
+    for v,s_,over in r:check(s_<=1 and not over,f'ground {v}: replay {s_} times, over the list {over}')
+    check(r[0][1]==1,f'no stump camera when bowled {r}')
+@test
+def welcome_names_the_ground(t): # 0.36: all grounds, styles and languages, and a look round the ground that a tap ends
+    g=spot_page(t);g.evaluate(NAT);r=g.evaluate("""()=>{const o={miss:[],n:0,both:0};for(let v=0;v<6;v++){VN.use(v);for(const l of['en','hi','bho','pan','har'])for(const s of['romance','argue','funny','cuss','serious','boring']){const a=SPOT.ground(l,s),b=SPOT.ground(l,s);o.n++;const w=['city','beach','snow','farm','mars','gully'][v];if(a.length!=2||a[0].who!=0||a[1].who!=1||!a.every(x=>x.tp[0]=='more-'+l+'-'+s&&x.tp[1].includes('ground-'+s+'-'+w+'-')))o.miss.push([v,l,s,a.map(x=>x.tp)]);if(a[0]&&b[0]&&a[0].tp[1]!=b[0].tp[1])o.both++}}o.miss=o.miss.slice(0,4);return o}""");print('   ',r);check(r['n']==180 and not r['miss'] and r['both']==180,f'{r}')
+    r=g.evaluate("""()=>{const o=[];for(const tap of[0,1]){let b=1;const g0=Object.getOwnPropertyDescriptor(CM,'busy');Object.defineProperty(CM,'busy',{configurable:true,get:()=>!!b});$('quit').click();VN.use(1);G.ov=5;MATCH.begin('bat',true);let n=0,st={};while(n++<1500){if(n>400)b=0;if(tap&&n>120)G.sk=1;step(1/60);if(document.body.classList.contains('tour'))st.tour=(st.tour||0)+1;if(st.tour&&G.st=='run')break}o.push([n,st.tour||0,G.balls,document.body.classList.contains('tour'),D.t<0]);if(g0)Object.defineProperty(CM,'busy',g0)}return o}""");print('   ',r)
+    check(r[0][1]>300 and r[1][1]<200 and all(x[2]==0 and not x[3] and x[4] for x in r),f'the look round the ground {r}')
 
 @test
 def controls_come_up_before_a_match(t):

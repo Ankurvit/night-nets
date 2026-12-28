@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.36.0 (2026-12-29)
+
+**DRS and Hawk-Eye**
+
+- DRS for the bowling side. If the umpire says not out to a shout for leg before or caught behind, you can review it. You have 15 seconds.
+- Two reviews in each innings from 5 overs up, one in shorter matches. You only lose a review if you were wrong, and an umpire's call lets you keep it. The gully has no reviews.
+- First a close look at bat and ball with the sound wave, then Hawk-Eye: where it pitched, where it hit, and whether it was hitting the stumps.
+- Reviews work in matches with a friend too. Each side decides on its own phone.
+- Caught behind is new: a thin edge to the keeper, and the umpire does not always hear it.
+- Low catches look real. The fielder dives, gets both hands under the ball and holds it up. The third umpire looks from two sides and stops the picture as the ball arrives.
+- Slow motion replays when somebody is bowled, stumped, or out to a great catch. A tap skips them.
+- Before the first ball you get a look round the ground, while the commentators name it and say what they love about it. In all five languages and all six styles.
+
 ## 0.35.0 (2026-12-28)
 
 **It looks like TV**
