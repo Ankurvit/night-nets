@@ -38,4 +38,4 @@ const STRIP=(()=>{const el=i=>document.getElementById(i),R=Math.random;let box=n
     if(G.st=='field'){if(was!=null&&RN.done>was)home(f&&spare_last<.45);was=RN.done;spare_last=RN.on?spare_():9;calls()}}
   let spare_last=9;
   return{frame,pressed,friend,shout,warm,where,active,spare:spare_,another,tint,need,ballIn,last:'',N,get said(){return said},get homes(){return homeN}}})();
-//@0.34.0
+//@0.35.0

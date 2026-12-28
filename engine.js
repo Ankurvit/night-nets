@@ -83,11 +83,12 @@ vec3 brdf(vec3 alb,vec3 N,vec3 V,vec3 L,float r,vec3 F0,float w){vec3 h=normaliz
  return alb*d+F*D(nh,r)*nlc*.25*3.1416/((nlc*(1.-k)+k)*(nv*(1.-k)+k));}
 vec3 lit(vec3 alb,vec3 N,vec3 P,float r,float metal,float ao,float sh,float wrap){
  vec3 V=normalize(uEye-P);vec3 F0=mix(vec3(.04),alb,metal);vec3 A=alb*(1.-metal);
- vec3 c=brdf(A,N,V,L0,r,F0,wrap)*vec3(1.85,1.74,1.58)*sh;
+ bool sun=uV>0&&uV!=4; // one sun outdoors: it does the work, and what it does not reach is lit by the sky. At night four towers, the two behind the players are strongest
+ vec3 c=brdf(A,N,V,L0,r,F0,wrap)*(sun?(uV==3||uV==6?vec3(3.05,2.52,1.86):vec3(2.85,2.62,2.26)):vec3(1.98,1.88,1.74))*sh;
  float s2=mix(1.,sh,.25)*mix(ao,1.,.35);
- c+=brdf(A,N,V,normalize(L1),r,F0,wrap)*vec3(1.02,.74,.52)*s2;
- c+=brdf(A,N,V,normalize(L2),r,F0,wrap)*vec3(.58,.66,.86)*s2;
- c+=brdf(A,N,V,normalize(L3),r,F0,wrap)*vec3(.55,.60,.74)*s2;
+ c+=brdf(A,N,V,normalize(L1),r,F0,wrap)*(sun?vec3(.34,.30,.26):vec3(.80,.60,.46))*s2;
+ c+=brdf(A,N,V,normalize(L2),r,F0,wrap)*(sun?vec3(.24,.30,.42):vec3(.78,.90,1.18))*s2;
+ c+=brdf(A,N,V,normalize(L3),r,F0,wrap)*(sun?vec3(.24,.30,.42):vec3(.74,.82,1.02))*s2;
  vec3 amb=mix(vec3(.11,.14,.075),vec3(.30,.33,.46),N.y*.5+.5);
  c+=A*amb*ao;if(uV>0)c+=A*ao*(uV==1?vec3(.26,.29,.32):uV==2?vec3(.20,.24,.32):uV==3?vec3(.28,.20,.11):uV==5?vec3(.24,.22,.19):uV==6?vec3(.25,.19,.15):vec3(.19,.085,.045));
  vec3 R=reflect(-V,N);float f=pow(1.-max(dot(N,V),0.),5.);
@@ -319,7 +320,7 @@ void main(){vec3 c=texture(uA,vU).rgb;
   float z0=lz(vU);if(z0<140.){float R0=z0<14.?.34:.34+.05*(z0-14.);float rp=clamp(R0/(z0*uTf*2.),.0025,.09);float an=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))*6.2832,oc=0.;for(int i=0;i<10;i++){float f=(float(i)+.5)/10.,t=an+float(i)*2.4;vec2 q=vec2(cos(t)/uAsp,sin(t))*rp*sqrt(f);float d=z0-lz(vU+q),d2=z0-lz(vU-q);float s=max(d,0.)+max(d2,0.);float e=d+d2;oc+=smoothstep(.02*R0*3.,.55*R0,e)*smoothstep(3.2*R0,1.0*R0,s);}c*=1.-.62*oc/10.;}}
  if(uDof.y>0.||uFar>0.){float k=coc(vU);vec4 b=texture(uBlur,vU);c=mix(c,b.rgb/max(b.a,1e-4),k);}
  if(uHz.w>0.){float zz=lz(vU);if(zz<390.)c=mix(c,uHz.rgb,1.-exp(-max(zz-18.,0.)*uHz.w));}
- c+=texture(uBloom,vU).rgb*.085;
+ c+=texture(uBloom,vU).rgb*mix(.125,.075,uDay);
  if(uPour>0.){if(uStorm>.5){vec2 p=vec2(vU.x*uAsp,vU.y)*3.;float n=vn(p*vec2(1.,2.2)+vec2(uTime*2.3,uTime*.2))*.5+vn(p*vec2(2.3,5.)+vec2(uTime*4.4,0.))*.3+vn(p*vec2(6.,14.)+vec2(uTime*9.,0.))*.2;c=mix(c,vec3(1.05,.44,.19)*(.55+.8*n),uPour*(.42+.55*n));}
   else{float s=0.;for(int i=0;i<4;i++){float k=1.+float(i)*.65;vec2 p=vec2(vU.x*uAsp+vU.y*.10,vU.y)*vec2(46.*k,1.15*k);float id=floor(p.x),r=hs(vec2(id,float(i)));float y=fract(p.y+uTime*(1.7+.5*r)+r*7.);float w=smoothstep(.5,.12,abs(fract(p.x)-.5)*1.5);s+=w*smoothstep(0.,.05,y)*smoothstep(.20,.06,y)*step(.35,r)/(1.+float(i)*.5);}c=mix(c,vec3(.34,.38,.44)*max(.5,dot(c,vec3(.8))),uPour*.22);c+=vec3(.50,.56,.66)*s*uPour*.55;}}
  if(uAir.y>0.){vec2 p=vec2(vU.x*uAsp,vU.y)*3.;float t=uAir.z,n=vn(p*vec2(1.,2.6)+vec2(mod(t*1.9,200.),t*.05))*.55+vn(p*vec2(2.4,7.)+vec2(mod(t*4.1,200.),0.))*.45;if(uStorm>.5)c=mix(c,vec3(.62,.33,.15)*(.6+.7*n),uAir.y*(.14+.22*n));else c=mix(c,vec3(.66,.58,.46)*max(.35,dot(c,vec3(.6))),uAir.y*.16*smoothstep(.45,.85,n));}
@@ -341,4 +342,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
-//@0.34.0
+//@0.35.0

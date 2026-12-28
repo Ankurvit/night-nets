@@ -17,13 +17,13 @@ const GUIDE=(()=>{const el=i=>document.getElementById(i);
   const BAT=[['swipe','Swipe','as the ball lands. It goes where you swipe'],['tap','Tap','to defend'],['loft','Loft or Ground','hit it in the air, or keep it down'],['twice','Double tap early','to step out to the ball'],['down','Swipe down','straight for a scoop, curved for a sweep'],['run','Run, Back, Dive','tap Run to run. Dive if it is close']],
     BOWL_=[['pitch','Drag on the pitch','to choose where the ball lands'],['spin','Swing or spin','pick the type of ball'],['speed','Speed and side','how fast, over or around'],['field','Field','attack, normal, spread or your own'],['go','Tap Bowl','to start the bar'],['bar','Tap in the middle','stop the bar there for your best ball']];
   let then=null;const row=([k,b,s])=>`<li><svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg><div><b>${b}</b><span>${s}</span></div></li>`;
-  function open(f,again){then=f||null;el('gdg').textContent=again?'Back to the match':'Start playing';el('gdc').checked=store('nn_ctl')!==0;el('gd').hidden=false;el('gdr').scrollTop=0;el('gdg').focus({preventScroll:true})}
-  function done(go){if(el('gd').hidden)return;store('nn_ctl',el('gdc').checked?1:0);el('gd').hidden=true;const f=then;then=null;if((go||G.st!='menu')&&f)f()}
-  // runs f at once if the player has switched the screen off
-  const before=f=>store('nn_ctl')===0?f():open(f);
+  function open(f,again){then=f||null;el('gdg').textContent=again?'Back to the match':'Start playing';el('gd').hidden=false;el('gdr').scrollTop=0;el('gdg').focus({preventScroll:true})}
+  function done(go){if(el('gd').hidden)return;el('gd').hidden=true;const f=then;then=null;if((go||G.st!='menu')&&f)f()}
+  // it comes up before every match. Only the automatic tests, which drive the browser by themselves, may pass it by
+  const skip=()=>!!navigator.webdriver&&store('nn_ctl')===0,before=f=>skip()?f():open(f);
   // straight after the toss: the first ball waits until the button is tapped
-  function first(){if(store('nn_ctl')===0)return;G.hold=true;CM.pause(true);open(()=>{G.hold=false;CM.pause(false);audio();AC?.resume()})}
+  function first(){if(skip())return;G.hold=true;CM.pause(true);open(()=>{G.hold=false;CM.pause(false);audio();AC?.resume()})}
   function init(){el('gdb').innerHTML=BAT.map(row).join('');el('gdw').innerHTML=BOWL_.map(row).join('');el('gdg').onclick=()=>done(true);el('gdx').onclick=()=>done(false);el('pzc2').onclick=()=>open(null,true);
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('gd').hidden){e.preventDefault();e.stopImmediatePropagation();done(false)}},true)}
   return{init,open,before,first,get on(){return!el('gd').hidden}}})();
-//@0.34.0
+//@0.35.0

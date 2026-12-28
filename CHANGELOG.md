@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.35.0 (2026-12-28)
+
+**It looks like TV**
+
+- A clear screen. The score is in one corner, sound and pause in the other. Run and Back come up when you have hit the ball, and Loft and Ground go away while you run.
+- Commentary and the way back to the main menu are in Pause now.
+- TV cameras. While the bowler waits for the commentators, the picture cuts to him, to your batter, to the view from behind the bowler, or to the whole ground. A tap still brings him in at once.
+- Real light. In the sun every player has a bright side and a shaded side, with stronger shadows. At night the towers behind the players make them stand out.
+- Big moments. FOUR, SIX and every wicket sweep across the screen, the camera gives a kick, and a six sets off fireworks over the stand.
+- Phones that ask for less movement get no camera cuts, no kick and no fireworks. Slow phones get smaller fireworks.
+- Fixed: the Pause screen and the list for the next batter could open on top of each other. Now you see one at a time, and the list is back when you tap Resume.
+- The controls screen comes up before every match. The checkbox is gone.
+
 ## 0.34.0 (2026-12-28)
 
 **Match talk in every style**

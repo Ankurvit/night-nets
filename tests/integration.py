@@ -252,6 +252,34 @@ def a_tap_brings_the_bowler_in_at_once(t): # the commentators may talk for some 
       const one=tap=>{let n=0;while(G.st!='run'&&n++<2400)step(1/60);const b=G.balls;n=0;while(G.balls==b&&n++<2400)step(1/60);let w=0;while(!(G.q[0]&&G.q[0].d==8)&&G.st!='run'&&w++<2400)step(1/60);w=0;while(G.st!='run'&&w++<1200){step(1/60);if(tap&&w==30)$('gl')?0:0,dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}return+(w/60).toFixed(1)};
       o.wait=one(false);o.tap=one(true);return o}""");print('   ',r);check(r['wait']>2,f'the bowler does not wait {r}');check(r['tap']<1.2,f'a tap does not bring the bowler in {r}')
 @test
+def the_screen_only_shows_what_you_can_use(t): # 0.35: a clear picture
+    g=t.page(2,team=True);see="i=>{const e=document.getElementById(i);const r=e.getBoundingClientRect(),c=getComputedStyle(e);let o=1;for(let q=e;q;q=q.parentElement)o*=+getComputedStyle(q).opacity;return c.display!='none'&&c.visibility!='hidden'&&r.width>0&&o>.5}"
+    g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';G.ov=5;G.diff=3;MATCH.begin('bat',true);let n=0;while((G.st!='run'||!D||D.t<-.4)&&n++<3000)step(1/60)}");g.wait_for_timeout(400)
+    a={k:g.evaluate(see,k) for k in('legs','shot','rad','pau','top','com2','ext')};print('    ball on its way',a);check(a['shot'] and a['rad'] and a['pau'] and a['top'],f'missing {a}');check(not a['legs'] and not a['com2'] and not a['ext'],f'in the way {a}')
+    check(g.evaluate("()=>{for(let k=0;k<30;k++){let n=0;while((G.st!='run'||!D||D.t<-.4||CO.picking)&&n++<4000){if(CO.picking)$('pkl').children[0].click();step(1/60)}const T=tz(D,.3);while(D.t<T-.1)step(1/60);swing(60);n=0;while(G.st=='run'&&n++<120)step(1/60);step(1/60);if(G.st=='field')return true}return false}"),'no ball was hit into the field');g.wait_for_function("document.body.dataset.ph=='field'",timeout=60000);g.wait_for_timeout(700)
+    for _ in range(40):
+        b={k:g.evaluate(see,k) for k in('legs','shot')}
+        if b['legs'] and not b['shot']:break
+        g.wait_for_timeout(500)
+    print('    after the hit',b,g.evaluate('G.st'));check(b['legs'] and not b['shot'],f'after the hit {b}')
+    # nothing lies on top of anything else, and the score never runs under the two buttons
+    for w,h in((360,640),(390,844),(320,568),(844,390)):
+        g.set_viewport_size({'width':w,'height':h});g.wait_for_timeout(150);q=g.evaluate("()=>{const R=i=>document.getElementById(i).getBoundingClientRect(),a=R('top'),p=R('pau'),m=R('mute');return[a.right,Math.min(p.left,m.width?m.left:9999),p.width,p.height,innerWidth-p.right]}");check(q[0]<=q[1]+1,f'{w}x{h}: the score lies under the buttons {q}');check(q[2]>=44 and q[3]>=44 and q[4]>=0,f'{w}x{h}: pause is hard to hit {q}')
+    # commentary is in the pause screen
+    g.set_viewport_size({'width':390,'height':844});g.evaluate('hold(true)');check(g.evaluate(see,'pzcm'),'no Commentary button in Pause');g.click('#pzcm');g.wait_for_timeout(300);check(g.evaluate("()=>!$('com').hidden"),'Commentary did not open from Pause')
+@test
+def tv_cameras_cut_back_before_the_ball(t): # 0.35: the pictures between the balls never cost the batter a ball
+    g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+    r=g.evaluate("""()=>{const o={bad:[],shots:{},balls:0};window.CHATFREE=0;VN.use(0);RAIN.sky='sunny';G.ov=20;G.diff=3;REC.say=()=>new Promise(()=>{});CM.st.on=true;REC.has=()=>true;CM.st.style='romance';CM.st.lang='en';
+      for(const v of[0,1,2,3,4,5]){VN.use(v);MATCH.begin('bat',true);let b=0,n=0,was='',live=0;while(b<5&&n++<60*150){const q=G.balls;step(1/60);if(TVC.on&&TVC.on!=was)o.shots[v+TVC.on]=1;was=TVC.on;if(G.balls!=q){b++;o.balls++}const c=S.cam;if([...c.e,...c.c,c.f].some(x=>!isFinite(x)))o.bad.push([v,'not a number']);if(G.st=='run'){live+=1/60;if(TVC.on)o.bad.push([v,'a TV picture while the ball is on']);if(D&&D.t>-1.2&&D.t<0&&G.side=='bat'&&hypot(c.e[0],c.e[2])>9)o.bad.push([v,'camera far away as the bowler comes in',c.e])}}if(v==5&&Object.keys(o.shots).some(k=>/5(end|wide)/.test(k)))o.bad.push('a wide shot through the houses')}o.shots=Object.keys(o.shots);o.bad=o.bad.slice(0,5);return o}""")
+    print('   ',r);check(not r['bad'],f"{r['bad']}");check(len(r['shots'])>=8,f"hardly any TV pictures {r['shots']}")
+@test
+def big_moments_sweep_across_and_go(t): # 0.35
+    g=t.page(2);r=g.evaluate("""async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));VN.use(0);RAIN.sky='sunny';for(const[k,r,t]of[['four',4,'FOUR'],['six',6,'SIX'],['out','W','CAUGHT'],['none',1,'ONE']]){MATCH.begin('bat',true);for(let i=0;i<60;i++)step(1/60);B={p:[0,5,60],v:[0,0,0],t:0};G.st='field';result(r,t,'sub','big');const e=$('mm');o[k]=[e.className,e.children[2].textContent,$('msg').firstChild.textContent,S.kick>0];await w(2000);o[k].push(e.className);S.kick=S.kick||0}
+      for(let i=0;i<90;i++)step(1/60);o.kick=S.kick;return o}""");print('   ',r)
+    for k,x in(('four','FOUR'),('six','SIX'),('out','CAUGHT')):check(r[k][0]=='on '+k and r[k][1]==x and r[k][2]==x and r[k][3] and r[k][4]=='',f'{k} {r[k]}')
+    check('on ' not in r['none'][0] or r['none'][1]!='ONE',f"a single is no big moment {r['none']}");check(r['kick']<.02,f"the camera keeps shaking {r['kick']}")
+@test
 def the_match_comes_first(t): # Ankur, 27 December: too much chatting, talk about the game in progress
     # two overs in real time, in different styles. Nearly every ball is talked about, stories and facts stay in the breaks, and the bowler waits for the commentators
     for l,s in(('hi','funny'),('en','serious'),('en','romance'),('hi','cuss')):
@@ -845,7 +873,7 @@ def sharma_sir_class_opens_from_the_home_screen(t):
     for _ in range(2):g.click('#sip')
     lv=g.evaluate("SIR.cfg.lv");g.click('#sig');r=g.evaluate("()=>{run(1);return{v:S.v,lv:G.diff,n:SIR.cfg.n,lang:SIR.cfg.lang,on:SIR.on,men:MEN.filter(q=>q.on).map(q=>q.i),rain:S.wet||0,mt:!!G.mt,mp:!!G.mp,rnm:getComputedStyle($('rnm')).display,rn:getComputedStyle($('rn')).display}}")
     check(r['on'] and r['v']==6 and r['lv']==lv and r['n']==12 and r['lang']=='en',f'the class started wrongly {r}');check(r['men']==[0,10],f'only the bowler and Sharma Sir should be there {r["men"]}');check(r['rain']==0 and not r['mt'] and not r['mp'] and r['rnm']=='none' and r['rn']=='none',f'rain, a match or runs in the class {r}')
-    g.click('#ext');g.click('#xpm');r=g.evaluate("[S.v,G.diff,SIR.on,document.body.className,document.body.dataset.cls||'']");check(r==[v,d,False,'menu',''],f'leaving the class did not put things back {r}')
+    g.click('#pau');g.click('#pq');r=g.evaluate("[S.v,G.diff,SIR.on,document.body.className,document.body.dataset.cls||'']");check(r==[v,d,False,'menu',''],f'leaving the class did not put things back {r}')
     g.reload();g.wait_for_function(WAIT,timeout=120000);check(g.evaluate("(document.getElementById('nets').click(),SIR.cfg.lv)")==lv,'the level was forgotten')
 @test
 def sharma_sir_says_what_he_saw(t):
@@ -1115,6 +1143,20 @@ def the_game_opens_in_one_go(t):
     c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c);ask=[];nav=[];c.on('request',lambda r:ask.append(r.url.split('/')[-1]))
     c.on('request',lambda r:r.is_navigation_request() and nav.append(1));t.page(2,ctx=c);check(len(nav)==1,f'the page loaded {len(nav)} times');again=[x for x in ask if '&r=' in x];check(not again,f'asked for again: {again[:4]}')
 @test
+def pause_and_the_batter_list_are_never_on_top_of_each_other(t):
+    for v in(2,5):
+        g=t.page(2,w=393,h=690)
+        g.evaluate("v=>{CM.st.on=false;TEAM.on=true;TEAM.sync();VN.use(v);G.ov=5;MATCH.begin('bat',true);for(let k=0;k<6&&!CO.picking;k++){let n=0;while(G.st!='run'&&n++<4000)step(1/60);result('W','BOWLED','x','out');n=0;while(!CO.picking&&G.st!='run'&&n++<4000)step(1/60)}}",v)
+        sh="()=>['pk','pz'].map(i=>$(i).offsetParent!==null||getComputedStyle($(i)).display!='none'&&!$(i).hidden)"
+        check(g.evaluate(sh)==[True,False],f'the list of batters did not come up {g.evaluate(sh)}')
+        for how in("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden","hold(true)"):
+            g.evaluate("()=>{%s}"%how);check(g.evaluate(sh)==[False,True],f'the pause screen and the list of batters are both open {g.evaluate(sh)}')
+            hit=g.evaluate("()=>{const r=$('res').getBoundingClientRect(),e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e&&e.id}");check(hit=='res',f'something lies over Resume: {hit}')
+            g.evaluate("$('res').click()");check(g.evaluate(sh)==[True,False],f'the list of batters is not back after Resume {g.evaluate(sh)}')
+        r=g.evaluate("()=>{const i=CO.picking.opts[1],b=$('pkl').children[1];b.click();let n=0;while(G.st!='run'&&n++<4000){G.sk=1;step(1/60)}return[G.on.includes(i),G.st,G.hold,$('pk').hidden]}");check(r==[True,'run',False,True],f'the match does not go on with the batter who was picked {r}')
+    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{MATCH.begin('bat',true);const a=!$('gd').hidden;Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;const b=$('pz').hidden;$('gdg').click();return[a,b,$('pz').hidden,G.hold]}");check(r==[True,True,True,False],f'leaving the page on the controls screen: {r}')
+
+@test
 def controls_come_up_before_a_match(t):
     # batting on the left and bowling on the right, after the toss and before the first ball. It can be switched off, and opened again from the pause screen
     for w,h in((390,740),(360,600),(844,390)):
@@ -1122,15 +1164,15 @@ def controls_come_up_before_a_match(t):
         check(r['on'] and not r['toss'],f'{w}: no controls before the first ball {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[6,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
         for x in('Swipe','defend','Double tap','scoop','Loft','Drag on the pitch','Field','middle'):check(x in r['txt'],f'{x} is not explained')
         r=g.evaluate("()=>{const a=[G.hold,G.t];$('gdg').click();return[a[0],$('gd').hidden,G.hold,document.body.className]}");check(r==[True,True,False,'play'],f'the match does not wait for the button, or does not go on after it {r}');t.close()
-    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{MATCH.begin('bat',true);$('gdc').checked=false;$('gdg').click();$('quit').click();MATCH.begin('bat',true);return[$('gd').hidden,G.hold]}");check(r==[True,False],f'it came back after it was switched off {r}')
-    r=g.evaluate("()=>{$('ts').hidden=true;MATCH.begin('bat',true);$('pau').click();$('pzc2').click();const q=$('pzc2').getBoundingClientRect(),z=$('res').getBoundingClientRect(),a=!$('gd').hidden&&!$('gdc').parentElement.hidden&&q.top>=z.bottom&&q.bottom<innerHeight*.45&&/controls/.test($('pzc2').textContent);$('gdg').click();return[a,$('gd').hidden,!$('pz').hidden]}");check(r==[True,True,True],f'Pause, Controls: {r}');t.close()
+    g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{const o=[];for(let i=0;i<3;i++){MATCH.begin('bat',true);o.push($('gd').hidden);$('gdg').click();$('quit').click()}Object.defineProperty(navigator,'webdriver',{get:()=>false});store('nn_ctl',0);MATCH.begin('bat',true);o.push($('gd').hidden);return[o,!!$('gdc'),$('gd').querySelectorAll('input').length]}");check(r==[[False]*4,False,0],f'the controls do not come up before every match, or can be switched off {r}')
+    r=g.evaluate("()=>{$('ts').hidden=true;MATCH.begin('bat',true);$('gdg').click();$('pau').click();$('pzc2').click();const q=$('pzc2').getBoundingClientRect(),z=$('res').getBoundingClientRect(),a=!$('gd').hidden&&q.top>=z.bottom&&q.bottom<innerHeight*.45&&/controls/.test($('pzc2').textContent);$('gdg').click();return[a,$('gd').hidden,!$('pz').hidden]}");check(r==[True,True,True],f'Pause, Controls: {r}');t.close()
     g=t.page(2,store={'nn_ctl':1});g.evaluate("$('mpo').click()");check(g.evaluate("[$('gd').hidden,$('mp').hidden]")==[True,False],'the controls come before the multiplayer screen')
 @test
 def controls_come_up_on_every_way_into_a_match(t):
     # the daily challenge, a friend's challenge and a match that is continued. The match starts only after the button, and the tick box can be switched on again from the pause screen
     g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{$('day').click();$('dyg').click();const a=[!$('gd').hidden,document.body.className.includes('menu')];$('gdg').click();return[...a,document.body.className]}");check(r==[True,True,'play'],f'daily challenge: {r}');t.close()
     g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{TEAM.on=true;TEAM.sync();G.ov=5;MATCH.begin('bat',true);G.runs=G.card.runs=23;G.balls=G.card.balls=7;save();$('quit').click();menuUI();$('rs').click();const a=[!$('gd').hidden,document.body.className.includes('menu')];$('gdg').click();return[...a,document.body.className,G.runs,G.balls]}");check(r==[True,True,'play',23,7],f'continued match: {r}')
-    r=g.evaluate("()=>{store('nn_ctl',0);$('pau').click();$('pzc2').click();const a=$('gdc').checked;$('gdc').checked=true;$('gdg').click();return[a,store('nn_ctl'),$('pz').hidden]}");check(r==[False,1,False],f'switching it on again: {r}')
+    r=g.evaluate("()=>{$('pau').click();$('pzc2').click();const a=!$('gd').hidden;$('gdg').click();return[a,$('gd').hidden,$('pz').hidden]}");check(r==[True,True,False],f'the controls from the pause screen: {r}')
 def pair(t,relays=None,store=None,on='cc'):
     # two phones. Each keeps its own notes about the match, also after its page has been loaded again
     c=t.b.new_context(viewport={'width':390,'height':740});t.open.append(c)
