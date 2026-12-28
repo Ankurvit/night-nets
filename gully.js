@@ -77,8 +77,8 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
   const thud=sp=>hitS(420,clamp(sp/40,.05,.5),.07,'lowpass');
   function smashGlass(p,k){hitS(5200,1.0,.35);hitS(3400,.8,.18);for(let i=0;i<8;i++)setTimeout(()=>tone(2200+random()*2600,.10,.12,1800,'triangle'),i*45+random()*60);for(let i=0;i<34;i++)dust.push([p[0]+k*.05,p[1]+(random()-.5)*.6,p[2]+(random()-.5)*.6,k*random()*2.6,random()*1.6,(random()-.5)*2,.9,.03,1.2,1.35,1.5])}
   // what the ball did, turned into a score. True when the ball is over
-  function done(B){const e=B.ev,e0=B.side||1;if(!e)return false;B.ev=null;if(e=='glass'){B.glass=1;RN.on=false;result('W','BROKEN GLASS',B.win.car?'the car windscreen is gone':'that was somebody\'s window','out');return true}
-    if(e=='house'){B.gone=1;B.side=e0;S.ball.on=0;RN.on=false;result('W','IN THE HOUSE','over the wall, and now you have to fetch it','out');return true}
+  function done(B){const e=B.ev,e0=B.side||1;if(!e)return false;B.ev=null;if(e=='glass'){B.glass=1;RN.on=false;/* into a home is a dot ball, every time. The car is nobody's home */if(B.win.car)result('W','BROKEN GLASS','the car windscreen is gone','out');else{RN.done=0;result(0,'BROKEN GLASS','inside somebody\'s home. Dot ball','')};return true}
+    if(e=='house'){B.gone=1;B.side=e0;S.ball.on=0;RN.on=false;RN.done=0;result(0,'IN THE HOUSE','dot ball, and now you have to fetch it','');return true}
     if(e=='six'){RN.on=false;B.back?dead():result(6,'SIX','out onto the main road','big');return true}
     if(e=='four'){RN.on=false;B.back?dead():result(4,'FOUR','all the way to the end of the lane','big');return true}
     if(e=='naali'){B.inNaali=1;hitS(700,.6,.25,'lowpass');tone(300,.15,.2,120);for(let i=0;i<22;i++)dust.push([B.p[0],.08,B.p[2],(random()-.5)*1.2,1+random()*1.8,(random()-.5)*1.2,.6,.05,.10,.13,.07]);const r=B.back?0:RN.done;RN.on=false;result(r,'IN THE NAALI',r?r+(r>1?' runs':' run')+', and it needs drying':'somebody has to fish it out','');return true}}
@@ -142,4 +142,4 @@ const GLY=(()=>{const el=i=>document.getElementById(i),X=5.2,Z0=-11,Z1=46,TOP=6.
   function visit(q){const m=G.mt,o=floor((G.balls-1)/6),k=(G.balls-1)%6;if(k!=2||G.balls>=G.max||G.wk>=G.wmax)return;const sd=m&&m.rn&&m.rn.gw||0,L=['aunty','scooter','dog','mum'],e=L[(sd+o+(m?m.inn-1:0)*2)%4];gone=-1;if(e=='mum')gone=2+(sd+o)%(N-2);if(calm){msg({aunty:'Aunty is shouting',scooter:'A scooter goes through',dog:'The dog has the ball',mum:'Mum has called one home'}[e],'','',1500);return}const g0=gone;gone=-1;const s=EV[e](g0),end=s.end;s.end=()=>{end();gone=g0};q.push(s)}
   const fresh=()=>{gone=-1;ev=null;for(const w of WIN)w.broke=0};
   return{models,street,full,as,dog:()=>{const p=props();return{d:p.d,l:p.l}},live,draw,ball,EV,person,after,dry,HUD,show,hide,cue,carry,splash,W,field,roof,hit,done,trial,wicket,radar,fresh,dead,tap(){if(FT.now)return FT.tap();if(!mg)return false;mg.tap();return true},get mg(){return mg},N,get tip(){return tip},set tip(v){tip=v},get gone(){return gone},set gone(v){gone=v},X,Z0,Z1,TOP,NX,HOUSE,WIN,CAR,build,scooter,stones,STONE,on}})();
-//@0.40.1
+//@0.40.2

@@ -140,4 +140,4 @@ const MATCH=(()=>{const el=i=>document.getElementById(i),mk=(t,c,x)=>{const e=do
   const gloveman=()=>G.mode=='nets'||G.co?null:STARS.keeper((G.side=='bowl'?many()?squad():[]:theirs())||[]);
   return{noBoard,rechase,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-//@0.40.1
+//@0.40.2

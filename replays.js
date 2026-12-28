@@ -44,4 +44,4 @@ const RPL=(()=>{const mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],$i=i=>document.getElemen
   function init(){const v=$i('rpv');v.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;D0=[e.clientX,e.clientY];try{v.setPointerCapture(e.pointerId)}catch{}});v.addEventListener('pointermove',e=>{if(!D0)return;A-=(e.clientX-D0[0])*.009;U=clamp(U+(e.clientY-D0[1])*.006,-.05,1.35);D0=[e.clientX,e.clientY]});for(const k of['pointerup','pointercancel'])v.addEventListener(k,()=>{D0=null});$i('rpx').onclick=close;$i('rpb').onclick=e=>{e.stopPropagation();open()};$i('pzr').onclick=open;
     addEventListener('keydown',e=>{if(!on)return;if(e.key=='Escape')close();else if(/^Arrow/.test(e.key)){A+=e.key=='ArrowLeft'?.15:e.key=='ArrowRight'?-.15:0;U=clamp(U+(e.key=='ArrowUp'?.1:e.key=='ArrowDown'?-.1:0),-.05,1.35)}else return;e.preventDefault();e.stopImmediatePropagation()},true)}
   return{P,pick,after,fresh,open,close,tick,init,mk,key,can,get on(){return!!on},get last(){return last},get L(){return L},set L(v){L=v},get ang(){return[A,U]}}})();
-//@0.40.1
+//@0.40.2

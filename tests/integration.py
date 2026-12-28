@@ -474,9 +474,9 @@ GUL="VN.use(5);G.ov=2;MATCH.begin('bat',true);run(1);"
 def gully_house_rules(t):
     g=t.page(2);g.evaluate("RAIN.sky='sunny'");g.evaluate(GUL);r=g.evaluate("""()=>{const o={};o.wk=G.wmax;o.ro=G.ro.length;o.men=MEN.filter(q=>FI(q.i)).length;o.rain=G.mt.rn.p+'/'+G.mt.rn.plan.length;o.ring=FS.phase().lim;o.stones=S.stumps.length;
       const shot=(p,v,x={})=>{newBall();W={k:'drive',hit:3,th:0,tc:0,t0:0,e:0,from:PS.stance,D:PS.stance,C:PS.stance,Fp:PS.stance};B={p,v,t:.5,air:true,th:0,first:0,tip:0,who:1,live:false,tc:9,o:p.slice(),max:0,...x};G.st='field';RN={on:false,s:0,dir:1,done:0,more:0,used:false,sp:0};const n0=G.balls,r0=G.runs,w0=G.wk;let i=0;while(G.st=='field'&&i++<900){B.live=false;B.t=.5;step(1/60)}const m=$('msg').firstChild.textContent,a=[m,G.runs-r0,G.wk-w0];GLY.fresh();G.q=[];G.fin=null;return a};
-      o.trial=shot([4.0,6.0,20],[9,6,0]);G.balls=1;o.house=shot([4.0,6.0,20],[9,6,0]);const w=GLY.WIN.find(w=>w.s==1&&w.y<2&&w.z>8);G.balls=1;o.glass=shot([3.5,w.y,w.z],[16,1,0]);G.balls=1;o.naali=shot([-4,.036,20],[-2.2,0,0],{air:false,first:1});G.balls=1;o.six=shot([0,4,42],[0,4,16]);G.balls=1;o.four=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1});G.balls=1;o.behind=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1,back:true});return o}""")
+      o.trial=shot([4.0,6.0,20],[9,6,0]);G.balls=1;o.house=shot([4.0,6.0,20],[9,6,0]);const w=GLY.WIN.find(w=>w.s==1&&w.y<2&&w.z>8);G.balls=1;o.glass=shot([3.5,w.y,w.z],[16,1,0]);o.again=[1,2,3].map(()=>{G.balls=1;return shot([4.0,6.0,20],[9,6,0])});{const w=GLY.WIN.find(w=>w.car);w.broke=0;G.balls=1;for(const y of[1.15,1.05,1.25]){w.broke=0;G.balls=1;o.car=shot([GLY.CAR.x,y,GLY.CAR.z-GLY.CAR.l/2-1],[0,1,16]);if(o.car[0]=='BROKEN GLASS')break}}G.balls=1;o.naali=shot([-4,.036,20],[-2.2,0,0],{air:false,first:1});G.balls=1;o.six=shot([0,4,42],[0,4,16]);G.balls=1;o.four=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1});G.balls=1;o.behind=shot([0,.036,40],[0,0,14],{air:false,first:1,tip:1,back:true});return o}""")
     check(r['wk']==5 and r['ro']==5 and r['men']==5,f'not five a side {r}');check(r['rain']=='0/0','Duckworth-Lewis is on in the gully');check(r['ring']==9,'there is a circle');check(r['stones']==14,'the wicket is not two stacks of seven')
-    check(r['trial']==['TRIAL BALL',0,0],r['trial']);check(r['house']==['IN THE HOUSE',0,1],r['house']);check(r['glass']==['BROKEN GLASS',0,1],r['glass']);check(r['naali'][0]=='IN THE NAALI' and r['naali'][2]==0,r['naali']);check(r['six']==['SIX',6,0],r['six']);check(r['four']==['FOUR',4,0],r['four']);check(r['behind']==['NO RUN',0,0],r['behind'])
+    check(r['trial']==['IN THE HOUSE',0,0],r['trial']);check(r['house']==['IN THE HOUSE',0,0],r['house']);check(r['glass']==['BROKEN GLASS',0,0],r['glass']);check(r['again']==[['IN THE HOUSE',0,0]]*3,r['again']);check(r['car']==['BROKEN GLASS',0,1],r['car']);check(r['naali'][0]=='IN THE NAALI' and r['naali'][2]==0,r['naali']);check(r['six']==['SIX',6,0],r['six']);check(r['four']==['FOUR',4,0],r['four']);check(r['behind']==['NO RUN',0,0],r['behind'])
 @test
 def gully_one_tip_one_hand_is_a_setting(t):
     g=t.page(2);g.evaluate(GUL);r=g.evaluate("""()=>[true,false].map(on=>{GLY.tip=on;let n=0;for(let i=0;i<300;i++){home();const q=MEN[3];q.x=0;q.z=20;B={p:[0,.8,20],v:[2,1,0],t:1,first:9,air:true,th:0,tip:1};G.st='field';W={k:'drive',hit:2,th:0};RND=random;G.wk=0;G.balls=3;take(q,.3);if(B.catch)n++;G.q=[]}return n/300})""");check(.25<r[0]<.75 and r[1]==0,r)
@@ -967,7 +967,7 @@ def funny_gestures_are_all_there(t):
 def fetch_choice_comes_first_and_ignores_the_tap_before_it(t):
     c=t.b.new_context(viewport={'width':390,'height':740},has_touch=True,is_mobile=True);t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')")
     for txt,where in(('IN THE HOUSE','house'),('IN THE NAALI','naali')):
-        g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([txt,k])=>{G.balls=7;G.wk=1;home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};result(k=='naali'?0:'W',txt,'x','out');let n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);const wait=n/60,o={wait};$('fco').click();step(1/60);o.early=!!FT.now&&FT.now.stage;$('gmg').querySelector('button').click();step(1/60);o.early2=!!FT.now&&FT.now.stage;return o}""",[txt,where])
+        g=t.page(ctx=c);g.evaluate(GUL);r=g.evaluate("""([txt,k])=>{G.balls=7;G.wk=1;home();B={p:[k=='naali'?-4.8:4.8,.03,12],v:[0,0,0],t:0,side:1};result(0,txt,'x','');let n=0;while(!FT.now&&n++<900)step(1/60);step(1/60);const wait=n/60,o={wait};$('fco').click();step(1/60);o.early=!!FT.now&&FT.now.stage;$('gmg').querySelector('button').click();step(1/60);o.early2=!!FT.now&&FT.now.stage;return o}""",[txt,where])
         check(r['wait']<1.8,f'{txt}: the choice took {r["wait"]:.1f} seconds');check(r['early']=='ask' and r['early2']=='ask',f'{txt}: an old tap answered for the player {r}')
         g.evaluate("run(.6)");g.locator('#fco').tap();g.evaluate("run(.1)");check(g.evaluate("!FT.now"),f'{txt}: Continue did nothing');g.close()
 @test
@@ -1002,7 +1002,7 @@ def two(t,ven,team,relays=None,mute=None,sky='sunny',eleven=False,tie=False,drs=
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
         a.wait_for_timeout(500)
     t0=time.time()
-    while time.time()-t0<240:
+    while time.time()-t0<(420 if relays else 240):
         for g in P:g.evaluate('RAIN.kind&&(window.WX=RAIN.kind)')
         if drs:
             for g in P:g.evaluate("()=>{if(!$('rv').hidden&&DRS.A&&DRS.A!=window.AA){window.AA=DRS.A;ASK.push(G.balls);$(ASK.length%3==0?'rvn':'rvy').click()}}")
@@ -1275,6 +1275,15 @@ def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the ow
 def fielders_in_the_lane_take_their_time(t): # 0.40, asked for by the owner: it was hard to score in the gully and in the Mohalla Premier League. The same shots, with their fielders as they were and as they are. Yours are not slower
     g=t.page(2);r=g.evaluate("""()=>{VN.use(5);RAIN.sky='sunny';G.ov=5;G.diff=4;const go=(side,f,l)=>{window.GF=f;window.GL=l;MATCH.begin(side,true);G.open=false;run(.3);const o=[];for(let i=0;i<40;i++){G.wk=0;G.balls=8+i%12;G.q=[];G.st='run';newBall();home();G.st='run';G.aim=false;let z=.37*i%1;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-14+i*.7,fit:1,e:0,hit:3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();RN.on=true;RN.used=true;RN.sp=1;let t=0,x=0;while(G.balls==b0&&t<8){step(1/60);t+=1/60;if(!x&&MEN.some(q=>q.st=='throw'))x=t}if(x)o.push(x);G.st='menu';G.hold=false}o.sort((a,b)=>a-b);return[o.length,+o[o.length>>1].toFixed(2)]};const r=[go('bat',.6,1.0001),go('bat',0,0),go('bowl',0,0)];$('quit').click();VN.use(0);G.side='bat';return[...r,LAZY()]}""");print('   ',r);check(r[0][0]>12 and r[1][0]>12 and r[2][0]>12,r);check(r[1][1]>r[0][1]*1.25,f'not much slower {r}');check(r[2][1]<r[0][1]*1.15,f'your own fielders are slower too {r}');check(r[3]==1,'slower on other grounds as well')
 @test
+def restart_the_tournament_from_the_middle_of_a_match(t): # 0.40.2, asked for by the owner: in the middle of the second match, from Pause, watch the intro or start again from match 1 with the intro
+    for w,h in((390,740),(320,568),(844,390)):
+        g=t.page(2,w=w,h=h);g.evaluate(CUPJ);g.evaluate("async()=>{await cupMatch(1);CUP.go();for(let i=0;i<200&&!TALE.cur;i++)await new Promise(r=>setTimeout(r,50));TALE.skip();run(.3);MATCH.begin('bat',true);run(1);$('gd').hidden=true;G.balls=4;G.runs=7;save();hold(true)}")
+        check(g.is_visible('#pzt'),'no way to the tournament in Pause');g.click('#pzt');check(g.is_visible('#cup') and not g.is_visible('#pz'),'the tournament screen does not come up');T=lambda i:g.evaluate("i=>$(i).hidden?null:$(i).textContent",i);check([T('cpg'),T('cpi'),T('cpa')]==['Continue match 2','Watch the intro','Restart the tournament'],[T('cpg'),T('cpi'),T('cpa')])
+        g.click('#cpi');g.wait_for_function("TALE.cur=='mpl-open'&&!!TALE.voice",timeout=60000);g.evaluate("()=>{TALE.skip();run(.4)}");check(T('cpg')=='Continue match 2' and g.is_visible('#cup'),'watching the intro lost the match')
+        g.click('#cpa');check(g.evaluate("CUP.st().n")==1 and 'Tap again' in T('cpa'),'it did not ask first');g.click('#cpa');g.wait_for_function("TALE.cur=='mpl-open'&&!!TALE.voice",timeout=60000);g.evaluate("()=>{TALE.skip();run(.4)}")
+        r=g.evaluate("()=>[CUP.st().n,CUP.st().res.length,$('cpg').textContent,!$('cup').hidden,!!(store('nn_inn')&&store('nn_inn').mt&&store('nn_inn').mt.cup)]");check(r==[0,0,'Play match 1',True,False],r)
+        g.evaluate("()=>{$('cpx').onclick();$('cu1').onclick();MATCH.begin('bat',true);run(1);$('gd').hidden=true;hold(true)}");check(not g.is_visible('#pzt'),'the tournament button shows in an ordinary match');t.close()
+@test
 def every_film_of_the_league_is_heard(t): # 0.40.1, reported by the owner: the second film had no sound. All seven, in both languages, one after the other, with the sound of the page asleep before each, and once more with the first way of playing them broken
     for broken in(0,1):
         g=t.page(2);broken and g.evaluate("()=>{HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('no'))}");g.evaluate("()=>{document.addEventListener('click',()=>{const k=window.NEXT;if(k){NEXT=null;TALE.play(k,()=>{})}},true)}");o=[]
@@ -1498,8 +1507,9 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False):
         for g in P:
             if g.evaluate("document.body.className!='play'&&$('tsc').children.length>0"):g.evaluate("$('tsc').firstChild.click()")
         a.wait_for_timeout(500)
-    if deaf: # the first phone never hears who comes in next, and the second one misses everything until somebody is out
-        a.evaluate("CO.heard=(f=>m=>{if(m.k!='nb')f(m)})(CO.heard);0");h.evaluate("window.swing=(f=>(...q)=>{if(G.wk)f(...q)})(swing);0")
+    if deaf: # the first phone never hears who comes in next, and whoever bats misses everything until somebody is out
+        a.evaluate("CO.heard=(f=>m=>{if(m.k!='nb')f(m)})(CO.heard);0")
+        for g in P:g.evaluate("window.swing=(f=>(...q)=>{if(G.wk||!MP.L.lead)f(...q)})(swing);0") # only for the one who bats: the other phone has to copy every swing
     t0=time.time();cuts=list(cuts);done=[];K="[(G.mt&&G.mt.inn==2?G.mt.c1.balls:0)+G.balls,!$('sb').hidden&&$('sbt').textContent=='Innings break'?'break':CO.picking?'pick':G.aim?'aim':G.st,G.card?G.card.runs+'/'+G.card.wk:'',MP.L.lead]";s=['','']
     while time.time()-t0<((270 if relays is None else 600) if on=='cc' else 1200):
         if cuts and cuts[0][1]=='break':P['ah'.index(cuts[0][2])].evaluate("$('sbg').click=()=>{};0") # stays on the board until it has been closed there

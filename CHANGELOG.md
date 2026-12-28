@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.40.2 (2026-12-29)
+
+**Restart the tournament**
+
+- Gullu Cricket: a ball that lands inside a home is a dot ball now, every time. You are not out any more, over the wall or through a window. The car windscreen is still out.
+- Restart the tournament: always on the tournament screen now. It asks once, then starts from match 1 with the intro film.
+- Watch the intro: its own button on the tournament screen, at any point of the tournament.
+- During a tournament match, Pause has a Tournament button that takes you there. The match is kept, and you can go on with it.
+
 ## 0.40.1 (2026-12-28)
 
 **Every film has its sound**

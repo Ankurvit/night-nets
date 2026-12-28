@@ -63,7 +63,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     field:{romance:[t=>!t.has('cover')&&!t.has('xcover'),t=>t.far>6,t=>t.has('slip')&&t.far<5],argue:[t=>!t.has('cover')&&t.has('midwicket'),0,0],funny:[t=>t.far>6,t=>t.moved,t=>!t.has('third')],cuss:[0,t=>t.moved&&!t.has('cover'),t=>t.has('longon')],serious:[t=>t.moved&&t.has('midwicket'),t=>!t.has('cover')&&!t.has('xcover'),t=>t.ring],boring:[t=>t.moved,t=>!t.has('third'),t=>t.far>1]},
     quick:{serious:[0,0,t=>t.has('deepsq')]},spin:{funny:[0,t=>t.miss,0]}};
   function talks(s){const t=truth(),o=[],put=(k,n)=>{const c=(CLAIM[k]||{})[s]||[];for(let e=0;e<3;e++)if(!c[e]||c[e](t))for(let i=0;i<n;i++)o.push(k+'-'+e)},left=G.max-G.balls,need=G.target-G.runs,L=G.log;
-    const e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last==1?'runs':G.last===0?'dot':null;if(e&&!(W&&W.edge&&/four|six/.test(e)))put(e,4);
+    const e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last==1?'runs':G.last===0?'dot':null;if(e&&!(W&&W.edge&&/four|six/.test(e))&&!(e=='dot'&&B&&(B.gone||B.glass)))put(e,4);
     if(G.balls&&G.balls%6==0&&left>0)put('over',5);if(e=='out')return o;
     if(G.mode=='chase'&&G.target&&need>1&&left>0&&left<=Math.max(6,G.max/3)&&need/left>.7&&need/left<2.6)put('chase',3);
     if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
@@ -75,4 +75,4 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
   return{ball,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.40.1
+//@0.40.2
