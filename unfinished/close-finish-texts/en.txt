@@ -1,0 +1,150 @@
+#serious
+pre|0|[whispering, tense] Not a sound in this ground. Everyone is holding their breath.|[whispering] One ball... and it could still go either way.
+pre|1|[whispering, anxious] I can hardly look at that scoreboard.|[low, gripping] Every ball is a whole match now.
+four|0|[shouting, thrilled] Four! Four, at a time like this! Unbelievable!|[shouting] What nerve! This match is alive again!
+four|1|[breathless, excited] And now the pressure is on the bowler!|[shouting] That's away! Over the rope! Four runs!
+six|0|[screaming with joy] Six! Oh my word, six, when it mattered!|[shouting] The whole ground is on its feet!
+six|1|[breathless, laughing] My heart cannot take much more of this!|[roaring] That is high! That is huge! That is six!
+out|0|[shouting, shocked] Out! Out, at a time like this!|[stunned] Oh, that has turned the match on its head!
+out|1|[gasping] And somebody new has to walk into this fire.|[shouting] Gone! He's struck! There's the wicket!
+dot|0|[tense] No run. That is worth gold right now.|[low, intense] The bowler wins that one.
+dot|1|[nervous] Every dot ball hurts now.|[groaning] Nothing from it!
+run|0|[urgent, quick] Run! Run! They're home!|[tense] Every single one feels like a mountain.
+run|1|[tense] It's not about runs any more. It's about nerve.|[urgent, quick] They've got it! They've scrambled it!
+drop|0|[screaming] Dropped! It's been dropped!|[in disbelief] That might not be the catch. That might be the match!
+drop|1|[gasping] Of all the moments to do that!|[shocked, shouting] It was in the hands! It was in the hands!
+last|0|[whispering] Last ball. Just this one ball.|[whispering, tense] The whole match... comes down to this.
+last|1|[whispering, nervous] Do I watch, or do I close my eyes?|[low, gripping] One ball left. One story left to tell.
+win|0|[screaming with joy] They've done it! They've done it! I don't believe it!|[shouting] What a match! What a chase!
+win|1|[breathless, emotional] You don't get many like that.|[roaring] And there it is! They have won it!
+hold|0|[shouting] They've held on! The bowlers have saved it!|[exhaling] So close. So very close.
+hold|1|[sighing] They could almost touch it, and it slipped away.|[shouting] That's it! It's all over!
+tie|0|[in disbelief] Level! The scores are level!|[laughing in disbelief] And still nobody has won it!
+tie|1|[breathless] This match simply refuses to end!|[shouting] It's a tie! It is a tie!
+home|0|[shouting] Inside the house! No run for that!|[stunned] Now, of all times? It's in somebody's home!
+home|1|[anxious] Such a good shot, and nothing to show for it.|[groaning] Straight into the house! Dot ball!
+#romance
+pre|0|[whispering, tense] Shh. Watch this ball with me.|[whispering] I'm watching. I'm not even blinking.
+pre|1|[whispering, anxious] My hands have gone cold.|[softly, tense] This one ball could decide it.
+four|0|[shouting, thrilled] Four! Oh, that was beautiful!|[shouting] Beautiful! And right when they needed it!
+four|1|[breathless, happy] Oh, I felt that one in my chest!|[shouting] Four! Look at that go!
+six|0|[screaming with joy] Six! Six! Did you see that?|[laughing, thrilled] I saw it! Straight into the stars!
+six|1|[breathless, laughing] I jumped out of my chair!|[shouting] Up, up, and gone! Six!
+out|0|[gasping] Oh no! Out! Not now!|[sighing] That one breaks the heart.
+out|1|[softly, shocked] And it was all going so well.|[shouting] Out! That's the wicket!
+dot|0|[tense] Nothing. Oh, this waiting is hard.|[softly, tense] The bowler held on to every nerve there.
+dot|1|[nervous] I can hear my own heartbeat.|[sighing] No run from that one.
+run|0|[urgent] Go on, run! Yes, they made it!|[relieved] Every little one counts tonight.
+run|1|[breathless] That was close. So close.|[urgent] Quick, quick! They've made it!
+drop|0|[screaming] Dropped! Oh, how did that fall?|[in disbelief] He will dream about that one.
+drop|1|[gasping] A second chance! What a time to get it!|[shouting] It's down! He's put it down!
+last|0|[whispering] The last ball. I don't want it to end.|[whispering] One ball. Then we'll know.
+last|1|[whispering, nervous] Tell me when it's over.|[softly, tense] It all comes down to this one.
+win|0|[screaming with joy] They won! They won! Oh, I'm crying!|[laughing, warmly] So am I. Don't tell anyone.
+win|1|[breathless, happy] I will remember this one for ever.|[shouting] They've won it! What a finish!
+hold|0|[shouting] They saved it! They really saved it!|[softly] So near. That one will hurt for a while.
+hold|1|[sighing] One more hit. That's all it needed.|[shouting] It's over! The bowlers have done it!
+tie|0|[laughing in disbelief] Level! They're level!|[warmly, laughing] Some matches just can't say goodbye.
+tie|1|[breathless, happy] So it goes on! I'm not complaining!|[shouting] It's a tie! Can you believe it?
+home|0|[gasping] It went inside a house! No run!|[softly, laughing] Somebody has a visitor for dinner.
+home|1|[sighing] Oh, and it looked so lovely off the bat.|[groaning] Into the house! That's a dot ball!
+#argue
+pre|0|[whispering, tense] Quiet! This ball decides everything!|[whispering, annoyed] You said that about the last one!
+pre|1|[whispering, annoyed] I know! Stop breathing so loudly!|[low, tense] The match is hanging by a thread here.
+four|0|[shouting] Four! I told you! I told you four!|[shouting] You told me nothing! But what a shot!
+four|1|[shouting] Finally! What took so long?|[shouting] Four! There's your answer!
+six|0|[screaming] Six! Now say something! Go on!|[shouting] I've got nothing! That was enormous!
+six|1|[shouting] I said big hit! I said it first!|[roaring] Six! Six! Out of the ground!
+out|0|[shouting, shocked] Out! What was that shot? Now?|[shouting] Don't look at me! I didn't play it!
+out|1|[annoyed] I said play it safe! I said it!|[shouting] Out! That's thrown it wide open!
+dot|0|[tense, annoyed] No run! You can't waste balls now!|[firmly] That's not waste. That's good bowling!
+dot|1|[annoyed] Hit it! Somebody hit it!|[groaning] Another one gone for nothing!
+run|0|[shouting] Run! Don't stand there! Run!|[annoyed] They can't hear you! But they made it!
+run|1|[annoyed] There was one more in that!|[shouting] There was not! Take what you get!
+drop|0|[screaming] Dropped! My grandmother catches those!|[shouting] In the last over? With this noise? Please!
+drop|1|[shouting] How do you drop that? How?|[shouting] He's put it down! That's huge!
+last|0|[whispering, tense] Last ball. Not one word from you.|[whispering] You're the one talking.
+last|1|[whispering] Fine. For once, we agree.|[low, tense] One ball. Nothing else matters.
+win|0|[screaming] They've won it! I knew it all along!|[shouting] You did not! But what a win!
+win|1|[laughing] All right, you were right. Once.|[shouting] There it is! They've won it!
+hold|0|[shouting] They've saved it! That is how you bowl!|[annoyed] That is how you throw away a chase!
+hold|1|[annoyed] They had it! They had it in their hands!|[shouting] Finished! The bowlers win it!
+tie|0|[in disbelief] Level! So who was right?|[laughing] Nobody! For the first time, nobody!
+tie|1|[shouting] Even the match can't make up its mind!|[shouting] A tie! It's a tie!
+home|0|[shouting] Into the house! Who aims at a house?|[annoyed] Nobody aims there! It's a dot ball, that's all!
+home|1|[annoyed] A lovely shot at the wrong window!|[groaning] In the house! No run!
+#funny
+pre|0|[whispering] Nobody move. My tea has stopped steaming.|[whispering] Even my stomach has gone quiet.
+pre|1|[whispering, nervous] I've eaten the pen. The whole pen.|[whispering] If this goes wrong, I was never here.
+four|0|[shouting, laughing] Four! I spilled everything! Worth it!|[shouting] That ball has a train to catch!
+four|1|[laughing] I just hugged the cameraman!|[shouting] Four! Somebody pinch me!
+six|0|[screaming, laughing] Six! That one needs a passport!|[laughing] I've lost my voice, and my left shoe!
+six|1|[breathless, laughing] Check on my grandfather, he was watching!|[roaring] Six! Tell the moon to duck!
+out|0|[screaming] Out! Oh, my poor blood pressure!|[groaning] I had already ordered the sweets!
+out|1|[in disbelief] Who writes this stuff?|[shouting] Out! Bring tissues! Bring a tent!
+dot|0|[tense] No run. My nails are finished. I'm on my elbows.|[low] That dot ball should be in a museum.
+dot|1|[nervous, laughing] I need a doctor, or a samosa.|[groaning] Nothing! Absolutely nothing!
+run|0|[shouting] Run, like you left the milk on the stove!|[laughing] They made it! The milk is safe!
+run|1|[laughing] That wasn't running. That was falling forwards.|[shouting] Go, go, go! Yes! Got it!
+drop|0|[screaming] Dropped! He had butter for breakfast!|[laughing] And for lunch, by the look of it!
+drop|1|[laughing in disbelief] That ball was wearing soap!|[shouting] It's down! It's on the floor!
+last|0|[whispering] Last ball. Hold my hand. No, not that hard.|[whispering, nervous] Sorry. That was the microphone.
+last|1|[whispering] I'm watching through my fingers.|[whispering] Last ball. I should have gone to the toilet.
+win|0|[screaming with joy] They won! I'm calling my mother!|[laughing] She called me already! She's dancing!
+win|1|[breathless, laughing] I've aged ten years, and I loved it!|[roaring] They've won it! Free tea for everyone!
+hold|0|[shouting] They saved it! With their last tooth!|[groaning] So close, I could smell the trophy.
+hold|1|[sighing, laughing] Put the fireworks back in the box.|[shouting] It's over! The bowlers have it!
+tie|0|[laughing in disbelief] A tie! All that, and nobody won!|[laughing] I want my nerves back!
+tie|1|[laughing] My dinner is getting cold, you know!|[shouting] It's level! We go again!
+home|0|[laughing] Into the house! It's asked for tea!|[laughing] No run! But it may get a biscuit!
+home|1|[laughing] Somebody just got a very expensive doorbell.|[shouting] In the house! Dot ball!
+#cuss
+pre|0|[whispering, tense] Oh, bloody hell. Here we go.|[whispering] I'm sweating like a bastard.
+pre|1|[whispering, nervous] I can't bloody watch this.|[low, tense] One damn ball could settle it.
+four|0|[screaming] Four! Holy crap, four!|[shouting, laughing] That was bloody gorgeous!
+four|1|[laughing] I nearly fell off the damn chair!|[shouting] Four! Take that, you beauty!
+six|0|[screaming] Six! Bloody hell, six!|[shouting, laughing] He's knocked the crap out of it!
+six|1|[breathless, laughing] Oh, my poor bloody heart!|[roaring] That is out of the damn park!
+out|0|[screaming] Out! Oh, for crying out loud!|[groaning] Of all the damn times to get out!
+out|1|[groaning] Well, that's buggered it.|[shouting] Out! Bloody hell, he's out!
+dot|0|[tense] Nothing. Damn, that was a good ball.|[low] That dot ball is a right bastard.
+dot|1|[nervous] My arse is glued to this chair.|[groaning] No bloody run!
+run|0|[shouting] Run, damn it, run! Yes!|[breathless] That was too damn close!
+run|1|[laughing] They ran like the bloody house was on fire!|[shouting] Go on! Move! Got it!
+drop|0|[screaming] He's dropped it! Bloody butterfingers!|[laughing] Oh, that's gone down like a sack of crap!
+drop|1|[laughing] You could catch that with your arse!|[shouting] It's down! It's bloody down!
+last|0|[whispering] Last ball. Oh, crap.|[whispering, nervous] Don't you dare bloody blink.
+last|1|[whispering] I think I'm going to be sick.|[whispering, tense] One ball. One damn ball.
+win|0|[screaming with joy] They've bloody done it!|[roaring, laughing] What a match! What a bloody match!
+win|1|[laughing] I need a drink. Make it two.|[roaring] They've won the damn thing!
+hold|0|[shouting] They saved it! Bloody hell, they saved it!|[groaning] So damn close!
+hold|1|[sighing] Oh, that one stings like hell.|[shouting] It's over! It's bloody over!
+tie|0|[laughing in disbelief] A tie? A bloody tie?|[laughing] All that, and nobody bloody won!
+tie|1|[laughing] My nerves are shot to hell!|[shouting] It's level! Damn it, it's level!
+home|0|[shouting] In the house! No bloody run!|[laughing] Somebody's soup is ruined!
+home|1|[groaning] What a waste of a damn good shot!|[shouting] In the house! Bloody dot ball!
+#boring
+pre|0|[flatly] It is quite close, I am told.|[flatly] Yes. There is some tension. I have written it down.
+pre|1|[flatly] My tea is still warm. Lukewarm.|[flatly] The next ball could be important. Or not.
+four|0|[flatly] Four. That was useful.|[flatly] Very useful. I nearly raised an eyebrow.
+four|1|[flatly] People seem to be shouting.|[flatly] Four runs. As the rules allow.
+six|0|[flatly] Six. The ball did not touch the ground.|[flatly] Correct. That is why it is six.
+six|1|[flatly] I felt something. It may have been lunch.|[flatly] Six. A round number.
+out|0|[flatly] Out. That changes the arithmetic.|[flatly] I will need a new line in my notebook.
+out|1|[flatly] Somebody else will come. That is the procedure.|[flatly] A wicket. At a delicate time.
+dot|0|[flatly] No run. It has gone quiet.|[flatly] I like quiet.
+dot|1|[flatly] Some would call this exciting.|[flatly] Nothing happened. In a tense way.
+run|0|[flatly] They ran. Both of them.|[flatly] At a reasonable speed.
+run|1|[flatly] That brings it closer. Slightly.|[flatly] A run. I have added it.
+drop|0|[flatly] He dropped it. That was not ideal.|[flatly] No. The hands were in the right place, briefly.
+drop|1|[flatly] It happens. Usually to other people.|[flatly] A dropped catch. At an awkward moment.
+last|0|[flatly] This is the last ball.|[flatly] Good. There is a bus at ten past.
+last|1|[flatly] Should I put my pen down?|[flatly] One ball remains. That is one more than none.
+win|0|[flatly] They have won. How nice.|[flatly] I am very excited. This is my excited voice.
+win|1|[flatly] I may tell my wife's cousin about it.|[flatly] That is the winning run. We can switch off the lights.
+hold|0|[flatly] They did not get there.|[flatly] No. The bowlers were more punctual.
+hold|1|[flatly] It was close. I measured it.|[flatly] It is over. Please take your belongings.
+tie|0|[flatly] The scores are the same.|[flatly] Both numbers. I checked twice.
+tie|1|[flatly] So we have to stay longer.|[flatly] A tie. There is a form for that.
+home|0|[flatly] The ball has entered a house.|[flatly] No run. I hope it wiped its feet.
+home|1|[flatly] It was a nice shot, in a way.|[flatly] In the house. That is a dot ball.

@@ -119,13 +119,17 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
+**Who is working right now: Claude.** Until this line says "Claude has stopped", another agent may read everything but must not push, start a check or record a voice. If Claude's usage ran out without a goodbye, the owner decides and says so. Then look at the last commits on `main`, `internet-test` and `handover`, and begin from the newest one.
+
+This file changes after every release. Always read it from the branch `handover` on GitHub, never from an older copy.
+
 Check `CHANGELOG.md` and the progress page first. This section was true at 10:40 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
 | **0.41.0** | Sleek look, plus the free part of the close finishes | **Live.** `PV` is 23. The tests run once more on `main` |
 | **0.42** | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
-| **Close-finish recordings** | New lines for all languages and styles | He said yes on 29 December. Claude is writing and recording them. Look for keys that begin with `fin-` in the packs in `voices/`: if they are there, they are recorded |
+| **Close-finish recordings** | New lines for all languages and styles | He said yes on 29 December. Claude is writing and recording them. Look for keys that begin with `fin-` in the packs in `voices/`: if they are there, they are recorded. The texts written so far are in `unfinished/close-finish-texts/` (one line: moment, exchange, woman, man) |
 | 0.43 to 0.48 | See section 19 | Not started |
 
 ### `unfinished/bowling-action.patch`
