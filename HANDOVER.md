@@ -1055,3 +1055,6 @@ All 27 match jobs passed. Two tests of the suite failed: the_timing_meter_can_be
 New file mate.js (AU): on the same team, while both bowl, one phone asks and the other agrees; then the phone whose over it is makes the ball up by itself (MATCH.autoBall) and MP.steps runs three times as fast. Skip to the end: the phone whose over it is sends n, seed and bowler, and both run MATCH.simulate(G.max, seeded(seed,3)). PV is 26. #aub holds the buttons, Pause has them too.
 Team page: yellow button #myb "Your batter: photo, name and look" opens the editor straight away (TEAM.edit(i,true)). With One batter the name is now saved. Fielders run 7.8 instead of 6.6 m/s to a dying ball more than 9 m away: that was the failing fielder test.
 New tests: friends_autoplay_the_other_innings, friends_skip_to_the_end_and_see_the_same_score, your_photo_name_and_look_are_easy_to_find.
+
+### 30 December, 03:39: 0.45.6 is LIVE (main 3009bbf). STOPPED ON PURPOSE until Saturday 2 January
+Whole suite and all matches passed. The fielder fault is fixed. The first check had packed the old game (build_web.py wrote to a test folder); cand.sh and rel.sh now refuse to send a game with another version number. Saturday: the private artifact (still 0.45.0), then 0.46 Test match.
