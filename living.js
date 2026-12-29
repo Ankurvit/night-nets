@@ -28,6 +28,24 @@ const LIFE=(()=>{
   let bt=0;function bat(P,dt=0){if(calm||S.v==6||!(G.st=='run'&&D&&D.t<-.9))return P;bt+=dt;const k=ss(-.9,-1.3,D.t),c=fr(bt/3.7)*3.7,tp=c<1.3?abs(sin(c/1.3*PI*2))*.035:0;return{...breathe(P,bt*1.9,.005),pel:add(P.pel,[.010*sin(bt*1.1)*k,.0,0]),grip:add(P.grip,[0,tp*k+.004*sin(bt*1.9),0])}}
   // a blink every few seconds, each to his own clock
   const blink=i=>{const T=2.6+1.9*fr(i*.377+.2),p=fr((S.t+i*1.71)/T)*T;return p<.17?sin(p/.17*PI):0};
+  // ---------- the afternoon goes by: from the first ball of the match to the last one the sun sinks and the light turns gold. By day only: the city plays at night, and Mars has its own light
+  let dy=0,dl=0;function day(){const now=S.t;if(now-dl>.2||now<dl){dl=now;let p=0;if(S.v>0&&S.v!=4&&S.v!=6&&G.mode!='nets'&&G.st!='menu'&&G.max){const inn=G.mt&&(G.mt.inn==2||G.mt.so)||!G.mt&&G.mode=='chase'?1:0;p=(inn+clamp(G.balls/G.max))/2}dy=ss(.12,1,p)*(S.v==3?.5:1)}return window.DAY??dy}
+  // ---------- the look on a face: smile, open mouth, brows. It follows what has just happened, and it takes a moment to change
+  const FX=new Map(),osc=(f,k=0)=>.5+.5*sin(S.t*f+k);let force=null;
+  function mien(R,i){if(R===star||i==12)return'bat';if(i==10||i==11)return'ump';return i==0?'bowl':'field'}
+  function wish(who,i){if(force)return force(who,i)||[0,0,0];const r=G.last,hold=G.st=='hold',t=G.t,own=CONF.scene,n=G.mode!='nets';
+    if(own){const talks=own=='b'?i==12:i==3||i==2;return talks?[.25,.18+.62*osc(17,i)*osc(5.3),.35*osc(3)]:who=='ump'?[0,0,0]:[t>2?.7:.1,0,.25]}
+    /* in the films between the matches the villain moves his mouth when he speaks */
+    if(TALE.cur&&i==10){const on=TALE.cues(TALE.cur).some(([k,a,b])=>k.startsWith('pinku')&&G.t>=a&&G.t<=b);return on?[.10,.15+.70*osc(17)*osc(5.3),-.35]:[.25,0,-.45]}
+    if(who=='ump')return[0,0,0];if(G.st=='end')return G.sideW||G.runs>=G.target==(G.side=='bat')?[1,.45,.4]:[-.6,0,-.7];
+    if(hold&&n&&r!=null){const big=r>=4,out=r==='W',beat=r===0&&W&&!W.hit&&W.k!='block';
+      if(who=='bat')return out?[-.8,t<.8?.35:0,t<.8?.8:-.8]:r==6?[1,.55,.5]:big?[.9,.2,.3]:beat?[-.35,t<1?.35:.05,-.55]:r>0?[.4,0,.1]:[0,0,-.15];
+      if(who=='bowl')return out?[.8,.55+.4*osc(9),.4]:big?[-.7,0,-.85]:beat?[.1,.5,.7]:r===0?[.25,0,0]:[-.2,0,-.3];
+      return out?[.95,.30+.5*osc(8,i),.35]:r==6?[-.45,0,-.4]:beat?[.15,.45,.6]:big?[-.3,0,-.3]:(i*7+G.balls)%5==0?[.45,.3*osc(12,i),.15]:[0,0,0]}
+    if(G.st=='run'&&D){if(who=='bowl')return D.t>-1.6?[-.2,D.t>-.3?.45:.18,-.8]:[0,0,-.25];if(who=='bat'){const c=CONF.bat();return i==12?[0,0,0]:D.t>-1?[-.08,0,-.55]:[.45*c,0,c<-.4?-.45:0]}return[0,0,-.1]}
+    if(G.st=='field'){if(who=='bat')return RN.on?[0,.30+.12*osc(9),-.2]:B&&B.air&&B.v[1]>5?[.1,.25,.5]:[0,0,0];return i&&MEN[i]&&MEN[i].st=='go'?[0,.35,-.35]:[0,0,0]}
+    return[0,0,0]}
+  function face(R,i){if(i==null){i=-1;for(const q of MEN)if(q.o===R)i=q.i}const w=wish(mien(R,i),i);let s=FX.get(R);if(!s)FX.set(R,s={v:[0,0,0],t:S.t});const d=clamp(S.t-s.t,0,.2);s.t=S.t;for(let k=0;k<3;k++)s.v[k]+=(w[k]-s.v[k])*(1-exp(-d*(k==1?22:9)));return s.v}
   // ---------- the pitch stays as it was at the first ball: no marks, no cracks, no rough
   function fresh(){wear=0;n=0;marks=[];seen=null;W_.t=99;H_[3]=0;clap=[0,0];still=0;last=-60}
   function ball(d){if(!d||d===seen)return;seen=d;n++;const p=d.pts&&d.pts[d.b];if(p&&d.b>0&&p[2]>-1){marks.push([p[0],p[2],R()]);if(marks.length>12)marks.shift()}}
@@ -42,5 +60,5 @@ const LIFE=(()=>{
   function tick(dt){W_.t+=dt;H_[3]=max(0,H_[3]-dt*.26);still=max(0,still-dt);clap[1]=max(0,clap[1]-dt);if(D&&D.t>0&&G.st!='menu'&&G.st!='end')ball(D);wear=worn();MEN.forEach((q,i)=>{if(q.on)man(q,i,dt)})}
   function crowd(u){const k=W_.t<12?min(1,W_.t*1.2,(12-W_.t)*.8):0,c=tight()?.85:clap[1]>0?clap[0]*min(1,clap[1]):0;gl.uniform4f(u.uWv,W_.a+W_.d*W_.t*1.08,max(0,k),c,tight()?1:0);gl.uniform4fv(u.uHt,H_);gl.uniform1f(u.uSt,still>0?1:0)}
   const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
-  return{of,bat,blink,fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
-//@0.43.0
+  return{of,bat,blink,day,face,set force(f){force=f;FX.clear()},fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
+//@0.44.0

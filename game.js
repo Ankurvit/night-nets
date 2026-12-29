@@ -5,21 +5,29 @@ const G={H:1,st:'menu',side:'bat',mt:null,mp:false,co:false,coE:null,ctl:null,ca
 let D=null,W=null,cur=PS.hero,pose=PS.hero,B=null,rec=[],trail=[],dust=[],broke=0,brokeV=0,look=[0,1.7,17],lookT=[0,1.7,17],camE=[0,2,-5],camC=[0,1,0],camF=40,ts=1,cheer=0,prevHead=null;
 // ---------- sound, made on the fly
 let AC,crowd,crowdM,crowdG,crowdF,mach,roarEnd=0,bedT=0;
-function audio(){if(AC){AC.resume();return}try{AC=new(window.AudioContext||webkitAudioContext)()}catch{return}MIX=AC.createGain();MIX.connect(AC.destination);
+function audio(){if(AC){AC.resume().catch(()=>{});return}try{AC=new(window.AudioContext||webkitAudioContext)()}catch{return}MIX=AC.createGain();MIX.connect(AC.destination);
   const n=AC.sampleRate*3,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.93+(random()*2-1)*.07;d[i]=l*4*(.8+.2*sin(i/n*2*PI*3))}
   audio.noise=b;crowd=AC.createBufferSource();crowd.buffer=b;crowd.loop=true;const f=crowdF=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=620;f.Q.value=.45;crowdG=AC.createGain();crowdG.gain.value=.05;crowdM=AC.createGain();crowdM.gain.value=HUSHED;crowd.connect(f).connect(crowdG).connect(crowdM).connect(MIX);crowd.start();
   const o=AC.createOscillator(),lp=AC.createBiquadFilter();o.type='sawtooth';o.frequency.value=92;lp.type='lowpass';lp.frequency.value=320;mach=AC.createGain();mach.gain.value=0;o.connect(lp).connect(mach).connect(MIX);o.start()}
+// ---------- a phone takes the sound away from a page when somebody rings, when you go to another app, or when another app plays something. It does not give it back by itself, so every tap looks after it:
+// first the old sound is woken up. If its clock still stands still, the next tap builds a new one. An iPhone can also come back with a clock that runs and no sound at all, so there the first tap after an absence always builds a new one
+const WAKE={apple:/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1,away:0,dead:0,busy:0,n:0,
+  renew(){if(typeof REC!='undefined')REC.cut();const o=AC;AC=null;WAKE.dead=WAKE.away=0;WAKE.n++;audio();if(!AC){AC=o;return}AC.resume().catch(()=>{});try{o.close().catch(()=>{})}catch{}},
+  tap(){if(!AC)return;const film=typeof TALE!='undefined'&&TALE.cur,clip=typeof CLIP!='undefined'&&CLIP.on;if(!film&&!clip&&(AC.state=='closed'||WAKE.dead||WAKE.away&&WAKE.apple)){WAKE.renew();return}WAKE.away=0;if(AC.state!='running')AC.resume().catch(()=>{});
+    if(WAKE.busy)return;WAKE.busy=1;const c=AC,t=c.currentTime;setTimeout(()=>{WAKE.busy=0;if(AC==c&&!document.hidden)WAKE.dead=c.currentTime<=t?1:0},500)}};
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,()=>WAKE.tap(),{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){WAKE.away=1;return}if(AC&&AC.state!='running')AC.resume().catch(()=>{})});addEventListener('pageshow',e=>{if(e.persisted)WAKE.away=1});
 function hitS(f,g,dur,ty='bandpass',q=1){if(!AC)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),a=AC.createGain(),t=AC.currentTime;s.buffer=audio.noise;b.type=ty;b.frequency.value=f;b.Q.value=q;a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);s.connect(b).connect(a).connect(MIX);s.start(t,random()*2,dur+.05)}
 function tone(f,g,dur,f2=f,ty='sine'){if(!AC)return;const o=AC.createOscillator(),a=AC.createGain(),t=AC.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(a).connect(MIX);o.start(t);o.stop(t+dur)}
-const crack=q=>{tone(980,.5*q,.07,420,'triangle');tone(240,.7*q,.10,110);hitS(2600,1.1*q,.05,'bandpass',.8)};
+const crack=(q,edge)=>{if(GS.bat(q,edge))return;tone(980,.5*q,.07,420,'triangle');tone(240,.7*q,.10,110);hitS(2600,1.1*q,.05,'bandpass',.8)};
 // how tight the match is, 0 to 1: late in the chase, with the rate neither hopeless nor a stroll
 function tension(){if(G.mode!='chase'||!G.target||G.st=='menu'||G.st=='end')return 0;const left=G.max-G.balls,need=G.target-G.runs;if(left<=0||need<=0)return 0;const r=need/left,close=clamp(1-abs(r-1.35)/(1.75+6/left)),late=clamp(1-left/max(12,G.max*.28)),wk=clamp((G.wk-G.wmax+3)/3);return clamp(close*(.15+.85*late)+wk*.25*late)}
 // a finish that could go either way: the commentators and the crowd both know
 const tight=()=>tension()>.45&&G.mode=='chase'&&!!(G.mt||G.chal||G.seed!=null);
 // the crowd bed breathes with the match: a murmur early, a wall of noise late, a hush as the bowler runs in
-function bed(){if(!AC||!crowdG||S.t<bedT||S.t<roarEnd)return;bedT=S.t+.25;const T_=tension(),run=G.st=='run'&&D&&D.t>-1.3&&D.t<.15,wait=G.st=='scene';let g=S.v==6?.004:.030+.075*T_;if(run)g*=T_>.45?.16:.7;if(wait)g*=.55;if(document.body.className!='play')g=.022;const t=AC.currentTime;crowdG.gain.setTargetAtTime(g,t,run?.35:.8);crowdF.frequency.setTargetAtTime(run?500:600+260*T_,t,.6)}
-function roar(k){if(S.v==6)return;k*=1+.35*tension();roarEnd=S.t+1.6+1.6*k;if(crowdF){const t=AC.currentTime;crowdF.frequency.cancelScheduledValues(t);crowdF.frequency.setTargetAtTime(640+520*k,t,.10);crowdF.frequency.setTargetAtTime(640,t+1+1.5*k,.8)}
-  cheer=max(cheer,min(1,k));if(AC){const g=crowdG.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.05+.42*k,t,.12);g.setTargetAtTime(.05,t+1.1+1.6*k,.9)}}
+function bed(){if(!AC||!crowdG||S.t<bedT||S.t<roarEnd)return;bedT=S.t+.25;const T_=tension(),run=G.st=='run'&&D&&D.t>-1.3&&D.t<.15,wait=G.st=='scene';let g=S.v==6?.004:.030+.075*T_;if(run)g*=T_>.45?.16:.7;if(wait)g*=.55;if(document.body.className!='play')g=.022;g*=GS.bed(g);const t=AC.currentTime;crowdG.gain.setTargetAtTime(g,t,run?.35:.8);crowdF.frequency.setTargetAtTime(run?500:600+260*T_,t,.6)}
+function roar(k){if(S.v==6)return;k*=1+.35*tension();const real=GS.roar(k);roarEnd=S.t+1.6+1.6*k;if(crowdF){const t=AC.currentTime;crowdF.frequency.cancelScheduledValues(t);crowdF.frequency.setTargetAtTime(640+520*k,t,.10);crowdF.frequency.setTargetAtTime(640,t+1+1.5*k,.8)}
+  cheer=max(cheer,min(1,k));if(AC){const g=crowdG.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime((.05+.42*k)*(real?.28:GS.has('hum')?.55:1),t,.12);g.setTargetAtTime(.05,t+1.1+1.6*k,.9)}}
 // ---------- HUD
 // difficulty: timing window, ball speed as felt, fielders' legs, safe hands, target, batters' legs
 // 1 to 10. Each row is the value at levels 1, 5, 8 and 10, with a straight line in between
@@ -60,7 +68,7 @@ let msgT;function msg(a,b='',cls='',ms=1500){const m=$('msg');m.className='on '+
 const WK=()=>S.v==5&&G.mode!='nets'?GLY.W():FMT[G.ov].w; // wickets in an innings
 function setStumps(dt){if(broke>0)broke+=dt;if(S.v==5){S.stumps=GLY.wicket(broke,brokeE,brokeV);return}const o=[];for(const e of[0,1]){const Z=e?18.9:-1.22,sg=e?1:-1,bk=brokeE==e?broke:0,t=min(bk,1.3);[-.115,0,.115].forEach(x=>{const hit=bk>0&&abs(x-brokeV)<.09,a=bk>0?(hit?min(1.45,t*6):min(.22,t*2)):0;o.push({k:0,m:mm(T(x,hit?max(0,.35*sin(min(t*5,PI))):0,Z+sg*(hit?min(t*2.2,1.2):0)),RX(sg*a))})});
   [-.057,.057].forEach((x,i)=>{let y=.717,z=Z,r=0,xx=x;if(bk>0){y=max(.01,.717+3.1*t-4.9*t*t);const q=y>.01?t:.85;z+=sg*q*2.4;xx+=(i?1:-1)*q*.7;r=q*14}o.push({k:1,m:mm(T(xx,y,z),RY(r*.4),RX(r))})})}S.stumps=o}
-function smash(e,v=0){if(broke>0&&brokeE==e)return;broke=.001;brokeE=e;brokeV=clamp(v,-.115,.115);hitS(1500,1.1,.12);tone(520,.4,.1,260,'triangle')}
+function smash(e,v=0){if(broke>0&&brokeE==e)return;broke=.001;brokeE=e;brokeV=clamp(v,-.115,.115);if(!GS.stumps()){hitS(1500,1.1,.12);tone(520,.4,.1,260,'triangle')}}
 // ---------- bowling: the machine is gone, but its settings live on
 const PRE=[100,120,140];
 const LEN={mix:'Mixed',york:'Yorker',full:'Full',good:'Good length',short:'Bouncer'},MOV={mix:'Mixed',none:'Straight',ins:'Inswing',out:'Outswing',off:'Off spin',leg:'Leg spin'};
@@ -238,7 +246,7 @@ function launch(){const w=W,b=at(D,D.t);let v,el,th=w.th,down=false;
   if(CONF.cocky()&&w.loft&&RND()<.05){v*=.80;el=min(74,el+22)}/* too sure of himself: now and then one goes straight up */
   th*=DG;el*=DG;if(VN.mars()&&el>.17){v*=.88;el=min(1.2,el+.13)}if(S.v==5)v*=w.loft?.80:1.02; // a taped tennis ball does not fly like a leather one
   const h=v*cos(el);B={p:b.slice(),v:[-sin(th)*h*G.H,v*sin(el),cos(th)*h],t:0,air:true,th,first:0,o:b.slice(),spd:v,max:0,edge:w.edge,back:cos(th)<-.02,tip:0,low:down&&!w.edge};G.st='field';G.t=0;W.lt=D.t;S.mark=[0,0,0,0];FUN.launch();if(!SIR.on)plan();runUI();
-  crack(w.k=='block'?.35:[0,.45,.8,1][w.hit]);if(w.hit==3&&w.k!='block'){S.flash=calm?0:.10;ts=.10;roar(.45);if(navigator.vibrate)try{navigator.vibrate(25)}catch{}}
+  crack(w.k=='block'?.35:[0,.45,.8,1][w.hit],w.edge);if(w.hit==3&&w.k!='block'){S.flash=calm?0:.10;ts=.10;roar(.45);if(navigator.vibrate)try{navigator.vibrate(25)}catch{}}
   for(let i=0;i<14;i++)dust.push([...b,(random()-.5)*2,random()*1.6,(random()-.5)*2,.35,.012,1.6,1.3,.9]);
   if(w.edge&&!SIR.on)msg('Edged','');$('tip').className=''}
 function region(){let a=B.th/DG;a=((a+540)%360)-180;const o=a>0;a=abs(a);return a<14?'straight':a<38?(o?'long off':'long on'):a<68?(o?'covers':'midwicket'):a<105?(o?'point':'square leg'):a<145?(o?'backward point':'fine leg'):o?'third man':'fine leg'}
@@ -260,9 +268,9 @@ function field(dt){const st=4,h=dt/st;B.t+=dt;if(B.re&&B.t>B.re){B.re=0;if(!B.he
   else if(q&&q.st=='hold'&&q.t>(S.v==5?.42*LAZY():.24)){q.st='throw';q.t=0}
   else if(q&&q.st=='throw'&&q.t>.14){const e=B.end,a=q.o.gr.slice(12,15),b=[0,.72,e?18.9:-1.22],d=len(sub(b,a)),r=recvAt(e);if(r!=q&&r.st!='recv'){r.st='go';r.tx=e?-.3:.3;r.tz=e?19.45:-1.8;r.sp=7}B.held=0;B.fly={a,b,t:0,T:max(.12,d/(S.v==5?15:24)),h:d*d*(S.v==5?.0050:.0021),e};B.p=a;q.st='idle';hitS(1100,.2,.12)}
   if(B.dead){B.dead+=dt;if(!RN.on&&B.dead>.35)settle()}}
-function take(q,dd){const p=B.p,c=!B.first;B.at=[p[0],p[2],q.i];if(!c&&S.v==5&&GLY.tip&&!B.low&&B.tip==1&&B.air&&p[1]>.22&&RND()<.55*min(1.1,DF().hands)*(dd>.85?.7:1)){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;B.catch=1;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});result('W','CAUGHT','one tip, one hand','out');return}if(c&&p[1]>.12){const hard=dd>.85||(near(q)&&len(B.v)>19);if(RND()<min(.985,(hard?.82:.97)*(q.i==1?STARS.gloves(MATCH.gloveman()):1)*(DF().hands<1?1-(1-DF().hands)*.45:DF().hands))){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];hitS(500,.6,.09);RN.on=false;const low=p[1]<.42;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});B.catch=1;
+function take(q,dd){const p=B.p,c=!B.first;B.at=[p[0],p[2],q.i];if(!c&&S.v==5&&GLY.tip&&!B.low&&B.tip==1&&B.air&&p[1]>.22&&RND()<.55*min(1.1,DF().hands)*(dd>.85?.7:1)){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];GS.gloves(.5)||hitS(500,.6,.09);RN.on=false;B.catch=1;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});result('W','CAUGHT','one tip, one hand','out');return}if(c&&p[1]>.12){const hard=dd>.85||(near(q)&&len(B.v)>19);if(RND()<min(.985,(hard?.82:.97)*(q.i==1?STARS.gloves(MATCH.gloveman()):1)*(DF().hands<1?1-(1-DF().hands)*.45:DF().hands))){B.held=q.i+1;q.st='set';q.air=1;q.ch=p[1];GS.gloves(.5)||hitS(500,.6,.09);RN.on=false;const low=p[1]<.42;MEN.forEach((m,i)=>{if(FI(i)&&m!=q){m.st='up';m.t=0}});B.catch=1;
       const who=q.i==1?'caught behind':q.i>1&&q.x*G.H<0&&q.z<-5&&hypot(q.x,q.z)<16?'caught at slip':q.i==0?'caught and bowled':region()=='straight'?'caught down the ground':'caught at '+region();G.st='hold';if(low&&S.v!=5&&RND()<.75){msg('Is it clean?','umpires want a look','',1500);DRS.caught(q.i,0);const ok=RND()<.78,A={i:q.i,t:S.t,ok,clip:tape.slice()};G.q=[wait(.9),ump('tv',1.4),{d:7.2,raw:1,on(){this.o=DRS.clean({...A,clip:A.clip.concat(tape.filter(f=>f.t>A.t))});this.o.on()},f(t,dt){return this.o.f(t,dt)},end(){this.o.end()}}];G.fin=()=>verdict(ok,()=>ok?result('W','CAUGHT',who,'out',1):result(0,'NOT OUT','it touched the grass','',1))}else{DRS.caught(q.i,hard||q.dv||hypot(q.x,q.z-CZ)>58);result('W','CAUGHT',who,'out')}return}
-    CONF.dropped();msg('Dropped','','out',1100);CM.say('drop',true);roar(.5);B.first=1;B.v=[(RND()-.5)*3,1.5,(RND()-.5)*3];B.air=true;B.live=false;B.re=B.t+.28;q.st='pick';q.t=-.3;return}
+    CONF.dropped();GS.drop();msg('Dropped','','out',1100);CM.say('drop',true);roar(.5);B.first=1;B.v=[(RND()-.5)*3,1.5,(RND()-.5)*3];B.air=true;B.live=false;B.re=B.t+.28;q.st='pick';q.t=-.3;return}
   B.first=B.first||1;B.held=q.i+1;q.st='pick';q.t=0;q.dv=dd>.9&&len(B.v)>9;hitS(400,.3,.08)}
 // ball reaches the stumps at end e
 function arrive(e,soft){const r=recvAt(e),d=soft?-1:short(e);B.fly=null;B.held=r.i+1;r.st='recv';r.t=0;
@@ -304,7 +312,7 @@ function result(r,txt,sub,cls,fast,ran=0){if(SIR.on){G.balls++;G.bb++;G.st='hold
   if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
   MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:nets?.85:1.25)];
   if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push({...batReplay(),usual:1});q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
-  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());LIFE.after(r,txt);if(!RPL.after(r,txt,q))DRS.after(r,txt,q);GLY.after(txt,q);FUN.after(r,q);if(!nets){BRD.after(r,q);q.push(listen())}G.q=q;G.fin=next}
+  if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());LIFE.after(r,txt);GS.after(r,txt);if(!RPL.after(r,txt,q))DRS.after(r,txt,q);GLY.after(txt,q);FUN.after(r,q);if(!nets){BRD.after(r,q);q.push(listen())}G.q=q;G.fin=next}
 // the bowler waits for the commentators to finish with this ball, but not for ever. Two phones wait equally long
 const listen=()=>G.mp?wait(.8):{d:8,on:()=>{G.sk=0;TVC.start()},end:()=>TVC.end(),f:t=>{if(G.sk||t>.35&&!CM.busy||t>3.2&&!CM.duo||t>4.5&&!CM.mid)G.t=99;return TVC.cam(t)}};
 const store=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||'null'):v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
@@ -342,12 +350,12 @@ const el_team=$('team');function step(dt){S.t+=dt;SIR.tick(dt);RAIN.tick(dt);FUN
           if(W&&W.hit&&t>=W.tc)launch();
           else if(DRS.near(p),!padHit(pv,p)){if(p[2]<=-1.2&&!D.pass){D.pass=1;if(abs(p[0])<.155&&p[1]<.76){smash(0,p[0]);B={p:p.slice(),v:[rr2(-1,1),1.5,-3],air:true,first:1,t:0,th:0};result('W','BOWLED',D.kmh+' km/h '+D.name.toLowerCase(),'out')}}
             else if(SIR.on){if(p[2]<-2.9){hitS(700,.2,.12,'bandpass');B={p:p.slice(),v:[0,-.5,-1],air:true,t:0,th:0,first:1};result(0)}}
-            else if(p[2]<MEN[1].z+.5&&MATCH.isWide(at(D,tz(D,.2))[0])){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';hitS(500,.4,.08);if(G.mp){const z=MP.settleUp(['Wd','WIDE','','',0,0]);if(z)z[0]=='Wd'?MATCH.wide():result(...z)}else MATCH.wide()}
-            else if(p[2]<MEN[1].z+.5&&(D.st!=null||SM.sz>.40)&&!(W&&W.k=='block'&&W.hit)&&RND()<(MEN[1].z>-8?.88:D.st!=null?.34:.12)*STARS.gloves(MATCH.gloveman())){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';hitS(500,.4,.08);smash(0,.02);result('W','STUMPED',MEN[1].z>-8?'out of the crease, and the keeper was quick':'a direct hit from the keeper','out')}
-            else if(p[2]<MEN[1].z+.5){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';hitS(500,.4,.08);if(!DRS.behind(p))result(0,W?'Beaten':'Left alone',W?'swing and a miss':'','')}}}}
+            else if(p[2]<MEN[1].z+.5&&MATCH.isWide(at(D,tz(D,.2))[0])){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';GS.gloves()||hitS(500,.4,.08);if(G.mp){const z=MP.settleUp(['Wd','WIDE','','',0,0]);if(z)z[0]=='Wd'?MATCH.wide():result(...z)}else MATCH.wide()}
+            else if(p[2]<MEN[1].z+.5&&(D.st!=null||SM.sz>.40)&&!(W&&W.k=='block'&&W.hit)&&RND()<(MEN[1].z>-8?.88:D.st!=null?.34:.12)*STARS.gloves(MATCH.gloveman())){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';GS.gloves()||hitS(500,.4,.08);smash(0,.02);result('W','STUMPED',MEN[1].z>-8?'out of the crease, and the keeper was quick':'a direct hit from the keeper','out')}
+            else if(p[2]<MEN[1].z+.5){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';GS.gloves()||hitS(500,.4,.08);if(!DRS.behind(p))result(0,W?'Beaten':'Left alone',W?'swing and a miss':'','')}}}}
       else if(G.st=='field'){SIR.on?SIR.field(sd*1.08):field(sd*1.08);if(B)S.ball.p=B.p;lookT=S.ball.p}
       else if(B){if(B.held){const q=MEN[B.held-1];B.p=mix3(q.o.gr.slice(12,15),q.o.gl.slice(12,15),.5)}else if(B.v&&!(track)){const s=B;advance(B.p,B.v,B,dt*(G.last==4?.7:1));if(G.last===6&&hypot(B.p[0],B.p[2]-CZ)>78)S.ball.on=0}S.ball.p=B.p;lookT=B.p}
-      if(!RN.fz)running(sd);STRIP.frame();CONF.tick();if(G.st!='field'&&!RN.on)RN.fz=0;if(VN.low()){const c=CO.on()&&G.mp,a=c?CO.A:RN,b=c?CO.P:RN;star.y=VN.bound(star.y,RN.used&&a.on&&!a.dive?VN.hop(c?a.ph:star.ph,a.sp/5):0,sd);MEN[PT].y=VN.bound(MEN[PT].y,RN.used&&b.on&&!b.dive?VN.hop(c?b.ph:MEN[PT].ph,b.sp/5):0,sd)}
+      if(!RN.fz)running(sd);STRIP.frame();CONF.tick();GS.tick();if(G.st!='field'&&!RN.on)RN.fz=0;if(VN.low()){const c=CO.on()&&G.mp,a=c?CO.A:RN,b=c?CO.P:RN;star.y=VN.bound(star.y,RN.used&&a.on&&!a.dive?VN.hop(c?a.ph:star.ph,a.sp/5):0,sd);MEN[PT].y=VN.bound(MEN[PT].y,RN.used&&b.on&&!b.dive?VN.hop(c?b.ph:MEN[PT].ph,b.sp/5):0,sd)}
       team(sd);if(!RN.used){const q=MEN[PT];q.t+=dt;q.lk=S.ball.p;const k=ss(-.4,.1,t);const P=pp({lean:mix(5,20,k),lf:[.12,mix(.05,.3,k),0,0],grip:[-.25,.80,.24],dir:[-.05,-.92,.35],face:[0,.3,1]});ease(q,P,dt);turn(q,PI,dt)}
       if(D&&t>max(0,(W?W.tc:9)-.5)&&W&&t<W.tc+.5&&W.hit&&!RN.used)rec.push({t,P:pose,b:S.ball.p.slice(),l:lookT.slice()});
       look=mix3(look,lookT,1-exp(-dt*(inPlay?30:9)));tape.push(snap());if(tape.length>150)tape.shift();CLIP.film(dt)}
@@ -448,4 +456,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.43.0
+//@0.44.0

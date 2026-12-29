@@ -43,4 +43,4 @@ const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=docu
   function init(){S_=store('nn_cup')||{};el('cpb').onclick=begin;el('cpx').onclick=()=>{shut();list(1)};el('tnb').onclick=()=>list(1);el('cu1').onclick=()=>list(0);SOON.forEach(([t,s])=>{const b=mk('button',null,'tr');b.disabled=true;b.append(mk('b',t),mk('span',s),mk('small','Coming soon'));el('cu2').append(b)});el('cpg').onclick=go;el('cpn').onclick=after;el('cpa').onclick=()=>{const s=st();if(s.out||s.won||ask){ask=0;again();begin()}else{ask=1;ui()}};
     const show=k=>{shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};el('cpi').onclick=()=>show(LIST[cur].tales[0]);el('cpr').onclick=()=>{const L=st().seen.filter(k=>k!=LIST[cur].tales[0]);show(L[L.length-1])};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut();list(1)}else if(e.key=='Escape'&&!el('cu0').hidden){e.preventDefault();list(0)}});ui()}
   return{nerve,LIST,live:null,init,go,done,after,tag,open,shut,ui,again,begin,leave,list,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
-//@0.43.0
+//@0.44.0

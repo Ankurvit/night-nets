@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.44.0 (2026-12-29)
+
+**Faces, sound and light**
+
+- Fixed: after a call or another app, the game could stay silent for the rest of the match, with no commentary and no crowd. Now one or two taps bring the sound back.
+- Fixed: the rain meter covered the confidence bars.
+- Faces show what happened. Batters smile after a six, open their mouths when they miss, and look down when they are out. Bowlers frown on the way in and shout when they take a wicket.
+- In the talk between two players, and when Pinku speaks in the league films, the mouth moves.
+- Real sounds: a clean hit cracks, a bad one is dull, an edge only clicks. You hear the ball land on the pitch, the stumps break and the gloves catch.
+- A real crowd: it murmurs all the time, claps for a four, roars for a six, gasps when the ball just misses, and groans when your batter is out.
+- The lane has sparrows and a scooter far away, the village has wind and birds.
+- By day the sun goes down during the match. The light turns gold and the sky pink towards the last over.
+
 ## 0.43.0 (2026-12-29)
 
 **Confidence**

@@ -50,7 +50,7 @@ const bindT=(u,i,t)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_
 // ---------- shared shading
 const KEY=nrm([-.62,.72,.50]);
 const LIGHT=`
-uniform vec3 uEye;uniform mat4 uLVP;uniform sampler2DShadow uShadow;uniform sampler2D uNoise;uniform float uT,uWet,uDark,uSno;uniform int uV;
+uniform vec3 uEye;uniform mat4 uLVP;uniform sampler2DShadow uShadow;uniform sampler2D uNoise;uniform float uT,uWet,uDark,uSno,uDay;uniform int uV;
 const vec3 L0=vec3(${KEY.map(x=>x.toFixed(4))});
 const vec3 L1=vec3(.66,.55,.52),L2=vec3(-.55,.50,-.67),L3=vec3(.60,.52,-.61);
 float lane(vec3 p){ // the houses on the sunny side throw half of the lane into shade, and the washing throws its own
@@ -76,7 +76,9 @@ vec3 sky0(vec3 d){float y=d.y;
  float az=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(.75,.66))));
  vec3 hz=mix(vec3(.30,.27,.38),vec3(1.25,.52,.22),pow(az,3.));
  vec3 c=mix(hz,vec3(.17,.20,.40),smoothstep(-.02,.28,y));c=mix(c,vec3(.030,.055,.155),smoothstep(.18,.85,y));return c;}
-vec3 sky(vec3 d){vec3 c=sky0(d);float gk=max(uWet*.88,uSno*.70);if(gk<=0.)return c;vec3 g=uV==4?vec3(.46,.17,.07):uV==0?vec3(.075,.085,.12):mix(vec3(.30,.34,.39),vec3(.15,.18,.22),smoothstep(0.,.5,d.y));if(uSno>0.)g=mix(g,uV==0?vec3(.13,.14,.19):vec3(.62,.66,.74),uSno);return mix(c,g,gk);}
+vec3 sky(vec3 d){vec3 c=sky0(d);
+ if(uDay>0.){float y=max(d.y,0.),a=max(0.,dot(normalize(d.xz+1e-4),vec2(-.86,.51)));vec3 e=mix(mix(vec3(.74,.50,.44),vec3(1.40,.66,.24),pow(a,3.)),mix(vec3(.20,.27,.50),vec3(.10,.15,.34),uDay),smoothstep(-.02,.50,y));c=mix(c,e,uDay*.85);} // the match goes on, the sun goes down
+float gk=max(uWet*.88,uSno*.70);if(gk<=0.)return c;vec3 g=uV==4?vec3(.46,.17,.07):uV==0?vec3(.075,.085,.12):mix(vec3(.30,.34,.39),vec3(.15,.18,.22),smoothstep(0.,.5,d.y));if(uSno>0.)g=mix(g,uV==0?vec3(.13,.14,.19):vec3(.62,.66,.74),uSno);return mix(c,g,gk);}
 float D(float nh,float a){a*=a;float d=nh*nh*(a*a-1.)+1.;return a*a/(3.1416*d*d);}
 vec3 brdf(vec3 alb,vec3 N,vec3 V,vec3 L,float r,vec3 F0,float w){vec3 h=normalize(L+V);float nl=dot(N,L),nv=max(dot(N,V),.05),nh=max(dot(N,h),0.);
  float d=max((nl+w)/(1.+w),0.);vec3 F=F0+(1.-F0)*pow(1.-max(dot(V,h),0.),5.);float k=r*r*.5;float nlc=max(nl,0.);
@@ -84,7 +86,7 @@ vec3 brdf(vec3 alb,vec3 N,vec3 V,vec3 L,float r,vec3 F0,float w){vec3 h=normaliz
 vec3 lit(vec3 alb,vec3 N,vec3 P,float r,float metal,float ao,float sh,float wrap){
  vec3 V=normalize(uEye-P);vec3 F0=mix(vec3(.04),alb,metal);vec3 A=alb*(1.-metal);
  bool sun=uV>0&&uV!=4; // one sun outdoors: it does the work, and what it does not reach is lit by the sky. At night four towers, the two behind the players are strongest
- vec3 c=brdf(A,N,V,L0,r,F0,wrap)*(sun?(uV==3||uV==6?vec3(3.05,2.52,1.86):vec3(2.85,2.62,2.26)):vec3(1.98,1.88,1.74))*sh;
+ vec3 c=brdf(A,N,V,L0,r,F0,wrap)*(sun?(uV==3||uV==6?vec3(3.05,2.52,1.86):vec3(2.85,2.62,2.26)):vec3(1.98,1.88,1.74))*sh*mix(vec3(1.),vec3(.98,.70,.44),uDay*.85);
  float s2=mix(1.,sh,.25)*mix(ao,1.,.35);
  c+=brdf(A,N,V,normalize(L1),r,F0,wrap)*(sun?vec3(.34,.30,.26):vec3(.80,.60,.46))*s2;
  c+=brdf(A,N,V,normalize(L2),r,F0,wrap)*(sun?vec3(.24,.30,.42):vec3(.78,.90,1.18))*s2;
@@ -93,7 +95,7 @@ vec3 lit(vec3 alb,vec3 N,vec3 P,float r,float metal,float ao,float sh,float wrap
  c+=A*amb*ao;if(uV>0)c+=A*ao*(uV==1?vec3(.26,.29,.32):uV==2?vec3(.20,.24,.32):uV==3?vec3(.28,.20,.11):uV==5?vec3(.24,.22,.19):uV==6?vec3(.25,.19,.15):vec3(.19,.085,.045));
  vec3 R=reflect(-V,N);float f=pow(1.-max(dot(N,V),0.),5.);
  c+=(F0+(1.-F0)*f*(1.-r)*.8)*sky(vec3(R.x,abs(R.y),R.z))*ao*(1.-r*.6);
- if(any(isnan(c))||any(isinf(c)))return alb*.3;c*=1.-.42*uWet;
+ if(uDay>0.)c=mix(c,c*vec3(1.02,.94,.88),uDay);if(any(isnan(c))||any(isinf(c)))return alb*.3;c*=1.-.42*uWet;
  if(uDark>0.){vec2 tq=P.xz-vec2(0.,8.84);float e=dot(tq,tq);c=mix(c,A*(vec3(.95,1.05,1.25)*exp(-e/150.)*(.35+.65*clamp(N.y*.5+.5,0.,1.))+vec3(.030,.034,.050)),uDark*.97);} // only the players' phones
  return min(c,vec3(24.));}
 vec3 bump(vec3 N,vec3 P,float h,float k){vec3 dx=dFdx(P),dy=dFdy(P);float hx=dFdx(h),hy=dFdy(h);vec3 r1=cross(dy,N),r2=cross(N,dx);float d=dot(dx,r1);
@@ -109,6 +111,14 @@ uniform float uBd,uUmp;
 void main(){vT=aT;vM=aP.w*16.;vB=aP.xyz*uSz+uMn;vec3 p=vB+uOff;if(uBd>.5&&!uRigid&&p.y>1.40){vec3 h=p-vec3(0.,1.505,.085);float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));float q=smoothstep(.96,1.25,e)*smoothstep(-.06,.02,h.y);vec3 c=vec3(0.,.030,-.080),r=vec3(.0765,.086,.098),z=(h-c)/r;float l=length(z);if(l<1.)h=mix(h,c+z/l*r,q);p=h+vec3(0.,1.505,.085);}if(!uRigid&&p.y>1.36&&(uFc.x!=0.||uFc.y!=0.||uFc.z!=0.))p=morph(p,p-vec3(0.,1.505,.085));mat4 m=uRigid?uModel:uB[aJ.x]*aW.x+uB[aJ.y]*aW.y+uB[aJ.z]*aW.z+uB[aJ.w]*aW.w;
 if(uUmp>.5&&uUmp<2.5&&!uRigid&&abs(vM-3.)<.5&&p.y<.62){vec2 c=vec2(p.x<0.?-.105:.105,-.010);float t=smoothstep(.60,.50,p.y);float calf=exp(-pow((p.y-.35)/.10,2.)),knee=exp(-pow((p.y-.49)/.05,2.));p.xz=c+(p.xz-c)*mix(1.,.62+.20*calf+.14*knee,t);}vec4 w=m*vec4(p,1.);vW=w.xyz;vN=mat3(m)*aN.xyz;{vec3 hs=p-vec3(0.,1.505,.085)-vec3(0.,-.035,-.035);vS=mat3(m)*normalize(hs/vec3(.0056,.0130,.0105));}vA=max(aN.w,0.);gl_Position=uVP*w;}`;
 const FS_CHAR=`in vec2 vT;uniform sampler2D uBody;in vec3 vB,vW,vN,vS;in float vA,vM;out vec4 o;uniform int uMat;uniform sampler2D uFace2;uniform vec3 uKit[5],uSkin;uniform float uUmp,uMir,uBack,uBeard,uPal,uPhoto,uHm;uniform vec3 uHC,uMain;uniform sampler2D uFace,uShirt;`+LIGHT+`
+uniform vec3 uEx;uniform vec2 uMo;
+// the look on a face. uEx: how much it smiles (below 0: the corners go down), how far the mouth is open, and the brows (up, or drawn together below 0). The picture of the face is pulled a little, never painted over
+#define MO (vec2(-.002,-.058)+uMo)
+vec2 mim(vec2 b){if(dot(abs(uEx),vec3(1.))<.02)return b;vec2 m=b-MO,q=m/vec2(.036,.024);float w=exp(-dot(q,q)),ax=abs(m.x),x=b.x,y=b.y;
+ y-=uEx.x*.0115*w*smoothstep(.006,.028,ax);x-=m.x*.13*uEx.x*w;y+=uEx.y*w*(m.y>-.001?-.0040:.0125);
+ float bw=smoothstep(.006,.013,b.y)*smoothstep(.046,.028,b.y),in_=smoothstep(.040,.012,abs(b.x+.002));y-=bw*(uEx.z>0.?.0050*uEx.z:.0048*uEx.z*in_);if(uEx.z<0.)x+=bw*in_*sign(b.x+.002)*.0022*-uEx.z;return vec2(x,y);}
+vec3 mouth(vec3 a,vec2 b,float z){float o=uEx.y;if(o<.06||z<-.03)return a;vec2 m=b-MO-vec2(0.,-.0062*o),r=vec2(.0150+.0060*max(uEx.x,0.)-.002*o,.0022+.0128*o);m.y+=uEx.x*.004*(1.-pow(min(abs(m.x)/r.x,1.),2.))*o;float d=length(m/r),k=smoothstep(1.08,.90,d);vec3 c=mix(vec3(.035,.008,.007),vec3(.21,.045,.040),smoothstep(-.1,-.75,m.y/r.y));
+ float th=smoothstep(.34,.46,m.y/r.y)*smoothstep(1.02,.86,d);c=mix(c,vec3(.60,.56,.49)*(.82+.18*step(.12,fract(m.x*205.))),th);return mix(a,c,k);}
 uniform float uBk;vec3 lids(vec3 a,sampler2D f,vec2 b,vec2 uv,float pw){if(uBk<=0.)return a;vec2 e1=(b-vec2(-.0335,-.0030))/vec2(.0215,.0088),e2=(b-vec2(.0300,-.0005))/vec2(.0215,.0088);vec2 e=dot(e1,e1)<dot(e2,e2)?e1:e2;float ed=1.-2.*uBk+.35*e.x*e.x*uBk;float in_=smoothstep(1.15,.80,dot(e,e));vec3 c=pow(textureLod(f,uv+vec2(0.,.048),2.).rgb,vec3(pw));c=mix(vec3(dot(c,vec3(.33))),c,1.25)*mix(.62,.80,smoothstep(-.7,.8,e.y));c*=1.-.90*smoothstep(.42,.10,abs(e.y-max(ed,-.62)+.10*(1.-e.x*e.x)))*smoothstep(1.1,.7,abs(e.x));return mix(a,c,in_*smoothstep(ed-.12,ed+.12,e.y));}
 float buzz(vec3 h){float e=length((h-vec3(0.,-.03,.02))/vec3(.064,.092,.088));return smoothstep(1.,1.07,e)*smoothstep(-.045,-.02,h.y+.25*min(h.z+.06,0.));}
 // cloth: long soft creases that pull from the armpits and gather at the waist, and stack above the shoes on trousers
@@ -122,7 +132,7 @@ float weave(vec3 B){return HQ==1?sin(B.x*2100.+B.z*900.)*sin(B.y*2100.)*.05:0.;}
 float dots(vec2 p,float r){vec2 g=p;float row=floor(g.y);g.x+=mod(row,2.)*.5;vec2 f=fract(g)-.5;float d=length(f)-r;return 1.-smoothstep(-fwidth(d),fwidth(d),d);}
 void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3 extra=vec3(0.);float sh=shadow(vW,N);
  vec3 B=vB;const vec3 rust=vec3(.40,.030,.018),cream=vec3(.80,.74,.62),navy=vec3(.018,.022,.05);
- if(uMat==0){vec2 uv=vec2(.5+B.x/.35,(408.-B.y/.00035)/1000.);a=lids(pow(texture(uFace,uv).rgb,vec3(2.2)),uFace,B.xy,uv,2.2);
+ if(uMat==0){vec2 bm=B.z>-.04?mim(B.xy):B.xy,uv=vec2(.5+bm.x/.35,(408.-bm.y/.00035)/1000.);a=mouth(lids(pow(texture(uFace,uv).rgb,vec3(2.2)),uFace,B.xy,uv,2.2),B.xy,B.z);
   float front=smoothstep(-.075,-.025,B.z);vec3 sk=uSkin;a=mix(sk,a,max(front*smoothstep(-.155,-.10,B.y),0.));a*=1.04;if(uPhoto>.5)N=normalize(mix(N,normalize(vS),.80*front));
   float g=dot(a,vec3(.33));float n=texture(uNoise,B.xy*38.).r;a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(B.x-.001))*smoothstep(-.03,.0,B.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uSkin,max(buzz(B),smoothstep(.028,.05,B.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uSkin,.22+.25*n),buzz(B));
   float eye=max(1.-smoothstep(.006,.011,length((B.xy-vec2(-.0325,-.0025))*vec2(.62,1.25))),1.-smoothstep(.006,.011,length((B.xy-vec2(.029,.0005))*vec2(.62,1.25))));eye*=step(-.02,B.z);
@@ -140,7 +150,7 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   float ax=abs(B.x);if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)*uMir/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a*ks);}
   N=bump(N,vW,texture(uNoise,B.xy*60.).g*.10+weave(B),.0006*cloth);r=mix(.62,.78,cloth);r=mix(r,.5,kn);w=mix(.05,.3,kn);vec3 V=normalize(uEye-vW);extra=(a*.9+.05)*pow(1.-max(dot(N,V),0.),2.6)*1.15*cloth;}
  else if(uMat>=20){int k=uMat==20?int(vM+.5):uMat-10;float n=texture(uNoise,B.xy*30.).r;const vec3 HF=vec3(0.,1.505,.085);
-  if(k==0){vec3 h=B-HF;vec2 uv=vec2(.5+h.x/.35,(408.-h.y/.00035)/1000.);vec3 f=pow(texture(uFace2,uv).rgb/vec3(.784,.588,.478),vec3(2.2));if(uPhoto<.5)f=lids(f*vec3(.586,.311,.197),uFace2,h.xy,uv,2.2)/vec3(.586,.311,.197);f=mix(vec3(1.),f,smoothstep(-.075,-.03,h.z));f*=1.-uBeard*.72*smoothstep(-.030,-.048,h.y)*smoothstep(-.115,-.095,h.y)*smoothstep(-.09,-.06,h.z)*smoothstep(.018,.030,length((h.xy-vec2(0.,-.062))*vec2(.62,1.4)))*(.7+.5*n);a=uKit[3]*f;if(uPhoto>.5){vec3 q=lids(pow(texture(uFace2,uv).rgb,vec3(2.2)),uFace2,h.xy,uv,2.2);N=normalize(mix(N,normalize(vS),.80*smoothstep(-.075,-.025,h.z)));a=mix(uKit[3],q,smoothstep(-.075,-.025,h.z)*smoothstep(-.155,-.10,h.y));a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(h.x))*smoothstep(-.02,.01,h.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uKit[3],max(buzz(h),smoothstep(.028,.05,h.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uKit[3],.22+.25*n),buzz(h));}r=uPhoto>.5?.82:.5;w=.5;}
+  if(k==0){vec3 h=B-HF;vec2 hm=h.z>-.04?mim(h.xy):h.xy;vec2 uv=vec2(.5+hm.x/.35,(408.-hm.y/.00035)/1000.);vec3 f=pow(texture(uFace2,uv).rgb/vec3(.784,.588,.478),vec3(2.2));if(uPhoto<.5)f=mouth(lids(f*vec3(.586,.311,.197),uFace2,h.xy,uv,2.2),h.xy,h.z)/vec3(.586,.311,.197);f=mix(vec3(1.),f,smoothstep(-.075,-.03,h.z));f*=1.-uBeard*.72*smoothstep(-.030,-.048,h.y)*smoothstep(-.115,-.095,h.y)*smoothstep(-.09,-.06,h.z)*smoothstep(.018,.030,length((h.xy-vec2(0.,-.062))*vec2(.62,1.4)))*(.7+.5*n);a=uKit[3]*f;if(uPhoto>.5){vec3 q=mouth(lids(pow(texture(uFace2,uv).rgb,vec3(2.2)),uFace2,h.xy,uv,2.2),h.xy,h.z);N=normalize(mix(N,normalize(vS),.80*smoothstep(-.075,-.025,h.z)));a=mix(uKit[3],q,smoothstep(-.075,-.025,h.z)*smoothstep(-.155,-.10,h.y));a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(h.x))*smoothstep(-.02,.01,h.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uKit[3],max(buzz(h),smoothstep(.028,.05,h.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uKit[3],.22+.25*n),buzz(h));}r=uPhoto>.5?.82:.5;w=.5;}
   else if(k==1){if(uHm<.5||uHm>1.5)discard;a=vec3(.010,.008,.007)*uHC*(.5+1.1*n);r=.55;N=bump(N,vW,texture(uNoise,B.xy*vec2(50.,9.)).r,.0016);}
   else if(k==4||k==5){a=uKit[3]*(.92+.16*n);r=.5;w=.3;}
   else if(k==2){a=uKit[0];float ax=abs(B.x);vec2 sq=vec2(ax-.162,B.y-1.305);float h=dot(sq,vec2(.643,-.766));a=mix(a,uKit[4],smoothstep(.003,.0,abs(h-.222)-.009)*step(.215,ax));a=mix(a,uKit[4],smoothstep(.004,.002,abs(ax-.135-.02*sin(B.y*9.))-.006)*step(B.y,1.2)*step(ax,.2)*step(uPal,.5));a=mix(a,uKit[4],step(1.352,B.y)*step(ax,.09));
@@ -351,4 +361,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
-//@0.43.0
+//@0.44.0

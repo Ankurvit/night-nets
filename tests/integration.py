@@ -254,6 +254,52 @@ def the_two_bars_fit_on_every_screen(t): # 0.43
             r=g.evaluate("""side=>{CM.st.on=false;MATCH.begin(side,true);G.open=false;run(.6);G.hold=false;$('gd').hidden=true;CONF.set(-.6,-.6);for(let i=0;i<8;i++)step(1/60);const R=i=>{const e=$(i);if(!e||e.hidden)return null;const q=e.getBoundingClientRect();return q.width?[q.left,q.top,q.right,q.bottom]:null};return{b:R('cfm'),t:R('ctk'),o:['top','com2','pau','side','rad','shot','bwl'].map(i=>[i,R(i)]),a:[$('cfb').getAttribute('aria-label'),$('cfo').getAttribute('aria-label')]}}""",side)
             hits=[(n,i) for n in('b','t') for i,q in r['o'] if q and r[n] and min(q[2],r[n][2])-max(q[0],r[n][0])>1 and min(q[3],r[n][3])-max(q[1],r[n][1])>1];check(r['b'] and r['b'][0]>=0 and r['b'][2]<=w and not hits,f'{w}x{h} {side}: on top of {hits} {r["b"]} {r["t"]}');check('low' in r['a'][0],r['a'])
         t.close()
+@test
+def faces_react_to_the_game(t): # 0.44
+    g=t.page(0);r=g.evaluate("""()=>{CM.st.on=false;VN.use(0);MATCH.begin('bat',true);run(.5);const o={},see=(R,i)=>{let v;for(let k=0;k<30;k++){S.t+=.1;v=LIFE.face(R,i)}return v.map(x=>+x.toFixed(2))},b=()=>see(star),w=()=>see(MEN[0].o,0),f=()=>see(MEN[4].o,4);
+      G.st='hold';G.t=1;W={k:'drive',hit:3};G.last=6;o.six=[b(),w()];G.last='W';W={k:'drive',hit:0};G.t=2;o.out=[b(),w(),f()];G.last=0;G.t=.4;o.miss=[b(),w()];G.st='run';D.t=-.9;o.run=[b(),w()];G.last=null;G.st='hold';o.calm=b();
+      G.last='W';LIFE.face(star);const v0=LIFE.face(star).slice();S.t+=.016;const v1=LIFE.face(star);o.step=Math.max(...v1.map((x,i)=>Math.abs(x-v0[i])));o.ump=see(MEN[10].o,10);
+      fr=0;render();o.gl=gl.getError();const T=TALE.cues('mpl-2').find(x=>x[0].startsWith('pinku'));TALE.cur='mpl-2';let top=0;for(let k=0;k<40;k++){G.t=T[1]+.1+k*.05;S.t+=.05;top=Math.max(top,LIFE.face(MEN[10].o,10)[1])}G.t=T[1]-1.5;for(let k=0;k<20;k++){S.t+=.05;LIFE.face(MEN[10].o,10)}o.film=[top,LIFE.face(MEN[10].o,10)[1]];TALE.cur=null;return o}""");print('   ',r)
+    check(r['six'][0][0]>.6 and r['six'][1][0]<-.3,'a six');check(r['out'][0][0]<-.5 and r['out'][1][0]>.5 and r['out'][2][0]>.5,'a wicket');check(r['miss'][0][1]>.2 and r['miss'][1][1]>.3,'a ball that just misses');check(r['run'][1][2]<-.5,'the bowler on his way in');check(max(map(abs,r['calm']))<.3,'nothing has happened');check(r['step']<.4,'the face jumps');check(r['ump']==[0,0,0],'the umpire');check(r['film'][0]>.35 and r['film'][1]<.05,f'the mouth in the film {r["film"]}');check(r['gl']==0,'WebGL error')
+@test
+def the_sound_comes_back_after_the_phone_took_it(t): # 0.44, reported by the owner: no commentary and no crowd in the middle of a match. A call or another app stops the sound of a page. A tap has to bring it back, also when the old sound is dead for good, and on an iPhone also when it only pretends to run
+    real=os.path.exists(os.path.join(ROOT,'voices','nm-main-0.bin'))
+    for how in('asleep','dead','iphone'):
+        g=t.page(2);g.mouse.click(5,300);g.evaluate("()=>{CM.st.on=true;CM.st.style='romance';CM.st.lang='har';RAIN.sky='rain';G.ov=5;VN.use(0);MATCH.begin('bowl',true);window.SAID=0;const o=REC.say;REC.say=async(...a)=>{const r=await o(...a);if(r=='ok')SAID++;return r}}")
+        for i in range(60):
+            g.wait_for_timeout(500);g.evaluate('()=>{for(let i=0;i<20;i++)step(1/60)}')
+            if g.evaluate("()=>GS.has('hum')&&!!GS.cur") and (not real or g.evaluate("()=>SAID>0")):break
+        check(g.evaluate("()=>AC.state=='running'&&(GS.cur=='hum')") and (not real or g.evaluate('()=>SAID>0')),f'{how}: no sound to begin with {g.evaluate("()=>[AC.state,GS.cur,SAID,CM.state,REC.has()]")}')
+        n=g.evaluate("how=>{window.OLD=AC;const n=WAKE.n;if(how=='iphone'){WAKE.apple=true;WAKE.away=1;return n}if(how=='dead')AC.resume=()=>Promise.resolve();AC.suspend();return n}",how);g.wait_for_timeout(700)
+        if how!='iphone':check(g.evaluate("()=>AC.state")=='suspended','the sound was not taken')
+        g.mouse.click(200,300);g.wait_for_timeout(900)
+        if how=='dead':g.mouse.click(200,300);g.wait_for_timeout(900)
+        said=g.evaluate('()=>{const s=SAID;SAID=0;return s}');r=g.evaluate("()=>[AC.state,AC!==OLD,WAKE.n]");check(r==['running',how!='asleep',n+(how!='asleep')],f'{how}: {r}')
+        g.evaluate("()=>{CM.say('six');GS.log.length=0;crack(1)}");ok=False
+        for i in range(40):
+            g.wait_for_timeout(500);g.evaluate('()=>{for(let i=0;i<20;i++)step(1/60)}');ok=g.evaluate("()=>GS.log.length>0&&!!GS.cur&&GS.live()")and(not real or g.evaluate("()=>SAID>0"))
+            if ok:break
+        print('   ',how,r,'spoke again' if real else 'no recordings here');check(ok,f'{how}: the tap did not bring it back {g.evaluate("()=>[GS.log,GS.cur,GS.live(),SAID,CM.state]")}');t.close()
+@test
+def rain_and_confidence_do_not_cover_each_other(t): # 0.44, seen on a picture from the owner: the rain meter lay on top of the confidence of the batter
+    for w,h in((390,740),(320,568),(430,932),(844,390),(667,375)):
+        for side in('bat','bowl'):
+            g=t.page(2,w=w,h=h);g.evaluate("s=>{RAIN.sky='rain';G.ov=5;VN.use(0);MATCH.begin(s,true);for(let i=0;i<40;i++)step(1/60)}",side)
+            for talk in(False,True):
+                g.evaluate("k=>{$('ctk').hidden=!k}",talk);r=g.evaluate("()=>{const v=['rnm','cfm','ctk','top','pau','com2','bwl'].map(i=>$(i)).filter(e=>e&&!e.hidden&&getComputedStyle(e).display!='none'&&getComputedStyle(e).visibility!='hidden'&&+getComputedStyle(e).opacity>.05).map(e=>{const r=e.getBoundingClientRect();return[e.id,r.left,r.top,r.right,r.bottom]}).filter(r=>r[3]>r[1]),a=v.find(r=>r[0]=='rnm');return a?v.filter(b=>b!==a&&b[1]<a[3]-1&&b[3]>a[1]+1&&b[2]<a[4]-1&&b[4]>a[2]+1).map(b=>b[0]):['no meter']}");check(not r or talk and r==['no meter'],f'{w}x{h} {side} talk={talk}: the rain meter covers {r}')
+            t.close()
+@test
+def the_ground_has_real_sounds(t): # 0.44: they arrive, the right one is played, and without them the old ones are heard
+    g=t.page(2);g.mouse.click(200,300);g.evaluate("()=>{audio();GS.load()}");g.wait_for_function("()=>['sweet','edge','dull','pitch','stumps','gloves','roar','clap','gasp','groan','hum','lane','field'].every(GS.has)",timeout=30000)
+    r=g.evaluate("""()=>{CM.st.on=false;VN.use(0);MATCH.begin('bat',true);run(.5);const o={},L=f=>{GS.log.length=0;f();return GS.log.slice()};o.sweet=L(()=>crack(1));o.dull=L(()=>crack(.45));o.edge=L(()=>crack(.45,1));o.block=L(()=>crack(.35));o.six=L(()=>roar(1));broke=0;o.stumps=L(()=>smash(0));broke=0;
+      const A=(r,w,side='bat')=>{G.side=side;W=w;D.kmh=130;return L(()=>GS.after(r,''))};o.out=A('W',null);o.wicket=A('W',null,'bowl');o.near=A(0,{k:'drive',hit:0});o.left=A(0,null);G.side='bat';
+      o.pitch=L(()=>{G.st='run';newBall();G.st='run';G.aim=false;D.t=-.2;let n=0;while(G.st=='run'&&n++<200)step(1/60)}).filter(x=>x=='pitch').length;const bed=v=>{S.v=v;S.t+=9;roarEnd=0;GS.bed(.03);return GS.cur};o.bed=[0,1,3,5,4,6].map(bed);S.v=4;o.mars=L(()=>roar(1));S.v=0;return o}""");print('   ',r)
+    check(r['sweet']==['sweet'] and r['dull']==['dull'] and r['edge']==['edge'] and r['block']==['dull'],'the bat');check(r['six']==['roar'] and r['stumps']==['stumps'],r);check(r['out']==['groan'] and r['wicket']==['roar'] and r['near']==['gasp'] and r['left']==[],'the crowd');check(r['pitch']==1,'the ball on the pitch');check(r['bed']==['hum','hum','field','lane','',''] and r['mars']==[],r['bed']);t.close()
+    g=t.page(2);g.route('**/ground.bin*',lambda q:q.abort());g.mouse.click(200,300);r=g.evaluate("async()=>{audio();await GS.load();const n=GS.log.length;crack(1);roar(1);GS.after('W','');const k=GS.bed(.03);return[GS.log.length-n,GS.has('hum'),k]}");check(r==[0,False,1],f'without the file {r}')
+@test
+def the_sun_goes_down_during_a_day_match(t): # 0.44
+    g=t.page(2);r=g.evaluate("""()=>{CM.st.on=false;RAIN.sky='sunny';G.ov=5;const o={},d=()=>{S.t+=1;return+LIFE.day().toFixed(3)};for(const v of[0,1,2,3,4,5]){VN.use(v);MATCH.begin('bat',true);run(.3);const a=[];for(const[inn,b]of[[1,0],[1,15],[1,29],[2,15],[2,30]]){G.mt.inn=inn;G.balls=b;a.push(d())}o[v]=a;fr=0;render();o.gl=(o.gl||0)+gl.getError()}G.mode='nets';o.nets=d();return o}""");print('   ',r)
+    check(r['0']==r['4']==[0]*5,'the city plays at night and Mars has its own light');check(all(r[v][0]==0 and r[v]==sorted(r[v]) and r[v][-1]>r[v][2]>0 for v in('1','2','3','5')),r);check(r['nets']==0 and r['gl']==0,r)
 FINS=('pre','four','six','out','dot','run','drop','last','win','hold','tie','home')
 @test
 def the_close_finish_recordings_are_all_there(t): # 0.42: twelve moments, two exchanges, both voices, six styles, five languages = 1,440 lines
