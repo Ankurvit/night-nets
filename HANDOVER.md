@@ -129,8 +129,10 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 |---|---|---|
 | 0.43.0 | Confidence meter (`conf.js`) | Released. `PV` is 24 |
 | **0.44.0** | Faces that react, real ground sounds, a sun that goes down, sound that comes back after a call or another app | **Live** since 14:51. All tests and phone matches passed. Nothing in the simulation changed |
-| 0.45 | Shaadi Cup | Built on top of 0.44.0 **without voices**, in `unfinished/shaadi-cup/` (patch, tests, script, README). Two new tests pass. The owner said yes to this story and to the Office Cup story at 13:33. He still has to pick the five voices (A or B, in `Shaadi Cup voices.mp4`). Record after that |
-| 0.46 | Office Cup | Built **without voices** on top of 0.45, in `unfinished/office-cup/`. Story approved. Next: he picks five voices, then record |
+| 0.45 | Shaadi Cup | Finished with voices. In the full check since 16:14 on 29 December: suite run 52503725813, matches run 52503725781. The machine "gully-team, guest" failed because its partner started eight minutes late; rerun the failed ones when the run ends, then release |
+| 0.45.1 | Easier batting, and more to hear | Built, six new tests pass locally, **not yet through the full check**. `unfinished/release-0451/game.patch` and `tests.patch` go on top of 0.45. Easier levels (`EASE` in game.js), multiplayer version 25, the bowler waits for stories, jokes and facts (`CM.tell`), heard lines are remembered (`nn_said`), no "he" for a woman in English, no chase lines when nobody chases, walk back to the pavilion with a card (`walkOff`, `#wo`), a bigger timing meter |
+| 0.46 | Test match | Asked for on 29 December, answers in section 4 of the plan: five days, every ball is played, 20/40/60/90 overs a day, new ball at 80% of a day, white clothes, follow-on 45/90/135/200, declaration, session battles, bad light, night watchman, pitch gets worse (show him a picture first), own commentary in five languages. Not started |
+| 0.47 | Office Cup | Built **without voices** on top of 0.45, in `unfinished/office-cup/`. Story approved. Next: he picks five voices, then record |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
 | 0.43 to 0.48 | See section 19 | Not started |
 

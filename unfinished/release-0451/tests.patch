@@ -1,0 +1,65 @@
+diff -ruN -x __pycache__ t0450/integration.py t0451/integration.py
+--- t0450/integration.py	2026-12-29 16:10:47.188569566 +0530
++++ t0451/integration.py	2026-12-29 16:48:44.654543219 +0530
+@@ -397,7 +397,7 @@
+ def a_tap_brings_the_bowler_in_at_once(t): # the commentators may talk for some seconds after a ball. Nobody has to wait for them
+     g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+     r=g.evaluate("""()=>{const o={};window.CHATFREE=0;VN.use(0);RAIN.sky='sunny';G.ov=5;G.diff=3;REC.say=()=>new Promise(()=>{});CM.st.on=true;REC.has=()=>true;CM.st.style='romance';CM.st.lang='en';MATCH.begin('bat',true);
+-      const one=tap=>{let n=0;while(G.st!='run'&&n++<2400)step(1/60);const b=G.balls;n=0;while(G.balls==b&&n++<2400)step(1/60);let w=0;while(!(G.q[0]&&G.q[0].d==8)&&G.st!='run'&&w++<2400)step(1/60);w=0;while(G.st!='run'&&w++<1200){step(1/60);if(tap&&w==30)$('gl')?0:0,dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}return+(w/60).toFixed(1)};
++      const one=tap=>{let n=0;while(G.st!='run'&&n++<2400)step(1/60);const b=G.balls;n=0;while(G.balls==b&&n++<2400)step(1/60);let w=0;while(!(G.q[0]&&G.q[0].d==18)&&G.st!='run'&&w++<2400)step(1/60);w=0;while(G.st!='run'&&w++<1200){step(1/60);if(tap&&w==30)$('gl')?0:0,dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))}return+(w/60).toFixed(1)};
+       o.wait=one(false);o.tap=one(true);return o}""");print('   ',r);check(r['wait']>2,f'the bowler does not wait {r}');check(r['tap']<1.2,f'a tap does not bring the bowler in {r}')
+ @test
+ def the_screen_only_shows_what_you_can_use(t): # 0.35: a clear picture
+@@ -428,8 +428,42 @@
+     for k,x in(('four','FOUR'),('six','SIX'),('out','CAUGHT')):check(r[k][0]=='on '+k and r[k][1]==x and r[k][2]==x and r[k][3] and r[k][4]=='',f'{k} {r[k]}')
+     check('on ' not in r['none'][0] or r['none'][1]!='ONE',f"a single is no big moment {r['none']}");check(r['kick']<.02,f"the camera keeps shaking {r['kick']}")
+ @test
++def the_walk_back_to_the_pavilion(t): # 0.45.1, asked for by the owner: how the batter got out, who took the wicket and the catch, balls, runs, fours, sixes and the score, while the batter walks off
++    for v,side,w,h in((0,'bat',390,760),(5,'bat',360,640),(2,'bowl',390,844),(3,'bat',844,390),(4,'bat',390,760)):
++        g=t.page(2,w=w,h=h,team=True);r=g.evaluate("""([v,side])=>{const o=[];VN.use(v);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;for(const txt of['CAUGHT','BOWLED','RUN OUT','LBW']){MATCH.begin(side,true);let n=0;const pk=()=>{G.hold=false;if(CO.picking){const c=$('pkl').children[0];if(c)c.click()}};while(!(G.st=='run'&&D&&D.t>-1&&!G.aim)&&n++<6000){pk();if(side=='bowl'&&G.aim)MATCH.go();step(1/60)}
++          B={p:[8,1,20],held:5,v:null,at:[8,20,4]};const i=G.on[0],who=G.name;G.card.bat[i]={n:who,r:48,b:25,f:4,s:3,how:''};G.card.runs=G.runs=71;G.card.balls=G.balls=27;G.br=G.pr[i]=48;G.bb=G.pb[i]=25;/* in the lane the first ball is a trial ball */result('W',txt,'','bad');const pl=star.pl;n=0;while(!(G.q[0]&&G.q[0].walk&&G.t>.1)&&G.st!='run'&&n++<2400)step(1/30);
++          $('wo').getAnimations().forEach(a=>a.finish());const at=[star.x,star.z],seen=!$('wo').hidden,b=$('wo').getBoundingClientRect(),card=$('wo').innerText.split(/[^!-~]+/).join(' '),was=star.pl===G.ro[MATCH.gone.i];const t0=S.t;n=0;let far=0;while(G.q[0]&&G.q[0].walk&&n++<600){step(1/30);if(G.q[0]&&G.q[0].walk)far=Math.hypot(star.x-at[0],star.z-at[1])}
++          o.push({txt,seen,card,far,secs:+(S.t-t0).toFixed(1),shut:$('wo').hidden,home:star.x==0&&star.z==0,was,box:[b.left>=0,b.right<=innerWidth,b.top>=60,b.bottom<=innerHeight],who});$('quit').click()}return o}""",[v,side])
++        for x in r:
++            print('   ',v,side,x['txt'],'|',x['card'],'|',round(x['far'],1),'m in',x['secs'],'s');check(x['seen'] and x['shut'] and x['home'] and x['was'],f'the card or the batter {x}');check(x['far']>5,f'nobody walks {x}');check(all(x['box']),f'the card does not fit {w}x{h} {x["box"]}')
++            c=x['card'].lower();check(x['who'].lower() in c and '48' in c and '26 balls' in c and 'fours 4' in c and 'sixes 3' in c and '71/1' in c and '4.4 overs' in c,f'something is missing {x["card"]}');check({'CAUGHT':'caught','BOWLED':'bowled by ','RUN OUT':'run out','LBW':'lbw, bowled by '}[x['txt']] in c,f'how it happened {x["card"]}')
++        t.close()
++@test
++def every_level_is_easier_than_before(t): # 0.45.1, asked for by the owner: even medium was hard
++    g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);G.ro=G.ro.map(p=>({...p,rb:0}));CONF.set(0,0);const o={};for(const d of[1,2,3,4,5,6,7,8,9,10]){G.diff=d;const x=DF1();o[d]=[x.win,x.ts,x.hands,x.tgt]}return o}""");print('   ',{k:[round(q,2) for q in v] for k,v in r.items()})
++    old={'1':(1.5,.84,.70,.80),'5':(1,1,1,.94),'8':(.78,1.12,1.08,1.07),'10':(.50,1.30,1.12,1.32)}
++    for k,(a,b,c,d) in old.items():x=r[k];check(x[0]>a*1.05 and x[1]<b and x[2]<c and x[3]<d,f'level {k} is not easier {x}')
++    L=[r[str(i)] for i in range(1,11)];check(all(a[0]>b[0] and a[1]<b[1] and a[3]<b[3] for a,b in zip(L,L[1:])),'a higher level is not harder')
++@test
++def a_woman_is_not_called_he(t): # 0.45.1, reported by the owner: in English the commentators said he about a woman who bats
++    g=spot_page(t);g.evaluate(SPOTTED);r=g.evaluate("""()=>{VN.use(0);G.ov=5;MATCH.begin('bat',true);REC.own=()=>true;REC.take=()=>true;const o={};for(const sex of['she','he']){const bad=[],all=new Set();for(const s of['argue','serious','boring','funny','cuss','romance']){const L=(SPOT.HE.BAT[s]||'').split(' ');for(const[last,hit]of[['W',0],[6,3],[4,3],[1,2],[0,0],[0,3]])for(let i=0;i<60;i++){HUMAN.forget();G.sex=sex;G.balls=7;G.br=30;G.last=last;G.log=[1,0,last];W=hit||i%2?{hit}:null;D.spin=i%3==0?1:0;D.kmh=i%3?140:80;const x=SPOT.talk('en',s);if(x){const k=x[0].sp.replace('talk-'+s+'-','').replace(/-0$/,'');all.add(k);if(L.includes(k))bad.push(s+' '+k)}}}o[sex]=[[...new Set(bad)],all.size]}
++        G.sex='she';const ev=[];for(const s of['funny','boring']){CM.st.style=s;CM.st.lang='en';for(let i=0;i<80;i++){HUMAN.forget();for(const x of CM.natural('out'))ev.push(x.text)}}o.out=[...new Set(ev)];return o}""");print('   ',r['she'],r['he'],r['out']);check(not r['she'][0],f'she is called he {r["she"][0]}');check(len(r['he'][0])>8,f'the lines are gone for men too {r["he"]}');check(r['she'][1]>10,'hardly anything is left to say about a woman');check(not [x for x in r['out'] if x.startswith(('He has gone','He is going'))],r['out'])
++@test
++def the_timing_meter_can_be_seen(t): # 0.45.1, reported by the owner: the meter was gone. It was thin, behind the pitch strip and the field map, and it went away with the first step of a run
++    for w,h in((440,860),(360,640),(320,568),(844,390)):
++        g=t.page(2,w=w,h=h,team=True);r=g.evaluate("""async()=>{VN.use(0);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;G.diff=5;MATCH.begin('bat',true);let n=0;while(n++<9000&&!W){G.hold=false;if(G.st=='run'&&D&&!G.aim&&D.t>=tz(D,.56)-LEAD)swing(20);step(1/60)}n=0;while(G.st=='run'&&n++<200)step(1/60);RN.on=true;runUI();document.body.dataset.ph='field';await new Promise(r=>setTimeout(r,500));
++          const q=$('tm').getBoundingClientRect(),o=getComputedStyle($('tm')).opacity,bad=[];for(const e of document.querySelectorAll('.hud,button,canvas,#stp,#rad')){if(e.id=='tm'||e.id=='cv'||$('tm').contains(e)||e.contains($('tm')))continue;const c=getComputedStyle(e),b=e.getBoundingClientRect();if(c.display=='none'||c.visibility=='hidden'||+c.opacity<.2||!b.width||b.width>innerWidth*.9&&b.height>innerHeight*.5||e.id=='msg')continue;if(e.closest('[hidden]'))continue;if(b.left<q.right-1&&b.right>q.left+1&&b.top<q.bottom-1&&b.bottom>q.top+1)bad.push(e.id||e.className||e.tagName)}
++          const bar=$('bar').getBoundingClientRect(),text=$('tl').textContent;RN.on=false;await new Promise(r=>setTimeout(r,2300));return{o,bad,bar:[bar.width,bar.height],text,box:[q.left>=0,q.right<=innerWidth,q.top>60,q.bottom<=innerHeight],after:$('tm').className}}""");print('   ',w,h,r);check(float(r['o'])>.9,'it is not there while they run');check(not r['bad'],f'{w}x{h}: it lies on top of {r["bad"]}');check(r['bar'][0]>150 and r['bar'][1]>=12 and r['text'] and all(r['box']),f'{w}x{h} {r}');check(r['after']=='','it never goes away');t.close()
++@test
++def nobody_speaks_of_a_chase_that_is_not_there(t): # 0.45.1, reported by the owner: ten overs, batting first, and "in a two over chase, that is a small victory for the bowler"
++    g=spot_page(t);g.evaluate(SPOTTED);r=g.evaluate("""()=>{VN.use(0);REC.own=()=>true;REC.take=()=>true;const o={};for(const[n,ov,mode]of[['first10',10,'set'],['chase10',10,'chase'],['chase2',2,'chase']]){const all=new Set();for(const l of['en','hi'])for(const s of['serious','boring','funny','argue']){G.ov=ov;MATCH.begin('bat',true);G.mode=mode;G.max=ov*6;G.target=mode=='chase'?90:0;G.balls=3;CM.st.style=s;CM.st.lang=l;for(const k of['dot','runs','four','six','out'])for(let i=0;i<25;i++){HUMAN.forget();for(const x of CM.natural(k))all.add(x.text)}$('quit').click()}o[n]=[...all].filter(x=>/two over|\\bchase\\b|the target|चेज़|लक्ष्य/i.test(x))}return o}""");print('   ',r);check(not r['first10'],f'batting first {r["first10"]}');check(not [x for x in r['chase10'] if 'two over' in x or 'this short' in x or 'छोटे' in x],f'a long chase {r["chase10"]}');check([x for x in r['chase2'] if 'two over' in x],'the line is never said any more, not even when it is true')
++@test
++def lines_from_the_last_matches_wait_their_turn(t): # 0.45.1, asked for by the owner: the same lines again and again. The phone remembers, also after the game was closed
++    g=t.page(2);pick="n=>{HUMAN.reset();const o=[];for(let i=0;i<n;i++)o.push(HUMAN.choose(Array.from({length:12},(_,i)=>'line'+i),x=>x,true));HUMAN.keep();return o}";a=g.evaluate(pick,4)
++    g.reload();g.wait_for_function("typeof HUMAN!='undefined'&&!document.getElementById('load')",timeout=60000);b=g.evaluate(pick,4);c=g.evaluate(pick,4);d=g.evaluate(pick,4);print('   ',a,b,c,d);check(len(set(a+b+c))==12,'a line came back before all of them were heard');check(not set(d)&set(c),f'what was said in the last match is said again {c} {d}');check(g.evaluate("JSON.stringify(localStorage.getItem('nn_said')).length")<200000,'too much is kept')
++@test
+ def the_match_comes_first(t): # Ankur, 27 December: too much chatting, talk about the game in progress
+-    # two overs in real time, in different styles. Nearly every ball is talked about, stories and facts stay in the breaks, and the bowler waits for the commentators
++    # two overs in real time, in different styles. Nearly every ball is talked about, stories, jokes and facts come after an over and between some quiet balls (asked for on 29 December: they had gone missing), and the bowler waits for the commentators
+     for l,s in(('hi','funny'),('en','serious'),('en','romance'),('hi','cuss')):
+         g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
+         r=g.evaluate("""async([l,s])=>{window.CHATFREE=0;const K=6;SPOT.warm(l,s);await wait_(400);const real=CM.say;let ball=0;const mark=[];HUMAN.over=()=>-.1;DUR=1900/K;REC.say=async t=>{const a=ball;await new Promise(r=>setTimeout(r,DUR));mark.push({ball:a,tale:!!t.tale,k:t.k,who:t.who,bk:G.balls%6,sb:!$('sb').hidden});return'ok'};CM.st.on=true;REC.has=()=>true;CM.st.style=s;CM.st.lang=l;VN.use(0);RAIN.sky='sunny';G.ov=2;G.diff=3;MATCH.begin('bat',true);CM.say=(k,b)=>{if(/^(dot|runs|four|six|out|bowled)$/.test(k))ball++;real(k,b)};
+@@ -437,7 +471,7 @@
+           const gap=at.slice(1).map((x,i)=>(x-at[i])/1e3*K);$('quit').click();return{mark,ball,gap,ended}}""",[l,s])
+         m=[x for x in r['mark'] if x['k']!='start'];n=r['ball'];tale=sum(x['tale'] for x in m);game=len(m)-tale;said={x['ball'] for x in m if not x['tale']}
+         print('   ',l,s,n,'balls,',game,'lines about the match,',tale,'lines of stories, seconds between balls',[round(x) for x in r['gap']])
+-        check(n>=9 or r['ended'] and n>1,f'{l} {s}: only {n} balls');check(n<5 or tale<=max(5,.42*len(m)),f'{l} {s}: {tale} of {len(m)} lines are not about the match');check(len([b for b in range(1,n) if b in said])>=.75*(n-1),f'{l} {s}: balls nobody talked about {sorted(set(range(1,n))-said)}');mid=[x for x in m if x['tale'] and x['ball'] and not x['sb'] and x['bk'] not in(0,)];check(len(mid)<=3,f'{l} {s}: stories in the middle of an over {mid[:4]}');t.close()
++        check(n>=9 or r['ended'] and n>1,f'{l} {s}: only {n} balls');check(n<5 or tale<=max(9,.62*len(m)),f'{l} {s}: {tale} of {len(m)} lines are not about the match');check(n<9 or tale>=4,f'{l} {s}: only {tale} lines of stories, jokes and facts in {n} balls');check(len([b for b in range(1,n) if b in said])>=.75*(n-1),f'{l} {s}: balls nobody talked about {sorted(set(range(1,n))-said)}');t.close()
+ @test
+ def twelve_stories_before_one_comes_back(t):
+     # the old stories and the new ones together. Every line in order, both voices in turn, and a new game goes on with those not told yet
