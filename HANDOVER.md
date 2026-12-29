@@ -131,7 +131,8 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | **0.44.0** | Faces that react, real ground sounds, a sun that goes down, sound that comes back after a call or another app | **Live** since 14:51. All tests and phone matches passed. Nothing in the simulation changed |
 | 0.45 | Shaadi Cup | **Live since 5:37 pm on 29 December.** The repeat of the full test run on the released game is run 52516861764 |
 | 0.45.1 | Easier batting, and more to hear | Built, six new tests pass locally, in the full check since 5:37 pm: suite run 52517186930, matches run 52517186957. `unfinished/release-0451/game.patch` and `tests.patch` go on top of 0.45. Easier levels (`EASE` in game.js), multiplayer version 25, the bowler waits for stories, jokes and facts (`CM.tell`), heard lines are remembered (`nn_said`), no "he" for a woman in English, no chase lines when nobody chases, walk back to the pavilion with a card (`walkOff`, `#wo`), a bigger timing meter |
-| 0.45.2 | The long walk back | Asked for at 5:48 pm on 29 December, being built in `unfinished/release-0452/` on top of 0.45.1. When a batter is out, the picture follows that batter all the way to the pavilion. If the batter has done well, the crowd stands and applauds and the batter raises the bat to them while walking. The new batter comes out at the same time. The commentators applaud the batter and say something that fits: new recordings in five languages and six styles, three kinds (did well, did all right, out cheaply), about 360 lines and 8,000 credits, inside the limit of 400,000 |
+| 0.45.2 | The long walk back | Asked for at 5:48 pm on 29 December, being built in `unfinished/release-0452/` on top of 0.45.1. When a batter is out, the picture follows that batter all the way to the pavilion. If the batter has done well, the crowd stands and applauds and the batter raises the bat to them while walking. The new batter comes out at the same time. The commentators applaud the batter and say something that fits: new recordings in five languages and six styles, three kinds (did well, did all right, out cheaply), about 360 lines and 8,000 credits, inside the limit |
+| 0.45.3 | Commentators with much more to say | About 4,900 new lines: six more exchanges for every moment, more jokes, and lines for each tournament (welcome, semi-final, final, the things of the story, how this match stands). Five languages, six styles. Not started |
 | 0.46 | Test match | Asked for on 29 December, answers in section 4 of the plan: five days, every ball is played, 20/40/60/90 overs a day, new ball at 80% of a day, white clothes, follow-on 45/90/135/200, declaration, session battles, bad light, night watchman, pitch gets worse (show him a picture first), own commentary in five languages. Not started |
 | 0.47 | Office Cup | Built **without voices** on top of 0.45, in `unfinished/office-cup/`. Story approved. Next: he picks five voices, then record |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
@@ -146,7 +147,7 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | 4:05 pm | Own commentary for Test matches in all languages | 0.46 |
 | 4:19 pm | Easier, even medium is hard | 0.45.1 |
 | 4:20 pm | Do not put the AI woman on the opening picture | Decided, nothing changes |
-| 4:26 pm | Commentators repeat themselves: very diverse lines, all languages | Memory across matches in 0.45.1. About 4,900 new lines (about 90,000 credits) wait for his yes to a limit of 500,000 |
+| 4:26 pm | Commentators repeat themselves: very diverse lines, all languages | Memory across matches in 0.45.1. At 5:49 pm he raised the ElevenLabs limit to **500,000** for about 4,900 new lines (about 90,000 credits): sample first, then record |
 | 4:27 pm | Jokes and facts disappeared, slow the game down a bit | 0.45.1 |
 | 4:29 pm | The Shaadi Cup opening film is good | Approved |
 | 4:31 pm | A woman who bats is called he, only in English | 0.45.1 leaves those lines out, versions with she are recorded for 0.45.2 |
@@ -156,6 +157,8 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | 4:49 pm | The progress page shows how many integration tests every build runs | Live |
 | 5:48 pm | The whole walk to the pavilion, ovation, raised bat, new batter, fitting commentary | 0.45.2 |
 | 5:48 pm | Keep this handover up to date with every request | From now on |
+| 5:49 pm | Raise the ElevenLabs limit | 500,000 of 607,940. Sample first, then the new lines, in 0.45.3 |
+| 5:53 pm | In tournaments the commentators announce the tournament, talk about its things and people, and about what is happening in this match of the tournament | 0.45.3, new recordings for the Mohalla Premier League and the Shaadi Cup. Every later league gets its own from the start |
 
 
 **The silent game (reported 29 December, 13:36, iPhone, Chrome).** A call or another app stops the sound of a page. Until 0.43 nothing woke it up again. `WAKE` in `game.js` now looks after it on every tap: resume, and if the clock stands still, a new `AudioContext`. So a node may only be kept together with a check that its `context` is still `AC`. Test: `the_sound_comes_back_after_the_phone_took_it`.
