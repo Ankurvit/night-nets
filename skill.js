@@ -16,4 +16,4 @@ const STARS=(()=>{const LIMIT=40,TYPE_={fast:'Fast',medium:'Medium',off:'Off spi
   const free=(p,k,v)=>{p[k]=half(v);return true}; // on the bench nothing counts
   function glove(L,i){L.forEach((p,k)=>p.kp=k==i)}
   return{LIMIT,TYPE:TYPE_,base,half,cost,weight,total,tidy,has,win,power,legs,sweep,pace,bend,sting,gloves,balls,keeper,say,set,free,glove}})();
-//@0.41.0
+//@0.42.0

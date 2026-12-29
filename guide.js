@@ -26,4 +26,4 @@ const GUIDE=(()=>{const el=i=>document.getElementById(i);
   function init(){el('gdb').innerHTML=BAT.map(row).join('');el('gdw').innerHTML=BOWL_.map(row).join('');el('gdg').onclick=()=>done(true);el('gdx').onclick=()=>done(false);el('pzc2').onclick=()=>open(null,true);
     addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('gd').hidden){e.preventDefault();e.stopImmediatePropagation();done(false)}},true)}
   return{init,open,before,first,get on(){return!el('gd').hidden}}})();
-//@0.41.0
+//@0.42.0

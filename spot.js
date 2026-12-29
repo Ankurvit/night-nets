@@ -48,7 +48,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     if(ch&&left>6&&need>0){const r=need/left;if(r<.75&&c.balls>5)p('easy');if(r>2)p('hard')}
     return o}
   const last_=()=>G.max-G.balls<=6&&tight();
-  function sit(l,s){if(G.mode=='nets'||G.chal&&!G.chal.daily||!REC.own(id(l,s))||G.st!='run'&&!G.aim)return null;fresh();if(M.at==G.balls)return null;const go=(L,who,n,k='live')=>{const t=find(l,s,L,who,k,true);if(t){M.at=G.balls;if(n)M.said[n]=G.balls}return t},who=R()<.5?0:1;
+  function sit(l,s){if(G.mode=='nets'||G.chal&&!G.chal.daily||!REC.own(id(l,s))||G.st!='run'&&!G.aim)return null;fresh();if(M.at==G.balls)return null;{const t=eve(l,s);if(t)return t}const go=(L,who,n,k='live')=>{const t=find(l,s,L,who,k,true);if(t){M.at=G.balls;if(n)M.said[n]=G.balls}return t},who=R()<.5?0:1;
     if(S.v!=5){const ph=FS.phase().tag,was=M.ph;M.ph=ph;if(was==null&&ph&&!G.balls||was&&!ph){const t=go(['sit-pp-'+(ph?0:1)],0,'pp'+ph);if(t)return t}}
     const a=now();if(a.length&&(!last_()||/last_over|need_six|one_run|level/.test(a[0]))&&R()<.8){const n=a[Math.floor(R()*a.length)],t=go([0,1,2].map(i=>'sit-'+n+'-'+i),who,n);if(t)return t}
     const left=G.max-G.balls,need=G.target-G.runs;if(G.mode=='chase'&&need>1&&need<=40&&left<=24&&left>0&&M.num-left>=(left>6?4:tight()?1:2)){/* in a close last over they say it before every ball */const p=id(l,s),x='0num-need-'+(need-1),y='num-off-'+(left-1);if(REC.take(p,x)&&REC.take(p,'0'+y)){M.num=left;M.at=G.balls;return{...tok(p,0,y,'live',l),nm:[p,x]}}}
@@ -70,10 +70,24 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
     if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
   function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,'talk-'+s+'-'+k+'-'+w,'live',l),duo:1})):null}
+  // ---------- a match that can still go either way has recordings of its own: fin-<style>-<moment>-<which>-<who>, two lines, and <which> says who begins (0 her, 1 him).
+  // Every exchange comes once in a match. After that the ordinary lines take over again
+  let H_=null,used={},turn={};const hkey=()=>G.mode+(G.mt?G.mt.inn+'/'+(G.mt.so?G.mt.so.n:0):'')+'/'+G.target;
+  // hot: it is close now, or it was until the ball that has just been bowled. The winning hit ends the tension, but not the shouting
+  const hot=()=>{const k=hkey();if(tight()){if(!H_||H_.k!=k||G.balls<H_.b)used={};H_={k,b:G.balls}}return!!H_&&H_.k==k&&G.balls>=H_.b&&G.balls-H_.b<=1};
+  const FIN={four:'four',six:'six',out:'out',bowled:'out',pout:'out',dot:'dot',runs:'run',drop:'drop',win:1,mwin:1,lose:1,mlose:1,mtie:1,pre:'pre',last:'last',home:'home'},CHANCE={pre:.5,dot:.55,run:.55};
+  // how it ended is told from the side that was chasing
+  const moment=k=>FIN[k]===1?(G.runs>=G.target?'win':k=='mtie'?'tie':'hold'):FIN[k];
+  // what a line claims has to be so: somebody new can only come in when somebody is left, nobody played a shot at a run out, and the gully has no rope
+  const TRUE={out:{serious:[0,()=>!!G.team&&G.wk<G.wmax],boring:[0,()=>!!G.team&&G.wk<G.wmax],argue:[()=>!G.pout,0]},four:{serious:[0,()=>S.v!=5],argue:[0,()=>!G.log.slice(-6,-1).some(x=>x>=4)]},run:{boring:[()=>!S.lone,0]}};
+  function fin(l,s,k,sure){if(!hot()||G.mode=='nets')return null;const m=moment(k),p=moreId(l,s);if(!m||!REC.own(p)||!sure&&R()>(CHANCE[m]||1))return null;const key=(e,w)=>'fin-'+s+'-'+m+'-'+e+'-'+w,c=(TRUE[m]||{})[s]||[],a=[0,1].filter(e=>!used[m+e]&&(!c[e]||c[e]())&&REC.take(p,'0'+key(e,0))&&REC.take(p,'1'+key(e,1)));if(!a.length)return null;
+    const t=l+s+m,e=a.length>1?turn[t]=turn[t]==null?Math.floor(R()*2):1-turn[t]:a[0];used[m+e]=1;return[e,1-e].map(w=>({...tok(p,w,key(e,w),m=='pre'||m=='last'?'live':k,l),duo:1,fin:m}))}
+  // before the ball
+  const eve=(l,s)=>{const left=G.max-G.balls,need=G.target-G.runs;if(!hot()||!tight()||need<1||left<1||M.fb==G.balls)return null;const t=left==1?fin(l,s,'last',true):G.balls-(M.fp??-9)>2?fin(l,s,'pre'):null;if(t){M.fb=M.at=G.balls;if(left>1)M.fp=G.balls}return t};
   // the welcome
   // the welcome, and then a word of praise for the ground they are sitting in: ground-<style>-<ground>-<which>-<who>, her then him
   const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{ball,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.41.0
+  return{ball,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.42.0

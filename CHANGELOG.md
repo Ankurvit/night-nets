@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.42.0 (2026-12-29)
+
+**Close finishes have their own voices**
+
+- 1,440 new recordings, only for matches that can still go either way: whispers before the ball, screams after it, in all six styles and all five languages.
+- The last ball is announced on its own. So are a dropped catch, the win, the save and the tie when it was close.
+- In the gully somebody speaks up when the ball lands inside a home at the worst moment.
+- Every one of these lines comes only once in a match, and only when it is true.
+
 ## 0.41.0 (2026-12-29)
 
 **A sleek new look, and finishes that grip**

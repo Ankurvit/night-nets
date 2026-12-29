@@ -1,7 +1,7 @@
 # Night Nets integration tests. They open the real game in a real browser and play it.
 #   python tests/integration.py [folder with index.html] [only tests whose name contains this]
 # A new feature gets a new @test here. A release needs every one of them to pass.
-import math,sys,os,re,time,json,threading,functools,http.server,traceback
+import math,struct,sys,os,re,time,json,threading,functools,http.server,traceback
 from playwright.sync_api import sync_playwright
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..'));ONLY=sys.argv[2] if len(sys.argv)>2 else ''
 class H(http.server.SimpleHTTPRequestHandler):
@@ -209,11 +209,47 @@ def no_cricket_places_in_the_gully(t):
 def close_finishes_grip(t): # 0.41, asked for by the owner: no stories in a tight finish, what is needed before every ball of the last over, and more in the voices and the crowd
     g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{const o={};window.CHATFREE=0;const put=(target,runs,balls)=>{G.mode='chase';G.target=target;G.runs=runs;G.balls=balls;G.max=30;G.wk=1;G.st='run';G.aim=true;G.log=[1,0,4]};MATCH.begin('bat',true);run(1);
       put(60,48,25);o.close=[tight(),+tension().toFixed(2)];put(60,10,25);o.gone=tight();put(60,58,10);o.easy=tight();put(60,20,3);o.early=tight();
-      REC.own=()=>true;REC.take=()=>true;const seen=[];SPOT.M={};for(let b=24;b<30;b++){put(60,60-(30-b)*2,b);const x=SPOT.sit('hi','funny');seen.push(x?(x.nm?'need':x.sp):null)}o.last=seen;
+      REC.own=()=>true;REC.take=()=>true;const seen=[];SPOT.M={};for(let b=24;b<30;b++){put(60,60-(30-b)*2,b);const x=SPOT.sit('hi','funny');seen.push(x?(x.nm?'need':[].concat(x)[0].sp):null)}o.last=seen;
       const n=(tg,ru)=>{let c=0;for(let i=0;i<400;i++){HUMAN.reset();put(tg,ru,25);if(SPOT.react('en','funny','six',0))c++}return c};o.react=[n(60,52),n(90,20)];
       put(60,52,25);const a={who:0,chat:true,k:'live'},z={who:1};let m=0,q=0;for(let i=0;i<400;i++)m+=HUMAN.over('serious',a,z)>0;put(90,20,25);for(let i=0;i<400;i++)q+=HUMAN.over('serious',a,z)>0;o.over=[m,q];
       G.st='run';D.t=-.5;S.t=1e6;crowdG={gain:{v:0,setTargetAtTime(v){this.v=v},cancelScheduledValues(){}}};crowdF={frequency:{setTargetAtTime(){},cancelScheduledValues(){}}};AC={currentTime:0};document.body.className='play';roarEnd=0;put(60,52,25);bed();const hush=crowdG.gain.v;D.t=9;G.st='field';S.t+=9;bed();o.crowd=[hush,crowdG.gain.v];return o}""");print('   ',r)
     check(r['close'][0] and not r['gone'] and not r['easy'] and not r['early'],f'it does not know a close match {r}');check(len([x for x in r['last'] if x])>=5 and 'need' in r['last'],f'they do not say what is needed before the balls of the last over {r["last"]}');check(r['react'][0]>1.5*r['react'][1],r['react']);check(r['over'][0]==400 and r['over'][1]<200,r['over']);check(r['crowd'][0]*4<r['crowd'][1],r['crowd'])
+FINS=('pre','four','six','out','dot','run','drop','last','win','hold','tie','home')
+@test
+def the_close_finish_recordings_are_all_there(t): # 0.42: twelve moments, two exchanges, both voices, six styles, five languages = 1,440 lines
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'more-hi-serious.bin')):print('    the voices are not in this folder');return
+    n=0;bad=[]
+    for l in('en','hi','bho','pan','har'):
+        for s in('romance','argue','funny','cuss','serious','boring'):
+            b=open(os.path.join(d,f'more-{l}-{s}.bin'),'rb').read();h=struct.unpack('<I',b[:4])[0];j=json.loads(b[4:4+h])
+            for m in FINS:
+                for e in(0,1):
+                    for w in(0,1):
+                        k=f'{w}fin-{s}-{m}-{e}-{w}';n+=1
+                        if k not in j or not 2000<j[k][1]<90000:bad.append((l,k,j.get(k)))
+    print('    close finish lines:',n);check(n==1440 and not bad,f'{len(bad)} missing or of a strange size {bad[:4]}')
+@test
+def every_moment_of_a_close_finish_has_its_own_words(t): # 0.42: the right moment, both voices of the style's own pack, each exchange once in a match, and nothing when the match is not close
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""()=>{const o={bad:[],n:0,far:0,twice:0};REC.own=()=>true;REC.take=()=>true;window.CHATFREE=0;MATCH.begin('bat',true);run(1);
+      const put=(target,runs,balls,x)=>{Object.assign(G,{mode:'chase',target,runs,balls,max:30,wk:1,wmax:10,team:true,st:'hold',pout:false,log:[1,0,1]},x||{})};VN.use(0);S.lone=false;let T=100;
+      const E=[['four','four'],['six','six'],['out','out'],['bowled','out'],['dot','dot'],['runs','run'],['drop','drop'],['home','home']];
+      for(const l of['en','hi','bho','pan','har'])for(const s of['romance','argue','funny','cuss','serious','boring']){
+        for(const[k,m]of E){T++;put(T,T-6,26);const seen=[];for(let i=0;i<3;i++){const x=SPOT.fin(l,s,k,true);if(x)seen.push(x)}for(const x of seen){o.n++;if(x.length!=2||x[0].who==x[1].who||x.some(q=>q.tp[0]!=`more-${l}-${s}`||!q.tp[1].startsWith(`${q.who}fin-${s}-${m}-`)||!q.tp[1].endsWith('-'+q.who)))o.bad.push([l,s,k,x.map(q=>q.tp)]);if(+x[0].tp[1].split('-')[3]!=x[0].who)o.bad.push(['starter',l,s,x.map(q=>q.tp)])}if(seen.length!=2)o.bad.push(['count',l,s,k,seen.length]);if(new Set(seen.map(x=>x[0].tp[1])).size!=seen.length)o.twice++;
+          put(T+200,20,26);if(SPOT.fin(l,s,k,true))o.far++}}
+      return o}""");print('   ',{k:v if k!='bad' else v[:3] for k,v in r.items()});check(r['n']==480 and not r['bad'] and not r['far'] and not r['twice'],r['bad'][:4])
+@test
+def a_close_finish_is_told_truthfully(t): # 0.42: who won, nobody new when the last one is out, no shot at a run out, no rope in the gully, and the winning hit is still shouted about
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""()=>{const o={};REC.own=()=>true;REC.take=()=>true;MATCH.begin('bat',true);run(1);VN.use(0);let T=300;const put=x=>{T++;Object.assign(G,{mode:'chase',target:T,runs:T-3,balls:28,max:30,wk:1,wmax:10,team:true,st:'hold',pout:false,log:[1,0,1]},x||{});return SPOT.hot()},all=(s,k)=>{const a=[];for(let i=0;i<4;i++){const x=SPOT.fin('en',s,k,true);if(x)a.push(x[0].tp[1].slice(1,-2))}return a.sort().join()},end=(k,runs)=>{put();G.balls=29;G.runs=T+runs;G.st='hold';return all('funny',k)};
+      o.six=end('six',3);o.win=end('mwin',3);o.lost=end('mlose',3);o.hold=end('mlose',-2);o.held=end('mwin',-2);o.tie=end('mtie',-1);
+      put();o.out=all('serious','out');put({wk:10});o.last=all('serious','out');put();G.pout=true;o.runout=all('argue','out');put();o.four=all('serious','four');put();VN.use(5);o.gully=all('serious','four');VN.use(0);
+      put({runs:T-1,log:[4,0,1]});o.again=all('argue','four');put();G.balls=29;G.st='run';G.aim=true;SPOT.M={};const L=SPOT.sit('en','serious');o.lastball=[].concat(L).map(x=>x.tp[1]);G.balls=30;G.runs=T-40;o.next=SPOT.hot();Object.assign(G,{balls:3,target:T+90,runs:0});o.fresh=SPOT.hot();return o}""");print('   ',r)
+    f=lambda s,m,*e:','.join(f'fin-{s}-{m}-{i}' for i in e);check(r['six']==f('funny','six',0,1) and r['win']==r['lost']==f('funny','win',0,1) and r['hold']==r['held']==f('funny','hold',0,1) and r['tie']==f('funny','tie',0,1),f'the wrong ending {r}')
+    check(r['out']==f('serious','out',0,1) and r['last']==f('serious','out',0) and r['runout']==f('argue','out',1) and r['four']==f('serious','four',0,1) and r['gully']==f('serious','four',0) and r['again']==f('argue','four',0),f'something is claimed that is not so {r}')
+    check(len(r['lastball'])==2 and all('fin-serious-last-' in x for x in r['lastball']),f'the last ball is not announced {r["lastball"]}');check(not r['fresh'],'a new match counts as close')
+@test
+def a_ball_inside_a_house_in_a_close_finish_is_called(t): # 0.42: a dot ball every time, and when it matters somebody says so. In an ordinary moment they stay quiet, as before
+    g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{const o=[];await box('funny','en');window.CHATFREE=0;REC.own=()=>true;for(const[tg,ru]of[[60,56],[160,20]]){VN.use(5);Object.assign(G,{mode:'chase',max:30,balls:28,target:tg,runs:ru,log:[1,0,4],st:'hold',aim:false});HUMAN.quiet=performance.now()+6000;SPOT.hot();/* a slow machine may still be busy with the line before */let n=0;while((CM.busy||SAID.length!=n)&&n<99){n=SAID.length;await zz(1200)}const a=SAID.length;CM.say('home');await zz(ru==56?400:900);for(let i=0;i<16&&ru==56&&!SAID.slice(a).some(x=>x.tp&&/fin-/.test(x.tp[1]));i++)await zz(400);o.push(SAID.slice(a).map(x=>x.tp&&x.tp[1]))}return o}""");print('   ',r);check(any('fin-funny-home-' in(x or'') for x in r[0]),f'nothing about the house {r}');check(not any('fin-' in(x or'') for x in r[1]),r)
 @test
 def no_stories_in_a_close_finish(t): # 0.41
     g=t.page(2);g.evaluate(NAT);r=g.evaluate("""async()=>{const o=[];await box('funny','en');window.CHATFREE=0;REC.say=async t=>{await new Promise(r=>setTimeout(r,DUR));SAID.push({tale:t.tale||null,k:t.k});return'ok'};for(const[tg,ru]of[[60,52],[120,20]]){const a=SAID.length;G.mode='chase';G.max=30;G.balls=24;G.target=tg;G.runs=ru;G.log=[1,0,4];G.last=1;G.st='hold';G.aim=false;HUMAN.quiet=0;CM.say('over');await zz(3000);o.push([SAID.slice(a).filter(x=>x.tale).length,SAID.length-a])}return o}""");print('    lines of stories after an over, close and not close:',r);check(r[0][0]==0 and r[0][1]>0,f'a story in a close finish {r}');check(r[1][0]>0,f'no story even when nothing is at stake {r}')
@@ -226,7 +262,11 @@ def the_match_kit_is_drawn_on_everybody(t): # 0.41: the gold line, dark sleeves 
 @test
 def the_small_map_fades_when_the_ball_is_bowled(t): # 0.41: there to read the field in the run-up, gone once the ball is on its way
     g=t.page(2);g.evaluate("()=>{MATCH.begin('bat',true);run(1);$('gd').hidden=true}");o=lambda i:g.evaluate("i=>+getComputedStyle($(i)).opacity",i);to=lambda T:g.evaluate("T=>{let n=0;while(!(G.st=='run'&&D&&D.t>T)&&n++<4000)step(1/60);return[G.st,D.t]}",T)
-    a=to(-.8);g.wait_for_timeout(500);x=o('rad');b=to(.02);g.wait_for_timeout(500);y=o('rad');print('   ',a,x,b,y);check(a[0]==b[0]=='run' and x>.9 and y<.1,f'the small map: {x} in the run-up, {y} when the ball is bowled');check(.4<o('com2')<.7,'the commentary button cannot be seen any more')
+    a=to(-.8);g.wait_for_timeout(500);x=o('rad');b=to(.02);g.evaluate('()=>{frozen=1}')
+    for _ in range(12): # a slow machine needs its time for the next picture and the fade
+        g.evaluate('()=>{fr=0;render()}');g.wait_for_timeout(500);y=o('rad')
+        if y<.1:break
+    print('   ',a,x,b,y);check(a[0]==b[0]=='run' and x>.9 and y<.1,f'the small map: {x} in the run-up, {y} when the ball is bowled');check(.4<o('com2')<.7,'the commentary button cannot be seen any more')
 @test
 def commentary_knows_how_the_chase_stands(t):
     g=spot_page(t);r=g.evaluate("""()=>{TEAM.on=true;TEAM.sync();VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);run(.3);G.mode='chase';G.max=30;G.wmax=10;const f=(o)=>{SPOT.M={};Object.assign(G,{balls:12,runs:20,target:60,wk:2,br:12,bb:9,log:[1,0,1]},o);G.log=o.log||[1,0,1];SPOT.sit('en','serious');SPOT.M={n:SPOT.M.n,b:0,said:{},at:-9,num:99,fld:null,ph:null};return SPOT.now()};
