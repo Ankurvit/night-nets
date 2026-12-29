@@ -1040,3 +1040,7 @@ Accounts, passwords, keys and payment belong to the owner alone. Never ask him t
 > You are taking over a live phone game, Night Nets Cricket, in the GitHub repository Ankurvit/night-nets. First read HANDOVER.md in the branch "handover" from beginning to end. It is binding. The branch "main" is live, so never push to it before both checks are green on the branch "internet-test". Work in branches that begin with "gemini/". Do not reformat or restructure the code, do not touch the folder "voices", and do not spend credits without my yes. Do not change anything yet. Tell me which version is live, how the two checks on "internet-test" stand, and what you would do first and why. Update the progress page at every step.
 
 **Before two AIs share the game:** the one that stops says "I have stopped" and names its last commit and any running check. The one that starts fetches everything first. If Claude comes back later, it should read this file again and look at the commits on `main` since then.
+
+
+### 29 December, 23:22: 0.45.5 in the full check
+Working folder g_0452/t0452. 4,980 new lines (29 newly recorded sets plus Hindi funny) are cut into voices/more-<lang>-<style>.bin: talk 3 to 8, jokes 0 to 9, tournament lines lg-<style>-<mpl|shd>-<what>-<n>. Tournament announced before the first ball, its things and people in the breaks, its state in the match talk (spot.js league, arts, jokes; commentary.js natTalk). The duck comes every fourth time. The owner ordered: release 0.45.5, then STOP until the credits reset on Saturday 2 January.
