@@ -159,6 +159,8 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | 5:48 pm | Keep this handover up to date with every request | From now on |
 | 5:49 pm | Raise the ElevenLabs limit | 500,000 of 607,940. Sample first, then the new lines, in 0.45.3 |
 | 5:53 pm | In tournaments the commentators announce the tournament, talk about its things and people, and about what is happening in this match of the tournament | 0.45.3, new recordings for the Mohalla Premier League and the Shaadi Cup. Every later league gets its own from the start |
+| 6:49 pm | Yes to the Hindi sample of the new lines | The other 29 sets are written in `el/v46/w`, then recorded, 0.45.3 |
+| 6:57 pm | Put the woman he had prototyped as Riya on the front, as soon as possible | 0.45.2: `front.jpg` (her face only, he says the woman is AI made) on the loading picture and, through `FRONT` in world.js, on the front page while the player is the unchanged Riya. The team and the matches keep the earlier face |
 
 
 **The silent game (reported 29 December, 13:36, iPhone, Chrome).** A call or another app stops the sound of a page. Until 0.43 nothing woke it up again. `WAKE` in `game.js` now looks after it on every tap: resume, and if the clock stands still, a new `AudioContext`. So a node may only be kept together with a check that its `context` is still `AC`. Test: `the_sound_comes_back_after_the_phone_took_it`.
