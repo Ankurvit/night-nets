@@ -16,6 +16,10 @@ const TN=(()=>{const n=256,d=new Uint8Array(n*n*4);for(let ch=0;ch<4;ch++){const
     let lo=1e9,hi=-1e9;for(const v of o){lo=min(lo,v);hi=max(hi,v)}for(let i=0;i<n*n;i++)d[i*4+ch]=(o[i]-lo)/(hi-lo)*255}
   return tex(n,n,d,{rep:1,mip:1})})();
 const FACEIMG=new Image();let TF=tex(1,1,new Uint8Array([190,140,115,255])),TS=tex(1,1,new Uint8Array(4)),TB=tex(1,1,new Uint8Array([10,10,20,255])),TL;
+// the picture on the front page. Riya as she comes with the game has a face of her own there. Whoever has changed her, or put a photo on her, sees that player instead
+const FRONT=(()=>{const I=new Image();let P=null;const ready=new Promise(r=>{I.onload=()=>r(1);I.onerror=()=>r(0);setTimeout(()=>r(0),6000);I.src='front.jpg'});
+  ready.then(ok=>{if(!ok&&!I.width)return;const go=()=>{if(!window.CODEOK&&typeof TEAM=='undefined')return setTimeout(go,200);const c=document.createElement('canvas');c.width=c.height=1024;c.getContext("2d").drawImage(I,0,0,1024,1024);const p={name:'RIYA MEHTA',num:'26',sex:'she',hand:'r',hair:'long',seed:5,face:'x',img:c,own:false,wear:'none',fx:{},tm:1};TEAM.dress(p);p.skin=p.skin.map((v,i)=>v*[1.25,1.30,1.28][i]);P=p};go()});
+  const who=k=>P&&G.st=='menu'&&!document.body.classList.contains('facing')&&k&&/^RIYA MEHTA$/i.test(k.name||'')&&!k.face&&!Object.values(k.fx||{}).some(Boolean)?P:k;return{who,ready,get P(){return P}}})();
 const faceReady=new Promise(r=>{FACEIMG.onload=()=>{TF=tex(0,0,FACEIMG,{mip:1});r()};FACEIMG.onerror=r;FACEIMG.src=FACE});
 const FACE2IMG=new Image();let TF2=tex(1,1,new Uint8Array([200,150,122,255])),TS2=tex(1,1,new Uint8Array(4)),TCR=null;
 const face2Ready=new Promise(r=>{FACE2IMG.onload=()=>{TF2=tex(0,0,FACE2IMG,{mip:1});r()};FACE2IMG.onerror=r;FACE2IMG.src=FACE2});
@@ -198,7 +202,7 @@ const NAINY={name:'RIYA MEHTA',num:'26',sex:'she',hair:'curls',star:1,wear:'shad
 const THEIRS=[TEAL,[.008,.05,.065],[.006,.050,.065],GOLD];
 function sides(ubowl){S.ubowl=ubowl;S.twin0=ubowl||typeof MP!='undefined'&&MP.on&&G.mp&&!G.co;for(const q of MEN){if(!FI(q.i))continue;const k=q.kit,c=ubowl?[...RUST,...NAVY,...RUST]:[...TEAL,...THEIRS[1],...THEIRS[2]];for(let i=0;i<9;i++)k[i]=c[i];const t=ubowl?CREAM:GOLD;for(let i=0;i<3;i++)k[12+i]=t[i]}}
 function drawBody(p,VP,eye,sh,R=star){const u=use(p,VP,eye),P=R.pl||NAINY,bare=R.bare,man=P.sex=='he'||bare,H=P.hair||'short',nohair=H=='bald'||H=='buzz';let B=R.B;if(man&&!bare){B=R.B.slice();for(const i of[15,16]){for(let k=0;k<12;k++)B[i*16+k]=0}}
-  const nb=BD.of(P,bare);if(nb&&bare){B=B.slice();B.set(R.hb,256)}gl.uniformMatrix4fv(u.uB,false,B);if(!sh){gl.uniform1f(u.uBk,LIFE.blink(R==star?20:31));{const e=LIFE.face(R);/* in her photo the mouth sits a little to one side and smiles already */gl.uniform3f(u.uEx,P.star?e[0]*(e[0]>0?.55:1):e[0],P.star?e[1]*.85:e[1],e[2]);gl.uniform2f(u.uMo,P.star?.0085:0,P.star?.0030:0)}bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,P.kit?0:1);gl.uniform1f(u.uMir,R.mir?-1:1);gl.uniform1f(u.uBeard,0);const ump=P.ump?1:0;gl.uniform1f(u.uBack,1-ump);gl.uniform3fv(u.uKit,P.kit?[...P.kit[0],...P.kit[1],...P.kit[2],...P.skin,...P.kit[3]]:[...RUST,...NAVY,...RUST,...P.skin,...CREAM]);gl.uniform3fv(u.uMain,P.kit?P.kit[0]:RUST);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform1f(u.uHm,H=='bald'?0:H=='buzz'?2:1)}gl.uniform1f(u.uUmp,P.ump||0);gl.uniform3fv(u.uFc,fcOf(P));gl.uniform1f(u.uBd,nohair?1:0);
+  const nb=BD.of(P,bare);if(nb&&bare){B=B.slice();B.set(R.hb,256)}gl.uniformMatrix4fv(u.uB,false,B);if(!sh){gl.uniform1f(u.uBk,LIFE.blink(R==star?20:31));{const e=LIFE.face(R);/* in her photo the mouth sits a little to one side and smiles already */gl.uniform3f(u.uEx,P.star?e[0]*(e[0]>0?.55:1):e[0],P.star?e[1]*.85:e[1],e[2]);gl.uniform2f(u.uMo,P.star?.0085:0,P.star?.0030:0)}bindT(u.uFace,2,playerFace(P));bindT(u.uShirt,3,playerShirt(P));bindT(u.uFace2,4,playerFace(P));gl.uniform3fv(u.uSkin,P.skin);gl.uniform1f(u.uPhoto,1);gl.uniform1f(u.uPal,P.kit?0:1);gl.uniform1f(u.uMir,R.mir?-1:1);gl.uniform1f(u.uBeard,0);const ump=P.ump?1:0;gl.uniform1f(u.uBack,1-ump);gl.uniform3fv(u.uKit,P.kit?[...P.kit[0],...P.kit[1],...P.kit[2],...P.skin,...P.kit[3]]:[...RUST,...NAVY,...RUST,...P.skin,...CREAM]);gl.uniform3fv(u.uMain,P.kit?P.kit[0]:RUST);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform1f(u.uHm,H=='bald'?0:H=='buzz'?2:P.tm?.7:1)/* .7: no hair painted on the temples */}gl.uniform1f(u.uUmp,P.ump||0);gl.uniform3fv(u.uFc,fcOf(P));gl.uniform1f(u.uBd,nohair?1:0);
   const d=(k,m,rig)=>{const s=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,s.mn);gl.uniform3fv(u.uSz,s.sz);gl.uniform3fv(u.uOff,['head','hair','hairS','cap'].includes(k)?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(s)};
   if(nb){if(man)d('manH',20);else d('head',0);SK._b=nb;if(!sh)bindT(u.uBody,9,nb.tex);d('_b',30)}else if(man)d('man',20);else{d('head',0);d('jersey',2);d('trou',3);d('arms',1);d('shoes',6)}
   if(H=='curls')d('hair',7);else if(H=='patka')d('hairS',27);else if(!man&&!nohair)d('hairS',7);if(H=='cap')d('cap',27);if(!bare){if(!nb)d('pads',4);d('glove',5,R.gl);d('glove',5,R.gr)}gl.uniform3f(u.uFc,0,0,0);gl.uniform1f(u.uBd,0);if(!sh){gl.uniform1f(u.uPhoto,0);gl.uniform1f(u.uPal,0);gl.uniform1f(u.uHm,1);gl.uniform3f(u.uHC,1,1,1);gl.uniform3fv(u.uMain,RUST)}}
@@ -234,7 +238,7 @@ function scene(VP,eye,noScr){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
   let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
   if(S.men)drawMen(P_SK,VP,eye,0,noScr);
-  u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);FUN.draw((G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)});
+  u=use(P_PR,VP,eye);bindT(u.uLed,2,TL);bindT(u.uScreen,3,noScr?TB:scF.t);gl.uniform1f(u.uCheer,S.cheer);gl.uniform1f(u.uGlow,S.glow);props(u,0,noScr);for(const w of[FUN,WB])w.draw((G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)});
   if(!noScr)MD.draw(VP,eye,S.v==5?GLY.models():VN.models(eye),0);
   u=use(P_G,VP,eye);gl.uniform4fv(u.uMark,S.mark);if(typeof LIFE!='undefined')LIFE.pitch(u);gl.uniform4fv(u.uBlob,[R.eye[0],R.eye[2],2.2,S.star?.28:0]);{const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});gl.uniform3fv(u.uMen,m)}gl.bindVertexArray(S.v?VN.wide:V_gnd);gl.drawArrays(gl.TRIANGLES,0,6);
   if(HQ&&QG>0&&!noScr&&S.v<4&&eye[1]<7&&!(S.cover>0)){const m=new Float32Array(48);if(S.men)MEN.forEach((q,i)=>{if(q.on)m.set([q.x,q.z,1],i*3)});const f=nrm([S.cam.c[0]-eye[0],0,S.cam.c[2]-eye[2]]),n=QG>1?210:140;u=use(P_GR,VP,eye);gl.uniform3fv(u.uMen,m);gl.uniform4f(u.uC,eye[0]+f[0]*n*.021,eye[2]+f[2]*n*.021,0,n);gl.uniform1f(u.uH,.030);gl.bindVertexArray(V_full);gl.drawArraysInstanced(gl.TRIANGLES,0,12,n*n)}
@@ -247,7 +251,8 @@ function sprites(VP,V,list){if(!list.length)return;const d=new Float32Array(list
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,list.length*6);gl.depthMask(true);gl.disable(gl.BLEND)}
 const full=()=>{gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3)};
 let fr=0;
-function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
+function render(){const k=star.pl,f=FRONT.who(k);if(f===k)return draw_();star.pl=f;try{draw_()}finally{star.pl=k}}
+function draw_(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   // a phone that is still slow at the lowest sharpness draws the shadows on every third picture only
   if(!S.slow||fr%3==1){gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.viewport(0,0,SHN,SHN);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);
   for(const o of twins())drawBody(P_SKS,LVP,0,1,o);if(S.men)drawMen(P_SKS,LVP,[0,1,0],1,1);const u=use(P_PRS,LVP);props(u,1);gl.disable(gl.POLYGON_OFFSET_FILL);}
@@ -265,4 +270,4 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.45.0
+//@0.45.2

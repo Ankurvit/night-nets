@@ -41,4 +41,4 @@ const DAILY=(()=>{const el=i=>document.getElementById(i),RANK=[['Gully Kid',0],[
     if(st.day&&st.day.on&&!st.day.done&&st.day.n)settle(false,0,0,0); // the game was closed in the middle of a try
     el('day').onclick=open;el('pts').onclick=open;el('dyx').onclick=shut;el('dyg').onclick=()=>GUIDE.before(play);addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('dy').hidden){e.preventDefault();shut()}});setInterval(()=>{if(document.body.className.includes('menu')&&!document.hidden)ui()},2e4);ui()}
   return{init,plan,today,play,done,leave,ball,match,fetched,begin,told,add,ui,open,shut,rank,RANK,worth,words,alive,get mode(){return mode},get st(){return st}}})();
-//@0.45.0
+//@0.45.2

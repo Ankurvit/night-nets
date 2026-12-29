@@ -63,13 +63,18 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     out:{romance:[0,t=>t.bowled,0],argue:[t=>t.bowled||t.caught,0,t=>t.bowled||t.caught],funny:[0,t=>t.bowled,0],cuss:[t=>t.bowled,0,0],serious:[t=>t.bowled||t.caught,t=>t.bowled||t.caught,0],boring:[0,0,0]},
     field:{romance:[t=>!t.has('cover')&&!t.has('xcover'),t=>t.far>6,t=>t.has('slip')&&t.far<5],argue:[t=>!t.has('cover')&&t.has('midwicket'),0,0],funny:[t=>t.far>6,t=>t.moved,t=>!t.has('third')],cuss:[0,t=>t.moved&&!t.has('cover'),t=>t.has('longon')],serious:[t=>t.moved&&t.has('midwicket'),t=>!t.has('cover')&&!t.has('xcover'),t=>t.ring],boring:[t=>t.moved,t=>!t.has('third'),t=>t.far>1]},
     quick:{serious:[0,0,t=>t.has('deepsq')]},spin:{funny:[0,t=>t.miss,0]}};
+  // English recordings that say he. BAT: he is the batter, BWL: he is the bowler. When she is a woman these are left out
+  const HE={BAT:{argue:'dot-0 set-1 set-2 spin-2',serious:'four-1 six-2 dot-1 runs-2 set-0 spin-0 spin-2',boring:'six-0 dot-1 out-0 set-0 set-1',funny:'four-0 runs-0 out-0 set-0 set-1',cuss:'dot-0 dot-1 dot-2 out-1 set-0 quick-1 spin-1',romance:'dot-1'},BWL:{argue:'over-1 quick-2 spin-1',serious:'six-1 dot-1 spin-0 quick-1',boring:'quick-0 quick-1 spin-2',funny:'four-2 over-1 quick-0'}};
+  // the same lines once more with she, one or both halves of an exchange: talkf-<style>-<what>-<which>-<who>
+  const ALT=new Set("argue-dot-0-0 argue-set-1-0 argue-set-2-0 argue-set-2-1 argue-spin-2-0 serious-four-1-0 serious-six-2-1 serious-dot-1-1 serious-runs-2-0 serious-runs-2-1 serious-set-0-0 serious-set-0-1 serious-spin-0-1 serious-spin-2-0 boring-six-0-0 boring-dot-1-0 boring-out-0-0 boring-out-0-1 boring-set-0-0 boring-set-0-1 boring-set-1-0 funny-four-0-1 funny-runs-0-1 funny-out-0-0 funny-out-0-1 funny-set-0-1 funny-set-1-0 cuss-dot-0-1 cuss-dot-1-1 cuss-dot-2-1 cuss-out-1-0 cuss-out-1-1 cuss-set-0-0 cuss-quick-1-1 cuss-spin-1-1 romance-dot-1-0".split(' ')),half=(l,s,k,w)=>(l=='en'&&she().bat&&ALT.has(s+'-'+k+'-'+w)?'talkf-':'talk-')+s+'-'+k+'-'+w,altOK=(l,s,k)=>{const p=moreId(l,s);return[0,1].every(w=>!ALT.has(s+'-'+k+'-'+w)||REC.take(p,w+'talkf-'+s+'-'+k+'-'+w))};
+  const she=()=>{const b=G.side=='bowl'&&MATCH.bowler&&MATCH.bowler();return{bat:G.sex!='he',bwl:!!b&&b.sex=='she'}},wrong=(l,s,k)=>{if(l!='en')return false;const w=she(),has=(o)=>(' '+(o[s]||'')+' ').includes(' '+k+' ');return w.bat&&has(HE.BAT)&&!altOK(l,s,k)||w.bwl&&has(HE.BWL)};
   function talks(s){const t=truth(),o=[],put=(k,n)=>{const c=(CLAIM[k]||{})[s]||[];for(let e=0;e<3;e++)if(!c[e]||c[e](t))for(let i=0;i<n;i++)o.push(k+'-'+e)},left=G.max-G.balls,need=G.target-G.runs,L=G.log;
     const e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last==1?'runs':G.last===0?'dot':null;if(e&&!(W&&W.edge&&/four|six/.test(e))&&!(e=='dot'&&B&&(B.gone||B.glass)))put(e,4);
     if(G.balls&&G.balls%6==0&&left>0)put('over',5);if(e=='out')return o;
     if(G.mode=='chase'&&G.target&&need>1&&left>0&&left<=Math.max(6,G.max/3)&&need/left>.7&&need/left<2.6)put('chase',3);
     if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
     if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
-  function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,'talk-'+s+'-'+k+'-'+w,'live',l),duo:1})):null}
+  function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>!wrong(l,s,k)&&REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,half(l,s,k,w),'live',l),duo:1})):null}
   // ---------- a match that can still go either way has recordings of its own: fin-<style>-<moment>-<which>-<who>, two lines, and <which> says who begins (0 her, 1 him).
   // Every exchange comes once in a match. After that the ordinary lines take over again
   let H_=null,used={},turn={};const hkey=()=>G.mode+(G.mt?G.mt.inn+'/'+(G.mt.so?G.mt.so.n:0):'')+'/'+G.target;
@@ -82,6 +87,8 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const TRUE={out:{serious:[0,()=>!!G.team&&G.wk<G.wmax],boring:[0,()=>!!G.team&&G.wk<G.wmax],argue:[()=>!G.pout,0]},four:{serious:[0,()=>S.v!=5],argue:[0,()=>!G.log.slice(-6,-1).some(x=>x>=4)]},run:{boring:[()=>!S.lone,0]}};
   function fin(l,s,k,sure){if(!hot()||G.mode=='nets')return null;const m=moment(k),p=moreId(l,s);if(!m||!REC.own(p)||!sure&&R()>(CHANCE[m]||1))return null;const key=(e,w)=>'fin-'+s+'-'+m+'-'+e+'-'+w,c=(TRUE[m]||{})[s]||[],a=[0,1].filter(e=>!used[m+e]&&(!c[e]||c[e]())&&REC.take(p,'0'+key(e,0))&&REC.take(p,'1'+key(e,1)));if(!a.length)return null;
     const t=l+s+m,e=a.length>1?turn[t]=turn[t]==null?Math.floor(R()*2):1-turn[t]:a[0];used[m+e]=1;return[e,1-e].map(w=>({...tok(p,w,key(e,w),m=='pre'||m=='last'?'live':k,l),duo:1,fin:m}))}
+  // the walk back to the pavilion: walk-<style>-<good|mid|low>-<which>-<who>, her then him
+  function walk(l,s,k){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const key=(e,w)=>'walk-'+s+'-'+k+'-'+e+'-'+w,a=[0,1,2,3].filter(e=>!(e==({argue:2,romance:1})[s]&&k=='good'&&(S.v==5||S.v==3||S.v==4))/* forty thousand people do not fit into a lane or a village */&&REC.take(p,'0'+key(e,0))&&REC.take(p,'1'+key(e,1)));const e=a.length?HUMAN.choose(a,x=>'walk'+l+s+k+x,true):null;return e==null?null:[0,1].map(w=>({...tok(p,w,key(e,w),'live',l),duo:1,wk:1}))}
   // before the ball
   const eve=(l,s)=>{const left=G.max-G.balls,need=G.target-G.runs;if(!hot()||!tight()||need<1||left<1||M.fb==G.balls)return null;const t=left==1?fin(l,s,'last',true):G.balls-(M.fp??-9)>2?fin(l,s,'pre'):null;if(t){M.fb=M.at=G.balls;if(left>1)M.fp=G.balls}return t};
   // the welcome
@@ -89,5 +96,5 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{ball,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.45.0
+  return{ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.45.2

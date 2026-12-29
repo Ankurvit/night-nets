@@ -2,6 +2,19 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.2 (2026-12-29)
+
+**Easier batting, and the long walk back**
+
+- A new Riya on the loading page and on the front page. If you have changed your player, the front page still shows yours.
+- Every level is easier. Medium now plays about like level 3 did: more time to see the ball, more clean hits and lower targets.
+- When a batter is out, the picture follows the walk all the way to the pavilion, with how it happened, runs, balls, fours, sixes and the score. After a good innings the crowd stands and the bat goes up. The next batter comes out at the same time. A tap goes on.
+- The commentators say something about that innings, in all five languages.
+- Stories, jokes and facts are back. The bowler waits while they are told, after every over and between some balls. Tap to bring him in at once.
+- The commentators remember what they said in your earlier matches and pick what you have not heard for longest.
+- In English, a woman who bats is called she. Nobody speaks of a short chase any more when you bat first.
+- The timing meter is bigger, stands clear of the buttons and stays for two seconds, also when you run at once.
+
 ## 0.45.0 (2026-12-29)
 
 **Shaadi Cup**
