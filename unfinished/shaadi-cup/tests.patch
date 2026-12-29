@@ -1,0 +1,27 @@
+--- t0440/integration.py	2026-12-29 12:15:13.118090024 +0530
++++ t0450/integration.py	2026-12-29 13:28:27.506215227 +0530
+@@ -1383,10 +1383,23 @@
+     g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,1,2,3,4])for(const ov of[5,10,20,50]){VN.use(v);RAIN.sky='sunny';G.diff=5;G.ov=ov;MATCH.begin('bat',true);G.open=false;run(.2);for(const p of['early','late']){const L=ov>20?G.max*.5:G.max*.6;Object.assign(G,{balls:p=='early'?2:floor(L),runs:20,wk:2,bb:0,log:[1,1,'W']});const f=SM.field(FS.phase().lim,FS.preset,FS.fit),c=FS.check(f,FS.phase().lim);o[v+' '+ov+' '+p]=[SM.mood(),FS.phase().lim,c.out,c.ok,f.filter(q=>Math.hypot(...q)<13).length]}$('quit').click()}return o}""");print('   ',r)
+     for k,x in r.items():check(x[0]=='attack' and x[3] and x[4]>=1,f'{k} {x}');check(x[2]<=2 if k.endswith('early') else x[2]>=4,f'{k}: {x[2]} outside the circle')
+ @test
++def the_shaadi_cup_from_the_shoes_to_the_shoes(t): # 0.45: the second league, on the village ground, with its own results next to those of the first
++    g=t.page(2);g.evaluate("()=>{G.diff=5;G.ov=5;VN.use(0);menuUI()}");g.evaluate(CUPJ);r=g.evaluate("async()=>{await cupMatch(1);const m0=JSON.stringify(CUP.st('mpl').res);el=0;CUP.shut();CUP.open('shd');const o=[];for(const w of[1,0,1,1,1])o.push(await cupMatch(w));return[o,CUP.st('shd'),m0==JSON.stringify(CUP.st('mpl').res),[G.ov,G.diff,S.v],$('cpc').textContent,$('cpm').textContent,$('cpb').textContent,$('cpb-shd').textContent]}");print('   ',r[0],r[2:5])
++    check(len({x[3] for x in r[0]})==5 and all(x[0]==2 and x[2]==3 and x[4] and x[7] for x in r[0]),r[0]);check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[2],r[1:3]);check(r[3]==[5,5,0],f'your own settings are gone {r[3]}');check('pair of shoes' in r[4] and 'Rinki' in r[5] and 'Match 2 is next' in r[6] and 'shoes are back' in r[7],r[4:]);t.close()
++    g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('shd');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'shd-lost' in r[2],r)
++@test
++def everybody_in_the_wedding_films_is_in_the_picture(t): # 0.45: whoever talks can be seen, the mouth moves with the words, and the team looks the same as before afterwards
++    g=t.page(2,w=390,h=740);before=g.evaluate("()=>[10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])");bad=[];n=0
++    for k in('shd-open','shd-2','shd-3','shd-semi','shd-final','shd-won','shd-lost'):
++        g.evaluate("k=>{TALE.play(k,()=>{window.OVER=1})}",k);g.wait_for_function("TALE.cur&&G.q[0]",timeout=60000)
++        r=g.evaluate("""k=>{const M={bittu:10,rinki:11,pihu:12},o=[];S.slow=0;for(const[n,a,b]of TALE.cues(k)){const w=n.replace(/\\d+$/,''),t=a+(b-a)*.5;let c=0;while(G.t<t&&c++<9000)step(1/30);const q=G.q[0].f(G.t,0),i=M[w];if(i==null)continue;const m=MEN[i],d=[m.x-q.e[0],1.5-q.e[1],m.z-q.e[2]],f=[q.c[0]-q.e[0],q.c[1]-q.e[1],q.c[2]-q.e[2]],l=v=>Math.hypot(...v),an=Math.acos((d[0]*f[0]+d[1]*f[1]+d[2]*f[2])/l(d)/l(f))*180/Math.PI;let mo=0;for(let j=0;j<8;j++){step(1/30);mo=Math.max(mo,LIFE.face(null,i)[1])}o.push([n,Math.round(an),Math.round(l(d)*10)/10,mo>.1,m.o.pl.name])}return o}""",k)
++        bad+=[(k,x) for x in r if x[1]>17 or x[2]>6 or not x[3]];n+=len(r);g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}")
++    print('    lines looked at:',n);check(n>=34,n);check(not bad,bad);check(g.evaluate("()=>[10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])")==before and g.evaluate("()=>TALE.cast===null&&!document.body.dataset.tale&&/Mohalla/.test($('tlxt').innerHTML)"),'the wedding is still going on')
++@test
+ def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a menu of its own for this tournament and the ones to come
+     for w,h in((390,740),(320,568),(844,390),(667,375)):
+         g=t.page(2,w=w,h=h);r=g.evaluate("()=>['qk','tnb'].map(i=>{const e=$(i),r=e.getBoundingClientRect();return[r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1,r.height>=44]})");check(all(all(x) for x in r),f'{w}: {r}');ids=g.evaluate("()=>{const s={};document.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))s[e.id]=(s[e.id]||0)+1});return Object.keys(s).filter(k=>s[k]>1)}");check(not ids,f'two things with one name {ids}')
+-        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==4 and all(x==[True,True] for x in r),r)
++        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==3 and all(x==[True,True] for x in r),r)
+         g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
+ @test
+ def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard

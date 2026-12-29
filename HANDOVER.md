@@ -123,12 +123,13 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 This file changes after every release. Always read it from the branch `handover` on GitHub, never from an older copy.
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 13:10 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 13:31 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
 | **0.43.0** | Confidence meter (`conf.js`) | **Live** since 13:06. `PV` is 24 |
 | **0.44.0** | Faces that react, real ground sounds, a sun that goes down | On `internet-test`, being checked. Nothing in the simulation changes |
+| 0.45 | Shaadi Cup | Built on top of 0.44.0 **without voices**, in `unfinished/shaadi-cup/` (patch, tests, script, README). Two new tests pass. **Nothing may be recorded before the owner says yes to the story** |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
 | 0.43 to 0.48 | See section 19 | Not started |
 
