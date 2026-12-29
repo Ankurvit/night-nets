@@ -764,6 +764,19 @@ def rain_that_was_picked_always_stops_play(t): # Ankur, 27 December: it rained a
     g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,1,2,3,4])for(const N of[2,5,10,20,50]){VN.use(v);RAIN.sky='rain';RAIN.pct=0;G.ov=N;let none=0,late=0,back=0;for(let i=0;i<200;i++){const p=RAIN.make().plan,a=p[0];if(!a||a.i!=1||a.L>N)none++;else if(a.b>N*6*.5+1)late++;if(p[1])back++}o[v+'/'+N]={none,late,back}}return o}""")
     for k,x in r.items():check(x['none']==0 and x['late']==0,f'ground/overs {k}: some matches would not stop early in the first innings {x}');check(k.endswith('/2') or 60<x['back']<140,f'{k}: rain comes back in {x["back"]} of 200 chases')
 @test
+def out_for_nought_and_a_duck_walks_by(t): # 0.45.4, wished for by the owner: twenty animals with their sounds, the duck among them, only after a nought, never on top of the card
+    import struct
+    g=t.page(2);r=g.evaluate("""()=>{const L=ZOO.LIST,o={n:L.length,u:new Set(L).size,duck:L.includes('duck'),pic:L.filter(k=>(ZOO.svg(k).match(/<(path|ellipse|circle)/g)||[]).length<7)};const S=[];for(let i=0;i<400;i++)S.push(ZOO.pick());o.first=S[0];o.share=S.filter(k=>k=='duck').length/400;o.kinds=new Set(S).size;o.twice=S.some((k,i)=>i&&k==S[i-1]);return o}""");print('   ',r);check(r['n']==r['u']==20 and r['duck'] and not r['pic'] and r['first']=='duck' and .25<r['share']<.6 and r['kinds']==20 and not r['twice'],r)
+    p=os.path.join(ROOT,'voices','take-zoo.bin')
+    if os.path.exists(p):
+        b=open(p,'rb').read();h=struct.unpack('<I',b[:4])[0];ix=json.loads(b[4:4+h]);L=g.evaluate('ZOO.LIST');check(all(ix.get('0zoo-'+k,[0,0])[1]>6000 for k in L),f'no sound for {[k for k in L if "0zoo-"+k not in ix]}')
+    r=g.evaluate("""()=>{const out=[];CM.st.on=false;const fx=REC.fx;for(const[side,runs,ven]of[['bat',0,0],['bat',4,0],['bowl',0,1],['bat',0,4]]){VN.use(ven);TEAM.on=true;TEAM.sync();RAIN.sky='sunny';G.ov=5;MATCH.begin(side,true);const o={side,runs,seen:0,on:0,snd:[],x:[]};let n=0;while(!(G.st=='run'&&D&&D.t>-1&&!G.aim)&&n++<4000){G.hold=false;if(side=='bowl'&&G.aim)MATCH.go();step(1/60)}
+        REC.fx=(k,w,at,p)=>{if(p=='take-zoo')o.snd.push(k);return true};const i=G.on[0];G.br=G.pr[i]=runs;G.bb=G.pb[i]=3;G.card.bat[i]={n:nice(G.name),r:runs,b:3,f:runs?1:0,s:0,how:''};W=null;result('W','BOWLED','','out');n=0;while(!(G.q[0]&&G.q[0].walk)&&n++<2000)step(1/30);n=0;while(G.q[0]&&G.q[0].walk&&n++<900){step(1/30);const z=document.getElementById('zoo');if(z&&!z.hidden){o.seen++;const a=z.getBoundingClientRect(),c=$('wo').getBoundingClientRect();o.x.push(Math.round(a.left));if(a.bottom>c.top+6)o.on++}}
+        const z=document.getElementById('zoo');o.gone=!z||z.hidden;o.from=o.x[0];o.to=o.x[o.x.length-1];delete o.x;out.push(o);$('quit').click();step(1/30)}REC.fx=fx;return out}""");print('   ',r)
+    for x in r:
+        if x['runs']:check(not x['seen'] and not x['snd'],f'an animal after {x["runs"]} runs {x}')
+        else:check(x['seen']>90 and len(x['snd'])==1 and x['gone'] and not x['on'] and x['from']<0 and x['to']>330,x)
+@test
 def nobody_plays_on_in_the_rain(t): # 0.45.3, from a picture of the owner: 95 per cent, drops falling, and the next ball was bowled all the same. Also when a wicket falls on the ball before
     g=t.page(2);r=g.evaluate("""()=>{const out=[];CM.st.on=false;for(const[ven,side,wk]of[[0,'bat',0],[1,'bat',1],[1,'bowl',0],[2,'bat',1],[3,'bowl',1]]){VN.use(ven);TEAM.on=true;TEAM.sync();RAIN.sky='rain';G.ov=10;MATCH.begin(side,true);const m=G.mt.rn;m.plan.length=1;Object.assign(m.plan[0],{i:1,b:8,L:2,done:0});G.balls=5;G.card.balls=5;const o={ven,side,wk,wet:0,at:null,high:0};let n=0;
         while(!RAIN.live&&n++<40000&&G.st!='end'){if(G.balls<8){if(G.st=='run'&&D){W=null;const last=G.balls==7&&wk;result(last?'W':0,last?'BOWLED':'NO RUN','',last?'out':'')}}G.sk=1;WKT_();step(1/30);if(!RAIN.live){o.wet=Math.max(o.wet,S.pour||0);o.high=Math.max(o.high,RAIN.chance());if(G.balls>8)break}}

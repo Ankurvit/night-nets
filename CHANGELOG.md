@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.4 (2026-12-29)
+
+**Out for a duck**
+
+- When a batter is out for 0, a duck waddles across the screen during the walk back, quacking. Sometimes it is another animal: there are twenty, each with its own real sound.
+
 ## 0.45.3 (2026-12-29)
 
 **Rain stops play at once**

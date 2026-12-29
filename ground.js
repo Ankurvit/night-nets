@@ -25,4 +25,4 @@ const GS=(()=>{let ix=null,raw=null,at=0,asked=false;const buf={},src={};
     if(!cur)return 1;let o=src[cur];if(!o||o.a.context!=AC){const s=AC.createBufferSource(),a=AC.createGain(),P=ix[cur][2];s.buffer=buf[cur];s.loop=true;s.loopStart=.2;s.loopEnd=.2+P;a.gain.value=0;s.connect(a).connect(node());s.start(0,.2+random()*(P-1));o=src[cur]={s,a}}o.a.gain.setTargetAtTime(LV[cur]*clamp(g/.030,.25,2.6),AC.currentTime,.6);return cur=='hum'?.40:.18}
   let heard=null;const tick=()=>{if(!asked&&AC)load();if(ix&&AC&&!busy&&!has('hum'))ready();if(G.st=='run'&&D&&D!==heard&&D.b>0&&D.t*240>=D.b){heard=D;pitch()}};
   return{live:()=>!!(cur&&src[cur]&&src[cur].a.context==AC),duck,load,play,has,bat,pitch,stumps,gloves,roar,after,drop,bed,tick,log:[],get cur(){return cur}}})();
-//@0.45.3
+//@0.45.4

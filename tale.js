@@ -169,4 +169,4 @@ const TALE=(()=>{const el=i=>document.getElementById(i);let ev=null,cook=null,au
   const leave=()=>{if(!cur)return;const s=G.q&&G.q[0];stop();if(s&&s.end)s.end();G.q=[]};const skip=()=>{if(cur&&G.q[0]){G.q[0].d=0;G.t=99}};
   const models=o=>{if(ev)for(const x of ev)if(typeof x[0]=='string')o.push(x)},draw=g=>{if(ev)for(const x of ev)if(typeof x[0]!='string')g(x[0],x[1])};
   return{ump:null,cast:null,say:null,day:null,cues,play,skip,leave,models,draw,FILMS,CUES,mplOpen,set cur(v){cur=v},get cur(){return cur},get voice(){return way?{way,at:way=='player'?snd.currentTime:AC.currentTime,len:way=='player'?snd.duration:au.buffer.duration}:null},get ev(){return ev}}})();
-//@0.45.3
+//@0.45.4
