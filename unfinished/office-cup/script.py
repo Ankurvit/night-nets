@@ -60,7 +60,7 @@ F['off-final']=[
 ('raja',1.6,'horrified whisper','कुर्सी... चूँ कर गई।','The chair... squeaked.'),
 ('mishra',.7,'broken','बत्तीस फ़ॉर्म...','Thirty-two forms...'),
 ('neha',.5,'for the first time without a smile','अब ये इज़्ज़त की बात है।','Now it is about honour.'),
-('raja',1.0,'shouting with excitement','अकाउंट्स! एच आर! और एक कुर्सी जो अब किसी को नहीं छोड़ेगी! फ़ाइनल!','Accounts! HR! And a chair that has lost its innocence! The final!')]
+('raja',1.0,'shouting with excitement','अकाउंट्स! एच आर! और एक कुर्सी जो अब किसी को नहीं छोड़ेगी! फ़ाइनल!','Accounts! HR! And one chair that will not let anybody go! The final!')]
 F['off-won']=[
 ('raja',.6,'ecstatic, shouting','जीत गए! कुर्सी हमारी! शुक्रवार की छुट्टी भी मंज़ूर!','They have won! The chair is ours! And the Friday off is approved!'),
 ('mishra',.6,'checking the paper','तारीख़ देखो। ये शुक्रवार... रविवार है।','Look at the date. This Friday... is a Sunday.'),

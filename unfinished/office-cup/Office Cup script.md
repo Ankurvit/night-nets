@@ -236,7 +236,7 @@ Now it is about honour.
 
 **Storyteller** (shouting with excitement)  
 अकाउंट्स! एच आर! और एक कुर्सी जो अब किसी को नहीं छोड़ेगी! फ़ाइनल!  
-Accounts! HR! And a chair that has lost its innocence! The final!
+Accounts! HR! And one chair that will not let anybody go! The final!
 
 ## 6. When you win
 
