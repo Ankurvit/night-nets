@@ -119,6 +119,8 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
+- **NEW, 30 December 00:52 (not built, after Saturday 2 January):** two friends on the SAME team in multiplayer: an option to autoplay the opponents' innings, so that they need not bowl it themselves. Proposal: a button at the innings break and in Pause; both phones must agree; the computer bowls for them and both phones get the same balls and scorecard; they can take over again after any over. Tests: same scorecard on both phones, also when one is minimised, one says no, take over in the middle, rain, super over.
+
 **Claude has stopped on purpose at 7:50 pm on 29 December, at about 97 percent of the weekly usage. It goes on when the credits are back on Saturday 2 January. Next step: record the 29 sets of new lines (0.45.3), then the Test match (0.46), then own bowling actions.**
 
 
