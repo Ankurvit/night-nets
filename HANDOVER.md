@@ -19,7 +19,7 @@ Read all of it before you change anything. Where this file and the code disagree
 11. Live matches between two phones
 12. Commentary and voices
 13. Graphics, models and bodies
-14. Tournaments and films
+14. Tournaments and films, with the stories planned for the next four leagues
 15. Saved settings on the phone
 16. The tests
 17. GitHub Actions
@@ -119,12 +119,13 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 05:40 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 10:40 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
 | **0.41.0** | Sleek look, plus the free part of the close finishes | **Live.** `PV` is 23. The tests run once more on `main` |
-| **0.42** | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. The owner has the before and after video. **Wait for his opinion** |
+| **0.42** | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
+| **Close-finish recordings** | New lines for all languages and styles | He said yes on 29 December. Claude is writing and recording them. Look for keys that begin with `fin-` in the packs in `voices/`: if they are there, they are recorded |
 | 0.43 to 0.48 | See section 19 | Not started |
 
 ### `unfinished/bowling-action.patch`
@@ -153,7 +154,7 @@ The owner wants the commentary to become as exciting as real cricket once a matc
 
 **Part 1, free, is built in 0.41.0** (`tight()` in `game.js`). While `tension()` is above about .45: no stories, facts or flirting about anything but the match; every ball gets a call; before every ball of the last over they say what is needed (the recordings `num-need-*` and `num-off-*` in `spot.js` exist); the crowd goes quiet in the run-up and loud afterwards; the second voice comes in sooner.
 
-**Part 2 needs new paid recordings.** The owner was asked and had not answered when this was written. Record nothing until he says yes.
+**Part 2, the new recordings, is in work.** He heard a Hindi sample on 29 December and said yes to the rest. 12 moments (before a ball, before the last ball, four, six, out, dot, run, dropped catch, won, held on, tie, ball inside a house), two short exchanges each, six styles, five languages. Keys: `fin-<style>-<moment>-<0 or 1>-<0 woman, 1 man>`. They may play only while `tight()` is true.
 
 ---
 
@@ -505,6 +506,238 @@ A film is one sound file for each language (`tales/<name>-hi.mp3` and `-en.mp3`)
 
 To add the next tournament: write the story, let the owner read the idea, record the voices after his yes, build the scenes, add it to `LIST`, take it out of `SOON`, and write the same tests as for `mpl`.
 
+### How a film is made (the method the owner approved)
+
+He saw the first Mohalla Premier League film on 28 December and said "Very funny". Keep that humour, length and look.
+
+| Film | When it plays | Length |
+|---|---|---|
+| Opening | First time the league is opened, and after a restart | 60 to 80 seconds |
+| Before matches 2, 3, semi final, final | Before the toss | 38 to 45 seconds |
+| Won | After the final | about 40 seconds |
+| Lost | When you are out | about 32 seconds |
+
+So each league has **seven films**, about five minutes together, plus one family or office chat after every match (short written messages in Roman Hindi, one set for a win and one for a loss, in `chat` in `cup.js`).
+
+1. **Write the script** as a table: who speaks, the pause before, how it is said, Hindi, English. A film has 9 to 11 lines. The opening has 18.
+2. **Show the owner the story.** Record only after his yes: recordings cost money.
+3. **Record** one take for each character and language. Never run the same recording twice: it is charged again.
+4. **Find where each line sits in the take** with the workflow "Place lines by sound" (section 12), cut, mix with quiet ground sound into one mp3, and note the start and end of every line. Those times go into `CUES` in `tale.js`.
+5. **Build the pictures** from the game's own 3D models. Every shot is an entry: where the camera starts, what it looks at, where both end, and the lens. `talkFilm(name, options)` makes a film from the cues alone: whoever talks is in the picture. `shots` replaces the camera for one line, `f(x)` adds props, `joy` is the celebration, `sad` the losing mood.
+6. **Look at a still picture of every shot**, at phone size and upright. Nobody may be cut off, face away or stand inside something.
+7. **Test** with `every_film_of_the_league_is_heard` and the other league tests, copied for the new league.
+
+The characters cannot move their mouths. They "talk" with the whole body (`say()`), and the camera cuts to the speaker on every line. That is why the lines are short.
+
+**What the code cannot do yet:**
+
+- `talkFilm` always places Chacha, Gullu and Kanta Aunty in the lane. Give it a cast list with places before the second league. The Mohalla films must look exactly as before afterwards
+- One league has one ground (`ven`) and one number of overs (`ov`). Gali se Mars tak needs a ground for each match: read `g.ven` first, then `C.ven`
+- `NEED` lists the models a film loads. Make one list for each league, so that a slow phone does not load everything
+- The colours of the opponent's kit should fit the league
+
+**Rules for every story**
+
+- The joke is always the situation, never a group of people. Nothing about religion, caste, borders, weight or skin. No real people, no film songs, no film characters
+- A wedding shows food, relatives and shoes, not the ceremony. Ghosts are funny and never cruel, with no priests, spells or prayers
+- The villain is never evil and joins the others at the end
+- Every film ends with a reason to play the next match
+- No swearing in films. They are the same on both links
+- Nothing in a film may say something about the match that could be untrue ("you won by six wickets")
+- Always a Skip button. Sound in Hindi and English. The other three languages hear Hindi
+
+### The people
+
+| Who | Character | Way of speaking |
+|---|---|---|
+| Raja | Storyteller. Treats a lane match like a world war | Hushed film trailer, then shouting |
+| Gullu | Ten years old, breaks windows, bad at maths, always has an answer | Cheeky, whispers when afraid |
+| Kanta Aunty | Has a window and a bill for it. Strict, secretly on your side | Shouts down from above |
+| Chacha | Runs the league, lost a final thirty years ago, still does the homework | Public announcement, then a whisper |
+| Pinku | Captain of lane five. Villain with a moustache and soaked kidney beans | Slow and smug, falls apart film by film |
+| You | The captain. Never speaks | |
+
+**Three jokes run through all five leagues.** They reward people who play them all, but every league must also work alone.
+
+1. **The whistle.** The cooker in the first league has no whistle. "Next year's prize."
+2. **The window bill.** It starts at 400 rupees and only ever grows.
+3. **Homework.** The worst thing in the universe.
+
+### League 1: Mohalla Premier League (live)
+
+The lane, five litres of pressure cooker, eight teams. Opponents: Dhobi Ghat Dashers, Tuition Class Tigers, Retired Uncles XI, Kirana Kings, Gali Number Five. If you win, lane four and lane five eat the beans together, a little raw. If you lose, there is homework. Watch all seven films before you write a new one.
+
+### The next four leagues: ideas, not approved yet
+
+**The owner has approved the four leagues and their one-line descriptions. He has not approved the stories below.** They are how Claude is thinking. Show him one page for each league, ask what he would change, and only then write the full script. The sample lines set the tone and may be replaced by better ones.
+
+#### League 2: Shaadi Cup ("The baraat cannot leave until somebody wins")
+
+**The idea.** The wedding is over and the groom's shoes are gone. The bride's cousins have them and will give them back only to a team that wins their cup. No shoes, no way home. 300 guests, one bus with the engine running, and the food is nearly finished.
+
+**Prize:** the groom's left shoe. (The right one is "under negotiation".)
+
+**Ground:** Village Farm at night, with strings of lights, a tent and a stage. **Overs:** 2.
+
+**New people**
+
+| Who | Character |
+|---|---|
+| Bittu, the groom | In socks from the first film on. Very polite, very cold feet |
+| Rinki, the bride | Hardly says a word until the semi final. The best bowler in the district |
+| Fufaji, the uncle | Offended. About everything. Forgiven once in every film, offended again five seconds later |
+| The photographer | "Once more please. Natural." Makes people repeat the worst moment of their life |
+| Raja | Storyteller, as always |
+
+| Film | Before | What happens |
+|---|---|---|
+| Opening | Match 1: Caterers' Eleven | The bus hoots. Bittu looks down: socks. The cousins read out the rules. Fufaji is offended because nobody asked him to be captain. The photographer asks for the discovery of the missing shoes "once more, with feeling" |
+| 2 | Match 2: Band Baja Bowlers | The band plays after every sentence and nobody can stop it. A serious talk about tactics becomes a dance. Fufaji dances by accident and is offended about that |
+| 3 | Match 3: Fufaji's Eleven | Fufaji has started his own team. All five are Fufaji's brothers, and all five are offended with each other |
+| Semi final | Bridesmaids United | The last bowl of gulab jamun is guarded like a bank. Bittu's socks are now wet. Rinki says her first line: "I bowl from the tent end." Silence. The band stops for the first time |
+| Final | The Bride's Eleven | Rinki in full wedding dress, ball in hand. Bittu: "Is this about something I said?" Rinki: "Ask me after the match" |
+| Won | | You get the shoe. There is a note in it: Rinki hid the shoes herself. "After today everybody will be serious. I wanted one more game." Bittu asks whether they can play every Sunday. The bus has left without them |
+| Lost | | Bittu goes home in pink bathroom slippers. The photographer: "Beautiful. Once more" |
+
+**Sample lines**
+
+- Raja: "तीन सौ मेहमान। एक बस। और दूल्हा... मोज़े में।" / "Three hundred guests. One bus. And a groom... in his socks."
+- Fufaji: "मैं नाराज़ नहीं हूँ। मैं बस किसी से बात नहीं कर रहा।" / "I am not offended. I am simply not speaking to anybody."
+- Photographer: "रोना अच्छा था। एक बार और, नैचुरल।" / "The crying was good. Once more, natural."
+- Bittu: "जूते रख लो। बस पैर वापस गरम करा दो।" / "Keep the shoes. Just give me back my warm feet."
+
+**Chat after each match:** the group "Bittu weds Rinki ❤️ (Official)". Fufaji leaves the group and comes back every time.
+
+**Needs:** tent, stage, strings of lights, shoe, slippers (simple shapes made in code are enough). The drummer, photographer, cameraman, car, mum, uncle, aunty, kid and tea stall exist. Bittu, Rinki and Fufaji can be dressed players of the game, as Pinku is. Rinki needs a wedding dress: as a kit colour it is free, as a model it costs credits.
+
+**Careful:** no ceremony, no dowry, no jokes about the bride's looks or about "being caught". She is the strongest person in the story.
+
+#### League 3: Office Cup ("Accounts against HR, with a KPI for every over")
+
+**The idea.** The office has one good chair. It does not squeak and it goes up **and** down. Two departments want it, so the boss orders a cricket cup "to build the team". Now there are KPIs, forms and a meeting before each match about the meeting after it.
+
+**Prize:** The Chair, and one Friday off (subject to approval).
+
+**Ground:** City Lights. Empty stands, except for one man from security. **Overs:** 2.
+
+**New people**
+
+| Who | Character |
+|---|---|
+| Mishra ji, Accounts | Has counted everything, including your runs. Wants a bill for each ball |
+| Neha, HR | Always smiling. "This is a safe space." The most dangerous person in the building |
+| Chintu, the intern | Third day at work. Does everything, knows nothing, is captain within a week |
+| Sir, the boss | Only a voice and a face on a big screen. Always on mute at the important moment |
+| Rakesh, IT | "Have you tried turning him off and on again?" |
+
+| Film | Before | What happens |
+|---|---|---|
+| Opening | Match 1: IT Support | Everybody sees The Chair for the first time, in a beam of light. Sir announces the cup, but he is on mute, so nobody knows the rules. Neha reads out what he "probably" said |
+| 2 | Match 2: Marketing | Marketing has a logo, a slogan and a launch film. It has no bat. Mishra ji refuses the bill for the logo |
+| 3 | Match 3: Legal | The toss takes a 40-page agreement. The coin is "alleged to have landed". Chintu signs something and now owns a printer |
+| Semi final | Management | They have never been seen on the ground floor. They change the target twice "to stay ambitious". Rakesh restarts the scoreboard and everybody is promoted for four seconds |
+| Final | HR | Neha, very friendly: "I have read your file." Mishra ji's hands shake. Somebody sits on The Chair. It squeaks. Horror |
+| Won | | The Friday off is approved. It is a Sunday. Sir comes off mute: he thought it was the quarterly meeting, and he is very happy with the numbers. Chintu gets The Chair, because he is the only one who did not ask |
+| Lost | | An email: "Per my last over." A feedback form with 60 questions. The Chair is given to a plant |
+
+**Sample lines**
+
+- Raja: "एक दफ़्तर। चालीस कुर्सियाँ। पर आवाज़ सिर्फ़ उनतालीस से आती है।" / "One office. Forty chairs. But only thirty-nine of them squeak."
+- Neha: "यहाँ कोई हार जीत नहीं है। बस हारने वालों की लिस्ट बनेगी।" / "There are no losers here. There is only a list of them."
+- Mishra ji: "छक्का किसकी मंज़ूरी से मारा?" / "Who approved that six?"
+- Rakesh: "बल्लेबाज़ को बंद करके चालू किया?" / "Have you tried switching the batter off and on?"
+
+**Chat after each match:** the group "Office Cup (Mandatory Fun)". Sir answers everything with a thumbs up, two days late.
+
+**Needs:** a chair, a desk, a big screen (the stadium has one that can show pictures), a printer, a plant. All from simple shapes. The people are dressed players in shirts.
+
+**Careful:** all names, titles and the company are invented. The owner works in an office himself: never use a real company or a colleague's name, and nothing about layoffs, health or harassment.
+
+#### League 4: Gali se Mars tak ("From the street to the stadium to space")
+
+**The idea.** The biggest story, because it uses the grounds of the game as a journey. Gullu hits a ball that does not come down. A week later it comes back, with a dent and a note: "Good shot. Bring a team." The lane goes on tour, one ground further each time, until there is no ground left on Earth.
+
+**Prize:** the whistle of the cooker. A flying saucer picked it up years ago and thinks it is a crown. This pays off the joke of the first league.
+
+| Match | Ground | Against | The step |
+|---|---|---|---|
+| 1 | Gullu's lane | Gali Number Five | To leave the lane you must beat Pinku. He loses, and comes along "only to carry the beans" |
+| 2 | Village Farm | Khet Ke Khiladi | A cow stands at short leg and does not move |
+| 3 | Sunny Beach | Coconut Coast CC | Chacha sees the sea for the first time and will not leave |
+| Semi final | City Lights | Metro Mavericks | The first floodlights. Gullu is quiet for the first time |
+| Final | Mars Stadium | The Red Planet XI | Low gravity. A six takes a while |
+
+| Film | What happens |
+|---|---|
+| Opening | The ball goes up. Everybody waits. Kanta Aunty: "It will come down in **my** window." Night, day, night. It comes back with the note. Chacha reads it upside down |
+| 2 | On the road, all of them in one auto. Pinku sits on the beans |
+| 3 | The sea. Somebody writes "Gullu was here" and the water takes it. A light in the sky follows them, and only the dog notices |
+| Semi final | The big stadium. Gullu whispers: "Chacha, where is the lane?" Chacha draws a line on the ground with his shoe: "Here." This is the one serious moment of the league. Keep it |
+| Final | The saucer lands in the lane to fetch them. Kanta Aunty comes along, because the window bill has not been paid. On Mars a small green aunty leans out of a dome, and there is a hole in her window too |
+| Won | They get the whistle. The two aunties compare bills. Back in the lane the cooker whistles for the first time, and all of them are quiet. Then Kanta Aunty: "Who left it on the stove?" |
+| Lost | The saucer brings them home. "On Mars a day is almost forty minutes longer." Gullu: "More time to play?" Chacha: "More homework." |
+
+**Sample lines**
+
+- Raja: "गेंद ऊपर गई। और... अभी तक ऊपर है।" / "The ball went up. And... it is still up."
+- Kanta Aunty: "मंगल हो या बुध, चार सौ मतलब चार सौ!" / "Mars or Mercury, four hundred means four hundred!"
+- Pinku: "मैं सिर्फ़ राजमा के साथ आया हूँ।" / "I am only here with the beans."
+- Gullu: "चाचा, यहाँ होमवर्क भी हल्का होगा ना?" / "Chacha, homework must be lighter here too, right?"
+
+**Chat after each match:** the family group from the first league, now with messages that arrive late from space.
+
+**Needs:** almost nothing new. The saucer, rover, dome, alien, cow, boat, beach hut, auto and dog all exist. The auto with five people inside is a camera trick.
+
+**Code:** a ground for each match, a longer final film (about 60 seconds) and Mars gravity as it is in normal matches. The fact about Mars is true (from noon to noon it is about 24 hours and 40 minutes). Check any other fact before it is recorded.
+
+#### League 5: Bhoot League ("Night matches against a team that is a little transparent")
+
+**The idea.** Behind the school there is an old ground where the lights go on by themselves. In 1962 a final was stopped there for bad light, with **one ball left**. The players never went home. They do not want to frighten anybody. They want to finish the match.
+
+**Prize:** the old scorebook, with one empty box.
+
+**Ground:** Village Farm at night with mist, old bulbs and a dead scoreboard. **Overs:** 2.
+
+**New people**
+
+| Who | Character |
+|---|---|
+| Captain Sahab | Ghost, captain since 1962. Excellent manners, terrible jokes, very old rules |
+| Tuntun, the twelfth man | Ghost. Has waited sixty years to be allowed to bring the water |
+| The umpire | Ghost. Fell asleep in 1962 and still gives his last decision |
+| Gullu, Chacha, Kanta Aunty | As always. The ghosts are afraid of only one thing, and that is Kanta Aunty |
+
+| Film | Before | What happens |
+|---|---|---|
+| Opening | Match 1: The Night Watchmen | Gullu looks for a lost ball and somebody hands it to him. "Thank you." Nobody is there. Chacha faints politely. Captain Sahab explains the cup and asks: "How much is a samosa these days?" The price frightens **him** |
+| 2 | Match 2: Floating Fielders | The ball goes straight through their hands. "That is why we have dropped every catch since 1962" |
+| 3 | Match 3: Headless Hitters | The captain has mislaid his head and holds the bat with great care. The toss takes long, because the coin falls through him |
+| Semi final | The Midnight XI | Kanta Aunty arrives in her nightdress because of the noise. All ghosts hide behind Gullu. She makes them tea. It runs through |
+| Final | The Eleven of 1962 | The scorebook is opened. One empty box. Captain Sahab, quietly: "We do not have to win. We only want to be out, or not out" |
+| Won | | The last box is filled. The sun rises and they fade, one after the other, lifting their caps. Tuntun brings the water at last. The bottle stays on the grass. Gullu: "Same time tomorrow?" A voice: "We are free" |
+| Lost | | "Good. Then we play again tomorrow." The ghosts are delighted. Chacha faints politely |
+
+**Sample lines**
+
+- Raja: "आधी रात। मैदान ख़ाली है। फिर ताली किसने बजाई?" / "Midnight. The ground is empty. So who was clapping?"
+- Captain Sahab: "डरो मत बेटा। हम सिर्फ़ लेग साइड पर डरावने हैं।" / "Don't be afraid, child. We are only frightening down the leg side."
+- Captain Sahab: "समोसा कितने का? बाप रे... नहीं, मैं ठीक हूँ, मैं तो पहले ही मर चुका हूँ।" / "How much is a samosa? Good grief... no, I am fine, I am already dead."
+- Kanta Aunty: "भूत हो या पूत, जूते बाहर!" / "Ghost or not, shoes outside!"
+
+**Chat after each match:** the family group, plus an unknown number with no picture that has been "last seen 1962".
+
+**Needs:** no new models. The ghosts are the players of the game, drawn pale and see-through. That is work in the player shader: draw them last, after everything solid, with one switch, and look at it on a slow phone. Mist and old bulbs exist in parts.
+
+**Careful:** funny, never frightening. No sudden loud shocks, nobody dies in the story, no graveyard of any faith, no exorcist. The match itself follows normal rules, so ghosts catch as badly or as well as the level says.
+
+### Order, time and cost
+
+One league at a time, in the order above. For each: story page to the owner, his yes, script, recording, pictures, tests, release. Claude had planned one league a day from 3 January 2027. That was a guess for work without a break.
+
+A league is about 9,000 letters of speech for both languages. New characters need a new voice, chosen with the owner. Films use the game's own models, so no other tool is needed. If a story needs a new 3D model, ask before you spend credits.
+
+**Later, only if he asks:** a cup between friends, and a trophy room that shows the cooker, the shoe, The Chair, the whistle and the scorebook on one shelf.
+
 ---
 
 ## 15. Saved settings on the phone
@@ -622,7 +855,7 @@ If a match failed only because a partner came too late, use `gh run rerun <id> -
 | 0.42 | Players who move like people: real movement for batting, bowling and fielding. **First show one bowling action as a before and after video and say what it costs** | Thu 31 Dec |
 | 0.43 | Confidence meter | Fri 1 Jan |
 | 0.44 | Faces that react, real ground sound, afternoon light that turns into floodlights | Sat 2 Jan |
-| 0.45 to 0.48 | Shaadi Cup, Office Cup, Gali se Mars tak, Bhoot League. One a day | From Sun 3 Jan |
+| 0.45 to 0.48 | Shaadi Cup, Office Cup, Gali se Mars tak, Bhoot League. One a day. Stories in section 14, **not approved yet** | From Sun 3 Jan |
 | Later | Video clip to share, group photo, taunt link, singing commentary | |
 
 These dates assumed that I go on without a break. Give the owner your own.
@@ -640,9 +873,13 @@ These dates assumed that I go on without a break. Give the owner your own.
 - It goes up with easy singles, a talk with the partner (once an innings, with a funny line), the captain's talk with the bowler (once an innings), a change of bowler or field
 - The same on both phones, and the computer follows the same rules. This changes the simulation, so raise `PV`
 
+### Agreed and in work
+
+New close-finish recordings in all five languages and six styles. He heard the Hindi sample and said yes on 29 December. Before you record anything, check whether they already exist (section 4).
+
 ### Waiting for the owner's answer
 
-1. Record new lines for close finishes, in five languages or only Hindi and English? This costs credits
+1. The bowling action: he looked at the before and after video on 29 December and said "They look the same to me". So do not release it as it is. He was offered two ways: skip it and build the confidence meter next, or film a real bowler from the side and copy that movement (costs credits)
 2. Which of these graphics next: better faces for the other players, hair, more detail close up, light and weather, a crowd in 3D?
 3. A count of matches and returning players without names. **Not without his clear yes**
 
@@ -751,7 +988,7 @@ Accounts, passwords, keys and payment belong to the owner alone. Never ask him t
 
 ## 24. First task, and a prompt to start with
 
-**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then ask the owner whether he likes the bowling sample, and begin 0.42 only after his answer.
+**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then ask the owner which way he chose for the bowling action (section 19).
 
 **Prompt for the owner to paste into Gemini:**
 
