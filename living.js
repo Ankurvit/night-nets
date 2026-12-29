@@ -62,4 +62,4 @@ const LIFE=(()=>{
   function crowd(u){const k=W_.t<12?min(1,W_.t*1.2,(12-W_.t)*.8):0,c=tight()?.85:clap[1]>0?clap[0]*min(1,clap[1]):0;gl.uniform4f(u.uWv,W_.a+W_.d*W_.t*1.08,max(0,k),c,tight()?1:0);gl.uniform4fv(u.uHt,H_);gl.uniform1f(u.uSt,still>0?1:0)}
   const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
   return{of,bat,blink,day,face,set force(f){force=f;FX.clear()},fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
-//@0.45.4
+//@0.45.5

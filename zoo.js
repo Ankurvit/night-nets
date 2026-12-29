@@ -28,11 +28,11 @@ const ZOO=(()=>{const LIST=['duck','hen','rooster','goose','peacock','crow','par
     frog:()=>P('M60 118Q28 118 34 138H78z','#3f9a35')+E(98,104,46,30,'#57b947')+E(106,114,30,18,'#d8efb0',0,0)+P('M118 122Q124 138 146 138H112z','#3f9a35')+E(100,72,14,14,'#57b947')+E(128,72,14,14,'#57b947')+eye(102,70,7)+eye(130,70,7)+G('zb',P('M92 98Q118 114 142 96Q118 102 92 98z','#2b6b23'))};
   let box=null,now=null,last='',heard=0,n=0;
   const svg=k=>'<svg viewBox="-4 -10 204 154" aria-hidden="true">'+A[k]()+'</svg>';
-  // every second one is the duck, the others take turns, and nobody comes twice in a row
-  let bag=[];function pick(){if(last!='duck'&&(n++==0||Math.random()<.5))return last='duck';if(!bag.length){bag=LIST.slice(1).sort(()=>Math.random()-.5);if(bag[bag.length-1]==last)bag.unshift(bag.pop())}return last=bag.pop()}
+  // the duck comes every fourth time, also when the page was closed in between. The others take turns, and nobody comes twice in a row
+  let bag=[];function pick(){n=(store('nn_zoo')|0);store('nn_zoo',(n+1)%4);if(n%4==0)return last='duck';if(!bag.length){bag=LIST.slice(1).sort(()=>Math.random()-.5);if(bag[bag.length-1]==last)bag.unshift(bag.pop())}return last=bag.pop()}
   function start(k){stop();now=k&&A[k]?k:pick();heard=0;if(!box){box=document.createElement('div');box.id='zoo';document.body.append(box)}box.className=FLY.includes(now)?'fly':HOP.includes(now)?'hop':'';box.innerHTML=svg(now);box.hidden=true;REC.zoo()}
   // t: seconds since the walk began. It keeps to the edge of the card, which gets smaller half way
   function tick(t){if(!now)return;const u=(t-.7)/5.2,w=Math.min(150,innerWidth*.34);if(u>=1){stop();return}if(u<0)return;const c=$('wo'),y=c.hidden?innerHeight*.7:c.getBoundingClientRect().top;box.hidden=false;box.style.width=w+'px';box.style.transform=`translate(${(calm?.5:u)*(innerWidth+w)-w}px,${y-w*.735-(FLY.includes(now)?w*.45:0)}px)`;if(!heard&&t>1.3){heard=1;REC.fx('zoo-'+now,'0',0,'take-zoo')}}
   function stop(){now=null;if(box){box.hidden=true;box.innerHTML=''}}
   return{LIST,start,tick,stop,pick,svg,get now(){return now},get heard(){return heard}}})();
-//@0.45.4
+//@0.45.5

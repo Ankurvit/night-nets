@@ -68,13 +68,21 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   // the same lines once more with she, one or both halves of an exchange: talkf-<style>-<what>-<which>-<who>
   const ALT=new Set("argue-dot-0-0 argue-set-1-0 argue-set-2-0 argue-set-2-1 argue-spin-2-0 serious-four-1-0 serious-six-2-1 serious-dot-1-1 serious-runs-2-0 serious-runs-2-1 serious-set-0-0 serious-set-0-1 serious-spin-0-1 serious-spin-2-0 boring-six-0-0 boring-dot-1-0 boring-out-0-0 boring-out-0-1 boring-set-0-0 boring-set-0-1 boring-set-1-0 funny-four-0-1 funny-runs-0-1 funny-out-0-0 funny-out-0-1 funny-set-0-1 funny-set-1-0 cuss-dot-0-1 cuss-dot-1-1 cuss-dot-2-1 cuss-out-1-0 cuss-out-1-1 cuss-set-0-0 cuss-quick-1-1 cuss-spin-1-1 romance-dot-1-0".split(' ')),half=(l,s,k,w)=>(l=='en'&&she().bat&&ALT.has(s+'-'+k+'-'+w)?'talkf-':'talk-')+s+'-'+k+'-'+w,altOK=(l,s,k)=>{const p=moreId(l,s);return[0,1].every(w=>!ALT.has(s+'-'+k+'-'+w)||REC.take(p,w+'talkf-'+s+'-'+k+'-'+w))};
   const she=()=>{const b=G.side=='bowl'&&MATCH.bowler&&MATCH.bowler();return{bat:G.sex!='he',bwl:!!b&&b.sex=='she'}},wrong=(l,s,k)=>{if(l!='en')return false;const w=she(),has=(o)=>(' '+(o[s]||'')+' ').includes(' '+k+' ');return w.bat&&has(HE.BAT)&&!altOK(l,s,k)||w.bwl&&has(HE.BWL)};
-  function talks(s){const t=truth(),o=[],put=(k,n)=>{const c=(CLAIM[k]||{})[s]||[];for(let e=0;e<3;e++)if(!c[e]||c[e](t))for(let i=0;i<n;i++)o.push(k+'-'+e)},left=G.max-G.balls,need=G.target-G.runs,L=G.log;
+  function talks(s){const t=truth(),o=[],put=(k,n)=>{const c=(CLAIM[k]||{})[s]||[];for(let e=0;e<9;e++)if(!c[e]||c[e](t))for(let i=0;i<n;i++)o.push(k+'-'+e)/* 3 to 8 fit every ball of their kind and are only there when they have been recorded */},left=G.max-G.balls,need=G.target-G.runs,L=G.log;
     const e=G.last==='W'?'out':G.last>=6?'six':G.last==4?'four':G.last==1?'runs':G.last===0?'dot':null;if(e&&!(W&&W.edge&&/four|six/.test(e))&&!(e=='dot'&&B&&(B.gone||B.glass)))put(e,4);
     if(G.balls&&G.balls%6==0&&left>0)put('over',5);if(e=='out')return o;
     if(G.mode=='chase'&&G.target&&need>1&&left>0&&left<=Math.max(6,G.max/3)&&need/left>.7&&need/left<2.6)put('chase',3);
     if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
     if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
-  function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const a=talks(s).filter(k=>!wrong(l,s,k)&&REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,half(l,s,k,w),'live',l),duo:1})):null}
+  // ---------- in a tournament: it is announced, its people and things come up in the breaks, and what happens is told as part of it.
+  // lg-<style>-<league>-<what>-<which>-<who>, what: open, semi, final, art, ahead, behind, out, big
+  const cup=()=>G.mt&&G.mt.cup&&!G.mp?G.mt.cup:null,lgk=(l,s,w,e)=>{const p=moreId(l,s),k='lg-'+s+'-'+cup().k+'-'+w+'-'+e;return REC.take(p,'0'+k+'-0')&&REC.take(p,'1'+k+'-1')?k:null},lgt=(l,s,k,m,x)=>[0,1].map(w=>({...tok(moreId(l,s),w,k+'-'+w,m,l),duo:1,...x}));
+  // how the match of the hero's side stands: 1 ahead, -1 behind, 0 open
+  const stands=()=>{const left=G.max-G.balls,need=G.target-G.runs;if(G.mode!='chase'||!G.target||left<1||need<1||G.balls<3)return 0;const r=need/left,a=r<1.1?1:r>2.3?-1:0;return G.side=='bat'?a:-a};
+  function league(l,s,w){const c=cup();if(!c||!REC.own(moreId(l,s)))return null;if(w=='open'){const g=CUP.LIST[c.k]&&CUP.LIST[c.k].G[c.n],k=g&&g.r=='Final'?lgk(l,s,'final',0):g&&g.ko?lgk(l,s,'semi',0):lgk(l,s,'open',c.n?1:0);return k?lgt(l,s,k,'start',{lg:1}):null}
+    const a=[],put=(w,n)=>{for(let e=0;e<n;e++){const k=lgk(l,s,w,e);if(k)a.push(k)}},own=G.side=='bat',last=G.last;if(own&&last==='W')put('out',2);else if(own&&last>=4)put('big',2);else{const q=stands();if(q)put(q>0?'ahead':'behind',2)}const k=a.length?HUMAN.choose(a,x=>l+x,false):null;return k?lgt(l,s,k,'live',{lg:1}):null}
+  const arts=(l,s)=>{const c=cup();if(!c)return 0;let n=0;while(n<12&&lgk(l,s,'art',n))n++;return n},jokes=(l,s)=>{const p=moreId(l,s);if(!REC.own(p))return 0;let n=0;while(n<40&&REC.take(p,'0joke-'+s+'-'+n+'-0')&&REC.take(p,'1joke-'+s+'-'+n+'-1'))n++;return n};
+  function talk(l,s){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;if(cup()&&R()<.34){const x=league(l,s);if(x)return x}const a=talks(s).filter(k=>!wrong(l,s,k)&&REC.take(p,'0talk-'+s+'-'+k+'-0')&&REC.take(p,'1talk-'+s+'-'+k+'-1'));const k=a.length?HUMAN.choose(a,x=>'talk'+l+s+x,false):null;return k?[0,1].map(w=>({...tok(p,w,half(l,s,k,w),'live',l),duo:1})):null}
   // ---------- a match that can still go either way has recordings of its own: fin-<style>-<moment>-<which>-<who>, two lines, and <which> says who begins (0 her, 1 him).
   // Every exchange comes once in a match. After that the ordinary lines take over again
   let H_=null,used={},turn={};const hkey=()=>G.mode+(G.mt?G.mt.inn+'/'+(G.mt.so?G.mt.so.n:0):'')+'/'+G.target;
@@ -96,5 +104,5 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.45.4
+  return{league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.45.5

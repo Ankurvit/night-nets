@@ -766,7 +766,7 @@ def rain_that_was_picked_always_stops_play(t): # Ankur, 27 December: it rained a
 @test
 def out_for_nought_and_a_duck_walks_by(t): # 0.45.4, wished for by the owner: twenty animals with their sounds, the duck among them, only after a nought, never on top of the card
     import struct
-    g=t.page(2);r=g.evaluate("""()=>{const L=ZOO.LIST,o={n:L.length,u:new Set(L).size,duck:L.includes('duck'),pic:L.filter(k=>(ZOO.svg(k).match(/<(path|ellipse|circle)/g)||[]).length<7)};const S=[];for(let i=0;i<400;i++)S.push(ZOO.pick());o.first=S[0];o.share=S.filter(k=>k=='duck').length/400;o.kinds=new Set(S).size;o.twice=S.some((k,i)=>i&&k==S[i-1]);return o}""");print('   ',r);check(r['n']==r['u']==20 and r['duck'] and not r['pic'] and r['first']=='duck' and .25<r['share']<.6 and r['kinds']==20 and not r['twice'],r)
+    g=t.page(2);r=g.evaluate("""()=>{const L=ZOO.LIST,o={n:L.length,u:new Set(L).size,duck:L.includes('duck'),pic:L.filter(k=>(ZOO.svg(k).match(/<(path|ellipse|circle)/g)||[]).length<7)};const S=[];for(let i=0;i<400;i++)S.push(ZOO.pick());o.every=S.every((k,i)=>(k=='duck')==(i%4==0));o.first=S[0];o.share=S.filter(k=>k=='duck').length/400;o.kinds=new Set(S).size;o.twice=S.some((k,i)=>i&&k==S[i-1]);return o}""");print('   ',r);check(r['n']==r['u']==20 and r['duck'] and not r['pic'] and r['first']=='duck' and r['every'] and r['kinds']==20 and not r['twice'],r)
     p=os.path.join(ROOT,'voices','take-zoo.bin')
     if os.path.exists(p):
         b=open(p,'rb').read();h=struct.unpack('<I',b[:4])[0];ix=json.loads(b[4:4+h]);L=g.evaluate('ZOO.LIST');check(all(ix.get('0zoo-'+k,[0,0])[1]>6000 for k in L),f'no sound for {[k for k in L if "0zoo-"+k not in ix]}')
@@ -776,6 +776,41 @@ def out_for_nought_and_a_duck_walks_by(t): # 0.45.4, wished for by the owner: tw
     for x in r:
         if x['runs']:check(not x['seen'] and not x['snd'],f'an animal after {x["runs"]} runs {x}')
         else:check(x['seen']>90 and len(x['snd'])==1 and x['gone'] and not x['on'] and x['from']<0 and x['to']>330,x)
+@test
+def every_line_of_0455_has_a_recording(t): # 0.45.5: 83 short exchanges in every language and style, both voices, and loud enough bytes to be a line
+    import struct
+    d=os.path.join(ROOT,'voices')
+    if not os.path.exists(os.path.join(d,'more-hi-funny.bin')):print('    no recordings here');return
+    A=[f'talk-S-{k}-{e}' for k,n in dict(four=9,six=9,dot=9,runs=9,out=9,over=9,chase=6,set=5,quick=5,spin=5,field=5,slow=5).items() for e in range(3,n)]+[f'joke-S-{i}' for i in range(10)]+[f'lg-S-{c}-{x}' for c in('mpl','shd') for x in('open-0','open-1','semi-0','final-0','art-0','art-1','art-2','art-3','ahead-0','behind-0','out-0','big-0')]
+    check(len(A)>=83,len(A));n=0
+    for l in('en','hi','bho','pan','har'):
+        for s in(*STYLES,'serious'):
+            b=open(os.path.join(d,f'more-{l}-{s}.bin'),'rb').read();h=struct.unpack('<I',b[:4])[0];ix=json.loads(b[4:4+h]);miss=[k for k in A for w in(0,1) if ix.get(f"{w}{k.replace('S',s)}-{w}",[0,0])[1]<1500];n+=len(A)*2-len(miss);check(not miss,f'{l} {s}: not recorded {miss}');check(all(a+z<=len(b)-4-h for a,z in ix.values()),f'{l} {s}: a line ends outside the file')
+    print('   ',n,'lines')
+# the names of all lines as they are in the recordings, without the sound
+LINES="""window.KEYS=(l,s)=>{const o=new Set(),N={four:9,six:9,dot:9,runs:9,out:9,over:9,chase:6,set:5,quick:5,spin:5,field:5,slow:5};for(const w of[0,1]){for(const k in N)for(let e=0;e<N[k];e++)o.add(w+'talk-'+s+'-'+k+'-'+e+'-'+w);for(let i=0;i<10;i++)o.add(w+'joke-'+s+'-'+i+'-'+w);for(const c of['mpl','shd'])for(const x of['open-0','open-1','semi-0','final-0','art-0','art-1','art-2','art-3','ahead-0','behind-0','out-0','big-0'])o.add(w+'lg-'+s+'-'+c+'-'+x+'-'+w)}return o};REC.own=()=>true;REC.take=(p,k)=>{const m=/^more-(\\w+)-(\\w+)$/.exec(p);return!!m&&KEYS(m[1],m[2]).has(k)};0"""
+@test
+def the_talk_does_not_repeat_itself(t): # 0.45.5, reported by the owner: the same lines again and again. Seven to nine exchanges for every kind of ball, and all of them come round before one comes back
+    g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(LINES);r=g.evaluate("""()=>{VN.use(0);G.ov=20;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const o={};for(const[n,last]of[['four',4],['six',6],['dot',0],['runs',1],['out','W']])for(const s of['argue','romance']){HUMAN.forget();HUMAN.reset();G.mode='set';G.balls=8;G.runs=5;G.br=5;G.last=last;G.log=[1,4,0,2,last];W=null;const a=[];for(let i=0;i<60&&a.length<9;i++){const x=SPOT.talk('hi',s);if(x){const k=x[0].sp;if(k.includes('-'+n+'-'))a.push(k)}}o[s+n]=[a.length,new Set(a).size]}return o}""");print('   ',r);check(all(a>=7 and a==b for a,b in r.values()),f'a line came back too early {r}')
+@test
+def the_tournament_is_announced_and_its_talk_is_true(t): # 0.45.5, wished for by the owner: which tournament, which stage, and what is happening in this match
+    g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(LINES);r=g.evaluate("""()=>{VN.use(0);G.ov=5;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const o={},ask=(w,n=40)=>{const a=new Set();for(let i=0;i<n;i++){HUMAN.forget();HUMAN.reset();const x=SPOT.league('en','funny',w);if(x){if(x[0].who!=0||x[1].who!=1||!x[0].duo)a.add('order');a.add(x[0].sp.replace(/^0?lg-funny-/,'').replace(/-0$/,''))}}return[...a].sort()};
+      G.mt.cup=null;o.none=ask('open').concat(ask());HUMAN.forget();o.plain=0;G.last=4;G.log=[4];for(let i=0;i<200;i++){HUMAN.forget();const x=SPOT.talk('en','funny');if(x&&/lg-/.test(x[0].sp))o.plain++}
+      for(const k of['mpl','shd']){o[k]=[0,1,2,3,4].map(n=>{G.mt.cup={k,n};return ask('open').join()})}
+      G.mt.cup={k:'mpl',n:1};const sit=(side,mode,last,runs,balls,target)=>{G.side=side;G.mode=mode;G.last=last;G.runs=runs;G.balls=balls;G.max=30;G.target=target;return ask().join()};
+      o.out=sit('bat','set','W',10,9,0);o.big=sit('bat','set',6,10,9,0);o.theirs=sit('bowl','set','W',10,9,0);o.theirsix=sit('bowl','set',6,10,9,0);o.open=sit('bat','set',1,10,9,0);o.ahead=sit('bat','chase',1,30,15,36);o.behind=sit('bat','chase',1,5,15,60);o.bowlahead=sit('bowl','chase',1,5,15,60);o.bowlbehind=sit('bowl','chase',1,30,15,36);o.even=sit('bat','chase',1,20,15,45);
+      let n=0;G.side='bat';G.last=4;for(let i=0;i<400;i++){HUMAN.forget();const x=SPOT.talk('en','funny');if(x&&/lg-/.test(x[0].sp))n++}o.share=n/400;G.mp=1;o.friend=ask('open').concat(ask());G.mp=0;return o}""");print('   ',r)
+    check(r['none']==[] and r['plain']==0 and r['friend']==[],'tournament talk outside a tournament')
+    for k in('mpl','shd'):check(r[k]==[f'{k}-open-0',f'{k}-open-1',f'{k}-open-1',f'{k}-semi-0',f'{k}-final-0'],r[k])
+    check(r['out']=='mpl-out-0' and r['big']=='mpl-big-0' and r['ahead']=='mpl-ahead-0' and r['behind']=='mpl-behind-0' and r['bowlahead']=='mpl-ahead-0' and r['bowlbehind']=='mpl-behind-0',r);check(r['theirs']==r['theirsix']==r['open']==r['even']=='',f'said when it is not true {r}');check(.15<r['share']<.55,r['share'])
+@test
+def jokes_and_the_tournament_in_the_breaks(t): # 0.45.5: jokes have gone missing before. They are told, all ten before one comes back, and a tournament brings its own people
+    for l,s,c in(('en','argue',None),('hi','funny','mpl'),('bho','cuss','shd')):
+        g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR);g.evaluate(LINES)
+        r=g.evaluate("""async([l,s,c])=>{const f=SPOT.facts;HUMAN.over=()=>.6;HUMAN.rest=()=>{};SAID.length=0;DUR=2;await box(s,l);if(c)G.mt.cup={k:c,n:1};await zz(60);const t0=performance.now();while(performance.now()-t0<60000&&new Set(SAID.filter(x=>x.tp&&/joke-/.test(x.tp[1])).map(x=>x.tp[1].split('-')[2])).size<10){HUMAN.quiet=0;await zz(4)}const o=SAID.filter(x=>x.tp).map(x=>[x.who,x.tp[0],x.tp[1]]);$('quit').click();return o}""",[l,s,c])
+        J=[x for x in r if 'joke-' in x[2]];A=[x for x in r if '-art-' in x[2]];ids=[x[2].split('-')[2] for x in J if x[0]==0];print('   ',l,s,c,len(r),'lines, jokes',ids,'tournament',len(A))
+        check(len(set(ids[:10]))==10,f'{l} {s}: jokes missing or told twice {ids}');check(all(a[0]==0 and b[0]==1 and a[2][1:-1]==b[2][1:-1] for a,b in zip(J[::2],J[1::2])),f'{l} {s}: a joke without its answer');check(all(x[1]==f'more-{l}-{s}' for x in J+A),f'{l} {s}: wrong pair')
+        check(bool(A)==bool(c) and all(f'-{c}-' in x[2] for x in A),f'{l} {s}: tournament stories {A[:3]}');t.close()
 @test
 def nobody_plays_on_in_the_rain(t): # 0.45.3, from a picture of the owner: 95 per cent, drops falling, and the next ball was bowled all the same. Also when a wicket falls on the ball before
     g=t.page(2);r=g.evaluate("""()=>{const out=[];CM.st.on=false;for(const[ven,side,wk]of[[0,'bat',0],[1,'bat',1],[1,'bowl',0],[2,'bat',1],[3,'bowl',1]]){VN.use(ven);TEAM.on=true;TEAM.sync();RAIN.sky='rain';G.ov=10;MATCH.begin(side,true);const m=G.mt.rn;m.plan.length=1;Object.assign(m.plan[0],{i:1,b:8,L:2,done:0});G.balls=5;G.card.balls=5;const o={ven,side,wk,wet:0,at:null,high:0};let n=0;

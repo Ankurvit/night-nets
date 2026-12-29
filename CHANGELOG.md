@@ -2,6 +2,16 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.5 (2026-12-30)
+
+**Commentators with much more to say**
+
+- 4,980 new recordings, so the same lines stop coming back. After every ball there are now up to nine exchanges to choose from instead of three, in all six styles and all five languages.
+- Jokes between the balls, ten in every style and language.
+- In a tournament they announce it, and say when it is the semi final or the final. In between they talk about its people and things: the cooker, the shoes, Chacha, Fufaji.
+- They also say what is happening in this match of the tournament: whether your side is ahead or behind, a big hit, a wicket.
+- The duck now comes every fourth time somebody is out for 0. The other times it is one of the other nineteen animals.
+
 ## 0.45.4 (2026-12-29)
 
 **Out for a duck**

@@ -53,4 +53,4 @@ const FUN=(()=>{let ev=null,PR={},dark=0,dr=null;const live=()=>G.mt&&G.seed==nu
   // the crab and the cow have proper models too
   let real_=()=>false;const swap=G_=>G_&&(G_===PR.crab?real_('crab')&&'crab':G_===PR.cow?real_('cow')&&'cow':0),models=(o,real)=>{real_=real;if(ev)for(const[G_,m]of ev){const k=swap(G_);if(k)o.push([k,k=='cow'?mm(m,RY(-PI/2)):m])}};
   return{models,after,interval,tick,torches,launch,field,draw,umpire,EV,reset,out,get dr(){return dr}}})();
-//@0.45.4
+//@0.45.5
