@@ -130,9 +130,9 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | 0.43.0 | Confidence meter (`conf.js`) | Released. `PV` is 24 |
 | **0.44.0** | Faces that react, real ground sounds, a sun that goes down, sound that comes back after a call or another app | **Live** since 14:51. All tests and phone matches passed. Nothing in the simulation changed |
 | 0.45 | Shaadi Cup | **Live since 5:37 pm on 29 December.** The repeat of the full test run on the released game is run 52516861764 |
-| 0.45.1 | Easier batting, and more to hear | Built, six new tests pass locally, in the full check since 5:37 pm: suite run 52517186930, matches run 52517186957. `unfinished/release-0451/game.patch` and `tests.patch` go on top of 0.45. Easier levels (`EASE` in game.js), multiplayer version 25, the bowler waits for stories, jokes and facts (`CM.tell`), heard lines are remembered (`nn_said`), no "he" for a woman in English, no chase lines when nobody chases, walk back to the pavilion with a card (`walkOff`, `#wo`), a bigger timing meter |
-| 0.45.2 | The long walk back | Asked for at 5:48 pm on 29 December. **Built**, in `unfinished/release-0452/` (`game.patch` and `tests.patch` on top of 0.45.1, new file `walk.js`). After a good innings the crowd stands, the bat goes up, the next batter comes out and passes, up the steps into the pavilion. The 516 new recordings (walk in five languages and six styles, and the English lines again with she) are made and wait to be placed and cut |
-| 0.45.3 | Commentators with much more to say | Code is built in `unfinished/release-0453/` on top of 0.45.2: room for nine exchanges per moment, jokes as short stories, tournaments announced and talked about (`lg-` lines). One complete set is written, Hindi funny (`lines/hi-funny.txt`, 83 exchanges), and recorded as the sample. **The other 29 sets wait for his yes to the sample.** About 3,900 credits each at most, keep the total under 500,000 |
+| 0.45.1 | (never released on its own) | The full check found at 6:33 pm on 29 December that **two phones saw different balls**: `DF1` used the new easier numbers only on the phone that bats. Fixed (both phones use the batting row in a match against each other, test `both_phones_use_the_same_numbers`). Everything in it is part of 0.45.2 |
+| 0.45.2 | The long walk back | Asked for at 5:48 pm on 29 December. **Holds all of 0.45.1. Voices recorded and cut. In the full check since 6:45 pm: suite run 52528569722, matches run 52528569724.** Built, in `unfinished/release-0452/` (`game.patch` and `tests.patch` on top of 0.45.1, new file `walk.js`). After a good innings the crowd stands, the bat goes up, the next batter comes out and passes, up the steps into the pavilion. The 516 new recordings (walk in five languages and six styles, and the English lines again with she) are made and wait to be placed and cut |
+| 0.45.3 | Commentators with much more to say | Code is built in `unfinished/release-0453/` on top of 0.45.2: room for nine exchanges per moment, jokes as short stories, tournaments announced and talked about (`lg-` lines). One complete set is written, Hindi funny (`lines/hi-funny.txt`, 83 exchanges), and recorded as the sample. **The other 29 sets wait for his yes to the sample.** About 3,900 credits each at most, keep the total under 500,000. A 94 second Hindi sample went to the owner at 6:46 pm; the other 29 sets are written and recorded only after his yes |
 | 0.46 | Test match | Asked for on 29 December, answers in section 4 of the plan: five days, every ball is played, 20/40/60/90 overs a day, new ball at 80% of a day, white clothes, follow-on 45/90/135/200, declaration, session battles, bad light, night watchman, pitch gets worse (show him a picture first), own commentary in five languages. Not started |
 | 0.47 | Office Cup | Built **without voices** on top of 0.45, in `unfinished/office-cup/`. Story approved. Next: he picks five voices, then record |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
@@ -145,15 +145,15 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 15:05
 | 1:36 pm | Commentary was gone in the middle of a match | Live in 0.44 |
 | 4:03 pm | Test match: 20, 40, 60 or 90 overs a day, new ball at 80%, white clothes, follow-on, always five days, every ball played | 0.46, not started |
 | 4:05 pm | Own commentary for Test matches in all languages | 0.46 |
-| 4:19 pm | Easier, even medium is hard | 0.45.1 |
+| 4:19 pm | Easier, even medium is hard | 0.45.2 |
 | 4:20 pm | Do not put the AI woman on the opening picture | Decided, nothing changes |
-| 4:26 pm | Commentators repeat themselves: very diverse lines, all languages | Memory across matches in 0.45.1. At 5:49 pm he raised the ElevenLabs limit to **500,000** for about 4,900 new lines (about 90,000 credits): sample first, then record |
-| 4:27 pm | Jokes and facts disappeared, slow the game down a bit | 0.45.1 |
+| 4:26 pm | Commentators repeat themselves: very diverse lines, all languages | Memory across matches in 0.45.2. At 5:49 pm he raised the ElevenLabs limit to **500,000** for about 4,900 new lines (about 90,000 credits): sample first, then record |
+| 4:27 pm | Jokes and facts disappeared, slow the game down a bit | 0.45.2 |
 | 4:29 pm | The Shaadi Cup opening film is good | Approved |
-| 4:31 pm | A woman who bats is called he, only in English | 0.45.1 leaves those lines out, versions with she are recorded for 0.45.2 |
-| 4:40 pm | When somebody is out: how, bowler, catcher, balls, runs, sixes, fours, score, with a walk to the pavilion | 0.45.1 |
-| 4:45 pm | "In a two over chase" was said in ten overs, batting first | 0.45.1 |
-| 4:46 pm | The timing meter was gone | 0.45.1, bigger and higher up |
+| 4:31 pm | A woman who bats is called he, only in English | 0.45.2 leaves those lines out, versions with she are recorded for 0.45.2 |
+| 4:40 pm | When somebody is out: how, bowler, catcher, balls, runs, sixes, fours, score, with a walk to the pavilion | 0.45.2 |
+| 4:45 pm | "In a two over chase" was said in ten overs, batting first | 0.45.2 |
+| 4:46 pm | The timing meter was gone | 0.45.2, bigger and higher up |
 | 4:49 pm | The progress page shows how many integration tests every build runs | Live |
 | 5:48 pm | The whole walk to the pavilion, ovation, raised bat, new batter, fitting commentary | 0.45.2 |
 | 5:48 pm | Keep this handover up to date with every request | From now on |

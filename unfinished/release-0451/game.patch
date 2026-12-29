@@ -1,4 +1,4 @@
-diff -ruN -x __pycache__ g_0450/commentary.js g_0451/commentary.js
+diff -ruN g_0450/commentary.js g_0451/commentary.js
 --- g_0450/commentary.js	2026-12-29 13:12:31.740211421 +0530
 +++ g_0451/commentary.js	2026-12-29 16:46:19.249403427 +0530
 @@ -94,14 +94,16 @@
@@ -62,27 +62,29 @@ diff -ruN -x __pycache__ g_0450/commentary.js g_0451/commentary.js
      use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
 -  return{begun,restart,get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
 +  return{claims,so,begun,restart,get tell(){return tell()},get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
+diff -ruN g_0450/game.js g_0451/game.js
 --- g_0450/game.js	2026-12-29 13:48:47.147185946 +0530
-+++ g_0451/game.js	2026-12-29 17:59:52.676612194 +0530
-@@ -31,12 +31,14 @@
++++ g_0451/game.js	2026-12-29 18:34:34.922267985 +0530
+@@ -31,12 +31,16 @@
  // ---------- HUD
  // difficulty: timing window, ball speed as felt, fielders' legs, safe hands, target, batters' legs
  // 1 to 10. Each row is the value at levels 1, 5, 8 and 10, with a straight line in between
 -const LV=(a,b,c,d,l=G.diff)=>l<=5?mix(a,b,(l-1)/4):l<=8?mix(b,c,(l-5)/3):mix(c,d,(l-8)/2),lvlOf=d=>({easy:2,medium:5,hard:8})[d]||(d>=1&&d<=10?Math.round(d):5);
 +// 0.45.1: every level plays about two steps easier than its number did before: 5 is what 3 was, 8 is what 6 was, and 1 is easier than anything there was
 +const EASE=l=>l<=5?mix(0,3,(l-1)/4):l<=8?mix(3,6,(l-5)/3):mix(6,8.7,(l-8)/2);
++const LV0=(a,b,c,d,l)=>l<=5?mix(a,b,(l-1)/4):l<=8?mix(b,c,(l-5)/3):mix(c,d,(l-8)/2);/* safe hands stay as they were: a catch that goes down is no fun for anybody */
 +const LV=(a,b,c,d,l_=G.diff,l=EASE(l_))=>l<=5?mix(a,b,(l-1)/4):l<=8?mix(b,c,(l-5)/3):mix(c,d,(l-8)/2),lvlOf=d=>({easy:2,medium:5,hard:8})[d]||(d>=1&&d<=10?Math.round(d):5);
  // in the gully everybody fields in chappals and the runs are quick ones
  // in the lane the other side takes its time: slower legs, and a longer look at the ball before the throw. Your own fielders stay as quick as they were, so that their score does not go up as well
  const LAZY=()=>S.v==5&&(G.mp||G.side=='bat')&&G.mode!='nets'?window.GL||1.6:1;
  const DF=()=>{const d=DF1(),p=G.ro&&G.on&&G.mode!='nets'&&G.ro[G.on[0]];if(STARS.has(p)){d.win*=STARS.win(p);d.run*=STARS.legs(p)}if(p)d.win*=CONF.win();if(S.v==5){d.fld*=LAZY()>1?window.GF||.45:.60;d.run*=1.30;d.hands*=.84}return d};
 -const DF1=()=>{const l=G.mp&&!G.co?5:G.diff;return G.side=='bowl'?{win:1,ts:1,tgt:1,fld:LV(1.08,1,.95,.86,l),hands:LV(1.12,1,.91,.74,l),run:LV(.95,1,1.04,1.09,l)}:{win:LV(1.5,1,.78,.50,l),ts:LV(.84,1,1.12,1.30,l),fld:LV(.86,1,1.08,1.20,l),hands:LV(.70,1,1.08,1.12,l),tgt:LV(.80,.94,1.07,1.32,l),run:LV(1.06,1,1,.96,l)}};
-+const DF1=()=>{const l=G.mp&&!G.co?5:G.diff;return G.side=='bowl'?{win:1,ts:1,tgt:1,fld:LV(1.08,1,.95,.86,l),hands:LV(1.12,1,.91,.74,l),run:LV(.95,1,1.04,1.09,l)}:{win:LV(1.5,1,.78,.50,l),ts:LV(.80,.95,1.07,1.25,l),fld:LV(.86,1,1.08,1.20,l),hands:LV(.70,1,1.08,1.12,l),tgt:LV(.80,.94,1.07,1.32,l),run:LV(1.06,1,1,.96,l)}};
++// two phones against each other work out every ball on their own, so both have to use the very same numbers, whoever bats
++const DF1=()=>{const vs=G.mp&&!G.co,l=vs?5:G.diff;return G.side=='bowl'&&!vs?{win:1,ts:1,tgt:1,fld:LV(1.08,1,.95,.86,l),hands:LV(1.12,1,.91,.74,l),run:LV(.95,1,1.04,1.09,l)}:{win:LV(1.5,1,.78,.50,l),ts:LV(.80,.95,1.07,1.25,l),fld:LV(.86,1,1.08,1.20,l),hands:LV0(.70,1,1.08,1.12,l),tgt:LV(.80,.94,1.07,1.32,l),run:LV(1.06,1,1,.96,l)}};
  // overs: balls, wickets, first target, reviews. Every batter in the order is her
  const FMT={1:{w:2,t:9,r:1},2:{w:3,t:20,r:1},5:{w:5,t:45,r:2},10:{w:11,t:85,r:2},20:{w:11,t:160,r:2},50:{w:11,t:300,r:3}};
  const targetOf=()=>{const f=FMT[G.ov];return Math.round((G.ov==2?16+G.lvl*4:f.t*(1+.06*(G.lvl-1)))*DF().tgt)};
-@@ -206,7 +208,7 @@
+@@ -206,7 +210,7 @@
  // a dive covers the last stretch faster and reaches further, but go too early and you are lying in the middle of the pitch
  const left=()=>RN.dir>0?1-RN.s:RN.s;
  function diveCall(){if(CO.on()){CO.press('d');return}if(G.st!='field'||!RN.on||RN.dive||G.pause||G.hold||!MP.input('d'))return;const m=left()*RL;RN.dive={t:0,ok:m<5.2,m};RN.more=0;tone(420,.16,.16,180);hitS(500,.35,.25);if(m>=5.2)msg('Too early','',"out",900);runUI()}
@@ -91,7 +93,7 @@ diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
  function running(dt){if(CO.on()){CO.running(dt);return}if(RN.on){const dv=RN.dive;if(dv){dv.t+=dt;RN.sp=dv.ok?10.5:dv.t<.36?8.4:dv.t<1.25?max(0,RN.sp-34*dt):min(6,RN.sp+9*dt);if(dv.t<.4&&dv.t>.12)for(let i=0;i<2;i++)dust.push([star.x+(random()-.5)*.6,.05,star.z+(random()-.5),(random()-.5)*2,random()*1.3,RN.dir*random()*2,.6,.06,.16,.12,.075])}else RN.sp=min(7*DF().run,RN.sp+15*dt);RN.s+=RN.dir*RN.sp*dt/RL;const end=RN.dir>0?1:0;if(RN.dir>0?RN.s>=1:RN.s<=0){RN.s=end;if(!RN.back)RN.done++;RN.back=false;if(RN.more&&!B.dead){RN.more=0;RN.dir*=-1;RN.sp=1.2}else{RN.on=false;RN.sp=0;if(RN.dive)RN.down=1}RN.dive=null;runUI()}}
    if(!RN.used)return;const s=RN.s,lane=ss(0,.08,max(RN.on?.05:0,s));star.z=mix(0,17.35,s)+.05;star.x=mix(0,.62,lane)*G.H;const mv=RN.on?clamp(RN.sp/5,.2,1):0,yaw=RN.on?(RN.dir>0?0:PI):star.yw;let d=yaw-star.yw;d=atan2(sin(d),cos(d));star.yw+=d*(1-exp(-dt*11));star.ph=(star.ph||0)+RN.sp/VN.stride()*dt;
    const near=RN.on&&(RN.dir>0?1-s:s)<.12,bat=o=>{o.grip=[-.27,.98,.22+.2*sin(star.ph)*mv];o.dir=[-.10,-.35,.92];o.face=[1,0,.1];return o};let P=bat(RN.on?pRun(star.ph,mv):pp({}));const lying=RN.dive?RN.dive.ok||RN.dive.t<1.25:RN.down&&(RN.down+=dt)<2.0;if(lying){const rise=RN.dive?0:ss(1.4,2.0,RN.down);P=blend(pp({pel:[0,.20,-.05],lean:84,lf:[.12,-.72,0,.75,0],rf:[-.10,-.80,0,.75,.06],grip:[-.16,.20,1.02],lh:[.30,.16,.72],dir:[0,-.10,1],face:[0,1,.1]}),pp({}),rise)}else if(near&&!RN.more&&!VN.mars())P=pp({pel:[0,.66,0],lean:46,lf:[.1,.5,0,0],rf:[-.1,-.45,0,.7],grip:[-.22,.50,.62],dir:[0,-.42,.9],face:[1,0,0]});
-@@ -235,7 +237,7 @@
+@@ -235,7 +239,7 @@
    const base=S.base,c=PS[k],sw=add(add(c.grip,nrm(c.dir),.5),base),dx=clamp(b[0]*G.H-sw[0],-.42,sp?.30:.42),dy=clamp(b[1]-sw[1],-.32,.5);
    const sh=(p,m)=>{const o=blend(p,p,0);o.pel=add(o.pel,[dx*.8,clamp(dy*.35,-.1,.045)*m,0]);o.lf=[o.lf[0]+dx*.8,...o.lf.slice(1)];o.rf=[o.rf[0]+dx*.45,...o.rf.slice(1)];o.grip=add(o.grip,[dx,dy*m,0]);return o};
    {const zs=zr-hz;W.D=walk(sh(sp?blend(PS.lift,c,.55):PS.down,.4),zs,9);W.C=walk(sh(c,1),zs,9);W.Fp=walk(sh(PS[F],.25),zs,9)};hitS(900,.16,.18,'bandpass',.6);
@@ -100,7 +102,7 @@ diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
  function launch(){const w=W,b=at(D,D.t);let v,el,th=w.th,down=false;
    if(w.k=='block'){v=rr2(4,9);el=-2;th=rr2(-35,35)}
    else{const j=()=>RND()-.5;th+=clamp(w.e*330,-38,38)*(w.hit==3?.3:1)+j()*7;const Q=[0,.60,.88,1][w.hit]*w.fit*rr2(.92,1.04)*STARS.power(G.mode!='nets'&&G.ro&&G.ro[G.on[0]])*CONF.power();
-@@ -305,6 +307,14 @@
+@@ -305,6 +309,14 @@
      if(t>1.4)set(0,L.pitch,L.pitch=='Outside leg'?'n':'g');if(t>2.7)set(1,L.impact,L.impact=='Outside off'&&!W?'g':cl(L.impact));if(t>3.6)set(2,L.wkts,cl(L.wkts));const a=ss(0,3,t);return{e:[mix(.5,.95,a),mix(2.6,1.15,a),mix(13,4.6,a)],c:[0,mix(.5,.36,a),mix(2,-1.2,a)],f:port()?mix(40,34,a):28}},end:()=>{track=null;$('tv').hidden=true;S.star=true;solo=-1}}}
  function batReplay(){return{d:9,raw:1,on:()=>{rec.i=0;rec.u=0;const k=clamp((W.tc-.45)*0,0,1)},f:(t,dt)=>{S.star=true;solo=99;const T0=rec[0].t;rec.u+=dt*.42;let i=0;while(i<rec.length-1&&rec[i].t-T0<rec.u)i++;const f=rec[i];star.x=star.z=star.yw=0;pose=f.P;S.ball.p=f.b;S.ball.on=1;look=f.l;const a=rec.u*.35;S.dof=1;trail=[];if(i>=rec.length-1)G.t=99;return{e:[(-2.1+a*.7)*G.H,1.28,3.9-a*.6],c:[.12*G.H,1.02,.28],f:port()?31:27}}}}
  function mood(w){let P0,O=OUTS[floor(random()*OUTS.length)];return{d:w?2.9:1.9,raw:1,on:()=>{P0=pose;star.x=star.z=star.yw=0;S.ball.on=0},end:()=>{star.y=0},f:t=>{S.star=true;solo=99;const Q=w?POSE({...PS.sad,yaw:-12,face:[0,0,1],free:1,...O(t)}):blend(PS.cheer,PS.cheer,0);if(!w){const j=abs(sin(t*(VN.low()?2.3:4.2)));star.y=VN.low()?j*.8:0;Q.pel[1]+=j*.03;Q.grip[1]+=j*.09;Q.lh=add(Q.lh,[0,sin(t*8.4)*.08,0])}pose=blend(P0,Q,ss(0,.45,t));const a=.10-t*.12,d=w?3.1:2.7;S.dof=1;const e=[(.42-sin(a)*d)*G.H,1.42,.1+cos(a)*d];look=e;return{e,c:[.40*G.H,w?1.18:1.30,.1],f:port()?30:28}}}}
@@ -115,7 +117,7 @@ diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
  function bowlerJoy(){const q=MEN[0];return{d:1.7,on:()=>{q.t=0},f:(t,dt)=>{S.star=false;solo=0;q.st='up';S.dof=1;q.yw=PI;return{e:[q.x-.4+t*.25,1.55,q.z-3.3],c:[q.x,1.42,q.z],f:port()?33:30,o:[q.x,1.5,q.z]}}}}
  // ---------- closing off a ball
  function result(r,txt,sub,cls,fast,ran=0){if(SIR.on){G.balls++;G.bb++;G.st='hold';G.t=0;G.last=r;RN.on=false;$('tip').className='';S.mark=[0,0,0,0];G.q=[SIR.hold()];G.fin=SIR.next;SIR.after(r=='W');runUI();return}if(G.mp){const z=MP.settleUp([r,txt,sub,cls,fast,ran]);if(!z)return;if(z[0]=='Wd'){MATCH.wide();return}[r,txt,sub,cls,fast,ran]=z}{const z=GLY.trial(r,txt,ran);if(z)[r,txt,sub,cls,fast,ran]=z}const w=r=='W',nets=G.mode=='nets',b0=G.br;G.balls++;G.bb++;G.odd=(RN.done%2)&&!(r>=4&&!RN.done);G.log.push(r);if(G.log.length>12)G.log.shift();if(w){if(!nets)G.wk++;G.runs+=ran;G.br+=ran;G.streak=0}else{G.runs+=r;G.br+=r;G.streak=r>=4?G.streak+1:0}G.pr[G.on[0]]=G.br;G.pb[G.on[0]]=G.bb;if(G.mp&&MP.L.over)G.odd=MP.L.over.odd;G.mile=w?0:b0<100&&G.br>=100?100:b0<50&&G.br>=50?50:0;G.newBat=w
-@@ -312,9 +322,9 @@
+@@ -312,9 +324,9 @@
    if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
    MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:nets?.85:1.25)];
    if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push({...batReplay(),usual:1});q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
@@ -127,7 +129,7 @@ diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
  const store=(k,v)=>{try{return v===undefined?JSON.parse(localStorage.getItem(k)||'null'):v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
  const KEEP=['sched','who','diff','ov','max','wmax','target','runs','wk','balls','log','rev','frev','top','lvl','bad','on','nx','pr','pb','team','odd','mode','mt','side','card','fld','fp','fk','ven','cf'];
  function save(){if(G.mode=='nets'||G.chal||G.mp||G.mt&&G.mt.co||G.seed!=null)return;const o={};for(const k of KEEP)o[k]=G[k];store('nn_inn',o)}
-@@ -355,7 +365,7 @@
+@@ -355,7 +367,7 @@
              else if(p[2]<MEN[1].z+.5){B={p,v:[0,0,0],t:0,th:0,first:1,held:2};MEN[1].st='recv';GS.gloves()||hitS(500,.4,.08);if(!DRS.behind(p))result(0,W?'Beaten':'Left alone',W?'swing and a miss':'','')}}}}
        else if(G.st=='field'){SIR.on?SIR.field(sd*1.08):field(sd*1.08);if(B)S.ball.p=B.p;lookT=S.ball.p}
        else if(B){if(B.held){const q=MEN[B.held-1];B.p=mix3(q.o.gr.slice(12,15),q.o.gl.slice(12,15),.5)}else if(B.v&&!(track)){const s=B;advance(B.p,B.v,B,dt*(G.last==4?.7:1));if(G.last===6&&hypot(B.p[0],B.p[2]-CZ)>78)S.ball.on=0}S.ball.p=B.p;lookT=B.p}
@@ -136,7 +138,7 @@ diff -ruN -x __pycache__ g_0450/game.js g_0451/game.js
        team(sd);if(!RN.used){const q=MEN[PT];q.t+=dt;q.lk=S.ball.p;const k=ss(-.4,.1,t);const P=pp({lean:mix(5,20,k),lf:[.12,mix(.05,.3,k),0,0],grip:[-.25,.80,.24],dir:[-.05,-.92,.35],face:[0,.3,1]});ease(q,P,dt);turn(q,PI,dt)}
        if(D&&t>max(0,(W?W.tc:9)-.5)&&W&&t<W.tc+.5&&W.hit&&!RN.used)rec.push({t,P:pose,b:S.ball.p.slice(),l:lookT.slice()});
        look=mix3(look,lookT,1-exp(-dt*(inPlay?30:9)));tape.push(snap());if(tape.length>150)tape.shift();CLIP.film(dt)}
-diff -ruN -x __pycache__ g_0450/human.js g_0451/human.js
+diff -ruN g_0450/human.js g_0451/human.js
 --- g_0450/human.js	2026-12-29 13:12:31.956818269 +0530
 +++ g_0451/human.js	2026-12-29 16:29:57.727522137 +0530
 @@ -3,9 +3,14 @@
@@ -163,7 +165,7 @@ diff -ruN -x __pycache__ g_0450/human.js g_0451/human.js
    const dull=(k,style)=>R()<(k=='dot'?{serious:.5,boring:.55}[style]??.45:.28);
 -  return{reset,choose,over,sound,rest,dull,get quiet(){return quiet},set quiet(v){quiet=v},get said(){return said}}})();
 +  return{reset,choose,ago,keep,get match(){return no},forget(){old={};no=0;said.clear();store(LS,null)},over,sound,rest,dull,get quiet(){return quiet},set quiet(v){quiet=v},get said(){return said}}})();
-diff -ruN -x __pycache__ g_0450/index.html g_0451/index.html
+diff -ruN g_0450/index.html g_0451/index.html
 --- g_0450/index.html	2026-12-29 16:10:47.189102036 +0530
 +++ g_0451/index.html	2026-12-29 16:48:00.091294638 +0530
 @@ -39,6 +39,7 @@
@@ -200,7 +202,7 @@ diff -ruN -x __pycache__ g_0450/index.html g_0451/index.html
  <script>
  // load step by step, and say what is wrong instead of hanging
  {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
-diff -ruN -x __pycache__ g_0450/match.js g_0451/match.js
+diff -ruN g_0450/match.js g_0451/match.js
 --- g_0450/match.js	2026-12-29 13:12:31.942409491 +0530
 +++ g_0451/match.js	2026-12-29 16:42:02.140850137 +0530
 @@ -17,8 +17,13 @@
@@ -225,7 +227,7 @@ diff -ruN -x __pycache__ g_0450/match.js g_0451/match.js
 -  return{noBoard,rechase,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,aiming:()=>G.side=='bowl'&&phase=='aim',get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 +  return{get gone(){return gone},ovs,noBoard,rechase,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,aiming:()=>G.side=='bowl'&&phase=='aim',get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
  const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-diff -ruN -x __pycache__ g_0450/mp.js g_0451/mp.js
+diff -ruN g_0450/mp.js g_0451/mp.js
 --- g_0450/mp.js	2026-12-29 13:12:31.740486270 +0530
 +++ g_0451/mp.js	2026-12-29 16:29:57.726853257 +0530
 @@ -39,7 +39,7 @@
@@ -237,7 +239,7 @@ diff -ruN -x __pycache__ g_0450/mp.js g_0451/mp.js
    // one set of match settings for both: whoever changes them changes them for the friend too
    function shareSet(){if(on&&G.ov>20){G.ov=20;menuUI()}if(on&&document.body.className!='play'&&raw)send('set',{ov:min(20,G.ov),diff:G.diff,ven:S.v,rp:RAIN.pct,sk:RAIN.SKY.indexOf(RAIN.sky),tp:GLY.tip?1:0})}
    function takeSet(m){if(document.body.className=='play'||!el('ts').hidden)return;G.ov=[2,5,10,20].includes(m.ov)?m.ov:2;G.diff=lvlOf(num(m.diff,1,10,5));const v=num(m.ven,0,5)|0;if(v!=S.v)VN.use(v);RAIN.pct=Math.round(num(m.rp,0,100)/5)*5;RAIN.sky=RAIN.SKY[num(m.sk,0,5,5)|0];GLY.tip=m.tp!==0;menuUI()}
-diff -ruN -x __pycache__ g_0450/releases.js g_0451/releases.js
+diff -ruN g_0450/releases.js g_0451/releases.js
 --- g_0450/releases.js	2026-12-29 16:10:47.190280741 +0530
 +++ g_0451/releases.js	2026-12-29 16:48:00.092403955 +0530
 @@ -2,6 +2,7 @@
@@ -248,7 +250,7 @@ diff -ruN -x __pycache__ g_0450/releases.js g_0451/releases.js
    {v:'0.45.0',d:'2026-12-29',t:'Shaadi Cup',n:['A second tournament: the Shaadi Cup. The shoes of the groom are gone, and he only gets them back if you win. Open Tournament on the home page.','Seven new films with sound in Hindi and English: Bittu the groom, Pihu the cousin, Fufaji who is always offended, a photographer who wants it more natural, and Rinki the bride, who bowls from the tent end.','Five new opponents on the village ground, with a tent, lights and a drummer in the films, and a wedding group chat after every match.','Each tournament keeps its own results, so you can play both at the same time.']},
    {v:'0.44.0',d:'2026-12-29',t:'Faces, sound and light',n:['Fixed: after a call or another app, the game could stay silent for the rest of the match, with no commentary and no crowd. Now one or two taps bring the sound back.','Fixed: the rain meter covered the confidence bars.','Faces show what happened. Batters smile after a six, open their mouths when they miss, and look down when they are out. Bowlers frown on the way in and shout when they take a wicket.','In the talk between two players, and when Pinku speaks in the league films, the mouth moves.','Real sounds: a clean hit cracks, a bad one is dull, an edge only clicks. You hear the ball land on the pitch, the stumps break and the gloves catch.','A real crowd: it murmurs all the time, claps for a four, roars for a six, gasps when the ball just misses, and groans when your batter is out.','The lane has sparrows and a scooter far away, the village has wind and birds.','By day the sun goes down during the match. The light turns gold and the sky pink towards the last over.']},
    {v:'0.43.0',d:'2026-12-29',t:'Confidence',n:['Two small bars under the score show how sure of themselves the batter and the bowler are. Everybody starts in the middle.','A confident batter hits harder and cleaner and edges less. A confident bowler is quicker and more accurate, with more movement and fewer wides. It is about 15 percent each way at most.','Three dot balls in a row, a dropped catch, a close leg before, edges, mistimed shots, playing and missing, and very fast or short balls shake a batter. Easy singles bring him back.','Stars stay calm and recover quickly. Tail-enders lose their nerve.','Once an innings your partner comes down the pitch for a talk, and once an innings the captain talks to the bowler. A yellow button appears when somebody needs it.','A new field and a rest help a bowler, and right at the top a batter can get a little too sure of himself.','It lasts for the match. In a tournament your team takes some of it into the next one. The computer plays by the same rules.']},
-diff -ruN -x __pycache__ g_0450/spot.js g_0451/spot.js
+diff -ruN g_0450/spot.js g_0451/spot.js
 --- g_0450/spot.js	2026-12-29 13:12:32.041091735 +0530
 +++ g_0451/spot.js	2026-12-29 16:33:11.373307055 +0530
 @@ -63,13 +63,16 @@
