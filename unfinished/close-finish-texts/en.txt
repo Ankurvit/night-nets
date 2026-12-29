@@ -6,7 +6,7 @@ four|1|[breathless, excited] And now the pressure is on the bowler!|[shouting] T
 six|0|[screaming with joy] Six! Oh my word, six, when it mattered!|[shouting] The whole ground is on its feet!
 six|1|[breathless, laughing] My heart cannot take much more of this!|[roaring] That is high! That is huge! That is six!
 out|0|[shouting, shocked] Out! Out, at a time like this!|[stunned] Oh, that has turned the match on its head!
-out|1|[gasping] And somebody new has to walk into this fire.|[shouting] Gone! He's struck! There's the wicket!
+out|1|[gasping] And somebody new has to walk into this fire.|[shouting] Gone! That's gone! There's the wicket!
 dot|0|[tense] No run. That is worth gold right now.|[low, intense] The bowler wins that one.
 dot|1|[nervous] Every dot ball hurts now.|[groaning] Nothing from it!
 run|0|[urgent, quick] Run! Run! They're home!|[tense] Every single one feels like a mountain.
@@ -36,8 +36,8 @@ dot|0|[tense] Nothing. Oh, this waiting is hard.|[softly, tense] The bowler held
 dot|1|[nervous] I can hear my own heartbeat.|[sighing] No run from that one.
 run|0|[urgent] Go on, run! Yes, they made it!|[relieved] Every little one counts tonight.
 run|1|[breathless] That was close. So close.|[urgent] Quick, quick! They've made it!
-drop|0|[screaming] Dropped! Oh, how did that fall?|[in disbelief] He will dream about that one.
-drop|1|[gasping] A second chance! What a time to get it!|[shouting] It's down! He's put it down!
+drop|0|[screaming] Dropped! Oh, how did that fall?|[in disbelief] That one will come back in dreams.
+drop|1|[gasping] A second chance! What a time to get it!|[shouting] It's down! It's been put down!
 last|0|[whispering] The last ball. I don't want it to end.|[whispering] One ball. Then we'll know.
 last|1|[whispering, nervous] Tell me when it's over.|[softly, tense] It all comes down to this one.
 win|0|[screaming with joy] They won! They won! Oh, I'm crying!|[laughing, warmly] So am I. Don't tell anyone.
@@ -61,8 +61,8 @@ dot|0|[tense, annoyed] No run! You can't waste balls now!|[firmly] That's not wa
 dot|1|[annoyed] Hit it! Somebody hit it!|[groaning] Another one gone for nothing!
 run|0|[shouting] Run! Don't stand there! Run!|[annoyed] They can't hear you! But they made it!
 run|1|[annoyed] There was one more in that!|[shouting] There was not! Take what you get!
-drop|0|[screaming] Dropped! My grandmother catches those!|[shouting] In the last over? With this noise? Please!
-drop|1|[shouting] How do you drop that? How?|[shouting] He's put it down! That's huge!
+drop|0|[screaming] Dropped! My grandmother catches those!|[shouting] Under this pressure? With this noise? Please!
+drop|1|[shouting] How do you drop that? How?|[shouting] It's gone down! That's huge!
 last|0|[whispering, tense] Last ball. Not one word from you.|[whispering] You're the one talking.
 last|1|[whispering] Fine. For once, we agree.|[low, tense] One ball. Nothing else matters.
 win|0|[screaming] They've won it! I knew it all along!|[shouting] You did not! But what a win!
@@ -86,7 +86,7 @@ dot|0|[tense] No run. My nails are finished. I'm on my elbows.|[low] That dot ba
 dot|1|[nervous, laughing] I need a doctor, or a samosa.|[groaning] Nothing! Absolutely nothing!
 run|0|[shouting] Run, like you left the milk on the stove!|[laughing] They made it! The milk is safe!
 run|1|[laughing] That wasn't running. That was falling forwards.|[shouting] Go, go, go! Yes! Got it!
-drop|0|[screaming] Dropped! He had butter for breakfast!|[laughing] And for lunch, by the look of it!
+drop|0|[screaming] Dropped! Somebody had butter for breakfast!|[laughing] And for lunch, by the look of it!
 drop|1|[laughing in disbelief] That ball was wearing soap!|[shouting] It's down! It's on the floor!
 last|0|[whispering] Last ball. Hold my hand. No, not that hard.|[whispering, nervous] Sorry. That was the microphone.
 last|1|[whispering] I'm watching through my fingers.|[whispering] Last ball. I should have gone to the toilet.
@@ -103,15 +103,15 @@ pre|0|[whispering, tense] Oh, bloody hell. Here we go.|[whispering] I'm sweating
 pre|1|[whispering, nervous] I can't bloody watch this.|[low, tense] One damn ball could settle it.
 four|0|[screaming] Four! Holy crap, four!|[shouting, laughing] That was bloody gorgeous!
 four|1|[laughing] I nearly fell off the damn chair!|[shouting] Four! Take that, you beauty!
-six|0|[screaming] Six! Bloody hell, six!|[shouting, laughing] He's knocked the crap out of it!
+six|0|[screaming] Six! Bloody hell, six!|[shouting, laughing] That one had the crap knocked out of it!
 six|1|[breathless, laughing] Oh, my poor bloody heart!|[roaring] That is out of the damn park!
 out|0|[screaming] Out! Oh, for crying out loud!|[groaning] Of all the damn times to get out!
-out|1|[groaning] Well, that's buggered it.|[shouting] Out! Bloody hell, he's out!
+out|1|[groaning] Well, that's buggered it.|[shouting] Out! Bloody hell, that's out!
 dot|0|[tense] Nothing. Damn, that was a good ball.|[low] That dot ball is a right bastard.
 dot|1|[nervous] My arse is glued to this chair.|[groaning] No bloody run!
 run|0|[shouting] Run, damn it, run! Yes!|[breathless] That was too damn close!
 run|1|[laughing] They ran like the bloody house was on fire!|[shouting] Go on! Move! Got it!
-drop|0|[screaming] He's dropped it! Bloody butterfingers!|[laughing] Oh, that's gone down like a sack of crap!
+drop|0|[screaming] Dropped it! Bloody butterfingers!|[laughing] Oh, that's gone down like a sack of crap!
 drop|1|[laughing] You could catch that with your arse!|[shouting] It's down! It's bloody down!
 last|0|[whispering] Last ball. Oh, crap.|[whispering, nervous] Don't you dare bloody blink.
 last|1|[whispering] I think I'm going to be sick.|[whispering, tense] One ball. One damn ball.
@@ -136,7 +136,7 @@ dot|0|[flatly] No run. It has gone quiet.|[flatly] I like quiet.
 dot|1|[flatly] Some would call this exciting.|[flatly] Nothing happened. In a tense way.
 run|0|[flatly] They ran. Both of them.|[flatly] At a reasonable speed.
 run|1|[flatly] That brings it closer. Slightly.|[flatly] A run. I have added it.
-drop|0|[flatly] He dropped it. That was not ideal.|[flatly] No. The hands were in the right place, briefly.
+drop|0|[flatly] It was dropped. That was not ideal.|[flatly] No. The hands were in the right place, briefly.
 drop|1|[flatly] It happens. Usually to other people.|[flatly] A dropped catch. At an awkward moment.
 last|0|[flatly] This is the last ball.|[flatly] Good. There is a bus at ten past.
 last|1|[flatly] Should I put my pen down?|[flatly] One ball remains. That is one more than none.
