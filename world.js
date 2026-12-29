@@ -223,7 +223,7 @@ function crowdSheet(ven=0){const cw=HQ?192:[144,128,96][TIER],hh=cw*1.5,W=16*cw,
   MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(!ven)TCR={t};gl.clearColor(0,0,0,1);return t}
 const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[]),...(S.men?[10,11].filter(dressed).map(i=>MEN[i].o):[])];
 // umpires who are more than a man in a white coat: the gully, the beach and Mars
-const dressed=i=>(S.v==5||S.v==1||S.v==6?i==10:S.v==4)&&MEN[i].on&&MEN[i].P&&MEN[i].o.pl&&MEN[i].o.pl.ven==S.v;
+const dressed=i=>TALE.cast&&TALE.cast[i]&&MEN[i].on&&MEN[i].P?true:(S.v==5||S.v==1||S.v==6?i==10:S.v==4)&&MEN[i].on&&MEN[i].P&&MEN[i].o.pl&&MEN[i].o.pl.ven==S.v;
 let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
   for(const o of twins()){const P=o.pl||NAINY,w=P.wear||'none';gl.frontFace(o.mir?gl.CW:gl.CCW);if(!o.bare)g(G_bat,o.bat);if(sh)continue;if(w=='shades')g(G_acc,o.head);else if(w=='glasses'||w=='dark')g(LOOK.gear(w),o.head);if(P.hair=='patka')g(LOOK.gear('knot'),o.head)}
   gl.frontFace(gl.CCW);for(const b of S.stumps)g(b.G||(b.k?G_bail:G_stump),b.m);
@@ -265,4 +265,4 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.44.0
+//@0.45.0

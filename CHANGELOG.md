@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.0 (2026-12-29)
+
+**Shaadi Cup**
+
+- A second tournament: the Shaadi Cup. The shoes of the groom are gone, and he only gets them back if you win. Open Tournament on the home page.
+- Seven new films with sound in Hindi and English: Bittu the groom, Pihu the cousin, Fufaji who is always offended, a photographer who wants it more natural, and Rinki the bride, who bowls from the tent end.
+- Five new opponents on the village ground, with a tent, lights and a drummer in the films, and a wedding group chat after every match.
+- Each tournament keeps its own results, so you can play both at the same time.
+
 ## 0.44.0 (2026-12-29)
 
 **Faces, sound and light**
