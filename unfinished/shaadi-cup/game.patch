@@ -1,15 +1,3 @@
-diff -u -x '*.pyc' g_0440/build_web.py g_0450/build_web.py
---- g_0440/build_web.py	2026-12-29 12:13:40.684754518 +0530
-+++ g_0450/build_web.py	2026-12-29 13:18:21.179185392 +0530
-@@ -2,7 +2,7 @@
- import re,os,shutil
- FACE_OK=True # Nainy has agreed to be the default player on the public site
- _i=open('index.html').read();VER_=re.search(r"window\.VER='([^']+)'",_i)[1];CODE_=re.findall(r"'([a-z0-9_]+\.js)'",re.search(r'const CODE=\[(.*?)\]',_i)[1])
--O='/home/claude/night-nets';shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
-+O='/tmp/b450';shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
- SW=[('RIYA MEHTA','MEERA RAWAT'),('Riya Mehta','Meera Rawat')]
- PX='data:image/gif;base64,R0lGODlhAQABAIAAAMOWegAAACwAAAAAAQABAAACAkQBADs='
- for f in 'index.html engine.js world.js venues.js models.js gully.js fetch.js funny.js tale.js sirlines.js class.js look.js lines.js story.js takes.js takes2.js takes3.js commentary.js hindi.js human.js voice.js spot.js strip.js tv.js drs.js replays.js living.js scorecard.js body.js b_mbat.js b_mbowl.js b_fbat.js b_fbowl.js skill.js conf.js ground.js clubs.js team.js fields.js rain.js smart.js match.js squad.js share.js relay.js qr.js connection-test.html mp.js coop.js daily.js cup.js quick.js releases.js guide.js game.js unpack.js m0.js m1.js m2.js m3.js m4.js m5.js assets.js'.split()+sorted(x for x in os.listdir('.') if re.fullmatch(r'g_[a-z0-9]+\.js',x)):
 diff -u -x '*.pyc' g_0440/cup.js g_0450/cup.js
 --- g_0440/cup.js	2026-12-29 12:02:15.315211772 +0530
 +++ g_0450/cup.js	2026-12-29 13:18:21.059725105 +0530
