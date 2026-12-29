@@ -34,7 +34,7 @@ In the repository, open Settings, then Pages. Under Branch choose `main` and `/ 
 | `mp.js` | Live matches between two phones |
 | `relay.js` | The encrypted relay for live matches |
 | `smart.js` | How the computer thinks: shots, bowling, field and moving in the crease |
-| `coop.js` | Two friends on the same team |
+| `coop.js mate.js` | Two friends on the same team |
 | `team.js`, `look.js` | The team editor, face photos, hair and beards |
 | `share.js` | Clips and challenges |
 | `commentary.js`, `lines.js` | The commentators and what they say |

@@ -266,7 +266,7 @@ function field(dt){const st=4,h=dt/st;B.t+=dt;if(B.re&&B.t>B.re){B.re=0;if(!B.he
       // a ball that is rolling out or has stopped belongs to whoever is next to it. And if it was expected to reach the rope but will not, somebody is sent for it
       if(!B.held&&!B.dead&&!B.air&&B.t>.6){const w=hypot(v[0],v[2]);if(w<5){let m=null,md=1.15;MEN.forEach((k,i)=>{if(FI(i)){const e=hypot(p[0]-k.x,p[2]-k.z);if(e<md){md=e;m=k}}});if(m){B.who=m.i;take(m,min(md,.8));if(G.st!='field')return}else{if(!B.live&&w<4&&!(B.re>B.t)&&B.t>(B.pl||0)){B.pl=B.t+.4;plan()}
         // it is dying in the grass: the nearest man goes to the ball itself, not to the place where it was expected to end
-        if(w<2.5&&B.t>(B.nx||0)){B.nx=B.t+.2;let n=null,nd=1e9;MEN.forEach((k,i)=>{if(FI(i)){const e=hypot(p[0]-k.x,p[2]-k.z)+(i<2?5:0);if(e<nd){nd=e;n=k}}});if(n){n.st='go';n.air=0;n.tx=p[0]+v[0]*.35;n.tz=p[2]+v[2]*.35;n.sp=6.6*DF().fld;B.who=n.i;B.live=true;B.tc=max(B.tc,B.t+nd/n.sp)}}}}}}}
+        if(w<2.5&&B.t>(B.nx||0)){B.nx=B.t+.2;let n=null,nd=1e9;MEN.forEach((k,i)=>{if(FI(i)){const e=hypot(p[0]-k.x,p[2]-k.z)+(i<2?5:0);if(e<nd){nd=e;n=k}}});if(n){n.st='go';n.air=0;n.tx=p[0]+v[0]*.35;n.tz=p[2]+v[2]*.35;n.sp=(nd>9?7.8:6.6)*DF().fld;B.who=n.i;B.live=true;B.tc=max(B.tc,B.t+nd/n.sp)}}}}}}}
   // gather, look up, throw
   const q=B.held?MEN[B.held-1]:null;if(q&&q.st=='pick'&&q.t>(S.v==5?.95*LAZY():.42)){const a=short(0),b=short(1);B.end=RN.on?(b>a+.01?1:0):(q.z>9?1:0);q.aim=[0,1,B.end?18.9:-1.22];q.st='hold';q.t=0;if(!RN.on&&hypot(q.x,q.z-(B.end?18.9:-1.22))<4){arrive(B.end,1);return}}
   else if(q&&q.st=='hold'&&q.t>(S.v==5?.42*LAZY():.24)){q.st='throw';q.t=0}
@@ -410,7 +410,7 @@ const setLoft=v=>{G.loft=v;$('sg').setAttribute('aria-pressed',!v);$('sl').setAt
 $('go').onclick=()=>{if(document.body.classList.contains('end')&&$('go').dataset.n=='1')G.lvl++;if(G.mode=='set')DUEL.set(G.ov);else if(G.chal&&G.chal.daily)DAILY.play();else if(G.chal&&G.chal.quick)QK.next();else if(G.chal)DUEL.take(G.chal);else MATCH.toss()};{const f=$('go').onclick;$('go').onclick=f}SIR.init();RPL.init();CUP.init();QK.init();
 // ---------- pause
 $('pzcm').onclick=()=>{hold(false);CM.open(true)};
-let cdT;function hold(on){if(document.body.className!='play'||!$('sb').hidden||!$('lost').hidden||on&&GUIDE.on)return;if(RPL.on)RPL.close();MP.pauseSay(on);clearTimeout(cdT);if(on){if(!$('com').hidden)CM.open(false);if(G.pause)sheet(false);G.hold=true;pd=null;$('msg').className='';CM.pause(true);SIR.on&&SIR.quiet();$('gate').hidden=true;MATCH.sheet($('pzs'));$('pzr').hidden=!RPL.can();$('pzt').hidden=!(G.mt&&G.mt.cup&&!G.mp);$('pzau').hidden=!(G.mt&&!G.mp&&G.seed==null&&!SIR.on);$('pz').hidden=false;$('res').focus({preventScroll:true});AC?.suspend();return}
+let cdT;function hold(on){if(document.body.className!='play'||!$('sb').hidden||!$('lost').hidden||on&&GUIDE.on)return;if(RPL.on)RPL.close();MP.pauseSay(on);clearTimeout(cdT);if(on){if(!$('com').hidden)CM.open(false);if(G.pause)sheet(false);G.hold=true;pd=null;$('msg').className='';CM.pause(true);SIR.on&&SIR.quiet();$('gate').hidden=true;MATCH.sheet($('pzs'));$('pzr').hidden=!RPL.can();$('pzt').hidden=!(G.mt&&G.mt.cup&&!G.mp);$('pzau').hidden=!(AU.can()||G.mt&&!G.mp&&G.seed==null&&!SIR.on);{const a=AU.can();$('psa').textContent=a?(AU.on?'Skip to the end':AU.st=='asked'?'Yes, autoplay their innings':'Autoplay their innings'):'Autoplay this over';$('psim').textContent=a?(AU.on?'Bowl again':'No, we bowl'):'Autoplay whole innings';$('psim').hidden=a&&!AU.on&&AU.st!='asked'}$('pz').hidden=false;$('res').focus({preventScroll:true});AC?.suspend();return}
   $('pz').hidden=true;document.activeElement?.blur();const go=()=>{G.hold=false;CM.pause(false);AC?.resume()};
   if(G.st=='run'&&D&&D.t>-.9||G.st=='field'){let n=3;const tick=()=>{if(!n)return go();msg(String(n--),'','big',560);cdT=setTimeout(tick,600)};tick()}else go()}
 $('pau').onclick=()=>hold(true);$('res').onclick=()=>hold(false);$('pq').onclick=()=>$('quit').click();$('pzt').onclick=()=>CUP.leave();
@@ -437,7 +437,7 @@ for(const k of['hp','hpt','hl'])$(k).onclick=HOME.open;$('pmx').onclick=HOME.clo
 document.querySelectorAll('#fmt button').forEach(b=>b.onclick=()=>{G.ov=+b.dataset.k;G.lvl=1;store('nn_ov',G.ov);menuUI();MP.share()});
 $('fn').addEventListener('input',()=>TEAM.typed());$('fnum').addEventListener('input',()=>TEAM.typed());
 $('dfr').oninput=()=>{G.diff=lvlOf(+$('dfr').value);G.lvl=1;store('nn_diff',G.diff);menuUI();MP.share()};
-{const t=on=>{$('tm1').hidden=!on;document.body.classList.toggle('sheet1',on)};$('tmo').onclick=()=>t(true);$('tmx').onclick=()=>t(false);for(const i of['bat','edt'])$(i).addEventListener('click',()=>t(false));$('cmi').onclick=()=>CM.open(true);addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('tm1').hidden){e.preventDefault();t(false)}})}
+{const t=on=>{$('tm1').hidden=!on;document.body.classList.toggle('sheet1',on)};$('tmo').onclick=()=>t(true);$('tmx').onclick=()=>t(false);for(const i of['bat','edt','myb'])$(i).addEventListener('click',()=>t(false));$('cmi').onclick=()=>CM.open(true);addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('tm1').hidden){e.preventDefault();t(false)}})}
 $('rs').onclick=()=>GUIDE.before(()=>{const s=store('nn_inn');if(!s||!FMT[s.ov])return;G.ov=s.ov;if(s.fld==null)s.fld='normal';start(s.mode||'chase',s)});
 {const d=store('nn_diff');if(d)G.diff=lvlOf(d);const o=store('nn_ov');G.ov=FMT[o]?o:2}menuUI();
 // ---------- boot
@@ -460,4 +460,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.45.5
+//@0.45.6

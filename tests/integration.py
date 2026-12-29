@@ -1111,7 +1111,7 @@ def fetch_commentary_follows_the_player_and_sometimes_misleads(t):
 @test
 def face_preview_is_seen_and_follows_every_change(t):
     for w,h in((430,760),(375,600)):
-        g=t.page(2,w,h);g.click('#tmo');g.evaluate("()=>{TEAM.on=false;document.getElementById('edt').click();run(.5)}")
+        g=t.page(2,w,h);g.click('#tmo');g.evaluate("()=>{TEAM.on=false;document.getElementById('myb').click();run(.5)}")
         r=g.evaluate("""()=>{const c=S.cam,VP=mm(persp(c.f*DG,cv.clientWidth/cv.clientHeight,.1,400),lookM(c.e,c.c)),y=p=>(.5-.5*(VP[1]*p[0]+VP[5]*p[1]+VP[9]*p[2]+VP[13])/(VP[3]*p[0]+VP[7]*p[1]+VP[11]*p[2]+VP[15]))*cv.clientHeight,e=R.eye;return{eyes:y(e),chin:y([e[0],e[1]-.13,e[2]]),top:y([e[0],e[1]+.20,e[2]]),panel:$('team').getBoundingClientRect().top}}""")
         check(r['top']>0 and r['chin']<r['panel']-8,f'the face is hidden behind the menu at {w} by {h}: {r}')
     shot="(()=>{fr=0;render();fr=0;render();const k=document.createElement('canvas');k.width=60;k.height=100;const x=k.getContext('2d');x.drawImage(cv,0,0,60,100);return Array.from(x.getImageData(0,0,60,38).data)})()"
@@ -1241,6 +1241,21 @@ def uploaded_face_keeps_its_proportions(t):
     want=(152/200)/(174/169);check(r['size']==1024,f'photo is kept small {r}');check(abs(r['ratio']-want)<.03,f"the head is {r['ratio']:.2f}, the photo asks for {want:.2f}")
     for q in r['edge']:check(sum(q)>200,f"the dark background is on the cheek {r['edge']}")
     check(r['small']<2e5,f"too big to send to a friend {r['small']}")
+@test
+def your_photo_name_and_look_are_easy_to_find(t): # 0.45.6, reported by the owner: the photo, name and look of the batter were gone. From the home page with nothing but taps, for a team and for one batter, on a tall, a small and a wide phone, and all of it is still there after a reload
+    for w,h,one in((390,760,False),(320,568,True),(844,390,False)):
+        g=t.page(2,w=w,h=h);g.wait_for_timeout(300)
+        seen=lambda q:(g.locator(q).scroll_into_view_if_needed(),g.evaluate("q=>{const e=document.querySelector(q),b=e.getBoundingClientRect(),x=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return b.width>=44&&b.height>=40&&(x==e||e.contains(x))}",q))[1]
+        check(seen('#tmo'),f'{w}x{h}: no Team on the home page');g.click('#tmo')
+        if one:g.click('#who [data-k=s]')
+        else:g.click('#who [data-k=t]')
+        check(seen('#myb') and 'photo' in g.text_content('#myb') and 'name' in g.text_content('#myb'),f'{w}x{h}: the button for your own batter cannot be seen');g.click('#myb')
+        for q in('#pn2','#pup','#prn'):check(seen(q),f'{w}x{h}: {q} cannot be reached')
+        g.fill('#pn2','Ankur Test')
+        with g.expect_file_chooser() as fc:g.click('#pup')
+        fc.value.set_files(os.path.join(ROOT,'front.jpg'));g.wait_for_selector('#pal:not([hidden])');g.locator('#pzo').scroll_into_view_if_needed();g.click('#pzo');g.wait_for_selector('#phl:not([hidden])');g.click('#phl [data-k=he]')
+        check(seen('#lkt'),f'{w}x{h}: no looks to choose');g.locator('#ped').scroll_into_view_if_needed();g.click('#ped');check(g.is_hidden('#team') and seen('#hp'),f'{w}x{h}: not back on the home page after saving')
+        who="(()=>{const p=TEAM.on?TEAM.list[0]:TEAM.roster()[0];return[p.name,p.sex,!!p.face,!!p.img,TEAM.on]})()";a=g.evaluate(who);g.reload();g.wait_for_function("typeof TEAM!='undefined'&&TEAM.list.length==11");g.wait_for_timeout(1500);b=g.evaluate(who);print('   ',w,h,a,b);check(a==['ANKUR TEST','he',True,True,not one] and b==a,f'{w}x{h}: not kept {a} {b}');t.close()
 @test
 def photo_asks_man_or_woman(t):
     g=t.page(2);r=g.evaluate("""()=>{TEAM.on=true;$('tmo').click();TEAM.on=true;TEAM.sync();$('edt').click();document.querySelectorAll('#tel .ed')[2].click();const p=TEAM.list[2];p.hair='long';const a=$('phl').hidden;$('phl').hidden=false;document.querySelector('#phl [data-k=he]').click();return[a,p.sex,p.hair,$('phl').hidden,$('pn2').maxLength]}""");check(r==[True,'he','short',True,18],f'{r}')
@@ -2057,6 +2072,54 @@ def autoplay_finishes_an_over_or_an_innings(t):
     g.evaluate("()=>{MATCH.shut();run(.5);hold(true)}");g.click('#psim');r=g.evaluate("()=>[G.balls==G.max||G.wk>=G.wmax,$('sbt').textContent]");print('   ',r);check(r==[True,'Innings break'],f'whole innings: {r}');g.click('#sbg');r=g.evaluate("()=>{run(1);hold(true);return $('pzau').hidden}");check(r==False,'no autoplay while bowling');g.click('#psim');r=g.evaluate("()=>[G.st,$('ttl').textContent,DAILY.st.pts]");print('   ',r)
     if r[0]=='hold':check(g.evaluate("()=>$('sbt').textContent=='Super over'&&!$('sb').hidden&&G.runs==G.target-1&&G.balls==G.max") and r[2]==p0,f'neither won, lost nor level {r}') # level scores: a super over is right
     else:check(r[0]=='end' and r[2]==p0,f'the match did not end, or gave points {r}')
+def pair_bowling(t,ov=2,ven=0,tier='2'):
+    # two phones on the same team that bowl first
+    c=t.b.new_context(viewport={'width':390,'height':700});t.open.append(c);c.add_init_script("window.NN_TABS=1;try{localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')}catch{}");P=[t.page(ctx=c),t.page(ctx=c)]
+    for g in P:g.evaluate(READ('drive_team.js'))
+    a,h=P;a.bring_to_front();a.click('#mpo');a.evaluate("$('mpn').value='Ankur'");a.evaluate(f'VN.use({ven});G.ov={ov};RAIN.pct=0;RAIN.sky="sunny"');a.click('#mpv');a.wait_for_function("$('mpc').textContent.length==5");code=a.text_content('#mpc')
+    h.bring_to_front();h.click('#mpo');h.evaluate("$('mpn').value='Rohan'");h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function('MP.on',timeout=20000);a.bring_to_front();a.wait_for_function('MP.on');h.wait_for_function(f'S.v=={ven}',timeout=20000)
+    a.click('#mpv2');a.wait_for_timeout(2600);both=lambda js:[g.evaluate(js) for g in P]
+    for g in P:g.evaluate("()=>{if(document.body.className!='play'&&$('tsc').children.length)$('tsc').firstChild.click()}")
+    a.wait_for_timeout(500)
+    if both('document.body.className')!=['play','play']:
+        for g in P:g.evaluate("()=>{if(document.body.className!='play'&&$('tsc').children.length)$('tsc').firstChild.click()}")
+        a.wait_for_timeout(500)
+    check(both('document.body.className')==['play','play'],'the match did not start');return P,both
+def spin_on(P,until,sec=150,js='drive(14)'):
+    t0=time.time()
+    while time.time()-t0<sec:
+        for g in P:g.evaluate(js)
+        P[0].wait_for_timeout(8)
+        if until():return True
+    return False
+# nobody bowls and nobody taps: only the clock runs, as on two phones that lie on the table. Batting is still played by the test
+IDLE="G.side=='bowl'?(()=>{for(let i=0;i<14&&document.body.className=='play';i++){if(!$('sb').hidden)return;MP.steps(1/60)}})():drive(14)"
+@test
+def friends_autoplay_the_other_innings(t): # 0.45.6, asked for by the owner: same team, and the computer bowls for both. One asks, the other agrees, all by real taps
+    P,both=pair_bowling(t);a,h=P
+    if a.evaluate("G.side")=='bat':check(spin_on(P,lambda:both("G.side=='bowl'&&G.aim")==[True,True]),'the innings did not change')
+    else:check(spin_on(P,lambda:both('G.aim')==[True,True],20,IDLE),'no ball')
+    check(both("$('aub').hidden")==[False,False] and a.text_content('#au1')=='Autoplay their innings','no button');a.bring_to_front();a.click('#au1');h.wait_for_function("AU.st=='asked'");check('Waiting for Rohan'==a.text_content('#au1') and 'Ankur wants to autoplay' in h.text_content('#aut'),'the friend is not asked')
+    if os.environ.get('SHOT'):a.screenshot(path='/tmp/s1.png');h.bring_to_front();h.wait_for_timeout(300);h.screenshot(path='/tmp/s2.png')
+    h.bring_to_front();h.click('#au2');a.wait_for_function("AU.st==''");check(both('AU.on')==[False,False],'it started without a yes')
+    h.click('#au1');a.wait_for_function("AU.st=='asked'");a.bring_to_front();a.click('#au1');h.wait_for_function('AU.on');n0=both('G.balls');check(both('MATCH.phase')==['auto','auto'] and both("$('bwl').hidden")==[True,True],both('MATCH.phase'))
+    check(spin_on(P,lambda:min(both('G.balls'))>=n0[0]+7,90,IDLE),f"nobody bowls {both('[G.st,G.balls,MATCH.phase,MP.L.on]')}");print('    balls without a tap',both('G.balls'));os.environ.get('SHOT') and (h.bring_to_front(),h.wait_for_timeout(200),h.screenshot(path='/tmp/s3.png'),h.set_viewport_size({'width':844,'height':390}),h.wait_for_timeout(300),h.screenshot(path='/tmp/s4.png'),h.set_viewport_size({'width':390,'height':700}))
+    # one of them takes the ball back, and the other sees it
+    h.bring_to_front();h.click('#au2');a.wait_for_function('!AU.on');check(both('AU.on')==[False,False],'it goes on');check(spin_on(P,lambda:sorted(both("G.aim?MATCH.phase:''"))==['aim','watch'],30,IDLE),both('[G.st,MATCH.phase]'));b1=both('G.balls');spin_on(P,lambda:False,2,IDLE);check(both('G.balls')==b1,'it still bowls')
+    # and the rest of the match is played by hand
+    check(spin_on(P,lambda:both('document.body.className')==['menu end','menu end'],200),'the match did not finish');k=both(CARD);check(k[0]==k[1],f'scorecards differ {k}');d=[x for x in sum(both('LOG'),[]) if x.startswith('DIFF')];check(len(d)<=1,d[:3])
+@test
+def friends_skip_to_the_end_and_see_the_same_score(t): # 0.45.6: worked out on each phone, so it has to be the same to the last run. In the stadium and in the gully, from either phone, from the start or in the middle
+    for ven,mid,who in((0,0,0),(5,3,1),(3,8,0)):
+        P,both=pair_bowling(t,ov=5,ven=ven)
+        if both("G.side")[0]=='bat':
+            for g in P:g.evaluate("()=>{G.max=6;G.wmax=2}")
+            check(spin_on(P,lambda:both("G.side=='bowl'&&G.aim")==[True,True]),'the innings did not change')
+        else:spin_on(P,lambda:both('G.aim')==[True,True],20,IDLE)
+        P[0].evaluate('AU.ask()');P[1].wait_for_function("AU.st=='asked'");P[1].evaluate('AU.yes()');P[0].wait_for_function('AU.on')
+        done=lambda:both("!$('sb').hidden||document.body.className=='menu end'")==[True,True];check(spin_on(P,lambda:min(both('G.balls'))>=mid or done(),90,IDLE),f"it does not get to the middle {both('[G.st,G.balls,MATCH.phase]')}");inn=both('G.mt.inn');P[who].evaluate('AU.skip()')
+        check(spin_on(P,lambda:both("!$('sb').hidden||document.body.className=='menu end'")==[True,True],60,IDLE),f"no end {both('[G.st,G.balls,MATCH.phase]')}");c=both("JSON.stringify([G.card.bat,G.card.bowl,G.card.runs,G.card.wk,G.card.balls])");print('    ground',ven,'innings',inn,both('[G.card.runs,G.card.wk,G.card.balls]'));check(c[0]==c[1],f'different scorecards {c}');check(both('AU.on')==[False,False],'autoplay is still on')
+        for g in P:g.context.close()
 @test
 def default_player_is_riya_mehta(t):
     g=t.page(2);r=g.evaluate("()=>[TEAM.list[0].name,TEAM.list[0].num,TEAM.solo?TEAM.solo.name:null,TEAM.list.filter(p=>/^RIYA/.test(p.name)).length,(document.body.innerText+[...document.querySelectorAll('input')].map(i=>i.value+i.placeholder).join()).match(/nainy|नैनी/i)]");print('   ',r);check(r[0]=='RIYA MEHTA' and str(r[1])=='26' and r[3]==1 and r[4] is None,f'default player {r}')

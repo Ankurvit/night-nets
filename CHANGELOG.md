@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.6 (2026-12-30)
+
+**Autoplay for two friends**
+
+- Your batter: a yellow button on the Team page opens photo, name, number and look straight away. It was hidden behind the list of all sixteen players.
+- Fixed: with One batter, the name and number you gave were forgotten when the game was closed.
+- Same team with a friend: when the others bat, tap Autoplay their innings. Your friend gets a yes or no, and then the computer bowls for both of you, about three times as fast.
+- Skip to the end takes you straight to the final score. Bowl again gives you the ball back at any time. Both are on the screen and in Pause.
+- Both phones show the same balls and the same scorecard.
+- Fielders get to a ball that has stopped far away a little sooner.
+- Playing with a friend? Both phones need this version.
+
 ## 0.45.5 (2026-12-30)
 
 **Commentators with much more to say**
