@@ -119,20 +119,17 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 01:55 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 05:40 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
-| **0.40.2** | Restart the tournament at any point, watch the intro at any time, a Tournament button in Pause. In the gully a ball inside a home is a dot ball every time | **Live.** `PV` is 23 |
-| **0.41.0** | Sleek look, plus the free part of the close finishes | Built. Candidate 1 is on `internet-test`, both checks running. If both are green it goes to `main` as it is |
-| 0.42 to 0.48 | See section 19 | Not started |
+| **0.41.0** | Sleek look, plus the free part of the close finishes | **Live.** `PV` is 23. The tests run once more on `main` |
+| **0.42** | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. The owner has the before and after video. **Wait for his opinion** |
+| 0.43 to 0.48 | See section 19 | Not started |
 
-### The two checks of 0.41.0
+### `unfinished/bowling-action.patch`
 
-- integration tests: https://github.com/Ankurvit/night-nets/actions/runs/52389472016
-- Real match over the internet: https://github.com/Ankurvit/night-nets/actions/runs/52389472058
-
-If `main` still says 0.40.2 when you start and both are green, releasing 0.41.0 is your first job (section 6, from step 7).
+A new `pBowl()` in `game.js`, made of keys over time (`KEYS`, `BKEY`), with planted feet that do not slide (`BSPD`, `BDIST`). The movement of the bowler over the ground is the same as before, so the simulation does not change. Not yet done: tests, left-arm bowlers, spinners, over and round the wicket, the bodies of women, and the ball in the hand seen from the batter's camera. The same way of working is planned for batters and fielders. Meshy has no cricket movements in its library.
 
 ### `unfinished/sleek-look.patch` (already part of 0.41.0, kept only as a record)
 
@@ -621,7 +618,7 @@ If a match failed only because a partner came too late, use `gh run rerun <id> -
 
 | Version | What | Planned |
 |---|---|---|
-| 0.41 | Sleek look, more grip in close finishes (part without new recordings). Built, being checked | Tue 29 Dec |
+| 0.41 | Sleek look, more grip in close finishes (part without new recordings). **Live** | Tue 29 Dec |
 | 0.42 | Players who move like people: real movement for batting, bowling and fielding. **First show one bowling action as a before and after video and say what it costs** | Thu 31 Dec |
 | 0.43 | Confidence meter | Fri 1 Jan |
 | 0.44 | Faces that react, real ground sound, afternoon light that turns into floodlights | Sat 2 Jan |
@@ -720,6 +717,7 @@ The project began on 25 December 2026. All dates are Indian time. `CHANGELOG.md`
 | 0.39 | 28 Dec | Mohalla Premier League with films, one over, rematch, same team on the QR screen |
 | 0.40, 0.40.1 | 28 Dec | Scoreboard on every ground, Tournament menu, slower lane fielders, film sound, necks |
 | 0.40.2 | 29 Dec | Restart the tournament, ball in a home is a dot ball |
+| 0.41 | 29 Dec | Sleek look, tighter close finishes |
 
 ### Decisions behind the design
 
@@ -753,7 +751,7 @@ Accounts, passwords, keys and payment belong to the owner alone. Never ask him t
 
 ## 24. First task, and a prompt to start with
 
-**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then, if 0.41.0 is not live and both checks are green, release it (section 6, step 7). Then ask the owner whether to begin 0.42.
+**First task:** read this file, then answer three questions for the owner without changing anything: which version is live, what is the state of the two checks on `internet-test`, and what you would do first. Then ask the owner whether he likes the bowling sample, and begin 0.42 only after his answer.
 
 **Prompt for the owner to paste into Gemini:**
 

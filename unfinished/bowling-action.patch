@@ -1,0 +1,46 @@
+--- a/game.js
++++ b/game.js
+@@ -111,13 +111,27 @@
+   six:t=>{const s=sin(t*8);return pp({pel:[.10*s,.84+.03*abs(s),0],yaw:16*s,grip:[-.28+.05*s,1.84,.08],lh:[.28+.05*s,1.84,.08],dir:[0,1,0],lf:[.18,.05,14,0,max(0,s)*.12],rf:[-.18,-.02,-14,0,max(0,-s)*.12]})},
+   four:t=>{const k=floor(t*2.2)%2?1:-1;return pp({lean:10,yaw:-26*k,nod:.3,grip:k>0?[-.50,1.70,.12]:[-.04,1.44,.30],lh:k>0?[.04,1.44,.30]:[.50,1.70,.12]})}, // the dab, both sides
+   wait:t=>pp({pel:[.05,.87,0],lean:-3,yaw:-8,lf:[.19,.10,24,0],rf:[-.12,-.02,-8,0],grip:[-.27,1.02,.02],lh:[.27,1.02,.02]})};
+-function pBowl(t){ // t is seconds from release
+-  if(t<-.42){return null}const g=ss(-.42,-.24,t);
+-  const al=t<-.30?mix(-3.5,-3.1,ss(-.42,-.30,t)):t<0?mix(-3.1,.10,ss(-.30,0,t)**.9):mix(.10,2.5,1-(1-clamp(t/.30))**2);
+-  const f=ss(0,.35,t),o=ss(.30,.8,t);
+-  return pp({pel:[0,mix(.90,mix(.86,.78,f),g),0],yaw:mix(-62,mix(8,34,f),ss(-.26,.0,t)),lean:mix(-6,mix(16,46,f),ss(-.18,.06,t))*(1-o*.6),roll:mix(0,-14,ss(-.2,0,t))*(1-f),
+-    lf:t<-.06?[.08,mix(.15,.62,ss(-.3,-.06,t)),0,.1,.30*(1-ss(-.2,-.05,t))]:[.08,mix(.62,-.28,ss(-.02,.30,t)),0,.3*f,0],rf:t<.02?[-.08,mix(.05,-.52,ss(-.24,0,t)),-60*(1-f),.6*ss(-.12,0,t),0]:[-.08,mix(-.52,.40,ss(.02,.34,t)),0,.5*(1-f),.26*sin(PI*ss(.02,.34,t))],
+-    grip:[mix(-.27,.06,ss(.1,.3,t)),1.36+.57*cos(al),.02+.57*sin(al)],lh:[.24,mix(1.85,.95,ss(-.24,.02,t)),mix(.40,-.20,ss(-.2,.08,t))],dir:[0,.6,.8]})}
++// a quick bowler's action, from the leap to the follow-through. Times are seconds from the release. Between two keys the curve is smooth, and it never overshoots
++const KEYS=(K,t)=>{const n=K.length;if(t<=K[0][0])return K[0][1];if(t>=K[n-1][0])return K[n-1][1];let i=0;while(t>K[i+1][0])i++;const[a,x]=K[i],[b,y]=K[i+1],h=b-a,m=(y-x)/h,sl=(p,q)=>{const u=(K[p][1]-K[p-1][1])/(K[p][0]-K[p-1][0]),v=(K[q][1]-K[q-1][1])/(K[q][0]-K[q-1][0]);return u*v<=0?0:2*u*v/(u+v)},m0=i?sl(i,i+1):0,m1=i<n-2?sl(i+1,i+2):0,s=(t-a)/h;return x+(m0*h+(3*m-2*m0-m1)*h*s+(m0+m1-2*m)*h*s*s)*s};
++// how far the run carries him, so that a planted foot stays where it landed and never slides
++const BSPD=t=>t<-.42?6.1:t<.75?mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t)):0,BDIST=(()=>{const a=[0];for(let i=1;i<480;i++)a[i]=a[i-1]+BSPD(-.8+(i-.5)/240)/240;return t=>{const x=clamp((t+.8)*240,0,478.9),i=x|0;return mix(a[i],a[i+1],x-i)}})();
++const BKEY={
++  ph:[[-.60,.87],[-.46,1.00],[-.31,.87],[-.22,.82],[-.10,.82],[0,.84],[.12,.80],[.34,.80],[.80,.88]],
++  yaw:[[-.60,0],[-.44,-34],[-.30,-56],[-.18,-42],[-.09,-14],[0,10],[.16,34],[.40,24],[.9,0]],
++  ch:[[-.60,0],[-.40,-16],[-.26,-26],[-.12,-34],[-.05,-18],[0,4],[.14,30],[.42,14],[.9,0]],
++  lean:[[-.60,8],[-.42,-4],[-.29,-14],[-.18,-10],[-.09,2],[0,24],[.12,60],[.25,74],[.52,38],[.95,8]],
++  roll:[[-.60,0],[-.30,4],[-.12,-6],[0,-19],[.14,-12],[.40,0]],
++  al:[[-.36,-3.75],[-.24,-3.05],[-.12,-1.95],[-.06,-1.05],[0,.10],[.06,1.05],[.14,2.0],[.26,2.75],[.5,3.0]],
++  ax:[[-.36,-.18],[-.20,-.28],[0,-.27],[.08,-.10],[.20,.20],[.45,.12],[.9,-.20]],
++  lx:[[-.60,.20],[-.42,.10],[-.28,.12],[-.12,.20],[0,.26],[.16,.36],[.5,.28],[.9,.22]],ly:[[-.60,1.15],[-.42,1.72],[-.28,1.92],[-.16,1.66],[-.05,1.12],[.10,1.10],[.24,1.28],[.55,1.05],[.9,1.05]],lz:[[-.60,.2],[-.42,.34],[-.28,.44],[-.14,.36],[-.03,.10],[.12,-.34],[.28,-.42],[.55,.05],[.9,.12]]};
++function pBowl(t){if(t<-.60)return null;const k=n=>KEYS(BKEY[n],t);
++  // the right foot lands at -.30 and pushes off, the straight left leg takes the whole body at -.10, and the right leg comes through
++  const R0=-.30,L0=-.10,rs=.26-(BDIST(t)-BDIST(R0)),ls=.56-(BDIST(t)-BDIST(L0)),rOff=.26-(BDIST(-.13)-BDIST(R0)),lOff=.56-(BDIST(.38)-BDIST(L0)),r2=.34-(BDIST(t)-BDIST(.38)),l2=.20-(BDIST(t)-BDIST(.64));
++  const rf=t<R0?[-.10,KEYS([[-.60,-.10],[-.44,.34],[R0,.26]],t),KEYS([[-.60,0],[R0,-70]],t),.15,KEYS([[-.60,.10],[-.46,.42],[R0,0]],t)]:t<-.13?[-.10,rs,-70,.7*ss(-.22,-.13,t),0]:t<.38?[-.10,KEYS([[-.13,rOff],[0,-.62],[.10,-.46],[.24,.12],[.38,.34]],t),-70*(1-ss(-.05,.15,t)),KEYS([[-.13,.7],[.04,1.0],[.38,.1]],t),KEYS([[-.13,0],[0,.10],[.14,.40],[.25,.34],[.38,0]],t)]:[-.12,max(r2,-.22),0,0,0];
++  const lf=t<L0?[.09,KEYS([[-.60,-.30],[-.44,-.46],[-.32,-.02],[-.20,.42],[L0,.56]],t),0,KEYS([[-.60,.6],[-.40,.7],[-.24,-.1],[L0,-.18]],t),KEYS([[-.60,0],[-.44,.26],[-.31,.40],[-.21,.30],[L0,0]],t)]:t<.38?[.09,ls,6*ss(0,.2,t),KEYS([[L0,-.18],[-.05,0],[.20,0],[.38,.8]],t),0]:t<.64?[.10,KEYS([[.38,lOff],[.64,.20]],t),0,.3*(1-ss(.5,.64,t)),.20*sin(PI*ss(.38,.64,t))]:[.11,max(l2,.05),0,0,0];
++  // the ball is held under the chin in the leap, goes down past the hip, back and over the top
++  const al=k('al'),g=[k('ax'),1.36+.57*cos(al),.02+.57*sin(al)],h=[-.10,1.40,.26],u=ss(-.46,-.30,t),d=ss(.45,.9,t);
++  return pp({pel:[0,k('ph'),0],yaw:k('yaw'),ch:k('ch'),lean:k('lean'),roll:k('roll'),lf,rf,grip:mix3(mix3(h,g,u),[-.22,1.05,.16],d),lh:[k('lx'),k('ly'),k('lz')],dir:[0,.6,.8]})}
+ // ---------- the fielding side
+ const U1=10,U2=11,PT=12;
+ const face=(q,p)=>Math.atan2(p[0]-q.x,p[2]-q.z);
+@@ -163,7 +177,7 @@
+ function team(dt){const mars=VN.low();const bp=S.ball.on?S.ball.p:[0,1,G.st=='run'?17:0],t=D?D.t:0;
+   MEN.forEach((q,i)=>{if(i==PT)return;q.t+=dt;if(solo!=i)q.lk=bp;if(mars)leap(q,i,dt);else q.y=0;
+     if(i==0&&G.st=='run'&&t<1.05){q.lk=[0,.5,0];if(t<-RUNUP){q.yw=PI;if(lark(q,dt,.35))return;ease(q,pp({grip:[-.08,1.02,.26],lh:[.10,1.0,.26]}),dt);q.yw=PI;return}
+-      if(t<-.42){q.z-=6.1*dt;q.ph+=6.1/VN.stride()*dt;q.P=blend(q.P,pRun(q.ph,clamp((t+RUNUP)*2,.3,1)),1-exp(-dt*16))}else{q.z-=mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t))*dt*(t<.75?1:0);const P=pBowl(t);q.o.tw=ss(-.38,-.16,t)*(1-ss(.06,.4,t));q.P=blend(q.P,P,t<-.25?1-exp(-dt*26):t>.6?1-exp(-dt*10):1-exp(-dt*60))}q.yw=PI;return}
++      if(t<-.42){q.z-=6.1*dt;q.ph+=6.1/VN.stride()*dt;q.P=t<-.60?blend(q.P,pRun(q.ph,clamp((t+RUNUP)*2,.3,1)),1-exp(-dt*16)):blend(q.P,pBowl(t),1-exp(-dt*26))}else{q.z-=mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t))*dt*(t<.75?1:0);const P=pBowl(t);q.o.tw=ss(-.38,-.16,t)*(1-ss(.06,.4,t));q.P=blend(q.P,P,t<-.34?1-exp(-dt*34):t>.6?1-exp(-dt*10):1-exp(-dt*90))}q.yw=PI;return}
+     if(i==U1&&SIR.on){SIR.pose(q,dt);return}
+     if(i==U1){turn(q,face(q,i==U1&&G.st!='run'?bp:[0,0,0]),dt,3);if(q.sig||!lark(q,dt,.30))ease(q,q.sig?q.sig(q.t):S.v==5?GSIG.wait(q.t):SIG.wait(),dt);return}
+     if(i==U2){if(!q.sig&&lark(q,dt,.30))return;ease(q,q.sig?q.sig(q.t):SIG.wait(),dt);return}
