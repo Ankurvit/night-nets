@@ -123,15 +123,17 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 This file changes after every release. Always read it from the branch `handover` on GitHub, never from an older copy.
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 13:31 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 13:52 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
 | **0.43.0** | Confidence meter (`conf.js`) | **Live** since 13:06. `PV` is 24 |
 | **0.44.0** | Faces that react, real ground sounds, a sun that goes down | On `internet-test`, being checked. Nothing in the simulation changes |
-| 0.45 | Shaadi Cup | Built on top of 0.44.0 **without voices**, in `unfinished/shaadi-cup/` (patch, tests, script, README). Two new tests pass. **Nothing may be recorded before the owner says yes to the story** |
+| 0.45 | Shaadi Cup | Built on top of 0.44.0 **without voices**, in `unfinished/shaadi-cup/` (patch, tests, script, README). Two new tests pass. The owner said yes to this story and to the Office Cup story at 13:33. He still has to pick the five voices (A or B, in `Shaadi Cup voices.mp4`). Record after that |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
 | 0.43 to 0.48 | See section 19 | Not started |
+
+**The silent game (reported 29 December, 13:36, iPhone, Chrome).** A call or another app stops the sound of a page. Until 0.43 nothing woke it up again. `WAKE` in `game.js` now looks after it on every tap: resume, and if the clock stands still, a new `AudioContext`. So a node may only be kept together with a check that its `context` is still `AC`. Test: `the_sound_comes_back_after_the_phone_took_it`.
 
 ### `unfinished/bowling-action.patch`
 

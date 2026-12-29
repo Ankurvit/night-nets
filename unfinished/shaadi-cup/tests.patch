@@ -1,6 +1,6 @@
---- t0440/integration.py	2026-12-29 12:15:13.118090024 +0530
-+++ t0450/integration.py	2026-12-29 13:28:27.506215227 +0530
-@@ -1383,10 +1383,23 @@
+--- t0440/integration.py	2026-12-29 13:46:20.475912846 +0530
++++ t0450/integration.py	2026-12-29 13:48:47.169929649 +0530
+@@ -1410,10 +1410,23 @@
      g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,1,2,3,4])for(const ov of[5,10,20,50]){VN.use(v);RAIN.sky='sunny';G.diff=5;G.ov=ov;MATCH.begin('bat',true);G.open=false;run(.2);for(const p of['early','late']){const L=ov>20?G.max*.5:G.max*.6;Object.assign(G,{balls:p=='early'?2:floor(L),runs:20,wk:2,bb:0,log:[1,1,'W']});const f=SM.field(FS.phase().lim,FS.preset,FS.fit),c=FS.check(f,FS.phase().lim);o[v+' '+ov+' '+p]=[SM.mood(),FS.phase().lim,c.out,c.ok,f.filter(q=>Math.hypot(...q)<13).length]}$('quit').click()}return o}""");print('   ',r)
      for k,x in r.items():check(x[0]=='attack' and x[3] and x[4]>=1,f'{k} {x}');check(x[2]<=2 if k.endswith('early') else x[2]>=4,f'{k}: {x[2]} outside the circle')
  @test

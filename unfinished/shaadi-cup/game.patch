@@ -67,8 +67,8 @@ diff -u -x '*.pyc' g_0440/cup.js g_0450/cup.js
      const show=k=>{shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};el('cpi').onclick=()=>show(LIST[cur].tales[0]);el('cpr').onclick=()=>{const L=st().seen.filter(k=>k!=LIST[cur].tales[0]);show(L[L.length-1])};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut();list(1)}else if(e.key=='Escape'&&!el('cu0').hidden){e.preventDefault();list(0)}});ui()}
    return{nerve,LIST,live:null,init,go,done,after,tag,open,shut,ui,again,begin,leave,list,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
 diff -u -x '*.pyc' g_0440/index.html g_0450/index.html
---- g_0440/index.html	2026-12-29 12:13:40.682778794 +0530
-+++ g_0450/index.html	2026-12-29 13:18:21.059355648 +0530
+--- g_0440/index.html	2026-12-29 13:44:34.072794017 +0530
++++ g_0450/index.html	2026-12-29 13:48:47.168389170 +0530
 @@ -207,14 +207,14 @@
  <section class="pn" id="sb" hidden aria-label="Scoreboard"><div class="shd"><h2 id="sbt"></h2></div><div class="bd"><div id="sbb" class="sheet"></div><div id="sbx"></div></div><div class="ft"><button class="go" id="sbg"></button><button class="alt" id="sbs" hidden>Skip their innings and bat on</button></div></section>
  <section class="pn" id="sc2" hidden aria-label="Scorecard"><div class="shd"><h2>Scorecard</h2><button id="scc">Close</button></div><div class="bd sheet" id="scx"></div></section>
