@@ -764,6 +764,12 @@ def rain_that_was_picked_always_stops_play(t): # Ankur, 27 December: it rained a
     g=t.page(2);r=g.evaluate("""()=>{const o={};for(const v of[0,1,2,3,4])for(const N of[2,5,10,20,50]){VN.use(v);RAIN.sky='rain';RAIN.pct=0;G.ov=N;let none=0,late=0,back=0;for(let i=0;i<200;i++){const p=RAIN.make().plan,a=p[0];if(!a||a.i!=1||a.L>N)none++;else if(a.b>N*6*.5+1)late++;if(p[1])back++}o[v+'/'+N]={none,late,back}}return o}""")
     for k,x in r.items():check(x['none']==0 and x['late']==0,f'ground/overs {k}: some matches would not stop early in the first innings {x}');check(k.endswith('/2') or 60<x['back']<140,f'{k}: rain comes back in {x["back"]} of 200 chases')
 @test
+def nobody_plays_on_in_the_rain(t): # 0.45.3, from a picture of the owner: 95 per cent, drops falling, and the next ball was bowled all the same. Also when a wicket falls on the ball before
+    g=t.page(2);r=g.evaluate("""()=>{const out=[];CM.st.on=false;for(const[ven,side,wk]of[[0,'bat',0],[1,'bat',1],[1,'bowl',0],[2,'bat',1],[3,'bowl',1]]){VN.use(ven);TEAM.on=true;TEAM.sync();RAIN.sky='rain';G.ov=10;MATCH.begin(side,true);const m=G.mt.rn;m.plan.length=1;Object.assign(m.plan[0],{i:1,b:8,L:2,done:0});G.balls=5;G.card.balls=5;const o={ven,side,wk,wet:0,at:null,high:0};let n=0;
+        while(!RAIN.live&&n++<40000&&G.st!='end'){if(G.balls<8){if(G.st=='run'&&D){W=null;const last=G.balls==7&&wk;result(last?'W':0,last?'BOWLED':'NO RUN','',last?'out':'')}}G.sk=1;WKT_();step(1/30);if(!RAIN.live){o.wet=Math.max(o.wet,S.pour||0);o.high=Math.max(o.high,RAIN.chance());if(G.balls>8)break}}
+        o.at=G.balls;o.live=!!RAIN.live;o.walk=wk;for(let i=0;i<90;i++)step(1/30);o.pour=S.pour;o.panel=!$('rnp').hidden;const b=G.balls;for(let i=0;i<300;i++)step(1/30);o.still=G.balls==b;out.push(o);$('quit').click()}return out}""".replace('WKT_()',"(CO.picking&&!$('pk').hidden&&document.querySelector('#pkl button')&&document.querySelector('#pkl button').click())"));print('   ',r)
+    for x in r:check(x['live'] and x['at']==8 and x['wet']<.01 and x['pour']>.5 and x['panel'] and x['still'] and x['high']>=85,x)
+@test
 def rain_stops_play_and_duckworth_lewis_sets_the_target(t): # real balls are bowled until the rain comes, in the first innings and in the chase
     for ven,first in((0,'bat'),(1,'bowl'),(4,'bat')):
         g=t.page(2);r=g.evaluate("""o=>{const out={dry:0,stops:[],inn2:null};VN.use(o.ven);RAIN.sky='rain';G.ov=5;MATCH.begin(o.first,true);const m=G.mt.rn;m.plan.length=1;m.plan.push({i:2,b:6,L:1});let n=0,seen=0,gone=0,was=0;

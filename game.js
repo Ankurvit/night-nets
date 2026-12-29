@@ -460,4 +460,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.45.2
+//@0.45.3

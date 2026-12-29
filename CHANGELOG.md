@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.3 (2026-12-29)
+
+**Rain stops play at once**
+
+- When the first drops fall, everybody goes off. Before, it began to rain two balls early and they played on. The rain meter and the darker sky still warn you.
+
 ## 0.45.2 (2026-12-29)
 
 **Easier batting, and the long walk back**
