@@ -1,0 +1,54 @@
+#serious
+good|0|[impressed] What an innings. Everybody in this ground is standing.|[warmly] Quite right too. That was batting of the highest class.
+good|1|[warmly] Look at that. The bat goes up, and the whole ground answers.|[impressed] Every bit of that applause has been earned tonight.
+good|2|[impressed] A long walk back, and it has never felt so good.|[calm] The scorecard will remember this one. So will the bowlers.
+mid|0|[calm] A useful hand. There was a promise of more in it.|[thoughtful] The start was there. That is the hard part done, and then it goes.
+mid|1|[thoughtful] Well played, up to that point. A warm hand from the crowd.|[calm] The team will be thankful for those runs later on.
+low|0|[sadly] A short stay tonight. It happens to the very best.|[calm] The best thing to do now is forget it by tomorrow morning.
+low|1|[thoughtful] That is a long way to walk with so little on the board.|[calm] Head up. There is always another innings.
+low|2|[calm] Not the evening anybody had in mind.|[thoughtful] No. But the pavilion has seen much shorter visits than this.
+#argue
+good|0|[excited] Stand up! Everybody is standing, why are you sitting?|[annoyed] I am standing! This is how tall I am!
+good|1|[firmly] That was the best innings of the year!|[shouting] The best of my life! Do not make it small!
+good|2|[excited] Look, the bat is raised to me!|[annoyed] To you? There are forty thousand people behind you!
+mid|0|[firmly] That was a good knock. I am clapping.|[annoyed] It was a good half of a knock! I am clapping with one hand!
+mid|1|[annoyed] Out just when it was getting interesting!|[firmly] It was interesting from the first ball! You were on your phone!
+low|0|[annoyed] That was over before my tea arrived!|[shouting] Your tea is always late! Do not blame the batting!
+low|1|[firmly] I said this would be a short one.|[annoyed] You said fifty! I wrote it down! Here, look!
+low|2|[shouting] All that padding, all that strapping, for this?|[annoyed] You take longer than that to find your chair!
+#funny
+good|0|[excited] The whole ground is on its feet! Even the man asleep in row six!|[laughs] He is clapping and he has no idea why! Beautiful!
+good|1|[laughs] My hands hurt from clapping. Somebody bring me butter.|[amused] Rub them on the fielders. They dropped nothing all day, sadly.
+good|2|[cheerfully] The bat goes up! What an innings!|[laughs] That bat needs a holiday, a massage and its own hotel room.
+mid|0|[cheerfully] Not a feast, but a very good snack of an innings.|[laughs] Two samosas and half a tea. I would take it.
+mid|1|[amused] Well played! I was just getting comfortable.|[laughs] So was the batter. That was the whole problem.
+low|0|[amused] That was quicker than my noodles.|[laughs] And your noodles had more runs in them.
+low|1|[laughs] The pads are still warm from the shop.|[cheerfully] Keep the bill. They may take them back.
+low|2|[cheerfully] A lovely evening walk, at least.|[laughs] Seventy metres there, seventy metres back. Very healthy sport.
+#cuss
+good|0|[excited] Bloody hell, what an innings! Get up, all of you!|[laughs] I am up! I have been up since the first damn boundary!
+good|1|[excited] Raise that bat! Raise it higher! You have bloody earned it!|[laughs] If they do not give a statue for that, I will build the damn thing!
+good|2|[impressed] That was sheer bloody poetry.|[laughs] The bowlers would call it a different damn word.
+mid|0|[annoyed] Oh, damn it. That was just getting good.|[laughs] Like a bloody film when the power goes out.
+mid|1|[firmly] Decent knock, that. Give them a damn hand.|[laughs] Clapping. Bloody well clapping. Look at me go.
+low|0|[laughs] Well, that was a whole lot of bugger all.|[amused] I have had longer bloody sneezes.
+low|1|[annoyed] All that way out for that? Hell!|[laughs] At least the damn legs got some exercise.
+low|2|[shocked] Is that it? Bloody hell, I had only just sat down!|[laughs] So had the next batter. Poor sod.
+#boring
+good|0|[calm] The spectators have stood up. Most of them.|[slowly] I make it about ninety four per cent. One is tying a shoe.
+good|1|[slowly] The bat has been raised. It is about at shoulder height plus one arm.|[calm] That is the usual height for it. A good innings, then.
+good|2|[calm] That was a large number of runs. I needed a second line.|[slowly] I had to sharpen the pencil twice. I enjoyed that.
+mid|0|[calm] That was a medium sized innings.|[slowly] Yes. I would file it under M.
+mid|1|[slowly] Some people are clapping. Others are holding food.|[calm] You can do both, if you put the food down first.
+low|0|[calm] That did not take long.|[slowly] No. I have not even finished writing the name.
+low|1|[slowly] The walk back takes longer than the innings did.|[calm] I will note both times, side by side.
+low|2|[calm] There is plenty of room left on that line of the scorecard.|[slowly] I might draw a small tree in it.
+#romance
+good|0|[softly] Everybody is standing. I have goosebumps. Feel my arm.|[warmly] I was hoping you would say that. What an innings, though.
+good|1|[warmly] That is how you say goodbye. With your bat to the sky.|[softly] And forty thousand people wishing you would stay.
+good|2|[impressed] What a beautiful innings. I could watch it all again.|[softly] I could watch you watching it all again.
+mid|0|[softly] It was going so nicely. It ended a little too soon.|[warmly] Like every evening with you.
+mid|1|[warmly] Well played. A lovely start.|[softly] We had a lovely start too. We are still batting.
+low|0|[sadly] Oh. That is a lonely walk.|[softly] Then clap a little louder. Nobody should walk alone.
+low|1|[softly] It was over before it began.|[warmly] Some of us waited years before we even took guard.
+low|2|[gently] There will be a better evening.|[softly] There always is. I met you on a very bad one.

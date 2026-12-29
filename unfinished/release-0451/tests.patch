@@ -1,6 +1,6 @@
 diff -ruN -x __pycache__ t0450/integration.py t0451/integration.py
---- t0450/integration.py	2026-12-29 16:10:47.188569566 +0530
-+++ t0451/integration.py	2026-12-29 16:48:44.654543219 +0530
+--- t0450/integration.py	2026-12-29 17:17:35.679192172 +0530
++++ t0451/integration.py	2026-12-29 17:59:09.635680539 +0530
 @@ -397,7 +397,7 @@
  def a_tap_brings_the_bowler_in_at_once(t): # the commentators may talk for some seconds after a ball. Nobody has to wait for them
      g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(NAT);g.evaluate(HEAR)
@@ -17,7 +17,7 @@ diff -ruN -x __pycache__ t0450/integration.py t0451/integration.py
 +def the_walk_back_to_the_pavilion(t): # 0.45.1, asked for by the owner: how the batter got out, who took the wicket and the catch, balls, runs, fours, sixes and the score, while the batter walks off
 +    for v,side,w,h in((0,'bat',390,760),(5,'bat',360,640),(2,'bowl',390,844),(3,'bat',844,390),(4,'bat',390,760)):
 +        g=t.page(2,w=w,h=h,team=True);r=g.evaluate("""([v,side])=>{const o=[];VN.use(v);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;for(const txt of['CAUGHT','BOWLED','RUN OUT','LBW']){MATCH.begin(side,true);let n=0;const pk=()=>{G.hold=false;if(CO.picking){const c=$('pkl').children[0];if(c)c.click()}};while(!(G.st=='run'&&D&&D.t>-1&&!G.aim)&&n++<6000){pk();if(side=='bowl'&&G.aim)MATCH.go();step(1/60)}
-+          B={p:[8,1,20],held:5,v:null,at:[8,20,4]};const i=G.on[0],who=G.name;G.card.bat[i]={n:who,r:48,b:25,f:4,s:3,how:''};G.card.runs=G.runs=71;G.card.balls=G.balls=27;G.br=G.pr[i]=48;G.bb=G.pb[i]=25;/* in the lane the first ball is a trial ball */result('W',txt,'','bad');const pl=star.pl;n=0;while(!(G.q[0]&&G.q[0].walk&&G.t>.1)&&G.st!='run'&&n++<2400)step(1/30);
++          B={p:[8,1,20],held:5,v:null,at:[8,20,4]};const i=G.on[0],who=G.name;G.card.bat[i]={n:who,r:48,b:25,f:4,s:3,how:''};G.card.runs=G.runs=71;G.card.balls=G.balls=27;G.br=G.pr[i]=48;G.bb=G.pb[i]=25;/* in the lane the first ball is a trial ball */if(txt=='RUN OUT'){RN.used=true;RN.s=.6;RN.sp=5}/* the walk starts from wherever they were running */result('W',txt,'','bad');const pl=star.pl;n=0;while(!(G.q[0]&&G.q[0].walk&&G.t>.1)&&G.st!='run'&&n++<2400)step(1/30);
 +          $('wo').getAnimations().forEach(a=>a.finish());const at=[star.x,star.z],seen=!$('wo').hidden,b=$('wo').getBoundingClientRect(),card=$('wo').innerText.split(/[^!-~]+/).join(' '),was=star.pl===G.ro[MATCH.gone.i];const t0=S.t;n=0;let far=0;while(G.q[0]&&G.q[0].walk&&n++<600){step(1/30);if(G.q[0]&&G.q[0].walk)far=Math.hypot(star.x-at[0],star.z-at[1])}
 +          o.push({txt,seen,card,far,secs:+(S.t-t0).toFixed(1),shut:$('wo').hidden,home:star.x==0&&star.z==0,was,box:[b.left>=0,b.right<=innerWidth,b.top>=60,b.bottom<=innerHeight],who});$('quit').click()}return o}""",[v,side])
 +        for x in r:
