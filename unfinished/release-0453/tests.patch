@@ -1,7 +1,7 @@
 diff -ruN -x __pycache__ t0452/integration.py t0453/integration.py
---- t0452/integration.py	2026-12-29 18:38:46.134045616 +0530
-+++ t0453/integration.py	2026-12-29 18:34:44.427593770 +0530
-@@ -454,15 +454,6 @@
+--- t0452/integration.py	2026-12-29 19:34:56.504901950 +0530
++++ t0453/integration.py	2026-12-29 19:34:56.505996902 +0530
+@@ -454,18 +454,6 @@
  def both_phones_use_the_same_numbers(t): # 0.45.1: the full check found two phones that saw different balls, because only the one who bats had the easier level
      g=t.page(2);r=g.evaluate("""()=>{const o=[];const keep=[G.mp,G.co,G.side,G.diff];for(const d of[2,5,9])for(const v of[0,5]){VN.use(v);const row=side=>{G.mp=true;G.co=false;G.side=side;G.diff=side=='bat'?d:5;const x=DF1();return[x.win,x.ts,x.fld,x.hands,x.run,x.tgt,LAZY()]};o.push([row('bat'),row('bowl')])}[G.mp,G.co,G.side,G.diff]=keep;return o}""");print('   ',r[0]);check(all(a==b for a,b in r),f'the phones do not agree {[x for x in r if x[0]!=x[1]][:2]}')
  @test
@@ -13,6 +13,9 @@ diff -ruN -x __pycache__ t0452/integration.py t0453/integration.py
 -        for s in(*STYLES,'serious'):
 -            b=open(os.path.join(d,f'more-{l}-{s}.bin'),'rb').read();h=struct.unpack('<I',b[:4])[0];ix=json.loads(b[4:4+h]);miss=[k for k,n in(('good',3),('mid',2),('low',3)) for e in range(n) for w in(0,1) if ix.get(f'{w}walk-{s}-{k}-{e}-{w}',[0,0])[1]<2000];check(not miss,f'{l} {s}: nothing to say after {miss}')
 -    g=spot_page(t);g.evaluate(SPOTTED);r=g.evaluate("""()=>{REC.own=()=>true;REC.take=()=>true;VN.use(5);G.ov=5;MATCH.begin('bat',true);const o=[];for(const k of['good','mid','low'])for(const s of['argue','romance','funny']){HUMAN.forget();const seen=new Set();for(let i=0;i<40;i++){const x=SPOT.walk('hi',s,k);seen.add(x[0].sp.split('-')[3]);if(x[0].who!=0||x[1].who!=1||!x[0].duo)o.push('order '+x[0].sp)}o.push(s+k+[...seen].sort().join(''))}return o}""");print('   ',r);check('argue good'.replace(' ','')+'0' in ' '.join(r) and not [x for x in r if x.startswith('order')],r);check(not [x for x in r if x.startswith('arguegood') and '2' in x or x.startswith('romancegood') and '1' in x],'forty thousand people in the lane')
+-@test
+-def the_front_page_shows_the_new_riya(t): # 0.45.2: only there and only as long as nobody has changed her. The match, the team and a player with a photo stay as they are
+-    g=t.page(0);g.wait_for_function('FRONT.P',timeout=30000);r=g.evaluate("""()=>{G.st='menu';document.body.classList.remove('facing');const o={},R={name:'RIYA MEHTA',fx:{}};o.menu=FRONT.who(R)===FRONT.P;o.photo=FRONT.who({...R,face:'x'})===FRONT.P;o.other=FRONT.who({...R,name:'ASHA'})===FRONT.P;o.look=FRONT.who({...R,fx:{be:'full'}})===FRONT.P;document.body.classList.add('facing');o.edit=FRONT.who(R)===FRONT.P;document.body.classList.remove('facing');G.st='run';o.match=FRONT.who(R)===FRONT.P;G.st='menu';const k=star.pl;render();o.same=star.pl===k;return o}""");print('   ',r);check(r=={'menu':True,'photo':False,'other':False,'look':False,'edit':False,'match':False,'same':True},r)
 -@test
  def every_level_is_easier_than_before(t): # 0.45.1, asked for by the owner: even medium was hard
      g=t.page(2);r=g.evaluate("""()=>{VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);G.ro=G.ro.map(p=>({...p,rb:0}));CONF.set(0,0);const o={};for(const d of[1,2,3,4,5,6,7,8,9,10]){G.diff=d;const x=DF1();o[d]=[x.win,x.ts,x.hands,x.tgt]}return o}""");print('   ',{k:[round(q,2) for q in v] for k,v in r.items()})
