@@ -1044,3 +1044,7 @@ Accounts, passwords, keys and payment belong to the owner alone. Never ask him t
 
 ### 29 December, 23:22: 0.45.5 in the full check
 Working folder g_0452/t0452. 4,980 new lines (29 newly recorded sets plus Hindi funny) are cut into voices/more-<lang>-<style>.bin: talk 3 to 8, jokes 0 to 9, tournament lines lg-<style>-<mpl|shd>-<what>-<n>. Tournament announced before the first ball, its things and people in the breaks, its state in the match talk (spot.js league, arts, jokes; commentary.js natTalk). The duck comes every fourth time. The owner ordered: release 0.45.5, then STOP until the credits reset on Saturday 2 January.
+
+### 30 December, 00:28: 0.45.5 is LIVE (main 2ba2f8e). STOPPED ON PURPOSE until Saturday 2 January, ordered by the owner
+All 27 match jobs passed. Two tests of the suite failed: the_timing_meter_can_be_seen (once on GitHub, 3 of 3 passes locally, looks like timing of the test machine) and fielders_pick_the_ball_up_at_once. The second is a real but rare fault that 0.45.4 has too: in 1 to 3 of 660 hits a fielder stands next to a slow ball hit to about -156 degrees and does not pick it up. FIRST THING on Saturday: fix that. Then the private artifact (still 0.45.0), then 0.46 Test match.
+41 of the 4,980 new lines had a low score in the automatic placing (el/v46/report.json): listen to them if the owner reports a cut line.
