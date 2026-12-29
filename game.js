@@ -14,10 +14,12 @@ function tone(f,g,dur,f2=f,ty='sine'){if(!AC)return;const o=AC.createOscillator(
 const crack=q=>{tone(980,.5*q,.07,420,'triangle');tone(240,.7*q,.10,110);hitS(2600,1.1*q,.05,'bandpass',.8)};
 // how tight the match is, 0 to 1: late in the chase, with the rate neither hopeless nor a stroll
 function tension(){if(G.mode!='chase'||!G.target||G.st=='menu'||G.st=='end')return 0;const left=G.max-G.balls,need=G.target-G.runs;if(left<=0||need<=0)return 0;const r=need/left,close=clamp(1-abs(r-1.35)/(1.75+6/left)),late=clamp(1-left/max(12,G.max*.28)),wk=clamp((G.wk-G.wmax+3)/3);return clamp(close*(.15+.85*late)+wk*.25*late)}
+// a finish that could go either way: the commentators and the crowd both know
+const tight=()=>tension()>.45&&G.mode=='chase'&&!!(G.mt||G.chal||G.seed!=null);
 // the crowd bed breathes with the match: a murmur early, a wall of noise late, a hush as the bowler runs in
-function bed(){if(!AC||!crowdG||S.t<bedT||S.t<roarEnd)return;bedT=S.t+.25;const T_=tension(),run=G.st=='run'&&D&&D.t>-1.3&&D.t<.15,wait=G.st=='scene';let g=S.v==6?.004:.030+.075*T_;if(run)g*=T_>.45?.30:.7;if(wait)g*=.55;if(document.body.className!='play')g=.022;const t=AC.currentTime;crowdG.gain.setTargetAtTime(g,t,run?.35:.8);crowdF.frequency.setTargetAtTime(run?500:600+260*T_,t,.6)}
-function roar(k){if(S.v==6)return;roarEnd=S.t+1.6+1.6*k;if(crowdF){const t=AC.currentTime;crowdF.frequency.cancelScheduledValues(t);crowdF.frequency.setTargetAtTime(640+520*k,t,.10);crowdF.frequency.setTargetAtTime(640,t+1+1.5*k,.8)}
-  cheer=max(cheer,k);if(AC){const g=crowdG.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.05+.42*k,t,.12);g.setTargetAtTime(.05,t+1.1+1.6*k,.9)}}
+function bed(){if(!AC||!crowdG||S.t<bedT||S.t<roarEnd)return;bedT=S.t+.25;const T_=tension(),run=G.st=='run'&&D&&D.t>-1.3&&D.t<.15,wait=G.st=='scene';let g=S.v==6?.004:.030+.075*T_;if(run)g*=T_>.45?.16:.7;if(wait)g*=.55;if(document.body.className!='play')g=.022;const t=AC.currentTime;crowdG.gain.setTargetAtTime(g,t,run?.35:.8);crowdF.frequency.setTargetAtTime(run?500:600+260*T_,t,.6)}
+function roar(k){if(S.v==6)return;k*=1+.35*tension();roarEnd=S.t+1.6+1.6*k;if(crowdF){const t=AC.currentTime;crowdF.frequency.cancelScheduledValues(t);crowdF.frequency.setTargetAtTime(640+520*k,t,.10);crowdF.frequency.setTargetAtTime(640,t+1+1.5*k,.8)}
+  cheer=max(cheer,min(1,k));if(AC){const g=crowdG.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.05+.42*k,t,.12);g.setTargetAtTime(.05,t+1.1+1.6*k,.9)}}
 // ---------- HUD
 // difficulty: timing window, ball speed as felt, fielders' legs, safe hands, target, batters' legs
 // 1 to 10. Each row is the value at levels 1, 5, 8 and 10, with a straight line in between
@@ -354,15 +356,15 @@ const el_team=$('team');function step(dt){S.t+=dt;SIR.tick(dt);RAIN.tick(dt);FUN
     if(G.st=='run'&&D&&D.t<0&&S.ball.on&&MEN[0].P)S.ball.p=BD.ball(MEN[0].o,S.twin0); // the ball moves with the hand that holds it, not one frame later
     const p=port(),far0=!C&&MATCH.cam(),cut=far0!=!!G.farC;G.farC=far0;G.tvc=!!C;if(C){ce=C.e;cc=C.c;cf=C.f;kC=1;S.focus=C.o||null}
     else if(far0){const v=MATCH.view();ce=v.e;cc=v.c;cf=v.f;kC=1}
-    else{ce=p?[-.42,2.05,-5.1]:[-.55,1.95,-4.7];cc=p?[-.05,1.42,6]:[-.1,1.62,6];cf=p?43:39;ce[0]*=G.H;cc[0]*=G.H;
+    else{ce=p?[-.10,1.74,-4.05]:[-.40,1.70,-4.0];cc=p?[-.02,1.17,6]:[-.05,1.40,6];cf=p?46:40;ce[0]*=G.H;cc[0]*=G.H;
       if(B&&!B.pad&&(G.st=='field'||G.st=='hold'||G.st=='scene')&&!(G.last=='W'&&brokeE==0&&broke>0&&!W?.hit)){const b=S.ball.p,far=hypot(b[0],b[2]);if(far>6&&!B.fly&&!B.dead)B.qd=nrm([b[0],0,b[2]]);const q=B.qd||[0,0,1],d=len(sub(b,ce)),k=ss(.05,.5,G.st=='field'?B.t:1),bk=B.fly||B.dead?1:0;
         ce=mix3(ce,[-q[0]*(6+bk*3)-.3,3.8+d*.04+bk*2,-q[2]*(6+bk*3)+bk*4],k);cc=mix3(cc,[b[0],b[1]*.72+.6,b[2]],k);if(bk)cc=mix3(cc,[0,.6,b[2]>9?14:3],.6);cf=mix(cf,clamp(1700/(d+22),p?22:17,48),k);kC=1-exp(-dt*(bk?4:7))}if(cut)kC=1}if(S.v==5&&!C){ce[0]=clamp(ce[0],-4.0,4.2);ce[2]=clamp(ce[2],-9.6,44.5);ce[1]=min(ce[1],3.3)}}
   const hd=R.eye;if(prevHead){const v=mul(sub(hd,prevHead),1/max(dt,.004));const f=len(v)>12?0:1;const tg=[clamp(-v[0]*.035*f,-.07,.07),clamp(-v[1]*.02*f,-.03,.03),clamp(-v[2]*.035*f,-.07,.07)];R.sway=mix3(R.sway,add(tg,[sin(S.t*1.3)*.004,0,cos(S.t*1.1)*.004]),1-exp(-dt*9))}prevHead=hd.slice();
-  {const ph=G.st=='run'?'run':G.st=='field'?'field':G.tvc&&G.st!='menu'&&G.st!='end'?'tv':RN.on?'field':'hold';if(PH!=ph)document.body.dataset.ph=PH=ph;const rb=!((ph=='tv'||ph=='hold')&&G.st=='hold'&&document.body.className=='play'&&RPL.can()&&!CO.picking&&$('sb').hidden);if($('rpb').hidden!=rb)$('rpb').hidden=rb;}
+  {const ph=G.st=='run'?'run':G.st=='field'?'field':G.tvc&&G.st!='menu'&&G.st!='end'?'tv':RN.on?'field':'hold';if(PH!=ph)document.body.dataset.ph=PH=ph;/* the small map is there to read the field in the run-up, and out of the way once the ball has left the hand */{const y=ph=='run'&&D&&D.t>-.12?'1':'0';if(document.body.dataset.fly!=y)document.body.dataset.fly=y}const rb=!((ph=='tv'||ph=='hold')&&G.st=='hold'&&document.body.className=='play'&&RPL.can()&&!CO.picking&&$('sb').hidden);if($('rpb').hidden!=rb)$('rpb').hidden=rb;}
   camE=mix3(camE,ce,kC);camC=mix3(camC,cc,kC);camF=mix(camF,cf,kC);{const k=BOOM.kick(dt);S.cam=k?{e:add(camE,k),c:add(camC,k),f:camF}:{e:camE,c:camC,f:camF}}
   if(S.ball.on&&G.st=='field'&&B&&!B.held&&!B.fly&&W&&W.k!='block'){trail.push([...S.ball.p,S.t]);if(trail.length>46)trail.shift()}
   dust=dust.filter(d=>(d[6]-=dt)>0);for(const d of dust){d[4]-=4*dt;d[0]+=d[3]*dt;d[1]=max(.02,d[1]+d[4]*dt);d[2]+=d[5]*dt}
-  S.spr=[...EDGE(trail.map((p,i)=>{const a=i/trail.length*max(0,1-(S.t-p[3])*1.4),d=len(sub(p,camE));return RED(p,.05+d*.0032,a)})),...dust.map(d=>[d[0],d[1],d[2],d[7],d[8]*min(1,d[6]*3),d[9]*min(1,d[6]*3),d[10]*min(1,d[6]*3),.2*min(1,d[6]*3)])];
+  S.spr=[...EDGE(trail.map((p,i)=>{const a=i/trail.length*max(0,1-(S.t-p[3])*1.4),d=len(sub(p,camE));return RED(p,(.05+d*.0032)*(.45+.55*i/trail.length),a)})),...dust.map(d=>[d[0],d[1],d[2],d[7],d[8]*min(1,d[6]*3),d[9]*min(1,d[6]*3),d[10]*min(1,d[6]*3),.2*min(1,d[6]*3)])];
   if(track&&!track.ov){const T1=track.k,Ti=tz(D,track.imp[2]);for(let q=0;q<T1;q+=.0035){const c=at(D,q),i=q>Ti;S.spr.push([...c,.046,...(i?[.15,.55,2.2]:[2.0,.22,.12]),.55])}}
   // a live ball gets a pale rim, and is drawn a little bigger far away, so the eye can hold on to it
   S.ball.k=1;if(S.ball.on&&(G.st=='field'&&B&&!B.held||G.st=='run'&&D&&D.t>=0)){const d=len(sub(S.ball.p,camE)),h=S.v==5?.95:.6;S.ball.k=1+.7*clamp((d-4)/12);S.spr.push([...S.ball.p,.036*S.ball.k*1.9+d*.0016,1.25*h,1.2*h,1.1*h,h])}
@@ -445,4 +447,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.40.2
+//@0.41.0

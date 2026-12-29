@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.41.0 (2026-12-29)
+
+**A sleek new look, and finishes that grip**
+
+- New match kit for every team: dark shoulders and sleeves, a fine gold line, side panels, striped trousers, and a bigger name and number on the back.
+- The camera stands lower and closer behind your batter.
+- A stronger edge of light makes every player stand out from the ground.
+- The red trail of the ball is thin at its end now, like a streak.
+- The small map shows the field while the bowler runs in, and fades once the ball is bowled.
+- When a match is close, the commentators tell no stories. They call every ball, tell you what is needed before every ball of the last over, and jump in on each other.
+- They speak low before the ball and get louder and quicker after it. The crowd goes almost silent in the run-up, and roars louder.
+
 ## 0.40.2 (2026-12-29)
 
 **Restart the tournament**

@@ -29,7 +29,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   // something has just happened: a line that fits exactly this ball, or nothing
   function ball(l,s,e,who,k,sure){if(!ODDS[e]||G.mode=='nets'&&e=='dot')return null;if(s=='boring'&&!/^(runs|dot)$/.test(e))return null;if(!sure&&R()>(window.CHATFREE?ODDS[e]:min(.95,ODDS[e]*1.4)))return null;const a=keys(e),b=shot(e),L=a.length&&(!b.length||R()<.62)?a:b.length?b:a;return L.length?find(l,s,L,who,k,/^(four|six|out|bowled)$/.test(e)):null}
   // the other one cannot keep quiet
-  const react=(l,s,e,who)=>s=='boring'||R()>.42?null:find(l,s,(/out|bowled/.test(e)?[1,4,6,9]:[0,1,2,3,4,5,6,7,8,9,10]).map(i=>'sit-react-'+i),who,'reply',false);
+  const react=(l,s,e,who)=>s=='boring'||R()>(tight()?.85:.42)?null:find(l,s,(/out|bowled/.test(e)?[1,4,6,9]:[0,1,2,3,4,5,6,7,8,9,10]).map(i=>'sit-react-'+i),who,'reply',false);
   // ---------- between two balls: how the match stands
   let M={};const fresh=()=>{const n=(G.mt?G.mt.inn+'/'+(G.mt.so?G.mt.so.n:0):'')+G.mode+G.target;if(M.n!=n||G.balls<M.b)M={n,b:0,said:{},at:-9,num:99,fld:null,ph:null};M.b=G.balls};
   const men=()=>MEN.filter((q,i)=>i>1&&FI(i)).map(q=>[q.hx??q.x,q.hz??q.z]);
@@ -47,10 +47,11 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     if(c.team&&c.wk&&!c.bb)p('newbie',0);
     if(ch&&left>6&&need>0){const r=need/left;if(r<.75&&c.balls>5)p('easy');if(r>2)p('hard')}
     return o}
+  const last_=()=>G.max-G.balls<=6&&tight();
   function sit(l,s){if(G.mode=='nets'||G.chal&&!G.chal.daily||!REC.own(id(l,s))||G.st!='run'&&!G.aim)return null;fresh();if(M.at==G.balls)return null;const go=(L,who,n,k='live')=>{const t=find(l,s,L,who,k,true);if(t){M.at=G.balls;if(n)M.said[n]=G.balls}return t},who=R()<.5?0:1;
     if(S.v!=5){const ph=FS.phase().tag,was=M.ph;M.ph=ph;if(was==null&&ph&&!G.balls||was&&!ph){const t=go(['sit-pp-'+(ph?0:1)],0,'pp'+ph);if(t)return t}}
-    const a=now();if(a.length&&R()<.8){const n=a[Math.floor(R()*a.length)],t=go([0,1,2].map(i=>'sit-'+n+'-'+i),who,n);if(t)return t}
-    const left=G.max-G.balls,need=G.target-G.runs;if(G.mode=='chase'&&need>1&&need<=40&&left<=24&&left>0&&M.num-left>=(left>6?4:2)){const p=id(l,s),x='0num-need-'+(need-1),y='num-off-'+(left-1);if(REC.take(p,x)&&REC.take(p,'0'+y)){M.num=left;M.at=G.balls;return{...tok(p,0,y,'live',l),nm:[p,x]}}}
+    const a=now();if(a.length&&(!last_()||/last_over|need_six|one_run|level/.test(a[0]))&&R()<.8){const n=a[Math.floor(R()*a.length)],t=go([0,1,2].map(i=>'sit-'+n+'-'+i),who,n);if(t)return t}
+    const left=G.max-G.balls,need=G.target-G.runs;if(G.mode=='chase'&&need>1&&need<=40&&left<=24&&left>0&&M.num-left>=(left>6?4:tight()?1:2)){/* in a close last over they say it before every ball */const p=id(l,s),x='0num-need-'+(need-1),y='num-off-'+(left-1);if(REC.take(p,x)&&REC.take(p,'0'+y)){M.num=left;M.at=G.balls;return{...tok(p,0,y,'live',l),nm:[p,x]}}}
     if(S.v!=5&&MEN.length){const F={};for(const[x,z]of men()){const n=place(x*G.H,z);if(n)F[n]=(F[n]||0)+1}const old=M.fld;M.fld=F;if(old&&G.balls-(M.mv??-9)>7){const out=men().filter(q=>FS.isOut(q)).length,d=out-(M.out??out);M.out=out;const n=Object.keys(F).filter(k=>!old[k]);if(n.length&&R()<.55){M.mv=G.balls;if(Math.abs(d)>2&&R()<.6){const t=go(['sit-'+(d>0?'spread':'attack')+'-0','sit-'+(d>0?'spread':'attack')+'-1'],who);if(t)return t}const k=n[Math.floor(R()*n.length)],t=go(['ball-move-'+k+'-0','ball-move-'+k+'-1'],who);if(t)return t}}else if(!old)M.out=men().filter(q=>FS.isOut(q)).length}
     return null}
   // ---------- the match in their own way: the pair that flirts flirts about the shot, the pair that argues argues about it. Two lines, her then him: talk-<style>-<what>-<which>-<who>
@@ -75,4 +76,4 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
   return{ball,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.40.2
+//@0.41.0

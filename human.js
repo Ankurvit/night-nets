@@ -7,7 +7,7 @@ const HUMAN=(()=>{const R=Math.random,rr=(a,b)=>a+(b-a)*R(),said=new Map();let f
   // a line nobody has said in this match. When they are all gone the oldest may come back, but a small remark only after five minutes
   function choose(a,text,must){if(!a.length)return null;const now=performance.now();let f=a.filter(x=>!said.has(text(x)));if(!f.length){const old=a.reduce((p,q)=>said.get(text(q))<said.get(text(p))?q:p);if(!must&&now-said.get(text(old))<3e5)return null;f=[old]}const x=f[Math.floor(R()*f.length)];said.set(text(x),now);return x}
   // more than nothing: the next one starts that much too early. Less than nothing: a pause
-  function over(style,t,next){const w=WAY[style]||WAY.funny;if(next&&next.who==t.who)return-.05;if(!t.chat&&next&&style!='boring')return R()<.7?rr(.18,.5):-rr(.02,.22);const r=R();return r<w[0]?rr(w[1],w[2]):r<w[0]+w[3]?-rr(w[4],w[5]):-rr(0,.09)}
+  function over(style,t,next){const w=WAY[style]||WAY.funny;if(style!='boring'&&next&&next.who!=t.who&&tight())return rr(.12,.45);if(next&&next.who==t.who)return-.05;if(!t.chat&&next&&style!='boring')return R()<.7?rr(.18,.5):-rr(.02,.22);const r=R();return r<w[0]?rr(w[1],w[2]):r<w[0]+w[3]?-rr(w[4],w[5]):-rr(0,.09)}
   // a sound to go with this line: [what, who makes it, 'start' or 'end']
   function sound(style,t,last){if(style=='boring'&&!t.chat)return null;const now=performance.now(),o=1-t.who,free=now-fxAt>6500,out=(k,w,at)=>{fxAt=now;return[k,w,at]},r=R();
     if(!t.chat){if(t.i)return null;if(/^(out|bowled|pout)$/.test(t.k)&&r<.5)return out(style=='cuss'||style=='argue'?'groan':r<.25?'gasp':'sigh',o,'end');if(t.k=='drop'&&r<.6)return out('gasp',o,'start');if((t.k=='six'||t.k=='four')&&free&&r<(t.k=='six'?.4:.2))return out(style=='funny'||style=='romance'?'laugh':'gasp',o,'end');return null}
@@ -17,4 +17,4 @@ const HUMAN=(()=>{const R=Math.random,rr=(a,b)=>a+(b-a)*R(),said=new Map();let f
   function rest(style,len=16){const k=Math.min(1,len/14);told+=k;quiet=performance.now()+1e3*k*(style=='boring'?rr(5,9):rr(3.5,8)+Math.min(10,told*1.2))}
   const dull=(k,style)=>R()<(k=='dot'?{serious:.5,boring:.55}[style]??.45:.28);
   return{reset,choose,over,sound,rest,dull,get quiet(){return quiet},set quiet(v){quiet=v},get said(){return said}}})();
-//@0.40.2
+//@0.41.0

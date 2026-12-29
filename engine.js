@@ -131,9 +131,14 @@ void main(){vec3 N=normalize(vN);float ao=vA,r=.8,w=.0,m=0.;vec3 a=vec3(.5);vec3
   vec3 V=normalize(uEye-vW);extra=a*vec3(.55,.16,.08)*pow(1.-max(dot(N,V),0.),2.5)*.5;}
  else if(uMat==30){vec2 ha=vec2(clamp(vT.x,.002,.998)*.5,vT.y),qx=dFdx(ha),qy=dFdy(ha);vec3 q=textureGrad(uBody,ha,qx,qy).rgb,q2=textureGrad(uBody,ha+vec2(.5,0.),qx,qy).rgb;float sd=q.r*2.;float ks=q2.r,kt=q2.g,kr=q2.b,kn=q.g;float cloth=ks+kt+kr;
   /* the neck inside the open collar was painted like the shirt: it is skin */{float nk=smoothstep(1.376,1.386,B.y)*smoothstep(.094,.084,abs(B.x))*smoothstep(-.03,-.01,B.z)*ks;ks-=nk;kn=max(kn,nk);sd=mix(sd,.93,nk);}
-  vec3 raw=pow(vec3(sd),vec3(2.2))*vec3(.92,.89,.83);a=mix(raw,uKit[0],ks);a=mix(a,uKit[1],kt);a=mix(a,uKit[4],kr);a=mix(a,uKit[3],kn);a*=mix(1.,pow(clamp(sd,.4,1.5),1.6),min(1.,cloth+kn));
+  vec3 raw=pow(vec3(sd),vec3(2.2))*vec3(.92,.89,.83);a=mix(raw,uKit[0],ks);
+  /* the match kit: dark shoulders and sleeves over a bright body, a fine gold line between them, a dark panel down each side, and a double stripe on the trousers */
+  float xx=abs(B.x),yk=B.y-(1.222+.20*xx),wd=.0022+fwidth(yk);vec3 dk=uKit[1]*1.5,gd=vec3(.86,.50,.09);float sl=smoothstep(.172,.176,xx),up=max(smoothstep(-wd,wd,yk),sl);
+  a=mix(a,mix(dk,dk*.72,smoothstep(1.24,1.34,B.y)*(1.-sl)),up*ks);a=mix(a,gd,(1.-smoothstep(.0055,.0055+wd,abs(yk)))*(1.-sl)*ks);
+  float pn=xx-(.118+.030*smoothstep(1.02,1.20,B.y));a=mix(a,dk,smoothstep(-.002,.002,pn)*(1.-up)*ks);a=mix(a,gd,(1.-smoothstep(.0028,.005,abs(pn)))*(1.-up)*ks);
+  a=mix(a,uKit[1]*1.25,kt);float sx=abs(B.z+.005);a=mix(a,uKit[0],smoothstep(.024,.022,sx)*step(.09,xx)*kt);a=mix(a,gd,smoothstep(.0045,.003,abs(sx-.028))*step(.09,xx)*kt);a=mix(a,uKit[4],kr);a=mix(a,uKit[3],kn);a*=mix(1.,pow(clamp(sd,.4,1.5),1.6),min(1.,cloth+kn));
   float ax=abs(B.x);if(uBack>0.&&ax<.17){vec2 u=vec2(.5+(B.z<0.?-B.x:B.x)*uMir/.34,(1.36-B.y)/.34);a=mix(a,uKit[4],texture(uShirt,vec2(u.x*.5+(B.z<0.?0.:.5),u.y)).a*ks);}
-  N=bump(N,vW,texture(uNoise,B.xy*60.).g*.10+weave(B),.0006*cloth);r=mix(.62,.78,cloth);r=mix(r,.5,kn);w=mix(.05,.3,kn);vec3 V=normalize(uEye-vW);extra=a*pow(1.-max(dot(N,V),0.),3.)*.35*cloth;}
+  N=bump(N,vW,texture(uNoise,B.xy*60.).g*.10+weave(B),.0006*cloth);r=mix(.62,.78,cloth);r=mix(r,.5,kn);w=mix(.05,.3,kn);vec3 V=normalize(uEye-vW);extra=(a*.9+.05)*pow(1.-max(dot(N,V),0.),2.6)*1.15*cloth;}
  else if(uMat>=20){int k=uMat==20?int(vM+.5):uMat-10;float n=texture(uNoise,B.xy*30.).r;const vec3 HF=vec3(0.,1.505,.085);
   if(k==0){vec3 h=B-HF;vec2 uv=vec2(.5+h.x/.35,(408.-h.y/.00035)/1000.);vec3 f=pow(texture(uFace2,uv).rgb/vec3(.784,.588,.478),vec3(2.2));if(uPhoto<.5)f=lids(f*vec3(.586,.311,.197),uFace2,h.xy,uv,2.2)/vec3(.586,.311,.197);f=mix(vec3(1.),f,smoothstep(-.075,-.03,h.z));f*=1.-uBeard*.72*smoothstep(-.030,-.048,h.y)*smoothstep(-.115,-.095,h.y)*smoothstep(-.09,-.06,h.z)*smoothstep(.018,.030,length((h.xy-vec2(0.,-.062))*vec2(.62,1.4)))*(.7+.5*n);a=uKit[3]*f;if(uPhoto>.5){vec3 q=lids(pow(texture(uFace2,uv).rgb,vec3(2.2)),uFace2,h.xy,uv,2.2);N=normalize(mix(N,normalize(vS),.80*smoothstep(-.075,-.025,h.z)));a=mix(uKit[3],q,smoothstep(-.075,-.025,h.z)*smoothstep(-.155,-.10,h.y));a=mix(a,vec3(.010,.008,.007)*uHC,smoothstep(.0585,.0635,abs(h.x))*smoothstep(-.02,.01,h.y)*step(.5,uHm)*step(uHm,1.5));if(uHm<.5)a=mix(a,uKit[3],max(buzz(h),smoothstep(.028,.05,h.y)));if(uHm>1.5)a=mix(a,mix(vec3(.010,.008,.007)*uHC,uKit[3],.22+.25*n),buzz(h));}r=uPhoto>.5?.82:.5;w=.5;}
   else if(k==1){if(uHm<.5||uHm>1.5)discard;a=vec3(.010,.008,.007)*uHC*(.5+1.1*n);r=.55;N=bump(N,vW,texture(uNoise,B.xy*vec2(50.,9.)).r,.0016);}
@@ -263,7 +268,7 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
  col+=g*pow(1.-max(V.y,0.),4.)*.30*(1.-pit);
  col*=menSh(p);
  col*=1.-uBlob.w*exp(-dot(p-uBlob.xy,p-uBlob.xy)*uBlob.z);
- if(uMark.w>0.){vec2 m=(p-uMark.xy)*vec2(1.,.55)/(1.22*(1.+uMark.z));float d=length(m);float edge=max(ln(d-.20,.050),smoothstep(.095,.075,d)),ring=max(max(ln(d-.20,.030),smoothstep(.070,.050,d)),ln(d-.20*fract(uT*1.3),.012)*.7);float w8=min(1.,uMark.w*1.6);col=mix(col,vec3(1.5),clamp(edge,0.,1.)*w8*.85);col=mix(col,uV==5?vec3(.80,.004,.018):vec3(1.35,.012,.02),clamp(ring,0.,1.)*w8);}
+ if(uMark.w>0.){/* the low camera sees a far mark small and flat, so it grows with the distance */vec2 m=(p-uMark.xy)*vec2(1.,.46)/(1.22*(1.+uMark.z)*(1.+.055*max(0.,distance(uEye.xz,uMark.xy)-6.)));float d=length(m);float edge=max(ln(d-.20,.050),smoothstep(.095,.075,d)),ring=max(max(ln(d-.20,.030),smoothstep(.070,.050,d)),ln(d-.20*fract(uT*1.3),.012)*.7);float w8=min(1.,uMark.w*1.6);col=mix(col,vec3(1.5),clamp(edge,0.,1.)*w8*.85);col=mix(col,uV==5?vec3(.80,.004,.018):vec3(1.35,.012,.02),clamp(ring,0.,1.)*w8);}
  col=mix(col,fc,1.-exp(-dist*fg));
  col+=sky(vec3(0.,.25,1.))*pow(1.-max(V.y,0.),3.)*uWet*.22;
  o=vec4(col,1.);}`;
@@ -346,4 +351,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
-//@0.40.2
+//@0.41.0

@@ -20,7 +20,7 @@ const faceReady=new Promise(r=>{FACEIMG.onload=()=>{TF=tex(0,0,FACEIMG,{mip:1});
 const FACE2IMG=new Image();let TF2=tex(1,1,new Uint8Array([200,150,122,255])),TS2=tex(1,1,new Uint8Array(4)),TCR=null;
 const face2Ready=new Promise(r=>{FACE2IMG.onload=()=>{TF2=tex(0,0,FACE2IMG,{mip:1});r()};FACE2IMG.onerror=r;FACE2IMG.src=FACE2});
 function shirt(name,num,other){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';
-  let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(name).width>330);x.fillText(name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(num,256,385);
+  let f=104;do{x.font=`800 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(name).width>330);x.fillText(name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(num,256,385);
   x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(num,652,215);if(other){TS2=tex(0,0,c,{mip:1});return}gl.deleteTexture(TS);TS=tex(0,0,c,{mip:1})}
 function led(){const c=document.createElement('canvas');c.width=2048;c.height=64;const x=c.getContext('2d');const it=[['#a3220f','#fff4dc','POWER PLAY'],['#101c4e','#ffd9a0','NIGHT NETS CRICKET'],['#fff1d6','#a3220f','HIT IT CLEAN'],['#0c5a4a','#e8fff2','LIVE UNDER THE LIGHTS']];let p=0;const w=[390,620,410,628];
   it.forEach((t,i)=>{x.fillStyle=t[0];x.fillRect(p,0,w[i],64);x.fillStyle=t[1];x.font='800 50px "Saira Condensed",Impact,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(t[2],p+w[i]/2,35);p+=w[i]});TL=tex(0,0,c,{rep:1,mip:1})}
@@ -190,7 +190,7 @@ const spB=gl.createBuffer(),spA=gl.createVertexArray();gl.bindVertexArray(spA);g
 const use=(p,VP,eye)=>{gl.useProgram(p.p);const u=p.u;if(u.uVP)gl.uniformMatrix4fv(u.uVP,false,VP);if(u.uEye)gl.uniform3fv(u.uEye,eye);if(u.uLVP)gl.uniformMatrix4fv(u.uLVP,false,LVP);if(u.uShadow)bindT(u.uShadow,0,shT);if(u.uNoise)bindT(u.uNoise,1,TN);if(u.uDark)gl.uniform1f(u.uDark,S.dark||0);if(u.uT)gl.uniform1f(u.uT,S.t);if(u.uV)gl.uniform1i(u.uV,S.v);if(u.uWet)gl.uniform1f(u.uWet,S.wet||0);if(u.uSno)gl.uniform1f(u.uSno,S.snow||0);if(u.uWnd)gl.uniform2f(u.uWnd,S.wind||0,S.t%1000);return u};
 // ---------- whoever is batting: face, skin, shirt, hair and build all come from the player
 const SKIN0=[.44,.215,.150],shirtTex=new Map();
-function playerShirt(P){const k=P.name+'|'+P.num;let t=shirtTex.get(k);if(!t){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(P.name).width>330);x.fillText(P.name,256,150);x.font='800 270px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,256,385);x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,652,215);
+function playerShirt(P){const k=P.name+'|'+P.num;let t=shirtTex.get(k);if(!t){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';let f=92;do{x.font=`700 ${f}px "Saira Condensed",Impact,sans-serif`;f-=4}while(x.measureText(P.name).width>400);x.fillText(P.name,256,158);x.font='800 318px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,256,432);x.font='800 74px "Saira Condensed",Impact,sans-serif';x.fillText(P.num,652,215);
     t=tex(0,0,c,{mip:1});shirtTex.set(k,t);if(shirtTex.size>5){const o=shirtTex.keys().next().value;gl.deleteTexture(shirtTex.get(o));shirtTex.delete(o)}}return t}
 function playerFace(P){if(P.star)return TF;if(P.tex)return P.tex;if(P.cv){P.tex=tex(0,0,P.cv,{mip:1});return P.tex}return TF}
 const NAINY={name:'RIYA MEHTA',num:'26',sex:'she',hair:'curls',star:1,wear:'shades',skin:SKIN0};
@@ -265,4 +265,4 @@ function render(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.40.2
+//@0.41.0
