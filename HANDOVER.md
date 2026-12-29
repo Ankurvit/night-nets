@@ -136,16 +136,9 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 10:40
 
 A new `pBowl()` in `game.js`, made of keys over time (`KEYS`, `BKEY`), with planted feet that do not slide (`BSPD`, `BDIST`). The movement of the bowler over the ground is the same as before, so the simulation does not change. Not yet done: tests, left-arm bowlers, spinners, over and round the wicket, the bodies of women, and the ball in the hand seen from the batter's camera. The same way of working is planned for batters and fielders. Meshy has no cricket movements in its library.
 
-### `unfinished/sleek-look.patch` (already part of 0.41.0, kept only as a record)
+### `unfinished/confidence-meter.patch` (0.43, against 0.42.0)
 
-Made against 0.40.0. It has been tried against 0.40.2 with `patch -p1 --dry-run` and fits. It contains:
-
-- `engine.js`: a two-tone kit drawn in the shader for the sculpted bodies. Dark shoulders and sleeves, a fine gold line, dark side panels, a double stripe on the trousers, a stronger edge of light round the player
-- `world.js`: bigger name and number on the back
-- `game.js`: the batting camera is lower and closer (the line that sets `ce`, `cc` and `cf`)
-- `index.html`: the small map, the tip and the sound buttons fade while the ball is on its way
-
-**No helmet:** the owner said so. It must be our own design: he showed a screenshot of another cricket game as a feeling, not as something to copy.
+Complete with tests, waiting for the full check. `conf.js` holds everything: what changes confidence (`after`), what it does (`win`, `power`, `edge`, `pace`, `bend`, `wild`, `meter`), the talks, the bars. The numbers live in `G.cf` and are saved with the match. On two phones the bowling phone sends its numbers with every ball (`cf` in the message `ball`) and the other phone takes them over (`obey`). `PV` is 24. Apply with `patch -p1`.
 
 ### More grip in close finishes (asked for on 28 December)
 
