@@ -1050,3 +1050,8 @@ Working folder g_0452/t0452. 4,980 new lines (29 newly recorded sets plus Hindi 
 ### 30 December, 00:28: 0.45.5 is LIVE (main 2ba2f8e). STOPPED ON PURPOSE until Saturday 2 January, ordered by the owner
 All 27 match jobs passed. Two tests of the suite failed: the_timing_meter_can_be_seen (once on GitHub, 3 of 3 passes locally, looks like timing of the test machine) and fielders_pick_the_ball_up_at_once. The second is a real but rare fault that 0.45.4 has too: in 1 to 3 of 660 hits a fielder stands next to a slow ball hit to about -156 degrees and does not pick it up. FIRST THING on Saturday: fix that. Then the private artifact (still 0.45.0), then 0.46 Test match.
 41 of the 4,980 new lines had a low score in the automatic placing (el/v46/report.json): listen to them if the owner reports a cut line.
+
+### 30 December, 0.45.6 (ordered 00:52, "Do it as 45.6"), in the full check
+New file mate.js (AU): on the same team, while both bowl, one phone asks and the other agrees; then the phone whose over it is makes the ball up by itself (MATCH.autoBall) and MP.steps runs three times as fast. Skip to the end: the phone whose over it is sends n, seed and bowler, and both run MATCH.simulate(G.max, seeded(seed,3)). PV is 26. #aub holds the buttons, Pause has them too.
+Team page: yellow button #myb "Your batter: photo, name and look" opens the editor straight away (TEAM.edit(i,true)). With One batter the name is now saved. Fielders run 7.8 instead of 6.6 m/s to a dying ball more than 9 m away: that was the failing fielder test.
+New tests: friends_autoplay_the_other_innings, friends_skip_to_the_end_and_see_the_same_score, your_photo_name_and_look_are_easy_to_find.
