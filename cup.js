@@ -21,8 +21,9 @@ const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=docu
   // the next match: its story, then the toss
   function go(){const C=LIST[cur],s=st();if(s.out||s.won)return;const i=store('nn_inn');if(i&&i.mt&&i.mt.cup&&i.mt.cup.k==cur&&i.mt.cup.n==s.n&&(i.balls>0||i.mt.inn==2)){shut();dress();el('rs').onclick();return}s.base=s.base||G.diff;save();shut();dress();film(C.tales[s.n],()=>{CUP.live={k:cur,n:s.n};G.mt=null;G.st='menu';document.body.className='menu';MATCH.toss()})}
   // MATCH.begin asks what it is part of, and the match carries that until it is over, through an innings break, a super over and a closed page
+  const nerve=()=>{const c=G.mt&&G.mt.cup;return c&&!G.mp&&S_[c.k]?S_[c.k].nerve||null:null};
   const tag=()=>{const l=CUP.live;CUP.live=null;return l?{cup:l,vs:LIST[l.k].G[l.n].vs}:{}};
-  function done(win,line){const c=G.mt&&G.mt.cup;if(!c||!LIST[c.k]||G.mp)return null;cur=c.k;const C=LIST[cur],s=st();if(c.n!=s.n||s.out||s.won)return null;const g=C.G[c.n];s.res.push({w:win?1:0,l:line});s.n++;
+  function done(win,line){const c=G.mt&&G.mt.cup;if(!c||!LIST[c.k]||G.mp)return null;cur=c.k;const C=LIST[cur],s=st();if(c.n!=s.n||s.out||s.won)return null;const g=C.G[c.n];s.res.push({w:win?1:0,l:line});s.n++;s.nerve=CONF.carry();
     if(!win&&(g.ko||lives(s)>1))s.out=1;else if(s.n==C.G.length){s.won=1;s.cups=(s.cups||0)+1;s.day=new Date().toISOString().slice(0,10)}save();const x=el('cpn');x.hidden=false;x.textContent=s.won?'Collect the cooker':s.out?'See what happens at home':'Back to the tournament';return{title:s.won?'Champions!':s.out?'You are out':win?g.r+' won':g.r+' lost'}}
   function after(){el('cpn').hidden=true;const s=st(),C=LIST[cur],k=s.won?C.won:s.out?C.lost:null,home=()=>{el('quit').onclick();undress();open()};if(k&&TALE.FILMS[k]&&!s.seen.includes(k)){const keepMt=G.mt;G.mt=null;document.body.className='play';film(k,home);G.mt=null}else home()}
   const again=()=>{const c=st().cups||0,h=st().hist||[];S_[cur]={n:0,res:[],out:0,won:0,seen:[],cups:c,hist:h};const i=store('nn_inn');if(i&&i.mt&&i.mt.cup)store('nn_inn',null);save();ui()};
@@ -41,5 +42,5 @@ const CUP=(()=>{const el=i=>document.getElementById(i),mk=(t,x,c)=>{const e=docu
   const shut=()=>{el('cup').hidden=true;ask=0};
   function init(){S_=store('nn_cup')||{};el('cpb').onclick=begin;el('cpx').onclick=()=>{shut();list(1)};el('tnb').onclick=()=>list(1);el('cu1').onclick=()=>list(0);SOON.forEach(([t,s])=>{const b=mk('button',null,'tr');b.disabled=true;b.append(mk('b',t),mk('span',s),mk('small','Coming soon'));el('cu2').append(b)});el('cpg').onclick=go;el('cpn').onclick=after;el('cpa').onclick=()=>{const s=st();if(s.out||s.won||ask){ask=0;again();begin()}else{ask=1;ui()}};
     const show=k=>{shut();dress();film.again=1;document.body.className='play';film(k,()=>{el('quit').onclick();undress();open()})};el('cpi').onclick=()=>show(LIST[cur].tales[0]);el('cpr').onclick=()=>{const L=st().seen.filter(k=>k!=LIST[cur].tales[0]);show(L[L.length-1])};addEventListener('keydown',e=>{if(e.key=='Escape'&&!el('cup').hidden){e.preventDefault();shut();list(1)}else if(e.key=='Escape'&&!el('cu0').hidden){e.preventDefault();list(0)}});ui()}
-  return{LIST,live:null,init,go,done,after,tag,open,shut,ui,again,begin,leave,list,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
-//@0.42.0
+  return{nerve,LIST,live:null,init,go,done,after,tag,open,shut,ui,again,begin,leave,list,dress,undress,st,get cur(){return cur},get kept(){return keep}}})();
+//@0.43.0

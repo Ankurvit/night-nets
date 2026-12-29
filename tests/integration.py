@@ -214,6 +214,46 @@ def close_finishes_grip(t): # 0.41, asked for by the owner: no stories in a tigh
       put(60,52,25);const a={who:0,chat:true,k:'live'},z={who:1};let m=0,q=0;for(let i=0;i<400;i++)m+=HUMAN.over('serious',a,z)>0;put(90,20,25);for(let i=0;i<400;i++)q+=HUMAN.over('serious',a,z)>0;o.over=[m,q];
       G.st='run';D.t=-.5;S.t=1e6;crowdG={gain:{v:0,setTargetAtTime(v){this.v=v},cancelScheduledValues(){}}};crowdF={frequency:{setTargetAtTime(){},cancelScheduledValues(){}}};AC={currentTime:0};document.body.className='play';roarEnd=0;put(60,52,25);bed();const hush=crowdG.gain.v;D.t=9;G.st='field';S.t+=9;bed();o.crowd=[hush,crowdG.gain.v];return o}""");print('   ',r)
     check(r['close'][0] and not r['gone'] and not r['easy'] and not r['early'],f'it does not know a close match {r}');check(len([x for x in r['last'] if x])>=5 and 'need' in r['last'],f'they do not say what is needed before the balls of the last over {r["last"]}');check(r['react'][0]>1.5*r['react'][1],r['react']);check(r['over'][0]==400 and r['over'][1]<200,r['over']);check(r['crowd'][0]*4<r['crowd'][1],r['crowd'])
+CF="""TEAM.on=true;TEAM.sync();G.ov=5;VN.use(0);RAIN.sky='sunny';MATCH.begin('bat',true);run(.5);const b0=()=>({b:{},o:{},d:0,m:0,ub:0,uo:0,f:null,fo:-1,lb:null}),fresh=()=>{G.cf=b0();G.mile=0;G.mode='set';D.kmh=120;D.pz=3},hit=(h,x)=>Object.assign({k:'drive',hit:h},x||{});"""
+@test
+def confidence_goes_up_and_down_for_the_right_reasons(t): # 0.43
+    g=t.page(2);r=g.evaluate("()=>{"+CF+"""const o={},one=(n,f)=>{fresh();f();o[n]=[CONF.bat(),CONF.bowl()]};for(const p of G.ro)p.rb=3;
+      one('start',()=>{});one('single',()=>{W=hit(3);CONF.after(1,'1 RUN',0)});one('six',()=>{W=hit(3);CONF.after(6,'SIX',0)});one('dot',()=>{W=hit(3);CONF.after(0,'No run',0)});one('dots',()=>{for(let i=0;i<3;i++){W=hit(3);CONF.after(0,'No run',0)}});
+      one('beaten',()=>{W=hit(0);CONF.after(0,'BEATEN',0)});one('left',()=>{W=null;CONF.after(0,'LEFT ALONE',0)});one('edge',()=>{W=hit(1,{edge:1});CONF.after(0,'No run',0)});one('mistimed',()=>{W=hit(1);CONF.after(1,'1 RUN',0);CONF.after(1,'1 RUN',0)});one('mistimed3',()=>{W=hit(1);for(let i=0;i<3;i++)CONF.after(1,'1 RUN',0)});
+      one('close',()=>{W=null;CONF.after(0,'NOT OUT',0)});one('drop',()=>{W=hit(2);CONF.dropped();CONF.after(0,'No run',0)});one('fast',()=>{D.kmh=145;W=hit(3);CONF.after(0,'No run',0)});one('bouncer',()=>{D.pz=8.6;W=hit(3);CONF.after(0,'No run',0)});one('wide',()=>CONF.wide());
+      one('out',()=>{W=hit(0);CONF.after('W','BOWLED',0)});one('runout',()=>{W=hit(3);CONF.after('W','RUN OUT',1)});
+      const p=G.ro[G.on[0]];fresh();p.rb=5;W=hit(1,{edge:1});CONF.after(0,'x',0);o.star=CONF.bat();fresh();p.rb=1;CONF.after(0,'x',0);o.tail=CONF.bat();fresh();for(let i=0;i<60;i++){W=hit(3);CONF.after(6,'SIX',0)}o.top=[CONF.bat(),CONF.bowl()];return o}""");print('   ',r)
+    b=lambda k:r[k][0];o=lambda k:r[k][1];check(r['start']==[0,0],r['start']);check(b('single')>0 and b('six')>b('single') and o('six')<o('single')<=0,'runs do not help the batter');check(b('dot')==0 and o('dot')>0 and b('dots')<0,'dot balls');check(b('beaten')<0 and b('left')==0,'playing and missing');check(b('edge')<b('beaten') and o('edge')>0,'an edge');check(b('mistimed3')<b('mistimed'),'mistimed shots');check(all(b(k)<0 for k in('close','drop','fast','bouncer')),r);check(o('wide')<0 and o('drop')<o('dot'),'the bowler');check(o('out')>.2 and o('runout')<.1,'a wicket');check(r['tail']<r['star']<0,'stars do not keep calm');check(r['top']==[1,-1],r['top'])
+@test
+def confidence_changes_the_game_by_fifteen_percent_at_most(t): # 0.43: power, clean hits, edges, pace, accuracy and movement, and nothing else
+    g=t.page(2);r=g.evaluate("()=>{"+CF+"""const o={};for(const c of[-1,0,1]){fresh();CONF.set(c,c);const d=DF();o[c]={win:d.win,run:d.run,fld:d.fld,ts:d.ts,power:CONF.power(),edge:CONF.edge(),pace:CONF.pace(),bend:CONF.bend(),wild:CONF.wild(),meter:CONF.meter(),cocky:CONF.cocky()};
+      let k=0,b=0,l=0;for(let i=0;i<3000;i++){const z=CONF.ball({lk:'good',mk:'none',kmh:130,pz:6,ln:0,bend:1},random);k+=z.kmh/3000;b+=z.bend/3000;l+=z.lk=='good'?0:1/3000}o[c].ball=[k,b,l]}G.mode='nets';CONF.set(1,1);o.nets=[DF().win,CONF.win()];return o}""");lo,mid,hi=r['-1'],r['0'],r['1'];print('   ',lo,hi)
+    near=lambda a,b:abs(a-b)<.006;check(near(hi['win']/mid['win'],1.15) and near(lo['win']/mid['win'],.85),'clean hits');check(all(lo[k]==mid[k]==hi[k] for k in('run','fld','ts')),'it changes the running, the fielders or the time');check(all(near(mid[k],1) and abs(hi[k]-1)<=.151 and abs(lo[k]-1)<=.151 for k in('power','edge','pace','bend','wild','meter')),'more than fifteen percent');check(hi['power']>1>hi['edge'] and hi['wild']<1<hi['bend'],'the wrong way round');check(hi['ball'][0]>mid['ball'][0]>lo['ball'][0] and lo['ball'][2]>.12 and hi['ball'][2]<.02,'the bowler of the computer');check(hi['cocky'] and not mid['cocky'],'too sure of himself');check(r['nets'][1]==1,'it counts in the nets')
+@test
+def a_talk_helps_once_an_innings(t): # 0.43: a button when it is needed, a short scene, and only once. The computer's pair does it by the same rule
+    g=t.page(2);r=g.evaluate("()=>{CM.st.on=false;"+CF+"""const o={},see=()=>{for(let i=0;i<8;i++)step(1/60);return!$('ctk').hidden},wait=()=>{let n=0;while(!(G.st=='run'&&D.t<-.95)&&n++<900)step(1/60)};
+      for(const side of['bat','bowl']){MATCH.begin(side,true);G.open=false;run(.5);G.hold=false;const me=x=>side=='bat'?CONF.set(x,0):CONF.set(0,x),v=()=>side=='bat'?CONF.bat():CONF.bowl();me(.1);const q=[see()];me(-.6);q.push(see());$('ctk').click();q.push(G.st,+v().toFixed(2));let n=0;while(G.st=='scene'&&n++<600)step(1/60);q.push(G.st,document.body.dataset.talk||'');me(-.8);q.push(see(),CONF.talk());o[side]=q}
+      MATCH.begin('bat',true);run(.3);G.balls=8;newBall();CONF.set(0,-.7);newBall();o.theirs=[CONF.bowl()>0,G.cf.uo];CONF.set(0,-.7);newBall();o.again=CONF.bowl();return o}""");print('   ',r)
+    for s in('bat','bowl'):check(r[s]==[False,True,'scene',.05,'run','',False,False],f'{s}: {r[s]}')
+    check(r['theirs']==[True,1] and r['again']<-.5,'the computer talks as often as it likes')
+@test
+def confidence_is_saved_and_lasts_for_the_match(t): # 0.43: a closed page, the second innings, a new match and a tournament
+    g=t.page(2);r=g.evaluate("()=>{CM.st.on=false;"+CF+"""const o={};G.balls=7;setBowler(bowlerAt());CONF.set(-.44,.33);save();const s=JSON.parse(JSON.stringify(store('nn_inn')));G.cf=null;start(s.mode,s);o.back=[CONF.bat(),CONF.bowl()];const me=G.ro[G.on[0]].name;
+      G.cf.b={[me]:.5};G.cf.ub=1;G.mt.inn=2;CONF.start(null,true);o.second=[G.cf.b[me],G.cf.ub];CONF.start(null,false);o.fresh=Object.keys(G.cf.b).length;delete s.cf;start(s.mode,s);o.old=[CONF.bat(),CONF.bowl()];
+      G.cf={...b0(),b:{[me]:.8,'VIVAAN SOOD':.9}};const c=CONF.carry();o.carry=c.b;return o}""");print('   ',r)
+    check(r['back']==[-.44,.33],r['back']);check(r['second']==[.5,0],'the second innings');check(r['fresh']==0 and r['old']==[0,0],r);check(list(r['carry'].values())==[.48],f'into the next match of a tournament {r["carry"]}')
+@test
+def two_phones_share_one_confidence(t): # 0.43: the numbers travel with the ball, and so does a wish for a talk
+    g=t.page(2);r=g.evaluate("()=>{CM.st.on=false;"+CF+"""const o={};G.mp=true;G.co=null;G.side='bowl';fresh();const k=CONF.key();CONF.set(-.6,.2);CONF.ask();const a=CONF.give();o.sent=a;o.twice=(CONF.ask(),CONF.set(-.6,.2),CONF.give()[0]);G.cf=b0();CONF.obey(a);o.got=[CONF.bat(),CONF.bowl(),G.cf.ub];for(const x of[null,[1,2],['a',0,0,0,0,0],[9,-9,0,0,0,0],{length:6}])CONF.obey(x);o.bad=[CONF.bat(),CONF.bowl()];G.mp=false;return o}""");print('   ',r)
+    check(r['sent'][0]==.05 and r['sent'][2]==1 and r['twice']==-.6,'a wish for a talk');check(r['got']==[.05,.2,1],r['got']);check(r['bad']==[1,-1],'numbers out of range')
+@test
+def the_two_bars_fit_on_every_screen(t): # 0.43
+    for w,h in((390,740),(320,568),(844,390),(667,375)):
+        g=t.page(2,w=w,h=h) if 'w' in t.page.__code__.co_varnames else t.page(2);g.set_viewport_size({'width':w,'height':h})
+        for side in('bat','bowl'):
+            r=g.evaluate("""side=>{CM.st.on=false;MATCH.begin(side,true);G.open=false;run(.6);G.hold=false;$('gd').hidden=true;CONF.set(-.6,-.6);for(let i=0;i<8;i++)step(1/60);const R=i=>{const e=$(i);if(!e||e.hidden)return null;const q=e.getBoundingClientRect();return q.width?[q.left,q.top,q.right,q.bottom]:null};return{b:R('cfm'),t:R('ctk'),o:['top','com2','pau','side','rad','shot','bwl'].map(i=>[i,R(i)]),a:[$('cfb').getAttribute('aria-label'),$('cfo').getAttribute('aria-label')]}}""",side)
+            hits=[(n,i) for n in('b','t') for i,q in r['o'] if q and r[n] and min(q[2],r[n][2])-max(q[0],r[n][0])>1 and min(q[3],r[n][3])-max(q[1],r[n][1])>1];check(r['b'] and r['b'][0]>=0 and r['b'][2]<=w and not hits,f'{w}x{h} {side}: on top of {hits} {r["b"]} {r["t"]}');check('low' in r['a'][0],r['a'])
+        t.close()
 FINS=('pre','four','six','out','dot','run','drop','last','win','hold','tie','home')
 @test
 def the_close_finish_recordings_are_all_there(t): # 0.42: twelve moments, two exchanges, both voices, six styles, five languages = 1,440 lines

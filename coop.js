@@ -32,7 +32,7 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   function again(e,r){if(relay>2||short(1-e).d<=0)return false;relay++;B.end=1-e;B.held=r.i+1;r.st='hold';r.t=0;r.aim=[0,1,B.end?18.9:-1.22];return true}
   // ---------- the computer's bowler. The striker's phone makes the ball up and sends it
   function ball(){G.rnd=wayRound(bowlerAt());const b=plan1(bowlerAt(),random),k=b.mk,v=b.kmh/3.6,[ax,sm]=MATCH.shape(k,b.pz,v).map(q=>q*G.H),ln=b.ln*G.H;let px=ln;for(let i=0;i<3;i++){const d=sim(v,px,b.pz,ax,sm);px+=(ln-at(d,tz(d,.4))[0])*(MR[2]-b.pz)/(MR[2]-.4)}
-    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal',rw:G.rnd}}
+    return{i:MP.id(),px:clamp(px,-1.6,1.6),pz:b.pz,kmh:b.kmh,k,q:2,seed:floor(random()*1e9),bwl:0,fld:'normal',rw:G.rnd,bd:+CONF.bend().toFixed(2),cf:CONF.give()}}
   let wait0=0;function tick(dt){if(!on()||!G.aim)return;wait0+=dt;if(striker()&&MP.peerReady()&&wait0>.8){const b=ball();MP.send('ball',b);MATCH.deliver(b)}}
   function ready(){wait0=0;el('wt').textContent=striker()?'You are on strike':'You are at the other end. '+MP.name+' is on strike'}
   // ---------- picking the next batter: 15 seconds for whoever got out, then 15 for the partner, then the next name on the list
@@ -64,4 +64,4 @@ const CO=(()=>{const el=i=>document.getElementById(i),run0=()=>({on:false,s:0,di
   // the friend has gone: whatever was being decided is decided here
   function drop(){clearInterval(tm);el('pk').hidden=true;const p=pk;pk=null;got=null;return!!p}
   const settle0=()=>{const i=pk.opts[0];settle(i)};return{me,settle0,asks,free,take,clear,face5,on,home,reset,short,act,press,ask,ui,running,again,tick,ready,pick,place,heard,start,drop,striker,letter,any,get got(){return got},get A(){return A},get P(){return P},get picking(){return pk}}})();
-//@0.42.0
+//@0.43.0

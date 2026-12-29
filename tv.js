@@ -25,4 +25,4 @@ const BOOM=(()=>{let tm=0;const el=()=>document.getElementById('mm'),SET=t=>{con
       if(r>=6&&S.v!=5&&B){const n=TIER>1?10:26,d=nrm([B.p[0],0,B.p[2]-CZ]);for(let i=0;i<(TIER>1?2:4);i++)setTimeout(()=>{if(G.st=='menu'||G.pause||document.hidden)return;const a=Math.atan2(d[0],d[2])+(i-1.5)*.16;spark([Math.sin(a)*92,27+Math.random()*9,CZ+Math.cos(a)*92],n,COL[i%4],9,1.5,.42);tone(140,.10,.35,60,'triangle')},180+i*260)}
       return' bm'},
     kick(dt){const k=S.kick||0;if(k<=.004){S.kick=0;return null}S.kick=k*Math.exp(-dt*7);const t=S.t*60;return[Math.sin(t*1.7)*.05*k,Math.sin(t*2.3+1)*.06*k,0]}}})();
-//@0.42.0
+//@0.43.0

@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.43.0 (2026-12-29)
+
+**Confidence**
+
+- Two small bars under the score show how sure of themselves the batter and the bowler are. Everybody starts in the middle.
+- A confident batter hits harder and cleaner and edges less. A confident bowler is quicker and more accurate, with more movement and fewer wides. It is about 15 percent each way at most.
+- Three dot balls in a row, a dropped catch, a close leg before, edges, mistimed shots, playing and missing, and very fast or short balls shake a batter. Easy singles bring him back.
+- Stars stay calm and recover quickly. Tail-enders lose their nerve.
+- Once an innings your partner comes down the pitch for a talk, and once an innings the captain talks to the bowler. A yellow button appears when somebody needs it.
+- A new field and a rest help a bowler, and right at the top a batter can get a little too sure of himself.
+- It lasts for the match. In a tournament your team takes some of it into the next one. The computer plays by the same rules.
+
 ## 0.42.0 (2026-12-29)
 
 **Close finishes have their own voices**
