@@ -123,12 +123,12 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 This file changes after every release. Always read it from the branch `handover` on GitHub, never from an older copy.
 
-Check `CHANGELOG.md` and the progress page first. This section was true at 12:10 on 29 December 2026 (Indian time) and may have moved on.
+Check `CHANGELOG.md` and the progress page first. This section was true at 13:10 on 29 December 2026 (Indian time) and may have moved on.
 
 | Version | What | State |
 |---|---|---|
-| **0.42.0** | Close finishes with 1,440 recordings of their own (`fin-` keys, `SPOT.fin`) | **Live** since 12:01. `PV` is 23 |
-| **0.43.0** | Confidence meter | On `internet-test`, being checked. `PV` 24 |
+| **0.43.0** | Confidence meter (`conf.js`) | **Live** since 13:06. `PV` is 24 |
+| **0.44.0** | Faces that react, real ground sounds, a sun that goes down | On `internet-test`, being checked. Nothing in the simulation changes |
 | Later | Players who move like people | Only a sample exists: a new bowling action in `unfinished/bowling-action.patch`, made against 0.41.0. He saw the before and after video and said "They look the same to me". **Do not release it as it is.** See section 19 |
 | 0.43 to 0.48 | See section 19 | Not started |
 
@@ -136,9 +136,15 @@ Check `CHANGELOG.md` and the progress page first. This section was true at 12:10
 
 A new `pBowl()` in `game.js`, made of keys over time (`KEYS`, `BKEY`), with planted feet that do not slide (`BSPD`, `BDIST`). The movement of the bowler over the ground is the same as before, so the simulation does not change. Not yet done: tests, left-arm bowlers, spinners, over and round the wicket, the bodies of women, and the ball in the hand seen from the batter's camera. The same way of working is planned for batters and fielders. Meshy has no cricket movements in its library.
 
-### `unfinished/confidence-meter.patch` (0.43, against 0.42.0)
+### Confidence meter (live since 0.43)
 
-Complete with tests, waiting for the full check. `conf.js` holds everything: what changes confidence (`after`), what it does (`win`, `power`, `edge`, `pace`, `bend`, `wild`, `meter`), the talks, the bars. The numbers live in `G.cf` and are saved with the match. On two phones the bowling phone sends its numbers with every ball (`cf` in the message `ball`) and the other phone takes them over (`obey`). `PV` is 24. Apply with `patch -p1`.
+`conf.js` holds everything: what changes confidence (`after`), what it does (`win`, `power`, `edge`, `pace`, `bend`, `wild`, `meter`), the talks, the bars. The numbers live in `G.cf` and are saved with the match. On two phones the bowling phone sends its numbers with every ball (`cf` in the message `ball`) and the other phone takes them over (`obey`).
+
+### `unfinished/faces-sound-light.patch` and `unfinished/sounds/` (0.44, against 0.43.0)
+
+- **Faces:** the uniform `uEx` in the character shader (smile, open mouth, brows). `LIFE.face()` in `living.js` decides what each player shows. `uMo` moves the mouth for Riya's photo
+- **Sound:** `ground.js` plays recordings from `tales/ground.bin`. Without that file the old made-up sounds are heard. `sounds/pack.py` shows how the file was made
+- **Light:** `LIFE.day()` runs from 0 at the first ball to 1 at the last one, by day only. The shader reads it as `uDay`
 
 ### More grip in close finishes (asked for on 28 December)
 
