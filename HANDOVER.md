@@ -1061,3 +1061,6 @@ Whole suite and all matches passed. The fielder fault is fixed. The first check 
 
 ### 30 December, 15:10: 0.45.7 in the full check, NOT released, waits for the owner's yes
 Reported 14:53: a four after a completed single changed the strike. game.js result(): G.odd counted RN.done also for a boundary. Now a four, a six or a ball that does not count sends both back. PV 27. Test a_four_does_not_change_the_strike (fails on 0.45.6, passes on 0.45.7).
+
+### 30 December, 18:23: 0.45.7 is LIVE (main 2935dd1), released on the owner's order. STOPPED ON PURPOSE until Saturday 2 January
+In the check before it, integration (0) was cut off after 23 tests (slow machine, 90 minutes) and the village-team match never started (74 minutes to install webkit). whole_match_village failed once because a level match went to a super over: the test must accept 'You won the super over'. The suite runs again on main: look at it.
