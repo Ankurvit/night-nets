@@ -1058,3 +1058,6 @@ New tests: friends_autoplay_the_other_innings, friends_skip_to_the_end_and_see_t
 
 ### 30 December, 03:39: 0.45.6 is LIVE (main 3009bbf). STOPPED ON PURPOSE until Saturday 2 January
 Whole suite and all matches passed. The fielder fault is fixed. The first check had packed the old game (build_web.py wrote to a test folder); cand.sh and rel.sh now refuse to send a game with another version number. Saturday: the private artifact (still 0.45.0), then 0.46 Test match.
+
+### 30 December, 15:10: 0.45.7 in the full check, NOT released, waits for the owner's yes
+Reported 14:53: a four after a completed single changed the strike. game.js result(): G.odd counted RN.done also for a boundary. Now a four, a six or a ball that does not count sends both back. PV 27. Test a_four_does_not_change_the_strike (fails on 0.45.6, passes on 0.45.7).
