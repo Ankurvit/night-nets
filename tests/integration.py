@@ -137,6 +137,18 @@ def friends_on_the_same_team_see_and_hear_each_other_run(t):
             CO.A.s=.3;CO.A.on=true;CO.P.s=.1;CO.P.on=true;const L=STRIP.where(),s0=(B=B||{t:1,p:[0,0,5],fly:null},STRIP.spare());HEARD.length=0;STRIP.pressed('r');delete performance.now;return[o,L.map(x=>x.x),Number.isFinite(s0),HEARD.length]}""",lead);print('   ',lead,r)
         check(r[0]==[1,1,1,1],f'the friend is not heard {r}');check(abs(r[1][0]-.3)<.01 and abs(r[1][1]-.9)<.01,f'wrong places {r}');check(r[2],'no time left is known');check(r[3]==0,'your own button makes the friend shout');t.close()
 @test
+def a_four_does_not_change_the_strike(t): # 0.45.7, reported by the owner: a single had been run when the ball reached the rope, and then the other batter was on strike. Both go back, and only the end of the over changes ends
+    g=t.page(2,team=True)
+    r=g.evaluate("""()=>{const o=[];VN.use(0);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);for(const[x,done]of[[4,0],[4,1],[4,2],[4,3],[6,0],[6,1],[1,1],[2,2],[3,3],[5,5],[0,0]])for(const last of[0,1]){MATCH.noBoard();G.hold=G.pause=false;G.wk=1;G.balls=24+(last?5:2);G.q=[];G.on=[2,3];G.st='run';newBall();G.st='field';G.aim=false;B={p:[0,.1,60],v:[0,0,0],t:0};RN.done=done;result(x,'t','','');G.q=[];next();o.push([x,done,last,G.on[0]==3])}return o}""")
+    for x,done,last,other in r:check(other==(bool(last)!=(x not in(4,6) and x%2==1)),f"{x} runs, {done} run, {'last ball' if last else 'middle'} of the over: {'the other' if other else 'the same'} batter on strike")
+    # and for real: balls that roll to the rope while the batters run, in every ground with a rope
+    n=0
+    for v in(0,1,3,4):
+        r=g.evaluate("""v=>{const o=[];VN.use(v);RAIN.sky='sunny';G.ov=20;MATCH.begin('bat',true);for(let i=0;i<60;i++){const last=i%2;MATCH.noBoard();G.hold=G.pause=false;G.wk=1;G.balls=24+(last?5:i%5);G.q=[];G.on=[2,3];G.last=null;G.st='run';newBall();home();G.st='run';G.aim=false;const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-170+(i*47)%340,fit:.6+.01*(i*7%30),e:0,hit:1+i%3,t0:T-.1,tc:T,from:pose,loft:false,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};const b0=G.balls;launch();let k=0,shot=0;while(G.balls==b0&&G.st=='field'&&k++<1400){if(k==6||RN.done<3&&!RN.on&&k%9==0)runCall();if(i%3!=2&&RN.done==1&&!shot&&B&&!B.held&&!B.dead&&!B.fly){shot=1;const m=hypot(B.p[0],B.p[2]-CZ)||1;B.v=[B.p[0]/m*45,0,(B.p[2]-CZ)/m*45];B.p[1]=.05}step(1/60)}const d=RN.done,x=G.last;if(G.balls==b0||x=='W'||G.st=='menu')continue;G.q=[];next();o.push([x,d,last,G.on[0]==3])}return o}""",v)
+        f=[x for x in r if x[0]==4 and x[1]%2];n+=len(f);print('    ground',v,len(r),'balls,',len(f),'fours after an odd run',sorted(set((str(x[0]),x[1]) for x in r)))
+        for x,done,last,other in r:check(other==(bool(last)!=(x!=4 and x!=6 and done%2==1 and x>0)),f'ground {v}: {x} runs, {done} run, last ball {last}, other batter {other}')
+    check(n>=3,f'too few fours after a single: {n}')
+@test
 def fielders_pick_the_ball_up_at_once(t): # Ankur, 27 December: a fielder stood next to the ball while the batters ran four
     # balls to every part of every ground, on fast and slow phones. Once a ball has nearly stopped and somebody is beside it, it is in his hands straight away, and no ball is left lying
     g=t.page(2,team=True);bad=[];n=long_=0

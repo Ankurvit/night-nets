@@ -2,6 +2,13 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.7 (2026-12-30)
+
+**The right batter on strike**
+
+- A four or a six no longer changes the strike when the batters had already run. They go back to their own ends, and only the end of the over changes the strike.
+- Playing with a friend? Both phones need this version.
+
 ## 0.45.6 (2026-12-30)
 
 **Autoplay for two friends**
