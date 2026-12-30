@@ -1064,3 +1064,7 @@ Reported 14:53: a four after a completed single changed the strike. game.js resu
 
 ### 30 December, 18:23: 0.45.7 is LIVE (main 2935dd1), released on the owner's order. STOPPED ON PURPOSE until Saturday 2 January
 In the check before it, integration (0) was cut off after 23 tests (slow machine, 90 minutes) and the village-team match never started (74 minutes to install webkit). whole_match_village failed once because a level match went to a super over: the test must accept 'You won the super over'. The suite runs again on main: look at it.
+
+### 30 December, 21:08: 0.45.8 in the full check, NOT released, waits for the owner's yes
+1. Reported 20:33: 'New batter on the way. No pressure at all' in English Serious under pressure. The short lines TAKE[l].quick are shared by all styles and mean the same in all five languages; commentary.js SO now says when the ones that claim something may be spoken. Test what_they_say_about_the_pressure_is_true.
+2. Asked for 20:36: late cut and leg glance, no extra buttons. A swipe that sets off slanting down (112 to 147 degrees) is sp 3: late (off) or glance (leg), poses in world.js, speed from the pace of the ball. Straight down is still the scoop, curved the sweep. PV 28. Test late_cut_and_leg_glance.
