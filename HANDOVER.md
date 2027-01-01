@@ -1076,3 +1076,5 @@ In the check before it, integration (0) was cut off after 23 tests (slow machine
 ### 2 January 04:24: he wants to go to Google Play
 Steps given to him. New personal account: closed test with 12 testers for 14 days in a row before production. Target API 36. Package by PWABuilder from the public link; assetlinks.json must be at the root of ankurvit.github.io (a separate repository of that name, with .nojekyll), with the fingerprint of Google's app signing key and of the upload key. Keep the cussing link out of the store text. To make: privacy page, feature graphic, screenshots, store text. Login was asked for and withdrawn (04:23).
 Diving fielders (0.46.0) are in progress in g_div/t_div, see dive.js.
+
+- **2 January 04:26, brainstorm, not decided:** free game with 2 overs, 1 ground, 1 commentary type; Rs 199 once unlocks everything for life (Google Play Billing through the Digital Goods API, the purchase belongs to the Google account, so no login is needed). **Decided: the cussing version stays out of the store app and out of the pack.** Open: what is free, what the website shows, friends and testers, tastes.
