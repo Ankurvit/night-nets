@@ -119,6 +119,10 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
+- **NEW, 2 January 04:04 (ordered 04:11: start on the future versions):** (1) fielders dive to stop the ball or to take the catch. (2) On the boundary one fielder saves the ball and flicks it to a second one, who throws it in, as Australia do. Planned as 0.46, before the Test match.
+- **2 January 04:05 and 04:09, in 0.45.8:** Android pinch zoom and swipe up (shell.js: touch handlers, full screen on Android in a match, back swipe pauses); the spaceship on Mars after a six (it came last in the queue and every tap removed a scene; now straight after the replay, `keep` 2.7 s, also with few animations). Every build is tested with real Android gestures from now on: android_gestures_stay_in_the_game.
+- **The owner said Yes to releasing 0.45.8** once the check is clean.
+
 - **NEW, 30 December 00:52 (not built, after Saturday 2 January):** two friends on the SAME team in multiplayer: an option to autoplay the opponents' innings, so that they need not bowl it themselves. Proposal: a button at the innings break and in Pause; both phones must agree; the computer bowls for them and both phones get the same balls and scorecard; they can take over again after any over. Tests: same scorecard on both phones, also when one is minimised, one says no, take over in the middle, rain, super over.
 
 **Claude has stopped on purpose at 7:50 pm on 29 December, at about 97 percent of the weekly usage. It goes on when the credits are back on Saturday 2 January. Next step: record the 29 sets of new lines (0.45.3), then the Test match (0.46), then own bowling actions.**
