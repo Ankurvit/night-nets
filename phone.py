@@ -23,8 +23,8 @@ with sync_playwright() as p:
         for i in range(1,11):cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':P(a+(c-a)*i/10)});time.sleep(.02)
         cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});time.sleep(1)
     two(2.5);note('pinch',st());shot('2-pinch')
-    for n,(x0,y0,x1,y1) in {'swipe up in the middle':(W//2,H*.7,W//2,H*.3),'swipe up low down':(W//2,H*.93,W//2,H*.4),'swipe up from the very edge':(W//2,H-3,W//2,H*.4),'swipe down from the top':(W//2,H*.12,W//2,H*.7),'back from the left edge':(2,H//2,W*.6,H//2)}.items():
-        sh(f'input swipe {int(x0)} {int(y0)} {int(x1)} {int(y1)} 160');time.sleep(3);t=top();s=st() if 'chrome' in t else None;note(n,(t,s));shot(n.replace(' ','_'))
+    for n,(x0,y0,x1,y1) in {'swipe up in the middle':(W//2,H*.7,W//2,H*.3),'swipe up low down':(W//2,H*.93,W//2,H*.4),'swipe up from the very edge':(W//2,H-1,W//2,H*.35),'the same again':(W//2,H-1,W//2,H*.35),'swipe down from the top':(W//2,H*.12,W//2,H*.7),'back from the left edge':(0,H//2,W*.6,H//2)}.items():
+        sh(f'input swipe {int(x0)} {int(y0)} {int(x1)} {int(y1)} 220');time.sleep(3);t=top();s=st() if 'chrome' in t else None;note(n,(t,s));shot(n.replace(' ','_'))
         if 'chrome' not in t:sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main');time.sleep(4)
         try:ev("()=>{if(G.pause)document.getElementById('res').click()}");time.sleep(5);sh(f'input tap {W//2} {H//2}');time.sleep(3)
         except Exception as e:note('error',str(e)[:200])
