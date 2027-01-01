@@ -1080,3 +1080,5 @@ Diving fielders (0.46.0) are in progress in g_div/t_div, see dive.js.
 - **2 January 04:26, brainstorm, not decided:** free game with 2 overs, 1 ground, 1 commentary type; Rs 199 once unlocks everything for life (Google Play Billing through the Digital Goods API, the purchase belongs to the Google account, so no login is needed). **Decided: the cussing version stays out of the store app and out of the pack.** Open: what is free, what the website shows, friends and testers, tastes.
 
 - **2 January 04:31:** the website will ask for a code before the game starts; the app needs none. Store only a hash of the code. Invitation links and QR codes must then lead to the store, not to the site. Paid GitHub is not needed (private projects lose the free test machines: one check is about 550 minutes).
+
+- **2 January 04:34:** no code on the website until the app is live in the store. Do not build it before.
