@@ -1072,3 +1072,7 @@ In the check before it, integration (0) was cut off after 23 tests (slow machine
 ### 30 December, 21:08: 0.45.8 in the full check, NOT released, waits for the owner's yes
 1. Reported 20:33: 'New batter on the way. No pressure at all' in English Serious under pressure. The short lines TAKE[l].quick are shared by all styles and mean the same in all five languages; commentary.js SO now says when the ones that claim something may be spoken. Test what_they_say_about_the_pressure_is_true.
 2. Asked for 20:36: late cut and leg glance, no extra buttons. A swipe that sets off slanting down (112 to 147 degrees) is sp 3: late (off) or glance (leg), poses in world.js, speed from the pace of the ball. Straight down is still the scoop, curved the sweep. PV 28. Test late_cut_and_leg_glance.
+
+### 2 January 04:24: he wants to go to Google Play
+Steps given to him. New personal account: closed test with 12 testers for 14 days in a row before production. Target API 36. Package by PWABuilder from the public link; assetlinks.json must be at the root of ankurvit.github.io (a separate repository of that name, with .nojekyll), with the fingerprint of Google's app signing key and of the upload key. Keep the cussing link out of the store text. To make: privacy page, feature graphic, screenshots, store text. Login was asked for and withdrawn (04:23).
+Diving fielders (0.46.0) are in progress in g_div/t_div, see dive.js.
