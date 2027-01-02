@@ -1095,3 +1095,4 @@ On top of 0.48.0: `unfinished/mars-league-text`. Films are in tale.js after `MCU
 
 ## 2 Jan 17:0x NEW REQUEST: stadium "Over the Clouds"
 Ankur 16:58: "Have another stadium called over the clouds. Brainstorm with me on it." Brainstorming only; do not build before he picks.
+17:02 Ankur on "Over the Clouds": "Ground is a moving cloud and all players are standing on it. Yes. Thin air. And over the [cut off, read as over the edge]. All funny moments" = plane, eagle, edge stop, balloon drinks, chaiwala. Own tournament or not: not answered. Proposed to him: ball orange/red (white ball invisible on white cloud), outfield soft so ground shots slow, sunset to stars, land passing below, slot after 0.50. Waiting for his OK before building.
