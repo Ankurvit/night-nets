@@ -1,0 +1,29 @@
+--- t_500/integration.py	2027-01-02 17:49:21.528862499 +0530
++++ t_510/integration.py	2027-01-02 18:32:08.216320357 +0530
+@@ -1724,6 +1724,26 @@
+     check(all(x[0]==2 and x[4] and x[7] for x in r[0]) and r[2]==[5,3,1,0,4],r);check([x[2] for x in r[0]]==r[2],f'the wrong ground {[x[2] for x in r[0]]}');check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[3]==[5,5,1] and 'whistle' in r[4],r[1:]);t.close()
+     g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('mar');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'mar-lost' in r[2],r)
+ @test
++def over_the_clouds_has_thin_air_and_an_edge(t): # 0.51: a ground on a moving cloud. The same shot carries further there and a ball along the ground stops sooner, the ball swings less, and over the edge it falls for good. In a challenge the air is the usual one
++    g=t.page(2,team=True);r=g.evaluate("""()=>{const o={};const fly=(el,v)=>{const p=[0,1,0],q=[0,v*Math.sin(el),v*Math.cos(el)],s={air:true,first:0};let n=0;while(!s.first&&n++<2000)advance(p,q,s,1/120);return p[2]},roll=()=>{const p=[0,.036,-20],q=[0,0,14],s={air:false,first:1};let n=0;while(Math.hypot(q[0],q[2])>.1&&n++<4000)advance(p,q,s,1/120);return p[2]+20};
++      for(const v of[1,7]){VN.use(v);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);G.seed=null;o[v]={fly:fly(.6,31),roll:roll(),sw:Math.abs(MATCH.shape?MATCH.shape('out',6,36)[0]:0),n:(VN.cur.cr||[]).length}}
++      G.seed=5;o.seeded=[VN.air(),VN.roll()];G.seed=null;const p=[0,3,CZ+74],q=[0,0,6],s={air:true,first:0};for(let i=0;i<400;i++)advance(p,q,s,1/60);o.fall=p[1];const p2=[0,3,CZ+40],q2=[0,0,0],s2={air:true,first:0};for(let i=0;i<400;i++)advance(p2,q2,s2,1/60);o.lies=p2[1];
++      render();o.gl=gl.getError();o.name=document.querySelector('#vnl [data-k="7"]').textContent;o.wx=[...document.querySelectorAll('#wxr button')].filter(b=>!b.hidden).map(b=>b.dataset.k);return o}""");print('   ',r)
++    a,b=r['1'],r['7'];check(b['fly']>a['fly']*1.06,f'the air is not thin {r}');check(b['roll']<a['roll']*.75,f'the cloud is not soft {r}');check(r['seeded'][0]>.005 and r['seeded'][1]<3.4,r['seeded']);check(r['fall']<-50 and -.01<r['lies']<.3,f'the edge {r}');check(b['n']==18 and r['gl']==0 and 'Over the Clouds' in r['name'],r);check(not set(r['wx'])&{'rain','snow','cloudy'},f'rain above the clouds {r["wx"]}')
++@test
++def over_the_clouds_goes_from_sun_to_stars(t): # 0.51: bright at the first ball, dark at the last, and every funny moment there begins, shows something and ends by itself
++    g=t.page(2,team=True);r=g.evaluate("""()=>{const L=()=>{const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,b=new Uint8Array(w*h*4);render();gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,b);let s=0;for(let i=0;i<b.length;i+=4)s+=b[i]+b[i+1]+b[i+2];return s/(w*h*3)};
++      VN.use(7);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);let c=0;while(G.st!='run'&&c++<2000)step(1/60);S.slow=0;const o={first:L()};window.DAY=1;o.last=L();o.night=CLD.night();window.DAY=0;o.sc={};
++      for(const k in CLD.SCN){B={who:4,p:[30,.05,48],v:[0,0,0],t:9,held:0};S.ball.on=1;S.ball.p=[30,.05,48];const s=CLD.SCN[k]();s.on&&s.on();let n=0,bad=0;for(let q=0;q<s.d;q+=1/20){const v=s.f(q,1/20);if(!v||[...v.e,...v.c,v.f].some(z=>!isFinite(z)))bad++;if(CLD.ev)n=Math.max(n,CLD.ev.length);if(k!='chai'){S.cam={e:v.e,c:v.c,f:v.f};if(Math.round(q*20)%30==0)render()}}s.end();o.sc[k]=[n,bad,CLD.ev?1:0,gl.getError()]}
++      o.left=MEN.filter(q=>q.y<-.5).length;return o}""");print('   ',r)
++    check(r['first']>110 and r['last']<r['first']*.6 and r['night']>.8,f'{r}');check(len(r['sc'])==8 and all(v[1]==0 and v[2]==0 and v[3]==0 and (v[0]>0 or k in('edge','chai','stamp')) for k,v in r['sc'].items()),r['sc']);check(r['left']==0,r)
++@test
++def a_whole_match_over_the_clouds(t): # 0.51: two overs each from the first ball to the result, with the funny moments in between
++    g=t.page(2,team=True);r=g.evaluate("""async()=>{VN.use(7);RAIN.sky='sunny';RAIN.pct=0;G.ov=2;G.mode='match';G.diff=5;MATCH.begin('bat',true);const seen=new Set();let n=0,la=0,ld=-1;
++      while(n++<60000){step(1/30);for(const s of G.q)if(s.raw&&CLD.ev)seen.add(1);if(G.st=='hold'&&n%40==0){const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/down to bat at/.test(b.textContent));if(b)b.click()}if(!$('sb').hidden){if(/break/.test($('sbt').textContent))break;$('sbg').click()}if(G.balls!=ld){ld=G.balls;la=n}if(n-la>6000)return['stuck',G.st,G.balls,G.q.length];if(G.st=='run'&&D&&D.t>-.05&&!W){const T=tz(D,.3);D.t=T;W={k:'drive',F:'driveF',th:-160+(n*47)%320,fit:.9,e:0,hit:2+n%2,t0:T-.1,tc:T,from:pose,loft:n%2==0,b:at_(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};launch()}if(n%400==0)await new Promise(r=>setTimeout(r,0))}
++      const a=[G.balls==G.max||G.wk>=G.wmax,G.runs,seen.size,S.v,MEN.every(q=>isFinite(q.x)&&isFinite(q.y||0))];$('sbg').click();for(let i=0;i<60;i++)step(1/60);MATCH.simulate();return[...a,G.st,G.balls]}""".replace('at_(','at('));print('   ',r)
++    check(r[0]==True and r[2]==1 and r[3]==7 and r[4] and r[5] in('end','hold'),r)
++@test
+ def the_bhoot_league_is_played_at_night(t): # 0.50: five matches after dark in the village. The other side is see-through whoever bats, your own side never is, and when the league is over the village lies in the sun again
+     g=t.page(2);g.evaluate("()=>{G.diff=5;G.ov=5;VN.use(1);menuUI()}");g.evaluate(CUPJ)
+     r=g.evaluate("async()=>{CUP.open('bht');const o=[];for(const w of[1,1,1,1,1])o.push(await cupMatch(w));return[o,CUP.st('bht'),[G.ov,G.diff,S.v],$('cpc').textContent,GHO.on()]}");print('   ',r)
