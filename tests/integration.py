@@ -802,6 +802,57 @@ def every_line_of_0455_has_a_recording(t): # 0.45.5: 83 short exchanges in every
 # the names of all lines as they are in the recordings, without the sound
 LINES="""window.KEYS=(l,s)=>{const o=new Set(),N={four:9,six:9,dot:9,runs:9,out:9,over:9,chase:6,set:5,quick:5,spin:5,field:5,slow:5};for(const w of[0,1]){for(const k in N)for(let e=0;e<N[k];e++)o.add(w+'talk-'+s+'-'+k+'-'+e+'-'+w);for(let i=0;i<10;i++)o.add(w+'joke-'+s+'-'+i+'-'+w);for(const c of['mpl','shd'])for(const x of['open-0','open-1','semi-0','final-0','art-0','art-1','art-2','art-3','ahead-0','behind-0','out-0','big-0'])o.add(w+'lg-'+s+'-'+c+'-'+x+'-'+w)}return o};REC.own=()=>true;REC.take=(p,k)=>{const m=/^more-(\\w+)-(\\w+)$/.exec(p);return!!m&&KEYS(m[1],m[2]).has(k)};0"""
 @test
+def what_they_say_about_the_pressure_is_true(t): # 0.45.8, reported by the owner: English, serious: new batter on the way, no pressure at all, in the middle of a lot of pressure. The short lines are shared by all styles, so every language and every style is asked, through the same way they are spoken
+    g=spot_page(t);g.evaluate(SPOTTED);bad=[];n={}
+    r=g.evaluate("""()=>{const o=[];VN.use(0);G.ov=20;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);
+      const S_={collapse:['set',0,4,30,0,[1,'W',0,2,'W',0]],chase:['chase',90,3,60,150,[1,0,0,'W']],asking:['chase',70,3,72,150,[1,4,0,2,1,1,0,1,4,1,0,1,'W']],lastover:['chase',140,7,116,150,[1,'W']],few:['set',60,8,60,0,[0,0,1,'W']],end:['set',150,3,114,0,[1,4,'W']],superover:['chase',4,1,3,12,['W']],calm:['set',60,1,42,0,[1,4,0,2,1,1,0,1,4,1,0,1,'W']],easy:['chase',100,2,60,130,[1,4,0,2,1,1,0,1,4,1,0,1,'W']]};
+      const set=(k)=>{const[m,runs,wk,balls,target,log]=S_[k];G.mode=m;G.runs=G.card.runs=runs;G.wk=wk;G.wmax=k=='superover'?2:10;G.balls=balls;G.max=k=='superover'?6:120;G.target=target||0;G.log=log;G.last='W';G.mt.so=k=='superover'?1:0;G.st='run'};
+      for(const l of['en','hi','bho','pan','har'])for(const s of['serious','boring','argue','funny','cuss','romance']){for(const k in S_){set(k);const a=new Set();for(let i=0;i<14;i++){HUMAN.forget();for(const w of[0,1])for(const x of CM.short(l,'newbat',w,s))a.add(TAKE[l].quick.newbat.indexOf(x.raw?x.raw[0]:x.text))}o.push([l,s,k,[...a].sort()])}}return o}""")
+    for l,s,k,a in r:
+        ok=k in('calm','easy') and s not in('serious','boring');n[1 in a]=n.get(1 in a,0)+1
+        check((1 in a)==ok,f"{l} {s}: 'no pressure' {'said' if 1 in a else 'never said'} in {k}");check(a and -1 not in a,f'{l} {s} {k}: nothing left to say {a}')
+    print('    no pressure: said in',n.get(True),'of',len(r),'situations')
+    r=g.evaluate("""()=>{const o=[],ask=(l,e,s)=>{const a=new Set();for(let i=0;i<14;i++){HUMAN.forget();for(const w of[0,1])for(const x of CM.short(l,e,w,s))a.add(TAKE[l].quick[e].indexOf(x.raw?x.raw[0]:x.text))}return[...a].sort()};for(const l of['en','hi','bho','pan','har'])for(const[e,runs,target,balls,wk]of[['lose',60,150,120,9],['lose',146,150,120,6],['win',151,150,70,2],['win',151,150,119,8]]){G.mode='chase';G.max=120;G.wmax=10;G.runs=runs;G.target=target;G.balls=balls;G.wk=wk;o.push([l,e,ask(l,e,'argue')])}return o}""")
+    for i,(l,e,a) in enumerate(r):check((0 in a)==(i%2==1) and 1 in a,f"{l} {e}: {'a close match' if i%2 else 'a hiding'} and they say {a}")
+@test
+def the_spaceship_brings_the_ball_back_after_every_six(t): # 0.45.8, reported by the owner: it had gone. Every tap sent away the scene on the screen, and the spaceship came last. Left alone, with somebody who taps all the time, and on a phone with few animations
+    for calm,tap in((0,0),(0,1),(1,0),(1,1)):
+        c=t.b.new_context(viewport={'width':390,'height':760},reduced_motion='reduce' if calm else 'no-preference');t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')");g=t.page(ctx=c)
+        r=g.evaluate("""tap=>{const o=[];for(const v of[4,4,4,4,4,0]){VN.use(v);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);MATCH.noBoard();G.hold=G.pause=false;G.wk=0;G.balls=6*(o.length%4)+o.length%5;G.q=[];G.st='run';newBall();const T=tz(D,.5);D.t=T;W={k:'drive',F:'loftF',th:(o.length*29)%90-45,fit:1,e:0,hit:3,t0:T-.1,tc:T,from:pose,loft:true,b:at(D,T),st:0,sp:0,C:pose,D:pose,Fp:pose};launch();let n=0,u=0,down=0,at_=-1;while(G.st=='field'&&n++<2500)step(1/60);const x=G.last;n=0;while(G.st!='run'&&n++<3000){if(G.q[0]&&G.q[0].ask)break;if(tap&&n%12==0){const e={clientX:200,clientY:400,pointerId:1,bubbles:true,cancelable:true,isPrimary:true};$('c').dispatchEvent(new PointerEvent('pointerdown',e));$('c').dispatchEvent(new PointerEvent('pointerup',e))}step(1/60);if(S.ufo){u++;if(S.ball.on&&S.ball.p[1]<.1)down=1;if(u==100){fr=0;render()}}}o.push([v,x,u,down,S.ufo==null,gl.getError()]);$('quit').click()}return o}""",tap)
+        print('    few animations' if calm else '    usual','tapping' if tap else 'left alone',[x[:4] for x in r])
+        for v,x,u,down,gone,err in r:check((x==6 or v!=4) and err==0 and gone and (u>150 and down if v==4 else u==0),f'few animations {calm}, tapping {tap}: ground {v}, result {x}, spaceship {u} frames, ball down {down}')
+def android(t,w=412,h=915,extra=''):
+    c=t.b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,device_scale_factor=2,user_agent='Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36');t.open.append(c);c.add_init_script("localStorage.setItem('nn_dl','1');localStorage.setItem('nn_gfx','1');localStorage.setItem('nn_tier','2')"+extra);g=t.page(ctx=c);return g,c.new_cdp_session(g)
+@test
+def android_gestures_stay_in_the_game(t): # 0.45.8, reported by the owner: on Android two fingers zoomed the page and a swipe up left the match. Chrome's own gestures: pinch, double tap, long press, swipes from every edge, back
+    if 'chromium' not in t.b.browser_type.name:print('    only in Chrome');return
+    for force in(0,1): # 1: the phone allows zooming everywhere, and only the game itself can refuse it
+        g,cd=android(t);scale=lambda:round(g.evaluate('visualViewport.scale'),2)
+        if force:g.evaluate("()=>{const s=document.createElement('style');s.textContent='*{touch-action:auto!important}';document.head.append(s);document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,minimum-scale=.5,maximum-scale=5,user-scalable=yes'}");g.wait_for_timeout(300)
+        def pinch(x,y,f):
+            a,b=(40,40*f) if f>1 else (160,160*f);P=lambda d:[{'x':x-d/2,'y':y-d,'id':1},{'x':x+d/2,'y':y+d,'id':2}]
+            cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':P(a)})
+            for i in range(1,13):cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':P(a+(b-a)*i/12)});g.wait_for_timeout(16)
+            cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});g.wait_for_timeout(250)
+        def swipe(x,y,dx,dy):
+            cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':1}]})
+            for i in range(1,9):cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+dx*i/8,'y':y+dy*i/8,'id':1}]});g.wait_for_timeout(12)
+            cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});g.wait_for_timeout(200)
+        g.evaluate('window.here=1')
+        if force: # the gesture itself must be a real one: on a bare page it does zoom
+            q=t.b.new_context(viewport={'width':412,'height':915},has_touch=True,is_mobile=True);t.open.append(q);g0,cd0=g,cd;g=q.new_page();g.set_content('<meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=5"><p style="height:3000px">x');cd=q.new_cdp_session(g);pinch(200,300,2.5);z=g.evaluate('visualViewport.scale');g,cd=g0,cd0;check(z>1.3,f'the test does not really pinch: {z}')
+        pinch(200,300,2.5);check(scale()==1,f'force {force}: the home page zooms to {scale()}')
+        g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';G.ov=5;MATCH.begin('bat',true);MATCH.noBoard();G.hold=false}");g.wait_for_timeout(500)
+        for x,y,f in((200,300,2.5),(200,700,3),(100,500,.5)):
+            pinch(x,y,f);check(scale()==1,f'force {force}: the match zooms to {scale()}')
+        for _ in range(4):g.touchscreen.tap(200,420);g.wait_for_timeout(60)
+        check(scale()==1,'a double tap zooms');cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':200,'y':420,'id':1}]});g.wait_for_timeout(900);cd.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});check(g.evaluate("getSelection().toString()")=='','a long press selects text')
+        for a in((200,905,0,-700),(200,8,0,700),(200,500,0,-400),(200,500,0,400),(6,450,300,0),(406,450,-300,0)):
+            swipe(*a);check(g.evaluate("window.here==1&&document.body.className.startsWith('play')&&scrollY==0&&document.documentElement.scrollTop==0&&document.body.scrollTop==0"),f'force {force}: the swipe {a} moved or reloaded the page')
+        check(g.evaluate('SHELL.asked')>0 or g.evaluate('SHELL.full()'),'the match never asked for full screen')
+        g.evaluate("()=>{MATCH.noBoard();G.hold=false;if(G.pause)hold(false);G.pause=false}");g.go_back();g.wait_for_timeout(300);check(g.evaluate("window.here==1&&document.body.className.startsWith('play')&&(G.pause||G.hold)"),'the back swipe leaves the match or does not pause it')
+        g.evaluate("$('res').click()");g.wait_for_timeout(200);g.go_back();g.wait_for_timeout(300);check(g.evaluate("window.here==1"),'the second back swipe leaves the match');t.close()
+@test
 def the_talk_does_not_repeat_itself(t): # 0.45.5, reported by the owner: the same lines again and again. Seven to nine exchanges for every kind of ball, and all of them come round before one comes back
     g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(LINES);r=g.evaluate("""()=>{VN.use(0);G.ov=20;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const o={};for(const[n,last]of[['four',4],['six',6],['dot',0],['runs',1],['out','W']])for(const s of['argue','romance']){HUMAN.forget();HUMAN.reset();G.mode='set';G.balls=8;G.runs=5;G.br=5;G.last=last;G.log=[1,4,0,2,last];W=null;const a=[];for(let i=0;i<60&&a.length<9;i++){const x=SPOT.talk('hi',s);if(x){const k=x[0].sp;if(k.includes('-'+n+'-'))a.push(k)}}o[s+n]=[a.length,new Set(a).size]}return o}""");print('   ',r);check(all(a>=7 and a==b for a,b in r.values()),f'a line came back too early {r}')
 @test
@@ -1053,7 +1104,7 @@ def romance_is_for_the_quiet_moments(t):
         F=[x[5] for x in r if x[2]];check(len(F)>3 and all(F),f'{lang}: a line that is in no story {F}')
         for a,b in zip(F,F[1:]):check(a[0]==b[0] and b[1]==a[1]+1 or a[1]==a[2]-1 and b[1]==0,f'{lang}: they did not go on from where they stopped {a} {b}')
         t.close()
-    g=t.page(2);r=g.evaluate("""()=>{const C=window.CM||CM,q=[];C.st.style='romance';for(const l of['en','hi']){C.st.lang=l;const ok=new Set(Object.values(TAKE[l].quick).flat().flatMap(s=>[C.him(s,l=='hi','she'),C.him(s,l=='hi','he')])),fl=new Set([...Object.values(STORY[l].romance.ev).flat(),...Object.entries(LINES[l].romance).filter(([e])=>e!='chat').flatMap(([,a])=>a.flatMap(s=>s.split('|').slice(1)))]);for(const k of['six','four','out','bowled','drop','runs','dot'])for(let i=0;i<20;i++)for(const x of C.reacts(k))for(const w of x.raw)if(fl.has(w))q.push([l,k,w]);for(const k of['appeal','notout','close','review','win','lose'])for(let i=0;i<10;i++){const a=C.exchange(k);if(a.length!=2||a[0].who==a[1].who)q.push([l,k,'not both']);for(const x of a)if(!ok.has(x.raw[0]))q.push([l,k,x.raw[0]])}}return q}""");check(not r,f'phone voices flirt about a ball {r[:4]}')
+    g=t.page(2);r=g.evaluate("""()=>{const C=window.CM||CM,q=[];C.st.style='romance';for(const l of['en','hi']){C.st.lang=l;const ok=new Set(Object.values(TAKE[l].quick).flat().flatMap(s=>[C.him(s,l=='hi','she'),C.him(s,l=='hi','he')])),fl=new Set([...Object.values(STORY[l].romance.ev).flat(),...Object.entries(LINES[l].romance).filter(([e])=>e!='chat').flatMap(([,a])=>a.flatMap(s=>s.split('|').slice(1)))]);for(const k of['six','four','out','bowled','drop','runs','dot'])for(let i=0;i<20;i++)for(const x of C.reacts(k))for(const w of x.raw)if(fl.has(w))q.push([l,k,w]);for(const[k,tg,rn]of[['appeal',0,0],['notout',0,0],['close',0,0],['review',0,0],['win',150,151],['lose',150,146],['win',0,0],['lose',150,60]])for(let i=0;i<10;i++){/* a hiding has only one true line, and it is said once */G.target=tg;G.runs=rn;G.max=120;G.balls=tg?119:70;G.wmax=10;G.wk=5;const one=k=='win'&&!tg||k=='lose'&&rn==60,a=C.exchange(k);if(a.length!=(one?1:2)||!one&&a[0].who==a[1].who)q.push([l,k,'not both']);for(const x of a)if(!ok.has(x.raw[0]))q.push([l,k,x.raw[0]])}}return q}""");check(not r,f'phone voices flirt about a ball {r[:4]}')
 @test
 def net_practice_has_no_romance(t):
     g=t.page(2);r=g.evaluate("""async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),b=document.querySelector('#cst [data-k=romance]'),o={};b.onclick();o.home=[CM.st.style,b.hidden];start('nets');await w(1500);CM.open(true);o.nets=[CM.st.style,b.hidden||getComputedStyle(b).display=='none',JSON.parse(localStorage.getItem('nn_com')).style];CM.open(false);$('quit').click();await w(100);o.back=[CM.st.style,b.hidden];MATCH.begin('bat',true);await w(1500);o.match=[CM.st.style,b.hidden];$('quit').click();await w(100);
@@ -1092,6 +1143,26 @@ def new_shots_are_risky_like_the_real_ones(t):
       go('out, spinner, miss',()=>{MEN[1].z=-6.6;setB(6,80);MEN[1].z=-6.6;upTo(-.3);stepOut();upTo(CC('drive',1)-.13);swing(0)});go('home, spinner, miss',()=>{setB(6,80);upTo(CC('drive')-.13);swing(0)});
       const w=(k,sp,kmh)=>{let a=0;for(let e=-.12;e<.02;e+=.01){MATCH.begin('bat',true);run(.4);setB(5,kmh);upTo(CC(k)+e);swing(sp==2?180:-90,0,sp);if(W&&W.hit)a++}return a};c.win={spin:w('sweep',1,80),fast:w('sweep',1,145)};return c}""");print('   ',r)
     check(sum(v for k,v in r['sweep fast, late'].items() if k in('BOWLED','HOWZAT?'))>12,'a missed sweep at a fast full ball should bowl you or bring an appeal');o=r['out, spinner, miss'];check(o.get('STUMPED',0)>5 and o.get('STUMPED',0)+o.get('BOWLED',0)+o.get('HOWZAT?',0)>10,'stepping out and missing should get you stumped');check('STUMPED' not in r['home, spinner, miss'],'stumped inside the crease');check(r['win']['spin']>r['win']['fast'],'a sweep should be easier against spin')
+@test
+def late_cut_and_leg_glance(t): # 0.45.8, asked for by the owner: without another button. A swipe slanting down to the off side is a late cut, to the leg side a leg glance, for both hands, with real touches and with every angle around them
+    g=t.page(2,w=440,h=760);g.evaluate(SHOT);g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';MATCH.begin('bat',true);run(1)}")
+    def swipe(pts,x0):
+        g.evaluate("x=>{MATCH.noBoard();G.hold=false;setB(6,120,x);upTo(CC('glance')-.02)}",x0);x,y=210,330;g.mouse.move(x,y);g.mouse.down()
+        for a,b in pts:g.mouse.move(x+a,y+b)
+        g.mouse.up();g.wait_for_timeout(140);return g.evaluate("W&&[W.k,W.sp]")
+    H=g.evaluate('G.H')
+    for deg,want in((95,('cut','drive')),(108,('cut','drive')),(118,('late',)),(130,('late',)),(142,('late',)),(-95,('pull','flick')),(-108,('pull','flick')),(-118,('glance',)),(-130,('glance',)),(-142,('glance',)),(160,('scoop','rev')),(-160,('scoop','sweep')),(178,('scoop',))):
+        import math;a=math.radians(deg*H);r=swipe([(math.sin(a)*d,-math.cos(a)*d) for d in(12,26,45,75,110)],0);check(r and r[0] in want,f'a swipe at {deg} degrees played {r}')
+    for name,pts,want in(('down, then left',[(0,20),(-4,45),(-25,70),(-65,85)],('sweep','rev')),('down, then right',[(0,20),(4,45),(25,70),(65,85)],('rev','sweep')),('down',[(0,20),(1,60),(2,110)],('scoop',))):
+        r=swipe(pts,0);check(r and r[0] in want,f'{name} is no longer the old shot: {r}')
+    t.close()
+    for hand in('r','l'):
+        g=t.page(2);g.evaluate(SHOT);r=g.evaluate("""h=>{VN.use(0);RAIN.sky='sunny';TEAM.on=false;TEAM.sync();TEAM.roster().forEach(p=>p.hand=h);const o={H:G.H},put=(kmh,want)=>{/* a ball on this line when it reaches him: minus is outside off */newBall();const t=D.t;for(let i=0;i<4000;i++){D=Object.assign(sim(kmh/3.6,Math.random()*2-1,6,0,0),{kmh,pz:6,name:'x',mov:'',t});if(Math.abs(at(D,tz(D,.5))[0]*G.H-SM.sx-want)<.05)return}throw Error('no such ball')};
+          for(const[n,k,th,x,kmh,loft]of[['late','late',130,-.30,130,0],['glance','glance',-130,.05,130,0],['lateslow','late',130,-.30,82,0],['glanceslow','glance',-130,.05,82,0],['lateloft','late',130,-.30,130,1],['wrongside','late',130,.15,130,0],['wrongglance','glance',-130,-.40,130,0]]){o[n]=[];for(let i=0;i<14;i++){MATCH.begin('bat',true);run(.4);G.loft=!!loft;put(kmh,x);upTo(CC(k));swing(th*G.H,0,3);const w=W&&[W.k,W.hit];after();const v=B&&B.v;o[n].push([...(w||[0,0]),G.st,v?Math.round(Math.atan2(-v[0]*G.H,v[2])*180/PI):null,v?+Math.hypot(...v).toFixed(1):0,v?+v[1].toFixed(1):0])}}G.loft=false;o.H=G.H;return o}""",hand)
+        print('   ',hand,{k:v[0] for k,v in r.items() if k!='H'});check((r['H']<0)==(hand=='l'),'the batter has the wrong hand');av=lambda k:sum(x[4] for x in r[k])/len(r[k])
+        check(all(x[0]=='late' and x[1]==3 and x[2]=='field' and 125<x[3]<168 for x in r['late']),f"{hand} late cut {r['late']}");check(all(x[0]=='glance' and x[1]==3 and x[2]=='field' and -168<x[3]<-118 for x in r['glance']),f"{hand} leg glance {r['glance']}")
+        check(all(x[5]<2 for k in('late','glance') for x in r[k]),'on Ground it goes up in the air');check(all(x[5]>2 for x in r['lateloft']),'on Loft it stays down')
+        check(av('late')>av('lateslow')*1.2 and av('glance')>av('glanceslow')*1.2,'the pace of the ball makes no difference');check(av('wrongside')<av('late')*.85,'a late cut to a ball on the legs is as good as one outside off');check(av('wrongglance')<av('glance')*.85,'a glance to a ball outside off is as good as one on the legs');t.close()
 @test
 def new_shots_by_touch(t):
     g=t.page(2,w=440,h=760);g.evaluate(SHOT);g.evaluate("()=>{VN.use(0);RAIN.sky='sunny';MATCH.begin('bat',true);run(1)}")
@@ -1690,7 +1761,7 @@ def controls_come_up_before_a_match(t):
     # batting on the left and bowling on the right, after the toss and before the first ball. It can be switched off, and opened again from the pause screen
     for w,h in((390,740),(360,600),(844,390)):
         g=t.page(2,w=w,h=h,store={'nn_ctl':1});g.evaluate("$('go').click()");check(g.evaluate("[$('gd').hidden,$('ts').hidden]")==[True,False],'the toss does not come first');g.evaluate("$('ts').hidden=true;MATCH.begin('bat',true)");r=g.evaluate("""()=>{const q=i=>$(i).getBoundingClientRect(),a=q('gdb'),b=q('gdw'),R=$('gdr');return{on:!$('gd').hidden,toss:!$('ts').hidden,side:a.right<=b.left+1&&Math.abs(a.top-b.top)<3,n:[$('gdb').children.length,$('gdw').children.length],wide:R.scrollWidth<=R.clientWidth+1,go:q('gdg').bottom<=innerHeight&&q('gdg').height>=44,fits:R.scrollHeight<=R.clientHeight+1,cut:[...R.querySelectorAll('b,span')].filter(x=>x.scrollWidth>x.clientWidth+1&&getComputedStyle(x).display!='inline').length,txt:$('gdr').textContent}}""")
-        check(r['on'] and not r['toss'],f'{w}: no controls before the first ball {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[6,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
+        check(r['on'] and not r['toss'],f'{w}: no controls before the first ball {r}');check(r['side'] and r['wide'] and r['go'] and r['n']==[7,6] and not r['cut'],f'{w}: {r}');check(w!=390 or r['fits'],'the controls do not fit on a phone screen')
         for x in('Swipe','defend','Double tap','scoop','Loft','Drag on the pitch','Field','middle'):check(x in r['txt'],f'{x} is not explained')
         r=g.evaluate("()=>{const a=[G.hold,G.t];$('gdg').click();return[a[0],$('gd').hidden,G.hold,document.body.className]}");check(r==[True,True,False,'play'],f'the match does not wait for the button, or does not go on after it {r}');t.close()
     g=t.page(2,store={'nn_ctl':1});r=g.evaluate("()=>{const o=[];for(let i=0;i<3;i++){MATCH.begin('bat',true);o.push($('gd').hidden);$('gdg').click();$('quit').click()}Object.defineProperty(navigator,'webdriver',{get:()=>false});store('nn_ctl',0);MATCH.begin('bat',true);o.push($('gd').hidden);return[o,!!$('gdc'),$('gd').querySelectorAll('input').length]}");check(r==[[False]*4,False,0],f'the controls do not come up before every match, or can be switched off {r}')
@@ -2114,6 +2185,7 @@ def friends_autoplay_the_other_innings(t): # 0.45.6, asked for by the owner: sam
     check(both("$('aub').hidden")==[False,False] and a.text_content('#au1')=='Autoplay their innings','no button');a.bring_to_front();a.click('#au1');h.wait_for_function("AU.st=='asked'");check('Waiting for Rohan'==a.text_content('#au1') and 'Ankur wants to autoplay' in h.text_content('#aut'),'the friend is not asked')
     if os.environ.get('SHOT'):a.screenshot(path='/tmp/s1.png');h.bring_to_front();h.wait_for_timeout(300);h.screenshot(path='/tmp/s2.png')
     h.bring_to_front();h.click('#au2');a.wait_for_function("AU.st==''");check(both('AU.on')==[False,False],'it started without a yes')
+    for g in P:g.evaluate('()=>{if(G.target)G.target+=90;G.wmax=10}') # nobody may win after four balls
     h.click('#au1');a.wait_for_function("AU.st=='asked'");a.bring_to_front();a.click('#au1');h.wait_for_function('AU.on');n0=both('G.balls');check(both('MATCH.phase')==['auto','auto'] and both("$('bwl').hidden")==[True,True],both('MATCH.phase'))
     check(spin_on(P,lambda:min(both('G.balls'))>=n0[0]+7,90,IDLE),f"nobody bowls {both('[G.st,G.balls,MATCH.phase,MP.L.on]')}");print('    balls without a tap',both('G.balls'));os.environ.get('SHOT') and (h.bring_to_front(),h.wait_for_timeout(200),h.screenshot(path='/tmp/s3.png'),h.set_viewport_size({'width':844,'height':390}),h.wait_for_timeout(300),h.screenshot(path='/tmp/s4.png'),h.set_viewport_size({'width':390,'height':700}))
     # one of them takes the ball back, and the other sees it

@@ -2,6 +2,18 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.45.8 (2026-12-30)
+
+**Late cut and leg glance**
+
+- On Mars the spaceship brings the ball back after every six again, and a tap no longer sends it away before it has put the ball down.
+- Android: two fingers no longer zoom the page, a match is played in full screen so that a swipe up does not throw you out, and the back swipe pauses the match instead of leaving it.
+- Two new shots without a new button. Swipe slanting down to the off side for a late cut, past the slips, and slanting down to the leg side for a leg glance. The faster the ball, the faster it runs away.
+- The old shots stay: straight down is still the scoop, and straight down with a curve is still the sweep.
+- Playing with a friend? Both phones need this version.
+- No more New batter on the way, no pressure at all, when there is plenty of pressure. In Serious and Boring it is never said, and in the other styles only when the match is really calm. In all five languages.
+- What a finish and So close are only said after a close match, and This is getting good only when it is tight.
+
 ## 0.45.7 (2026-12-30)
 
 **The right batter on strike**

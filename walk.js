@@ -33,4 +33,4 @@ const WB=(()=>{const GA=21.5/24*2*PI,ux=Math.cos(GA),uz=Math.sin(GA),IN=Math.ata
   function enter(i,go){const p=i!=null&&G.ro&&G.ro[i];if(!p||calm||G.mp||G.mode=='nets'||!G.team||p===shown||MATCH.auto){shown=null;go();return}shown=null;let was,ph=0;G.st='scene';G.t=0;G.fin=go;G.q=[{d:3.6,raw:1,enter:1,on:()=>{was=star.pl;star.pl=dress(p);on=1;S.ball.on=0},end:()=>{star.pl=was;star.x=star.z=star.yw=star.y=0;pose=cur;on=0},
     f:(t,dt)=>{const V=1.5,po=port();S.star=true;solo=99;ph+=V*PI/.64*dt;let x,z,y,yy=0;if(lane()){x=-1.0;z=17-V*t;y=PI}else{const r=66.0-V*t,q=R(r);x=q[0];z=q[1];y=IN;yy=.5*ss(64.9,65.9,r)}const bx=(S.base?S.base[0]:0)*(star.pl&&star.pl.hand=='l'?-1:1);star.yw=y;star.x=x-bx*cos(y);star.z=z+bx*sin(y);star.y=yy;const P=step_(ph,0,0),w=ss(1.2,1.6,t)*(1-ss(2.7,3.1,t));P.grip=add(P.grip,[.05*w,(.45+.35*sin(t*7))*w,.22*w]);P.dir=nrm([mix(-.08,.5*sin(t*7),w),mix(-.94,.6*cos(t*7),w),.4]);pose=P;look=[x+sin(y)*6,1.7,z+cos(y)*6];S.dof=1;const D=5.2-t*.3,a=.28;return{e:[x+sin(y+a)*D,1.45,z+cos(y+a)*D],c:[x,po?1.35:1.5,z],f:po?44:32,o:[x,1.3,z]}}}]}
   return{out,enter,draw,kind,get on(){return on},step_,nextIn}})();
-//@0.45.7
+//@0.45.8

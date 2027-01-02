@@ -82,7 +82,7 @@ const CM=(()=>{
   function onward(){if(!tale||tale.done||tale.s!=st.style||!langs().includes(tale.l))openTale();const T_=tale,a=STORY[T_.l][T_.s].st[T_.i],x=a[T_.k],who=T_.k%2,o=[];if(T_.cut&&T_.k&&T_.l=='en'&&st.style!='boring'&&Math.random()<.4)o.push({...turns(pick('enlink',LINK.en),who,1)[0]});T_.cut=false;o.push({...line1(T_.l,'s'+T_.i+'-'+T_.k,x,who),tale:T_,at:T_.k});return deliver(o,'chat').map((t,i)=>({...t,tk:o[i].at,tale:o[i].tale}))}
   // Maya calls the ball with the batter's name, and Raja answers the call
   const EV={six:'six',four:'four',out:'out',bowled:'out',pout:'out',drop:'drop',runs:'runs',dot:'dot'};
-  const game2=(l,k,who)=>deliver([...quick(l,k,who),...quick(l,k,1-who)].map(({tp,...t})=>t),k);
+  const game2=(l,k,who)=>{const a=quick(l,k,who),b=quick(l,k,1-who);/* when only one of the two lines is true, it is said once */return deliver([...a,...b.filter(y=>!a.some(x=>x.who==y.who&&String(x.raw||x.text)==String(y.raw||y.text)))].map(({tp,...t})=>t),k)};
   function reacts(k){const l=storyL(),e=EV[k],kk=k=='out'&&G.pout?'pout':k,V=STORY[l][st.style].ev[e],big=e!='runs'&&e!='dot';let call;
     if(whole(l))call=turns(pick('hc0'+kk,HC[kk].filter((_,i)=>i%2==0)),0,1).slice(0,1);
     else if(CALL[l][k])call=turns(pick(l+'call'+k,CALL[l][k]),0,1).slice(0,1);
@@ -93,7 +93,11 @@ const CM=(()=>{
   const OWNL=()=>/^(bho|pan|har)$/.test(st.lang),nat=()=>typeof TAKE!='undefined'&&(be=='rec'&&REC.nat||OWNL()),QK={pout:'out',mwin:'win',mlose:'lose'},BIG=/^(six|four|out|bowled)$/,by=(a,who)=>a.map((s,i)=>[s,i]).filter(x=>x[1]%2==who).map(x=>x[0]);
   const packOf=(l,p)=>REC.duo&&(p==''||p=='-names')?REC.duo(l,p,st.style):'take-'+l+p;
   const whole1=(l,pack,who,s,k)=>{const x=him(s,l=='hi',G.sex);return{raw:[x],text:x,who,hi:l!='en',tp:[packOf(l,pack),takeKey(who,x)],k}};
-  const quick=(l,e,who)=>{const a=by(TAKE[l].quick[e]||[],who);const x=HUMAN.choose(a,q=>q,!/^(dot|runs|wide|air)$/.test(e));return x==null?[]:[whole1(l,'',who,x,e)]};
+  // these short lines are shared by all styles and mean the same in every language, so the ones that claim something about the match are checked here: no "no pressure" when there is pressure, no "so close" after a hiding
+  const calm=()=>{const left=G.max-G.balls,need=G.target-G.runs;return st.style!='serious'&&st.style!='boring'&&!!G.mt&&!G.mt.so&&G.mode!='nets'&&G.wmax-G.wk>=6&&G.log.slice(-12).filter(x=>x==='W').length<2&&(G.mode=='chase'&&G.target?left>6&&need/left<=.75:left>12)};
+  const narrow=()=>{const short=G.target-G.runs;return!!G.target&&(short>0?short<=max(4,G.target*.06):G.max-G.balls<=6||G.wmax-G.wk<=1)};
+  const SO={newbat:{1:calm},over:{1:()=>!SPOT.tight(),2:()=>st.style!='serious'&&st.style!='boring'&&SPOT.tight()},win:{0:narrow},lose:{0:narrow}};
+  const quick=(l,e,who)=>{const L=TAKE[l].quick[e]||[],ok=L.filter((_,i)=>!SO[e]||!SO[e][i]||SO[e][i]());let a=by(L,who).filter(x=>ok.includes(x));if(!a.length&&ok.length){who=1-who;a=by(L,who).filter(x=>ok.includes(x))}const x=HUMAN.choose(a,q=>q,!/^(dot|runs|wide|air)$/.test(e));return x==null?[]:[whole1(l,'',who,x,e)]};
   // what a line says about the match has to be so: a chase only when somebody chases, a short one only when it is short, two overs only when there are two
   const claims=x=>{const ch=G.mode=='chase';return!(/two over/i.test(x)&&!(ch&&G.ov==2)||/chase this short|छोटे चेज़/i.test(x)&&!(ch&&G.ov<=2)||/\bin (a|this) chase|is a chase|chased down|the chase is|the target\b|लक्ष्य|चेज़/i.test(x)&&!ch)},so=(l,s)=>takeLines(l,s).map(([e,a])=>[e,a.filter(x=>claims(x.map(y=>y[1]).join(' ')))]);
   // Rohit! What a shot! The name first, then the line, in one breath and by one voice. Never in front of a line that swears
@@ -245,5 +249,5 @@ const CM=(()=>{
       t.onSound?.(({drawn:d,on})=>{const was=sndOn;drawn=d;sndOn=on;el('mute').hidden=d;if(!d)return;if(on&&!was){st.on=true;quiet=false;fails=0;heard=performance.now();sync();if(live){gate(false);note('');be='tts';if(synth)synth.cancel();ep++;fly=0;Q=[];if(!slot.s){slot.s=1;say('start',true);if(st.fresh)fresh()}else pump()}}else if(!on&&was){be='off';ep++;fly=0;if(synth)synth.cancel()}});slot();
       if(live&&be!='tts'&&!denied){if(synth)synth.cancel();chooseBackend();needTap=false;ep++;fly=0;pump()}});
     use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
-  return{claims,so,walk,begun,restart,get tell(){return tell()},get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-//@0.45.7
+  return{short:(l,e,who,s)=>{const w=st.style;st.style=s||w;const o=quick(l,e,who);st.style=w;return o},claims,so,walk,begun,restart,get tell(){return tell()},get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
+//@0.45.8

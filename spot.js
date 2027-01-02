@@ -22,7 +22,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   function keys(e){const p=where(e),o=[];if(p){if(e=='runs'){if(G.last==1||G.last==2&&FAR.test(p))for(let i=0;i<3;i++)o.push('ball-run-'+p+'-'+i)}else for(let i=0;i<3;i++)o.push('ball-'+(e=='out'?'catch':e)+'-'+p+'-'+i)}
     return o}
   function shot(e){const w=W,o=[],a=n=>o.push('sit-'+n+'-0','sit-'+n+'-1');if(!D)return o;if(e=='dot'||e=='bowled'){if(!w||w.hit)return o;if(D.lk=='york')a('yorker');else if(D.lk=='short'&&e=='dot')a('bouncer');else if(D.spin)a('turn');return o}
-    if(!w||!w.hit||!/^(four|six|runs)$/.test(e))return o;if(w.edge){a('edge');return o}if(w.hit<2)return o;if(w.st>.2&&!w.sp)a('step');const n={sweep:'sweep',rev:'reverse',scoop:'scoop',pull:'pull',drive:'drive',cut:'cut'}[w.k];if(n&&!(n=='drive'&&w.loft))a(n);return o}
+    if(!w||!w.hit||!/^(four|six|runs)$/.test(e))return o;if(w.edge){a('edge');return o}if(w.hit<2)return o;if(w.st>.2&&!w.sp)a('step');const n={sweep:'sweep',rev:'reverse',scoop:'scoop',pull:'pull',drive:'drive',cut:'cut',late:'cut'}[w.k];if(n&&!(n=='drive'&&w.loft))a(n);return o}
   // of these lines, the ones on the phone, said by this one if possible
   function find(l,s,L,who,k,must){const p=id(l,s),a=[];if(!REC.own(p))return null;for(const w of[who,1-who]){for(const x of L)if(REC.take(p,w+x))a.push(tok(p,w,x,k,l));if(a.length)break}return a.length?HUMAN.choose(a,t=>l+t.sp,must):null}
   const ODDS={four:.6,six:.55,runs:.55,dot:.4,out:.7,bowled:.5};
@@ -104,5 +104,5 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.45.7
+  return{tight:()=>tight(),league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.45.8

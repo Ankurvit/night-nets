@@ -4,12 +4,12 @@
 <meta property="og:title" content="Night Nets Cricket"><meta property="og:description" content="Night Nets Cricket: a 3D cricket game for your phone. Bat under the lights, put your friends in the team, and send your score as a challenge."><meta property="og:type" content="website">
 <meta name="theme-color" content="#120d16"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Night Nets Cricket"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--rust:#a92a16;--cream:#fff1d8;--ink:#160b0a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#120d16;color:var(--cream);font:500 17px/1.35 "Saira Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#120d16;color:var(--cream);font:500 17px/1.35 "Saira Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button,input{font:inherit;color:inherit;border:0;border-radius:3px;min-height:46px}button{cursor:pointer;font-weight:700}
 :focus-visible{outline:3px solid #ffc24d;outline-offset:2px}
@@ -274,7 +274,7 @@ body[data-cls] #legs{opacity:0}
 <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
 <p id="dn" role="status"></p></div></section>
 <div id="load"><img src="poster.jpg" alt="" onerror="this.remove()"><h1>Night Nets <b>Cricket</b></h1><div><b id="lt">Opening the gates</b><div id="lb"><i></i></div><p id="le"></p><button id="lr" hidden>Try again</button><button id="ll" hidden>Start with lighter graphics</button></div></div>
-<script>window.VER='0.45.7';if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);if(!Array.prototype.at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]};window.UNCUT=!!window.claude||/[?&]uncut\b/.test(location.search);window.STAMP=1;window.MH='7c0d84eb'</script>
+<script>window.VER='0.45.8';if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);if(!Array.prototype.at)Array.prototype.at=function(i){return this[i<0?this.length+i:i]};window.UNCUT=!!window.claude||/[?&]uncut\b/.test(location.search);window.STAMP=1;window.MH='7c0d84eb'</script>
 <script>
 // load step by step, and say what is wrong instead of hanging
 {const $=i=>document.getElementById(i),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
@@ -297,7 +297,7 @@ window.bootFail=e=>{if(failed++)return;console.error(e);let b=$('load');if(!b){b
 const wire=()=>{$('lr').onclick=()=>location.reload();$('ll').onclick=()=>{GOLIGHT(1);ls('nn_boot',null);location.reload()}};wire();
 addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
 try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
-const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','tale.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','spot.js','commentary.js','strip.js','tv.js','drs.js','replays.js','living.js','scorecard.js','body.js','skill.js','conf.js','ground.js','clubs.js','team.js','fields.js','rain.js','smart.js','match.js','squad.js','share.js','relay.js','qr.js','mp.js','coop.js','mate.js','daily.js','cup.js','quick.js','releases.js','guide.js','walk.js','zoo.js','game.js'],
+const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','tale.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','spot.js','commentary.js','strip.js','tv.js','drs.js','replays.js','living.js','scorecard.js','body.js','skill.js','conf.js','ground.js','clubs.js','team.js','fields.js','rain.js','smart.js','match.js','squad.js','share.js','relay.js','qr.js','mp.js','coop.js','mate.js','daily.js','cup.js','quick.js','releases.js','guide.js','walk.js','zoo.js','game.js','shell.js'],
  SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
 // models keep one address until they change, so an update never downloads them again
 const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];

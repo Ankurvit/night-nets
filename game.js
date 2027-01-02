@@ -219,7 +219,7 @@ function running(dt){if(CO.on()){CO.running(dt);return}if(RN.on){const dv=RN.div
 // is each end safe right now? returns how many metres short the batter heading there is
 const short=e=>{if(CO.on())return CO.short(e).d;if(!RN.on)return-1;const togo=(RN.dir>0)==(e==1)?RN.s:1-RN.s,rch=RN.dive&&RN.dive.ok&&RN.dive.t>.08?1.5:0;return max(-1,(CR-togo)*RL-rch)};
 // ---------- batting
-const LEAD=.155,ZC={drive:.56,pull:.71,cut:.15,flick:.585,block:.45,sweep:.84,rev:.84,scoop:.90},SPN={sweep:'Sweep',rev:'Reverse sweep',scoop:'Scoop'};
+const LEAD=.155,ZC={late:.02,glance:.44,drive:.56,pull:.71,cut:.15,flick:.585,block:.45,sweep:.84,rev:.84,scoop:.90},SPN={late:'Late cut',glance:'Leg glance',sweep:'Sweep',rev:'Reverse sweep',scoop:'Scoop'};
 // coming down the ground: how far out of the crease the batter is, and the two quick steps that take them there
 const STEP=1.35,FAR=()=>D&&D.st!=null&&!RN.used?STEP*ss(D.st,D.st+.46,D.t):0;
 function stepOut(ai){if(G.side!='bat'&&!G.co&&!ai||G.pause||G.hold||G.st!='run'||!D||W||G.aim||D.st!=null||D.t<-2.4||D.t>.10||!MP.input('o'))return false;D.st=max(D.t,-.22);tone(520,.08,.05);$('tip').className='';return true}
@@ -228,7 +228,8 @@ function swing(th,tap,sp=0,lag=0){if(G.pause||G.hold||G.st!='run'||!D||W||G.aim|
   if(tap)k='block';else if(a<30)k='drive';else if(th>0)k=y[1]>.80||th>82?'cut':'drive';else k=y[1]>.78?'pull':'flick';
   if(k=='pull'){F='pullF'}if(k=='cut'){F='cutF';if(y[0]>-.02)fit=.72;if(y[1]<.35)fit*=.8}if(k=='flick'){F='flickF';if(y[0]<-.34)fit=.74}if(k=='drive'&&y[1]>1.02)fit=.7;if(G.loft&&k=='drive')F='loftF';if(k=='block')F='block';
   // sp 1: a swipe that bends to one side, sp 2: straight down. The side decides between the sweep and the reverse sweep, whichever hand the batter uses
-  let wm=1;const z0=FAR(),stp=D.st!=null;if(sp){k=sp==2?'scoop':th<0?'sweep':'rev';F=k+'F';const fast=ss(100,140,D.kmh),low=y[1];
+  let wm=1;const z0=FAR(),stp=D.st!=null;if(sp==3){/* late cut and leg glance: the pace of the ball does the work, the bat only turns it behind the wicket */k=th>0?'late':'glance';F=k+'F';if(k=='late'){wm=.86;fit=y[0]<-.10?1:y[0]<.02?.8:.5;if(y[1]>1.05)fit*=.7}else{wm=.96;fit=y[0]>-.10?1:y[0]>-.26?.75:.5;if(y[1]>1.1)fit*=.75}th=(k=='late'?1:-1)*mix(k=='late'?134:128,158,clamp((a-112)/34))}
+  else if(sp){k=sp==2?'scoop':th<0?'sweep':'rev';F=k+'F';const fast=ss(100,140,D.kmh),low=y[1];
     if(k=='scoop'){wm=mix(.72,.92,ss(85,120,D.kmh));fit=(low>1.05?.55:low>.80?.8:1)*mix(.74,1.02,ss(80,135,D.kmh));th=Math.sign(th||1)*(180-clamp(180-a,0,40)*.8)}
     else{wm=mix(1.05,.60,fast)*(k=='rev'?.80:1);fit=(low>1.0?.55:low>.82?.85:1.08)*(k=='rev'?.95:1);th=(k=='rev'?1:-1)*clamp(a>100?mix(62,86,clamp((150-a)/50)):a,58,86)}}
   if(stp){if(y[1]>1.0&&!sp)fit*=.62;else if(k=='drive'||k=='flick')fit*=1.10;wm*=.92}
@@ -238,14 +239,14 @@ function swing(th,tap,sp=0,lag=0){if(G.pause||G.hold||G.st!='run'||!D||W||G.aim|
   const q=abs(e),w0=DF().win*wm,hit=k=='block'?q<.13*min(1.2,w0):q<.034*w0?3:q<.070*w0?2:q<.112*w0?1:0;const b=at(D,tA);W={k,F,th,fit,e,hit,t0:D.t,tc:hit?max(tA,D.t+.03):D.t+LEAD,from:pose,loft:G.loft&&!tap,b,st:zr-hz,sp};
   const base=S.base,c=PS[k],sw=add(add(c.grip,nrm(c.dir),.5),base),dx=clamp(b[0]*G.H-sw[0],-.42,sp?.30:.42),dy=clamp(b[1]-sw[1],-.32,.5);
   const sh=(p,m)=>{const o=blend(p,p,0);o.pel=add(o.pel,[dx*.8,clamp(dy*.35,-.1,.045)*m,0]);o.lf=[o.lf[0]+dx*.8,...o.lf.slice(1)];o.rf=[o.rf[0]+dx*.45,...o.rf.slice(1)];o.grip=add(o.grip,[dx,dy*m,0]);return o};
-  {const zs=zr-hz;W.D=walk(sh(sp?blend(PS.lift,c,.55):PS.down,.4),zs,9);W.C=walk(sh(c,1),zs,9);W.Fp=walk(sh(PS[F],.25),zs,9)};hitS(900,.16,.18,'bandpass',.6);
+  {const zs=zr-hz;W.D=walk(sh(sp&&sp<3?blend(PS.lift,c,.55):PS.down,.4),zs,9);W.C=walk(sh(c,1),zs,9);W.Fp=walk(sh(PS[F],.25),zs,9)};hitS(900,.16,.18,'bandpass',.6);
   const tm=$('tm');tm.className=G.side=='bat'?'on':'';/* it stays for two seconds, also when they run at once */clearTimeout(swing.t);swing.t=setTimeout(()=>{if(!G.pause)tm.className=''},2100);$('nd').style.left=clamp(50+e/(.14*w0)*50,2,98)+'%';$('tl').textContent=(sp?SPN[k]+': ':stp?'Down the ground: ':'')+(!hit?(e<0?'Too early':'Too late'):hit==3||k=='block'?'Perfect':(hit==2?'Good, ':'')+(e<0?'early':'late'))}
 function launch(){const w=W,b=at(D,D.t);let v,el,th=w.th,down=false;
   if(w.k=='block'){v=rr2(4,9);el=-2;th=rr2(-35,35)}
   else{const j=()=>RND()-.5;th+=clamp(w.e*330,-38,38)*(w.hit==3?.3:1)+j()*7;const Q=[0,.60,.88,1][w.hit]*w.fit*rr2(.92,1.04)*STARS.power(G.mode!='nets'&&G.ro&&G.ro[G.on[0]])*CONF.power();
     if(w.loft){v=34.5*Q;el=w.hit==3?rr2(31,37):w.hit==2?rr2(27,42):rr2(42,62)}else{v=31*Q;el=w.hit==3?rr2(1,4):w.hit==2?rr2(2,8):rr2(3,26)}
     down=!w.loft&&w.k!='scoop'&&(G.mp||G.side=='bat');/* Ground means ground, also when the timing is off: the bat comes down on the ball, and a bad one is only slower and goes elsewhere */
-    if(w.k=='scoop'){v=(w.loft?25:22)*max(.62,Q);el=w.hit==3?rr2(34,44):w.hit==2?rr2(36,54):rr2(58,74)}else if(w.sp&&!w.loft)el=w.hit==3?rr2(1,5):w.hit==2?rr2(3,11):rr2(8,30);
+    if(w.k=='scoop'){v=(w.loft?25:22)*max(.62,Q);el=w.hit==3?rr2(34,44):w.hit==2?rr2(36,54):rr2(58,74)}else if(w.sp==3){const d=S.v==5?95:D?D.kmh:110;v=mix(17,28,ss(80,145,d))*[0,.62,.88,1][w.hit]*mix(.6,1,w.fit)*rr2(.94,1.06);el=w.loft?rr2(10,20)+(3-w.hit)*8:w.hit==3?rr2(1,4):rr2(2,9)}else if(w.sp&&!w.loft)el=w.hit==3?rr2(1,5):w.hit==2?rr2(3,11):rr2(8,30);
     if(w.k!='scoop'&&w.hit==1&&RND()<.38*CONF.edge()){th=RND()<.62?rr2(168,186):rr2(140,168);v=rr2(17,25);el=rr2(4,13);w.edge=1}if(down&&!w.edge){el=w.hit==3?rr2(-5,-1.5):w.hit==2?rr2(-7,-2):rr2(-12,-3);v*=w.hit>1?1.12:1.06}}
   if(CONF.cocky()&&w.loft&&RND()<.05){v*=.80;el=min(74,el+22)}/* too sure of himself: now and then one goes straight up */
   th*=DG;el*=DG;if(VN.mars()&&el>.17){v*=.88;el=min(1.2,el+.13)}if(S.v==5)v*=w.loft?.80:1.02; // a taped tennis ball does not fly like a leather one
@@ -315,7 +316,8 @@ function result(r,txt,sub,cls,fast,ran=0){if(SIR.on){G.balls++;G.bb++;G.st='hold
   G.how=w?String(txt):'';G.bad=w?(G.bad||0)+2:r===0&&txt!='NOT OUT'?(G.bad||0)+(W&&!W.hit?1.5:W&&W.k=='block'?.5:1):r>=4?0:max(0,(G.bad||0)-1);G.st='hold';G.t=0;G.last=r;if(r===6)G.m=parseInt(sub)||70;G.pout=w&&txt=='RUN OUT'&&G.po&&!S.lone;CONF.after(r,txt,ran);MATCH.note(r,txt,ran);DAILY.ball(r,ran);$('tip').className='';/* the lines for a dot ball speak of blocks and misses, not of a ball inside a house */if(r===0&&/HOUSE|GLASS/.test(txt))CM.say('home');else CM.say(G.mile?(G.mile==100?'ton':'fifty'):w?(txt=='BOWLED'?'bowled':'out'):r>=6?'six':r==4?'four':r>0?'runs':txt=='NOT OUT'?'notout':'dot',w||r>=4||txt=='NOT OUT'||G.mile);if(G.mile)setTimeout(()=>{const a=G.mile==100?'HUNDRED':'FIFTY',b=first()+', '+G.br+' off '+G.bb;msg(a,b,'big'+(BOOM.show('gold',a,b,2100)?' bm':''),2200)},1100);msg(txt,ran?sub+', '+ran+' scored':sub,cls+BOOM.ball(r,txt,ran?sub+', '+ran+' scored':sub),w||r>=4?2200:1300);hud();S.mark=[0,0,0,0];RN.more=0;runUI();CLIP.mark(r,txt,sub);
   if(r>=4){roar(r==6?1:.8);S.glow=1.5}else if(w){roar(.3);tone(220,.2,.5,120,'triangle')}
   MEN[U1].sig=null;const q=[wait(fast?.7:w?1.35:r>=4?1.35:nets?.85:1.25)];
-  if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push({...batReplay(),usual:1});q.push(ump(r==6?'six':'four',1.35));if(r===6&&S.v==4)q.push(VN.ufo());if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
+  if(!calm){if(r===6||(r===4&&!RN.done)){if(rec.length>12)q.push({...batReplay(),usual:1});q.push(ump(r==6?'six':'four',1.35));if(r==6||G.streak>1)q.push(mood(0))}else if(w){if(!fast&&!/RUN|BOWLED/.test(txt))q.push(ump('out',1.2));if(/BOWLED|LBW/.test(txt))q.push(bowlerJoy());q.push(mood(1))}}
+  /* on Mars the visitors bring the ball back after every six, also on a phone with few animations, and before the umpire */if(r===6&&S.v==4){const i=q.findIndex(x=>x.usual);q.splice(i<0?1:i+1,0,VN.ufo())}
   if(w)MEN.forEach((m,i)=>{if(FI(i)&&m.st!='set'){m.st='up';m.t=0}});if(!calm&&S.v==4&&!nets&&G.ov>1&&G.balls==floor(G.ov/2)*6&&G.balls<G.max&&G.wk<G.wmax)q.push(VN.drinks());LIFE.after(r,txt);GS.after(r,txt);if(!RPL.after(r,txt,q))DRS.after(r,txt,q);GLY.after(txt,q);FUN.after(r,q);if(!nets){if(w&&MATCH.gone)q.push(WB.out());BRD.after(r,q);q.push(listen())}G.q=q;G.fin=next}
 // the bowler waits for the commentators to finish with this ball, but not for ever. Two phones wait equally long
 const listen=()=>G.mp?wait(.8):{d:18,on:()=>{G.sk=0;TVC.start()},end:()=>TVC.end(),f:t=>{if(G.last==='W'&&!calm&&!G.mp)S.star=false;/* the crease stays empty until the next one is there. A story, a joke or a fact is being told: the bowler waits. A tap brings him in */if(CM.tell&&!G.sk&&t<16)return TVC.cam(t);if(G.sk||t>.35&&!CM.busy||t>3.2&&!CM.duo||t>4.5&&!CM.mid)G.t=99;return TVC.cam(t)}};
@@ -396,10 +398,10 @@ function radar(){const c=$('rad'),hide=solo>=0||!$('tv').hidden;c.style.visibili
 const toScr=p=>{const c=S.cam,f=nrm(sub(c.c,c.e)),r=nrm([-f[2],0,f[0]]),u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]],d=sub(p,c.e),o=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],z=o(d,f),k=cv.clientHeight/2/Math.tan(c.f*DG/2);return z<.2?null:[cv.clientWidth/2+o(d,r)/z*k,cv.clientHeight/2-o(d,u)/z*k]};
 const onHim=(x,y)=>{if(!SM.open()||S.mvp==0)return false;const a=toScr([S.base[0]*G.H,0,S.base[2]]),b=toScr([S.base[0]*G.H,1.75,S.base[2]]);if(!a||!b)return false;const w=max(46,abs(a[1]-b[1])*.34),m=(a[0]+b[0])/2;return abs(x-m)<w&&y>min(a[1],b[1])-24&&y<max(a[1],b[1])+34};
 function moveHim(x,y){if(!SM.open())return false;const m=pd.mv,d=max(3,len(sub([S.base[0]*G.H,1,S.base[2]],S.cam.e))),k=2*d*Math.tan(S.cam.f*DG/2)/cv.clientHeight,dx=x-m[2],dy=y-m[3];if(hypot(dx,dy)>5)pd.mvd=1;SM.shift(m[0]-dx*k*G.H,m[1]-dy*k*1.7);return true}
-let pd=null;cv.addEventListener('pointerdown',e=>{if(G.hold)return;if(!G.pause&&GLY.tap())return;if(G.pause){$('com').hidden?sheet(false):CM.open(false);return}pd={x:e.clientX,y:e.clientY,f:0};if(G.side=='bat'&&onHim(e.clientX,e.clientY)){pd.mv=[SM.sx,SM.sz,e.clientX,e.clientY];return}if(G.side=='bowl'&&G.aim)return;if((G.st=='hold'||G.st=='scene')&&G.q[0]&&!G.q[0].ask&&!G.q[0].mini&&G.t>.35){G.t=99;pd=null}});
+let pd=null;cv.addEventListener('pointerdown',e=>{if(G.hold)return;if(!G.pause&&GLY.tap())return;if(G.pause){$('com').hidden?sheet(false):CM.open(false);return}pd={x:e.clientX,y:e.clientY,f:0};if(G.side=='bat'&&onHim(e.clientX,e.clientY)){pd.mv=[SM.sx,SM.sz,e.clientX,e.clientY];return}if(G.side=='bowl'&&G.aim)return;if((G.st=='hold'||G.st=='scene')&&G.q[0]&&!G.q[0].ask&&!G.q[0].mini&&G.t>(G.q[0].keep||.35)){G.t=99;pd=null}});
 addEventListener('pointermove',e=>{if(pd&&G.side=='bowl'){MATCH.drag(e.clientX-pd.x,e.clientY-pd.y);pd.x=e.clientX;pd.y=e.clientY;return}if(pd&&pd.mv){if(moveHim(e.clientX,e.clientY))return;pd.x=e.clientX;pd.y=e.clientY;pd.mv=null;return}if(!pd||pd.f)return;const x=e.clientX-pd.x,y=e.clientY-pd.y,d=hypot(x,y);
-  // up or to the side is a shot at once. A swipe that sets off downwards is watched a little longer: straight down is a scoop, a bend to either side is a sweep. The wait does not count against the timing
-  if(d>30&&!pd.dn){const a=atan2(x,-y)/DG;if(abs(a)<112){pd.f=1;swing(a);return}pd.dn=1;pd.td=D?D.t:0;pd.at=performance.now();pd.tm=setTimeout(()=>low(pd),110)}
+  // up or to the side is a shot at once. A swipe slanting down is a late cut or a leg glance, also at once. One that sets off straight down is watched a little longer: on and on is a scoop, a bend to either side is a sweep. The wait does not count against the timing
+  if(d>30&&!pd.dn){const a=atan2(x,-y)/DG,b=abs(a);if(b<112){pd.f=1;swing(a);return}/* sets off slanting down: past the slips or down the leg side */if(b<147){pd.f=1;swing(a,0,3);return}pd.dn=1;pd.td=D?D.t:0;pd.at=performance.now();pd.tm=setTimeout(()=>low(pd),110)}
   if(pd.dn){pd.lx=x;pd.ly=y;if(d>95||abs(x)>58)low(pd)}});
 function low(q){if(!q||q.f||!q.dn)return;q.f=1;clearTimeout(q.tm);const x=q.lx,y=q.ly,bend=abs(x)>max(20,.42*abs(y)),lag=D&&G.st=='run'?clamp(D.t-q.td,0,.2):0;swing(bend?(x<0?-1:1)*clamp(180-atan2(abs(x),y)/DG,64,150):(x<0?-1:1)*(180-clamp(atan2(abs(x),y)/DG,0,40)),0,bend?1:2,lag)}
 let tapT=-9;const early=()=>G.st=='run'&&D&&!G.aim&&!W&&D.t<-.04;
@@ -460,4 +462,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.45.7
+//@0.45.8
