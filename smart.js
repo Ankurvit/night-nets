@@ -4,7 +4,7 @@
 const SM=(()=>{let trick=null,late=0,ask=null;
   const left=()=>max(1,G.max-G.balls),need=()=>G.mode=='chase'?G.target-G.runs:null,fell=n=>G.log.slice(-n).filter(x=>x=='W').length;
   // ---------- batting. a: how much it wants to attack, 0 to 1. must: only a boundary will do. six: only a six will do. nb: no blocking
-  function want(){const l=left(),w=G.wmax-G.wk,wl=w/G.wmax,care=.55+.55*wl,base={1:.9,2:.80,5:.62,10:.46,20:.38,50:.20}[G.ov]??.5;
+  function want(){const l=left(),w=G.wmax-G.wk,wl=w/G.wmax,care=.55+.55*wl,base={1:.9,2:.80,5:.62,10:.46,20:.38,50:.20}[G.ov]??.5;if(TT.on())return{a:clamp(TT.hunger(0)*mix(care,1,.5),.03,1),must:0,six:0,nb:0,n:need(),l}; // five days: no hurry
     if(G.mode=='chase'){const n=max(1,need()),r=n/l;
       if(r>=3)return{a:1,must:1,six:n>4*l?1:0,nb:1,n,l};
       if(n<=l&&n<=3)return{a:.12,must:0,six:0,nb:n==l||l<4?1:0,push:1,n,l}; // nearly there: along the ground and run
@@ -69,4 +69,4 @@ const SM=(()=>{let trick=null,late=0,ask=null;
   // the captain keeps the fastest bowler for the last over, and brings him on early only when a stand needs breaking
   function over(){const o=G.sched,i=floor(G.balls/6);if(!o||G.seed!=null||G.side!='bat'&&!G.co||G.balls%6||i<2||i>=o.length-2||o[i]==3||fell(12))return;for(let j=i+1;j<o.length-1;j++)if(o[j]==3){const p=o.slice();[p[i],p[j]]=[p[j],p[i]];if(p.every((x,k)=>k<i||x!=p[k-1])){G.sched=p;return}}}
   return{want,run,tail,special,fidget,tick,shift,put,open,still,aim,slide,heard,mood,field,before,ball,over,say,LOCK,get sx(){return sx()},get sz(){return sz()},get trick(){return trick},set trick(v){trick=v},TRICK,get plan(){return plan},set plan(v){plan=v},get still_(){return late}}})();
-//@0.46.0
+//@0.47.0

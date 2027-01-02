@@ -863,6 +863,73 @@ def fielders_dive_to_stop_and_to_catch(t): # 0.46, wished for by the owner: full
 def on_the_rope_one_saves_and_the_other_throws(t): # 0.46, wished for by the owner: like Australia. The ball is flicked to a second man inside the rope, he throws it in, and it is not a four
     g=t.page(2);g.evaluate(DIVE);r=g.evaluate("""()=>{const o={n:0,dv:0,rp:0,mate:0,got:0,relay:0,four:0,inside:0,thrown:0,same:0,out:0,t:0};for(let i=0;i<1500&&o.relay<8;i++){ball({th:-175+(i*47)%350,hit:1+(i*7)%3,fit:.55+.45*((i*13)%10)/10});o.n++;if(DIV.d)o.dv++;if(DIV.d&&DIV.d.rope){o.rp++;if(DIV.d.mate!=null)o.mate++;if(DIV.d.ok)o.got++;DIV.d.ok=true}let k=0,f=0,m=-1,thr=0,who=-1;const b0=G.balls;while(G.balls==b0&&G.st=='field'&&k++<1500){step(1/60);if(B&&B.fly&&B.fly.to!=null&&!f){f=1;m=B.fly.to;who=DIV.d.i;if(hypot(MEN[m].x,MEN[m].z-CZ)<65.5)o.inside++;if(m==who)o.same++}if(f&&B&&B.fly&&B.fly.to==null)thr=1}if(f){o.relay++;if(G.last==4)o.four++;if(thr||G.last!=4)o.thrown++;o.t=max(o.t,k/60);if(k>=1500)o.out++}}return o}""");print('   ',r)
     check(r['relay']>=5,'nobody passes the ball on the rope');check(r['four']==0 and r['inside']==r['relay'] and r['thrown']==r['relay'] and r['same']==0 and r['out']==0,r)
+TESTM="()=>{window.tm=(ov,first='bat',v=0)=>{MATCH.noBoard();VN.use(v);if(TT.sel!=ov)TT.pickTest(ov);MATCH.begin(first,true)};window.acts=()=>[...document.querySelectorAll('#sbx [data-act]')].map(b=>b.dataset.act)}"
+@test
+def the_laws_of_a_test_match(t): # 0.47: 4,000 matches with nothing but the laws. His numbers: follow-on 45, 90, 135, 200 and the new ball at 80 percent
+    import subprocess as sp;r=sp.run(['node','days_check.js',os.path.join(ROOT,'days.js')],capture_output=True,text=True,cwd=os.path.dirname(os.path.abspath(__file__)));print('   ',r.stdout[-260:].strip());check(r.returncode==0 and 'ALL RIGHT' in r.stdout,(r.stdout+r.stderr)[-500:])
+@test
+def a_test_match_goes_to_its_end(t): # 0.47: all four lengths, both sides first. Every innings ends with a board, every match with a result that fits the scores
+    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const o=[],bad=[];for(const ov of[20,40,60,90])for(let i=0;i<8;i++){tm(ov,i%2?'bat':'bowl');const n=[];let k=0;while(G.st!='end'&&k++<12){MATCH.simulate();if(G.st=='end')break;if($('sb').hidden){bad.push('no board '+ov);break}n.push($('sbt').textContent);MATCH.shut()}const q=TT.t&&TT.t.res;if(!q)bad.push('no result '+ov+' '+G.st);else{const a=DAYS.total(TT.t,'bat'),b=DAYS.total(TT.t,'bowl'),T=$('ttl').textContent;if(q.win=='bat'&&!(a>b&&/won/.test(T))||q.win=='bowl'&&!(b>a&&/lost/.test(T))||q.draw&&!/drawn/.test(T)||q.tie&&!/tied/.test(T))bad.push(T+' '+a+' '+b);TT.t.cards.concat(G.card).forEach((c,j)=>{const I=TT.t.I[j];if(I&&(I.runs!=c.runs||I.wk!=c.wk||I.balls!=c.balls))bad.push('card '+j+' '+[I.runs,c.runs,I.wk,c.wk,I.balls,c.balls])});if(/NaN|undefined|null/.test($('sub').textContent))bad.push($('sub').textContent)}o.push(ov+' '+(q?q.draw?'draw':q.what||'tie':'-'))}return{bad,o}}""");print('   ',r['o']);check(not r['bad'],r['bad'][:5]);check(g.evaluate('G.ov')==2,'the usual match length is not back')
+@test
+def a_test_match_is_saved_after_each_ball(t): # 0.47: every ball is played, so nobody finishes it at one go. Real balls, then the page is closed and opened again
+    g=t.page(2,team=True);g.evaluate(TESTM);g.evaluate("()=>{window.tsee=()=>JSON.stringify([G.runs,G.wk,G.balls,G.side,G.target,G.max,TT.t.day,TT.t.d,TT.t.inn,TT.t.age,TT.t.I,TT.t.cards.map(c=>c.runs),G.card.bat,G.card.bowl,G.on])}")
+    for where in('play','next'):
+        g.evaluate("w=>{tm(20,'bat');if(w=='next'){MATCH.simulate();MATCH.shut();MATCH.simulate();}}",where);print('   ',where,g.evaluate("[G.st,$('sbt').textContent,(localStorage.nn_inn||'none').length]"))
+        if where=='next':was=None # closed on the board between two innings
+        else:g.evaluate("()=>{let n=0;const d0=document.body.className;while((G.balls<8||G.st!='run')&&n++<60000){if(!$('sb').hidden)MATCH.shut();if(!$('pk').hidden)$('pkl').firstChild.click();if(G.st=='run'&&!G.aim&&D!=window.dd&&D.t>-.05){window.dd=D;swing(-40)}if((G.st=='hold'||G.st=='scene')&&G.q[0]&&G.t>.2)G.t=99;step(1/60)}}");was=g.evaluate('tsee()')
+        g.reload(wait_until='domcontentloaded');g.wait_for_function(WAIT,timeout=120000);g.evaluate("()=>{frozen=1;CM.st.on=false;window.$=i=>document.getElementById(i)}");tx=g.text_content('#rs');check('Test match, day' in tx and not g.evaluate("$('rs').hidden"),f'no match to go on with: {tx}');g.evaluate(TESTM);g.evaluate("()=>{window.tsee=()=>JSON.stringify([G.runs,G.wk,G.balls,G.side,G.target,G.max,TT.t.day,TT.t.d,TT.t.inn,TT.t.age,TT.t.I,TT.t.cards.map(c=>c.runs),G.card.bat,G.card.bowl,G.on])}");g.evaluate("$('rs').click()");g.wait_for_function("document.body.className=='play'");now=g.evaluate('tsee()')
+        if was:print('   ',now[:60]);check(was==now,f'{was[:300]} became {now[:300]}')
+        else:z=g.evaluate("[TT.t.inn,G.runs,G.balls,TT.t.cards.length,G.side==(DAYS.cur(TT.t).side=='bat'?'bat':'bowl')]");print('   ',z);check(z==[3,0,0,2,True],f'the third innings does not begin {z}')
+        g.evaluate("()=>{let k=0;while(G.st!='end'&&k++<12){MATCH.simulate();if(G.st!='end')MATCH.shut()}}");check(g.evaluate('!!TT.t.res'),'it cannot be finished')
+@test
+def what_a_test_captain_may_do(t): # 0.47: declare, make them follow on, take the new ball, and a day that ends early in bad light
+    g=t.page(2,team=True);g.evaluate(TESTM)
+    r=g.evaluate("""()=>{const o={};tm(20,'bat');let n=0;while($('sb').hidden&&n++<30)MATCH.simulate((floor(G.balls/6)+1)*6);o.lunch=[$('sbt').textContent,acts()];document.querySelector('[data-act=declare]').click();o.dec=[$('sbt').textContent,$('sbx').textContent,TT.t.I[0].end];MATCH.shut();o.bowl=[G.side,TT.t.inn,G.runs];
+      // they are all out far behind: follow on
+      tm(20,'bat');const T=TT.t;Object.assign(T.I[0],{runs:300,wk:9,balls:60});Object.assign(G.card,{runs:300,wk:9,balls:60});G.runs=300;G.wk=9;G.on=[9,10];G.nx=11;let k=0;while($('sb').hidden&&k++<40)MATCH.simulate();MATCH.shut();Object.assign(TT.t.I[1],{runs:20,wk:9});Object.assign(G.card,{runs:20,wk:9});G.runs=20;G.wk=9;G.on=[9,10];G.nx=11;k=0;while($('sb').hidden&&k++<40)MATCH.simulate();o.fo=acts();document.querySelector('[data-act=make]').click();o.fo2=[G.side,TT.t.inn,TT.t.fo,TT.title().join()];
+      // the old ball is due
+      tm(20,'bowl');TT.t.age=96;TT.t.d=30;G.balls=30;TT.t.at=0;MATCH.board('over');o.nb=acts();const a0=TT.swing();document.querySelector('[data-act=take]').click();o.age=[TT.t.age,a0<TT.swing()];MATCH.shut();
+      // bad light
+      tm(40,'bowl');TT.t.wx=null;TT.t.sky='rain';TT.t.d=39*6;G.balls=39*6;o.dark=(()=>{for(let i=0;i<60;i++){TT.t.d=39*6;TT.t.day=1;TT.t.ev=[];if(TT.over()&&/Bad light/.test($('sbt').textContent))return[$('sbt').textContent,TT.t.day,TT.t.d];MATCH.noBoard();G.hold=false}return 0})();return o}""");print('   ',r)
+    check(r['lunch'][0]=='Lunch, day 1' and r['lunch'][1]==['declare'],r['lunch']);check(r['dec'][2]=='declared' and 'declared at' in r['dec'][1] and r['bowl']==['bowl',2,0],r);check(r['fo']==['make'] and r['fo2'][:3]==['bowl',3,1] and 'follow on' in r['fo2'][3],r['fo2']);check(r['nb']==['take'] and r['age']==[0,True],r['age']);check(r['dark'] and r['dark'][0]=='Bad light, day 1' and r['dark'][1:]==[2,0],r['dark'])
+@test
+def white_clothes_and_a_worn_pitch_only_in_a_test(t): # 0.47: and none of it in the gully or in a short match
+    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const q=()=>[MEN[5].kit[0]>.5&&MEN[5].kit[3]>.5,OURS[0][0]>.5,+TT.look().toFixed(1)],o={};tm(40,'bat');o.bat=q();tm(40,'bowl');o.bowl=q();TT.t.day=5;o.five=TT.look();TT.pickTest(40);G.ov=5;MATCH.begin('bat',true);o.short=[...q(),TT.on()];TT.pickTest(40);VN.use(5);MATCH.begin('bat',true);o.gully=[...q(),TT.on()];return o}""");print('   ',r);check(r['bat']==[True,True,1] and r['bowl']==[True,True,1] and r['five']==5,r);check(r['short']==[False,False,0,False] and r['gully']==[False,False,0,False],r)
+@test
+def the_talk_is_true_in_a_test_match(t): # 0.47: no welcome on the third day, nobody is too slow, and the runs an over are no reason to worry or to be calm
+    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const o={};const ask=()=>{SPOT.M={n:0,b:0,said:{},at:-9,num:99,fld:null,ph:null};return SPOT.now()};const A=()=>{G.log=[0,0,0,0,0,0];G.br=12;G.bb=30;return ask()};
+      tm(40,'bat');G.balls=30;o.quiet=A();o.slow=SPOT.talks('serious').filter(k=>/^slow/.test(k));MATCH.simulate();MATCH.shut();MATCH.simulate();MATCH.shut();MATCH.simulate();if(G.st!='end'){MATCH.shut();o.inn=TT.t.inn;o.mode=G.mode;G.balls=12;G.target=90;G.runs=20;o.chase=A().filter(k=>/easy|hard|stuck/.test(k))}
+      const old=CM.st.on;let said=0;CM.st.on=true;TT.pickTest(40);G.ov=5;VN.use(0);MATCH.begin('bat',true);G.balls=18;o.short=A();return o}""");print('   ',r);check('stuck' not in r['quiet'] and not r['slow'] and not r.get('chase'),r);check('stuck' in r['short'],'the short match has lost its own talk')
+@test
+def rain_in_a_test_only_costs_overs(t): # 0.47, asked for by the owner: rain, but no Duckworth-Lewis. The day gets shorter, and no target, follow-on or total ever changes
+    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const o={bad:[]};RAIN.sky='rain';tm(20,'bat');o.kinds=TT.t.wx.map(d=>!!d.L);for(const k of['sunny','cloudy','random','rain']){RAIN.sky=k;let w=0;for(let i=0;i<60;i++){tm(20,'bat');w+=TT.t.wx.filter(d=>d.L).length;if(G.mt.rn)o.bad.push('Duckworth-Lewis is there')}o[k]=w/60}
+      RAIN.sky='rain';tm(20,'bat');TT.t.wx[0]={k:'rain',at:.01,L:.3};const T=TT.t;let k=0;MATCH.simulate(6);o.over=[true,$('rnh').textContent,$('rnp').hidden,TT.t.d,G.max==DAYS.ballsLeft(TT.t)+DAYS.cur(TT.t).balls];RAIN.news();o.say=$('rnb').textContent;RAIN.back();o.after=[$('rnp').hidden,G.st];o.then=$('sbt').textContent;MATCH.shut();
+      // a whole match in the rain: the target is what the runs say
+      for(let i=0;i<12;i++){tm(20,i%2?'bat':'bowl');let n=0;while(G.st!='end'&&n++<12){MATCH.simulate();if(G.st=='end')break;if(!$('rnp').hidden)o.bad.push('rain panel');MATCH.shut();const t=TT.t;if(t.inn==4&&G.target!=DAYS.target(t))o.bad.push('target '+G.target+' '+DAYS.target(t))}if(!TT.t.res)o.bad.push('no result');if(/Duckworth/.test(document.querySelector('#rnb').textContent))o.bad.push('DLS text')}return o}""");print('   ',r)
+    check(not r['bad'],r['bad'][:4]);check(r['sunny']==0 and .3<r['random']<2 and 1.5<r['rain']<4.2,r);check(r['over'][0] and r['over'][1]=='Rain stops play' and not r['over'][2] and r['over'][3]==42 and r['over'][4],r['over']);check('6 overs are lost' in r['say'] and 'target stays' in r['say'] and r['after']==[True,'run'] and r['then']=='Lunch, day 1',r)
+@test
+def everybody_can_read_the_rules_of_a_test(t): # 0.47, asked for by the owner: in the settings, at the toss and behind the pause button, with the numbers of this length, and on the board: the runs that avoid the follow-on
+    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const o={};for(const[ov,f,n]of[[20,45,16],[40,90,32],[60,135,48],[90,200,72]]){if(TT.sel!=ov)TT.pickTest(ov);menuUI();const a=$('tmr').textContent;MATCH.toss();const b=$('tsr').textContent;o[ov]=[a==b,a.includes(f+' runs or more'),a.includes('after '+n+' overs'),!$('tsr').hidden&&$('tsr').open,!$('tmr').hidden];$('ts').hidden=true}
+      tm(40,'bat');TT.pause();o.pause=[!$('pz5').hidden,$('pz5').textContent.includes('90 runs or more')];MATCH.simulate();o.board=$('sbx').textContent;o.need=DAYS.cur(TT.t).runs-89;MATCH.shut();TT.pickTest(40);menuUI();MATCH.toss();o.short=[$('tmr').hidden,$('tsr').hidden];return o}""");print('   ',{k:v if k!='board' else v[:120] for k,v in r.items()})
+    for k in('20','40','60','90'):check(all(r[k]),(k,r[k]))
+    check(all(r['pause']) and all(r['short']),r);check(f"need {r['need']} run" in r['board'] if r['need']>0 else 'follow-on' not in r['board'],r['board'][:300])
+@test
+def every_line_for_the_test_match_is_recorded(t): # 0.47: 8 moments, two halves, five languages, six styles
+    import struct as st_,os as o_;miss=[];n=0;root=o_.path.join(ROOT,'voices')
+    for l in('en','hi','bho','pan','har'):
+        for s in('serious','boring','argue','funny','cuss','romance'):
+            b=open(o_.path.join(root,f'more-{l}-{s}.bin'),'rb').read();h=st_.unpack('<I',b[:4])[0];ix=json.loads(b[4:4+h])
+            for e in('pause','stumps','newball','worn','declare','follow','dark','draw'):
+                for w in(0,1):
+                    k=f'{w}tst-{e}-{w}';n+=1
+                    if ix.get(k,[0,0])[1]<2000:miss.append((l,s,k))
+    print('   ',n,'clips');check(not miss,miss[:5])
+@test
+def five_animals_live_in_the_village(t): # 0.47, asked for by the owner: not only a cow. They take turns, and only there
+    g=t.page(2,team=True);r=g.evaluate("""async()=>{const b=new Uint8Array(await(await fetch('tales/ground.bin')).arrayBuffer()),n=new DataView(b.buffer).getUint32(0,true),ix=JSON.parse(new TextDecoder().decode(b.slice(4,4+n)));return[GS.ANI.length,GS.ANI.every(a=>ix['ani-'+a]&&ix['ani-'+a][1]>5000),!!ix.field]}""");check(r==[5,True,True],r)
+    r=g.evaluate("""async()=>{audio();await GS.load();for(let i=0;i<80&&!GS.has('ani-hen');i++)await new Promise(r=>setTimeout(r,100));if(!GS.has('ani-hen'))return null;const go=async v=>{VN.use(v);MATCH.begin('bat',true);G.st='hold';G.q=[{d:1e9,f:()=>null}];for(let i=0;i<4;i++){GS.bed(.03)}GS.log.length=0;for(let i=0;i<900;i++)GS.village(.2);return GS.log.filter(x=>x.startsWith('ani'))};const a=await go(3),c=await go(0);return{a,c}}""")
+    if r is None:print('    no sound on this computer, only the recordings were looked at');return
+    print('   ',r['a'][:12]);check(len(set(r['a']))==5 and all(x!=y for x,y in zip(r['a'],r['a'][1:])) and 8<len(r['a']),r['a']);check(not r['c'],'animals in the city')
 @test
 def the_talk_does_not_repeat_itself(t): # 0.45.5, reported by the owner: the same lines again and again. Seven to nine exchanges for every kind of ball, and all of them come round before one comes back
     g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(LINES);r=g.evaluate("""()=>{VN.use(0);G.ov=20;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const o={};for(const[n,last]of[['four',4],['six',6],['dot',0],['runs',1],['out','W']])for(const s of['argue','romance']){HUMAN.forget();HUMAN.reset();G.mode='set';G.balls=8;G.runs=5;G.br=5;G.last=last;G.log=[1,4,0,2,last];W=null;const a=[];for(let i=0;i<60&&a.length<9;i++){const x=SPOT.talk('hi',s);if(x){const k=x[0].sp;if(k.includes('-'+n+'-'))a.push(k)}}o[s+n]=[a.length,new Set(a).size]}return o}""");print('   ',r);check(all(a>=7 and a==b for a,b in r.values()),f'a line came back too early {r}')
@@ -1881,10 +1948,13 @@ def dead_lines_are_built_again(t):
     a.evaluate("()=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>false});document.dispatchEvent(new Event('visibilitychange'))}");h.wait_for_function(MET,timeout=20000);a.wait_for_function(MET,timeout=20000);t.close()
     # nobody was minimised, and one side's lines died anyway
     a,h=pair(t,{});code=invite(a);a.evaluate("ZOMBIE()");h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=60000);a.wait_for_function(MET,timeout=20000)
-def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False):
+def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False,late=0):
     # a whole match in which pages are closed and opened again. cuts: (balls bowled in the match so far, what is going on, which phone: a, h, ah for both, or z for a phone that only goes quiet)
     P=pair(t,relays,on=on);a,h=P;D=READ('drive_team.js' if team else 'drive_against.js')
     for g in P:g.evaluate(D)
+    LATE="""ms=>{const B=window.BroadcastChannel;window.BroadcastChannel=class extends B{set onmessage(f){super.onmessage=e=>/^.{6}back/.test(e.data.d||"")?setTimeout(()=>f({data:e.data}),ms):f(e)}}}""" # the word of the friend who is back takes its time, as it does through a slow relay
+    if late:
+        for g in P:g.evaluate(LATE,late)
     if squads: # who plays with a team in this match, whatever the phone would start with next time
         for g,x in zip(P,squads):g.evaluate("x=>{TEAM.on=x;TEAM.sync();localStorage.setItem('nn_teamon',String(!x))}",x)
     a.evaluate(f'VN.use({ven});G.ov=2;RAIN.pct=0;RAIN.sky="sunny";0');code=invite(a);h.click('#mpo');h.click('#mpt1');h.fill('#mpi',code);h.wait_for_function(MET,timeout=40000);a.wait_for_function(MET,timeout=20000);h.wait_for_function(f'S.v=={ven}',timeout=20000);a.click('#mpv2' if team else '#mpv1');a.wait_for_timeout(2600)
@@ -1910,8 +1980,13 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False):
                 g.evaluate("QUIET(1)") if relays is not None else None;a.wait_for_timeout(11000);check(any(x.evaluate("!$('wt2').hidden") for x in P),'nobody says that the friend is away');g.evaluate("QUIET(0)");a.wait_for_function("$('wt2').hidden",timeout=40000);h.wait_for_function("$('wt2').hidden",timeout=40000)
             else:
                 for x in L:
-                    x.evaluate('window.ZZ=(window.LOG||[]).slice()');x.OLD=getattr(x,'OLD',[])+x.evaluate('ZZ');x.reload();ready(x);x.evaluate(D);check(x.is_visible('#rjg'),f'the match is not offered after loading again {q}')
+                    x.evaluate('window.ZZ=(window.LOG||[]).slice()');x.OLD=getattr(x,'OLD',[])+x.evaluate('ZZ');x.reload();ready(x);x.evaluate(D);late and x.evaluate(LATE,late);check(x.is_visible('#rjg'),f'the match is not offered after loading again {q}')
                 for x in L:x.click('#rjg')
+                for _ in range(400 if late else 0): # whoever stayed plays on, as fast as they can, while the friend is on the way back
+                    for x in P:
+                        if x not in L:x.evaluate("n=>{if(!MP.away)drive(n)}",10)
+                    if L[0].evaluate("$('rj').hidden"):break
+                    a.wait_for_timeout(8)
                 for x in P:x.wait_for_function("$('rj').hidden&&(document.body.className=='play'||document.body.className=='menu end')",timeout=45000)
             done.append((n,w,who,before,[x.evaluate(K) for x in P]));break
         if s==['menu end']*2:break
@@ -1923,6 +1998,8 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False):
     L=sum([getattr(g,'OLD',[])+g.evaluate('LOG') for g in P],[]);d=[x for x in L if x.startswith('DIFF')];check(len(d)<=1,f'{len(d)} of {len(L)} balls differed: {d[:3]}')
 @test
 def a_closed_page_comes_back_against_each_other(t):walks_back(t,False,[(2,'aim','h'),(4,'run','a'),(6,'field','h'),(8,'hold','a'),(10,'field','ah')])
+@test
+def nobody_bowls_before_the_friend_has_said_where_they_are(t):walks_back(t,False,[(1,'aim','h'),(2,'aim','a'),(3,'aim','h'),(4,'aim','a'),(6,'aim','h'),(7,'aim','a'),(9,'aim','h')],late=1400) # 0.47.0, found by a match between two computers: a friend came back and the other phone bowled before it had heard where they were. That ball counted on one phone only
 @test
 def a_closed_page_comes_back_on_the_same_team(t):walks_back(t,True,[(2,'aim','a'),(4,'run','h'),(6,'field','a'),(8,'hold','h'),(10,'aim','ah')])
 @test

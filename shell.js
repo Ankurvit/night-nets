@@ -19,4 +19,4 @@ const SHELL=(()=>{const playing=()=>document.body.className.split(' ')[0]=='play
   document.addEventListener('fullscreenchange',()=>{if(!full())stop()});
   new MutationObserver(()=>{if(playing())guard();else leave()}).observe(document.body,{attributes:true,attributeFilter:['class']});
   return{full,enter,get asked(){return ask}}})();
-//@0.46.0
+//@0.47.0

@@ -23,6 +23,10 @@ const GS=(()=>{let ix=null,raw=null,at=0,asked=false;const buf={},src={};
   const BED={0:'hum',1:'hum',2:'hum',3:'field',5:'lane'},LV={hum:.95,field:1.5,lane:.95};let cur='';
   function bed(g){const k=document.body.className=='play'||S.v==5||S.v==3?BED[S.v]||'':S.v==4||S.v==6?'':BED[S.v]||'';if(k!=cur){const o=src[cur];if(o&&o.a.context==AC){o.a.gain.setTargetAtTime(0,AC.currentTime,.5);const z=o.s;setTimeout(()=>{try{z.stop()}catch{}},2500);delete src[cur]}cur=has(k)?k:''}
     if(!cur)return 1;let o=src[cur];if(!o||o.a.context!=AC){const s=AC.createBufferSource(),a=AC.createGain(),P=ix[cur][2];s.buffer=buf[cur];s.loop=true;s.loopStart=.2;s.loopEnd=.2+P;a.gain.value=0;s.connect(a).connect(node());s.start(0,.2+random()*(P-1));o=src[cur]={s,a}}o.a.gain.setTargetAtTime(LV[cur]*clamp(g/.030,.25,2.6),AC.currentTime,.6);return cur=='hum'?.40:.18}
-  let heard=null;const tick=()=>{if(!asked&&AC)load();if(ix&&AC&&!busy&&!has('hum'))ready();if(G.st=='run'&&D&&D!==heard&&D.b>0&&D.t*240>=D.b){heard=D;pitch()}};
-  return{live:()=>!!(cur&&src[cur]&&src[cur].a.context==AC),duck,load,play,has,bat,pitch,stumps,gloves,roar,after,drop,bed,tick,log:[],get cur(){return cur}}})();
-//@0.46.0
+  // the village: five animals near and far, never the same one twice running, and quiet while somebody is bowling
+  const ANI=['cow','goat','dog','rooster','hen'];let herd=[],aT=4;
+  function animal(){if(!herd.length){const l=last.ani;herd=ANI.slice().sort(()=>random()-.5);if(herd[0]==l)herd.push(herd.shift())}const k=herd.shift();if(!has('ani-'+k))return false;last.ani=k;const s=AC.createBufferSource(),a=AC.createGain(),f=AC.createBiquadFilter(),far=random();s.buffer=buf['ani-'+k];s.playbackRate.value=.94+random()*.12;f.type='lowpass';f.frequency.value=mix(6500,1500,far);a.gain.value=mix(.20,.07,far);let o=s.connect(f).connect(a);if(AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=random()*1.5-.75;o=o.connect(p)}o.connect(node());s.start();GS.log.push('ani-'+k);if(GS.log.length>40)GS.log.shift();return true}
+  function village(dt){if(S.v!=3||cur!='field'||G.pause)return;aT-=dt;if(aT<=0&&!(G.st=='run'&&D&&D.t>-1.5)){aT=animal()?5+random()*9:2}}
+  let heard=null;const tick=(dt=.016)=>{village(dt);if(!asked&&AC)load();if(ix&&AC&&!busy&&!has('hum'))ready();if(G.st=='run'&&D&&D!==heard&&D.b>0&&D.t*240>=D.b){heard=D;pitch()}};
+  return{live:()=>!!(cur&&src[cur]&&src[cur].a.context==AC),duck,load,play,has,bat,pitch,stumps,gloves,roar,after,drop,bed,tick,village,ANI,log:[],get cur(){return cur}}})();
+//@0.47.0

@@ -36,16 +36,16 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   function now(){const c=G,left=c.max-c.balls,need=c.target-c.runs,ch=c.mode=='chase'&&!!c.target,L=c.log,z=L.slice(-3),o=[],p=(n,once=1)=>{const t=M.said[n];if(t==null||!once&&c.balls-t>10)o.push(n)};
     if(ch&&need==1){p('level');p('one_run')}
     if(ch&&left==1&&need>=5&&need<=6)p('need_six');
-    if(left==6&&c.max>6)p('last_over');
+    const five=c.mt&&c.mt.ts;/* in a Test nobody hurries: quiet overs are good batting, and the runs an over say nothing */if(left==6&&c.max>6)p('last_over');
     if(o.length)return o;
     if(L.slice(-6).filter(x=>x==='W').length>1&&L[L.length-1]==='W')p('collapse',0);
     if(c.br==49)p('near50',0);
-    if(z.length>2&&z.every(x=>x===0))p('stuck',0);
+    if(!five&&z.length>2&&z.every(x=>x===0))p('stuck',0);
     if(z.length>1&&z.slice(-2).every(x=>x>=4))p('hot',0);
     if(o.length)return o;
     if(c.team&&c.wmax>8&&c.wk>=c.wmax-3)p('tail');
     if(c.team&&c.wk&&!c.bb)p('newbie',0);
-    if(ch&&left>6&&need>0){const r=need/left;if(r<.75&&c.balls>5)p('easy');if(r>2)p('hard')}
+    if(!five&&ch&&left>6&&need>0){const r=need/left;if(r<.75&&c.balls>5)p('easy');if(r>2)p('hard')}
     return o}
   const last_=()=>G.max-G.balls<=6&&tight();
   function sit(l,s){if(G.mode=='nets'||G.chal&&!G.chal.daily||!REC.own(id(l,s))||G.st!='run'&&!G.aim)return null;fresh();if(M.at==G.balls)return null;{const t=eve(l,s);if(t)return t}const go=(L,who,n,k='live')=>{const t=find(l,s,L,who,k,true);if(t){M.at=G.balls;if(n)M.said[n]=G.balls}return t},who=R()<.5?0:1;
@@ -73,7 +73,7 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
     if(G.balls&&G.balls%6==0&&left>0)put('over',5);if(e=='out')return o;
     if(G.mode=='chase'&&G.target&&need>1&&left>0&&left<=Math.max(6,G.max/3)&&need/left>.7&&need/left<2.6)put('chase',3);
     if((G.team?G.br:G.runs)>=20)put('set',1);if(D&&e!='four'&&e!='six'){if(D.spin)put('spin',2);else if(D.kmh>=132)put('quick',2)}
-    if(t.field&&G.mode!='nets')put('field',1);if(L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
+    if(t.field&&G.mode!='nets')put('field',1);if(!(G.mt&&G.mt.ts)&&L.length>5&&L.slice(-6).every(x=>x===0||x===1)&&L.slice(-6).reduce((a,b)=>a+b,0)<4)put('slow',3);return o}
   // ---------- in a tournament: it is announced, its people and things come up in the breaks, and what happens is told as part of it.
   // lg-<style>-<league>-<what>-<which>-<who>, what: open, semi, final, art, ahead, behind, out, big
   const cup=()=>G.mt&&G.mt.cup&&!G.mp?G.mt.cup:null,lgk=(l,s,w,e)=>{const p=moreId(l,s),k='lg-'+s+'-'+cup().k+'-'+w+'-'+e;return REC.take(p,'0'+k+'-0')&&REC.take(p,'1'+k+'-1')?k:null},lgt=(l,s,k,m,x)=>[0,1].map(w=>({...tok(moreId(l,s),w,k+'-'+w,m,l),duo:1,...x}));
@@ -96,6 +96,8 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   function fin(l,s,k,sure){if(!hot()||G.mode=='nets')return null;const m=moment(k),p=moreId(l,s);if(!m||!REC.own(p)||!sure&&R()>(CHANCE[m]||1))return null;const key=(e,w)=>'fin-'+s+'-'+m+'-'+e+'-'+w,c=(TRUE[m]||{})[s]||[],a=[0,1].filter(e=>!used[m+e]&&(!c[e]||c[e]())&&REC.take(p,'0'+key(e,0))&&REC.take(p,'1'+key(e,1)));if(!a.length)return null;
     const t=l+s+m,e=a.length>1?turn[t]=turn[t]==null?Math.floor(R()*2):1-turn[t]:a[0];used[m+e]=1;return[e,1-e].map(w=>({...tok(p,w,key(e,w),m=='pre'||m=='last'?'live':k,l),duo:1,fin:m}))}
   // the walk back to the pavilion: walk-<style>-<good|mid|low>-<which>-<who>, her then him
+  // ---------- a Test match: two halves for the whole pair. funny and cuss share theirs, serious, boring and argue share theirs
+  const five=(l,s,e)=>{const p=moreId(l,s),k='tst-'+e;return REC.take(p,'0'+k+'-0')&&REC.take(p,'1'+k+'-1')?[0,1].map(w=>({...tok(p,w,k+'-'+w,'live',l),duo:1,wk:1})):null};
   function walk(l,s,k){const p=moreId(l,s);if(!REC.own(p)||G.mode=='nets')return null;const key=(e,w)=>'walk-'+s+'-'+k+'-'+e+'-'+w,a=[0,1,2,3].filter(e=>!(e==({argue:2,romance:1})[s]&&k=='good'&&(S.v==5||S.v==3||S.v==4))/* forty thousand people do not fit into a lane or a village */&&REC.take(p,'0'+key(e,0))&&REC.take(p,'1'+key(e,1)));const e=a.length?HUMAN.choose(a,x=>'walk'+l+s+k+x,true):null;return e==null?null:[0,1].map(w=>({...tok(p,w,key(e,w),'live',l),duo:1,wk:1}))}
   // before the ball
   const eve=(l,s)=>{const left=G.max-G.balls,need=G.target-G.runs;if(!hot()||!tight()||need<1||left<1||M.fb==G.balls)return null;const t=left==1?fin(l,s,'last',true):G.balls-(M.fp??-9)>2?fin(l,s,'pre'):null;if(t){M.fb=M.at=G.balls;if(left>1)M.fp=G.balls}return t};
@@ -104,5 +106,5 @@ const SPOT=(()=>{const R=Math.random,CAST={romance:'love',funny:'fun',cuss:'fun'
   const GND=['city','beach','snow','farm','mars','gully'],gl={},ground=(l,s)=>{const p=moreId(l,s),g=GND[S.v];if(!g||!GROUNDS||G.mode=='nets'||!REC.own(p))return[];const k=l+s+g,e=gl[k]=gl[k]==null?Math.floor(R()*2):1-gl[k];return[0,1].map(w=>({...tok(p,w,'ground-'+s+'-'+g+'-'+e+'-'+w,'start',l),duo:1,gnd:1}))};
   const GROUNDS=1,hello=(l,s)=>{const p=hid(l,s);return REC.own(p)?[tok(p,0,'hello-0','start',l),tok(p,1,'hello-1','start',l),...ground(l,s)]:null};
   const warm=(l,s)=>{for(const p of[hid(l,s),id(l,s),moreId(l,s)])if(REC.own(p))REC.take(p,'');STRIP.warm()};
-  return{tight:()=>tight(),league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
-//@0.46.0
+  return{tight:()=>tight(),league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,five,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
+//@0.47.0

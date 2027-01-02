@@ -29,7 +29,7 @@ const LIFE=(()=>{
   // a blink every few seconds, each to his own clock
   const blink=i=>{const T=2.6+1.9*fr(i*.377+.2),p=fr((S.t+i*1.71)/T)*T;return p<.17?sin(p/.17*PI):0};
   // ---------- the afternoon goes by: from the first ball of the match to the last one the sun sinks and the light turns gold. By day only: the city plays at night, and Mars has its own light
-  let dy=0,dl=0;function day(){const now=S.t;if(now-dl>.2||now<dl){dl=now;let p=0;if(S.v>0&&S.v!=4&&S.v!=6&&G.mode!='nets'&&G.st!='menu'&&G.max){const inn=G.mt&&(G.mt.inn==2||G.mt.so)||!G.mt&&G.mode=='chase'?1:0;p=(inn+clamp(G.balls/G.max))/2}dy=ss(.12,1,p)*(S.v==3?.5:1)}return window.DAY??(TALE.cur&&TALE.day!=null?TALE.day:dy)}
+  let dy=0,dl=0;function day(){const now=S.t;if(now-dl>.2||now<dl){dl=now;let p=0;if(S.v>0&&S.v!=4&&S.v!=6&&G.mode!='nets'&&G.st!='menu'&&G.max){const inn=G.mt&&(G.mt.inn==2||G.mt.so)||!G.mt&&G.mode=='chase'?1:0;p=typeof TT!='undefined'&&TT.t?.85*TT.t.d/(TT.t.ov*6):(inn+clamp(G.balls/G.max))/2}dy=ss(.12,1,p)*(S.v==3?.5:1)}return window.DAY??(TALE.cur&&TALE.day!=null?TALE.day:dy)}
   // ---------- the look on a face: smile, open mouth, brows. It follows what has just happened, and it takes a moment to change
   const FX=new Map(),osc=(f,k=0)=>.5+.5*sin(S.t*f+k);let force=null;
   function mien(R,i){if(R===star||i==12)return'bat';if(i==10||i==11)return'ump';return i==0?'bowl':'field'}
@@ -60,6 +60,6 @@ const LIFE=(()=>{
   const tight=()=>G.target&&G.st=='run'&&D&&D.t<0&&G.max-G.balls<=12&&G.target-G.runs>0&&G.target-G.runs<=2.2*(G.max-G.balls);
   function tick(dt){W_.t+=dt;H_[3]=max(0,H_[3]-dt*.26);still=max(0,still-dt);clap[1]=max(0,clap[1]-dt);if(D&&D.t>0&&G.st!='menu'&&G.st!='end')ball(D);wear=worn();MEN.forEach((q,i)=>{if(q.on)man(q,i,dt)})}
   function crowd(u){const k=W_.t<12?min(1,W_.t*1.2,(12-W_.t)*.8):0,c=tight()?.85:clap[1]>0?clap[0]*min(1,clap[1]):0;gl.uniform4f(u.uWv,W_.a+W_.d*W_.t*1.08,max(0,k),c,tight()?1:0);gl.uniform4fv(u.uHt,H_);gl.uniform1f(u.uSt,still>0?1:0)}
-  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
+  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));{const d=G.tday||(typeof TT!='undefined'?TT.look():0);gl.uniform1f(u.uWr,d?0:wear);gl.uniform1f(u.uTp,d)}gl.uniform3fv(u.uBm,MB)}
   return{of,bat,blink,day,face,set force(f){force=f;FX.clear()},fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
-//@0.46.0
+//@0.47.0

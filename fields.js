@@ -19,7 +19,7 @@ const FS=(()=>{const el=i=>document.getElementById(i);
   const T20={5:9,6:11,7:13,8:14,9:16,10:18,11:20,12:22,13:23,14:25,15:27,16:29,17:31,18:32,19:34,20:36};
   // first and last block of a one day innings of 20 to 50 overs, straight from the ICC table
   const P1=[4,4,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10],P3=[4,4,4,4,5,5,5,5,5,6,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10],blocks=o=>[P1[o-20],o-P3[o-20]];
-  function phase(balls=G.balls,max=G.max,ov=G.ov){if(S.v==5)return{lim:9,name:'No circle in the gully. Four fielders to place',left:0,tag:''};if(G.mode=='nets')return{lim:5,name:'Free nets',left:0,tag:''};const o=Math.ceil(max/6);
+  function phase(balls=G.balls,max=G.max,ov=G.ov){if(S.v==5)return{lim:9,name:'No circle in the gully. Four fielders to place',left:0,tag:''};if(G.mode=='nets')return{lim:5,name:'Free nets',left:0,tag:''};if(TT.on())return{lim:9,name:'No limits in a Test',left:0,tag:''};const o=Math.ceil(max/6);
     if(ov>20&&o>=20){const[a,b]=blocks(o),k=balls<a*6?0:balls<b*6?1:2;return{lim:[2,4,5][k],name:'Powerplay '+(k+1),left:[a*6,b*6,max][k]-balls,tag:'powerplay '+(k+1)}}
     const p=T20[o]||Math.round(o*1.8);return balls<p?{lim:2,name:'Powerplay',left:p-balls,tag:'powerplay'}:{lim:5,name:'After the powerplay',left:0,tag:''}}
   const isOut=p=>ringD(p[0],p[1])>RING,isLeg=p=>p[0]>0,isBack=p=>p[0]>0&&p[1]<.5;
@@ -68,4 +68,4 @@ const FS=(()=>{const el=i=>document.getElementById(i);
     el('fex').onclick=close;el('feu').onclick=use;el('fez').onclick=()=>{zoom=!zoom;ui()};document.querySelectorAll('#fes button').forEach(b=>b.onclick=()=>{F=preset(b.dataset.k,phase().lim).map(p=>[...p]);sel=-1;mine=[];moved='';ui()});addEventListener('resize',()=>F&&draw());
     addEventListener('keydown',e=>{if(e.key=='Escape'&&F){e.preventDefault();close()}})}
   return{phase,check,fit,clean,preset,now,name,saved,open,close,pick,init,ground,isOut,get busy(){return!!F},get F(){return F},set ball(v){ball=v}}})();
-//@0.46.0
+//@0.47.0

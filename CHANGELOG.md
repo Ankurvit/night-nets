@@ -2,6 +2,21 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.47.0 (2027-01-02)
+
+**Test match**
+
+- A Test match: five days, two innings each, with 20, 40, 60 or 90 overs a day. Choose it in the match settings. The match is saved after every ball, so you can play it over days.
+- Everybody plays in white, and the pitch gets older with the match: green on the first morning, cracked on the last day. A new ball swings, a worn pitch turns.
+- You are the captain: declare, make them follow on, take the new ball. The computer does the same, and sends in a night watchman.
+- Lunch, tea and stumps, with who won the session. Rain and bad light only cost overs. There is no Duckworth-Lewis in a Test.
+- The rules stand in the match settings, at the toss and behind the pause button.
+- 240 new lines from the commentators, in all five languages, only for Tests.
+- Village ground: a goat, a dog, a rooster and hens join the cow.
+- A little tougher from level 2 up. Level 1 stays as it is, and so does a match between two friends.
+- Two phones: when a friend comes back into the match, nobody can bowl until both phones agree on the ball. Before, one ball could count on one phone only.
+- Playing with a friend? Both phones need this version.
+
 ## 0.46.0 (2027-01-02)
 
 **Flying fielders**

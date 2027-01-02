@@ -234,7 +234,10 @@ void main0(){vec3 N=normalize(vN);vec3 a=vC;float r=vM.x,m=vM.y;int k=int(vM.z+.
 const MENSH=`uniform vec3 uMen[16];float menSh(vec2 p){float k=1.;for(int i=0;i<16;i++){vec2 q=p-uMen[i].xy;if(dot(q,q)<4.6&&uMen[i].z>0.){float c0=.42*exp(-dot(q,q)*7.);if(uV>0){vec2 sd=normalize(vec2(.62,-.50));float al=dot(q,sd),ac=dot(q,vec2(-sd.y,sd.x));float t_=clamp(al/1.75,0.,1.);float wd=mix(.17,.24,t_)-.06*smoothstep(.75,1.,t_);c0+=.62*smoothstep(wd+.12,wd-.08,abs(ac))*smoothstep(-.12,.10,al)*smoothstep(1.95,1.6,al);}else for(int j=0;j<4;j++){vec2 d=j==0?vec2(.62,-.50):j==1?vec2(-.66,-.52):j==2?vec2(.55,.67):vec2(-.60,.61);float t=clamp(dot(q,d)*.95,0.,1.);vec2 e2=q-d*t*1.15;c0+=.17*(1.-t)*exp(-dot(e2,e2)*22.);}k*=1.-min(c0,.75);}}return k;}
 `;
 const VS_GND=`in vec3 aP;uniform mat4 uVP;out vec3 vW;void main(){vW=aP;gl_Position=uVP*vec4(aP,1.);}`;
-const FS_GND=`in vec3 vW;out vec4 o;uniform vec4 uMark;uniform vec4 uBlob;uniform float uWr;uniform vec3 uBm[12];`+LIGHT+MENSH+`
+const FS_GND=`in vec3 vW;out vec4 o;uniform vec4 uMark;uniform vec4 uBlob;uniform float uWr;uniform float uTp;uniform vec3 uBm[12];`+LIGHT+MENSH+`
+vec2 h22(vec2 p){return vec2(h21(p),h21(p+41.7));}
+// how far it is to the nearest border between two plates of dry earth
+float plate(vec2 x,out float id){vec2 n=floor(x),f=x-n,mg,mr;float md=8.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=vec2(i,j),r=g+.12+.76*h22(n+g)-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=g;}}id=h21(n+mg+7.);md=8.;for(int j=-2;j<3;j++)for(int i=-2;i<3;i++){vec2 g=mg+vec2(i,j),r=g+.12+.76*h22(n+g)-f;vec2 e=r-mr;if(dot(e,e)>1e-4)md=min(md,dot(.5*(mr+r),normalize(e)));}return md;}
 float ln(float d,float w){float f=fwidth(d);return 1.-smoothstep(w-f,w+f,abs(d));}
 void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float R=length(c);
  vec3 n1=texture(uNoise,p*.021).rgb,n2=texture(uNoise,p*.17).rgb,n3=texture(uNoise,p*1.3).rgb,n4=texture(uNoise,p*vec2(7.,5.)).rgb;
@@ -255,7 +258,18 @@ void main(){vec2 p=vW.xz;float dist=length(uEye-vW);vec2 c=p-vec2(0.,8.84);float
   float cr=texture(uNoise,p*vec2(.62,.45)+n3.rg*.06).b;float ck=smoothstep(.014+.020*uWr,.0,abs(cr-.5))*(.26+.20*uWr)*smoothstep(.35-.30*uWr,.65-.30*uWr,n1.g+.1);d*=1.-ck*(.4+.6*det);
   d=mix(d,vec3(.34,.30,.10),smoothstep(.5,.78,n2.r)*.16);{float rl=texture(uNoise,vec2(p.x*1.9,p.y*.045)).r;d*=.86+.28*rl;float dn=smoothstep(.5,.0,abs(p.y-6.5)/5.)*smoothstep(.55,.75,texture(uNoise,p*vec2(1.7,.9)).g);d*=1.-.22*dn;float sp=smoothstep(.80,.90,texture(uNoise,p*3.7).b);d=mix(d,vec3(.17,.12,.07),sp*.35*det);}
   float foot=exp(-dot((p-vec2(.25,.3))*vec2(1.6,1.1),(p-vec2(.25,.3))*vec2(1.6,1.1)))+exp(-dot((p-vec2(.2,17.))*vec2(1.6,.9),(p-vec2(.2,17.))*vec2(1.6,.9)));
-  d=mix(d,vec3(.34,.185,.075)*(.7+.6*n3.r),foot*(.30+.40*uWr));{float dg=smoothstep(.52-.30*uWr,.74,n4.b*.40+foot*.62*uWr+n3.g*.25);d=mix(d,vec3(.20,.105,.045)*(.7+.6*n4.r),dg*min(1.,foot*2.4)*uWr*.95);d=mix(d,vec3(.52,.36,.20)*(.85+.3*n3.r),uWr*.34*smoothstep(.30,.75,n2.r+.25*n3.b));for(int i=0;i<12;i++)if(uBm[i].z>0.){vec2 b=(p-uBm[i].xy)*vec2(13.,5.5);b+=.7*(n4.rg-.5);float e2=dot(b,b);d=mix(d,vec3(.17,.075,.035),exp(-e2*1.4)*.80);d=mix(d,vec3(.56,.38,.20),exp(-pow(sqrt(e2)-1.25,2.)*7.)*.30);}}if(uV>0&&uV!=4)d*=vec3(.80,.78,.92);if(uV==4)d*=vec3(1.05,.98,1.12);g=mix(g,d,pit);rough=mix(rough,.78,pit);h=mix(h,n4.r*.006+n3.r*.01-ck*.01,pit);}
+  d=mix(d,vec3(.34,.185,.075)*(.7+.6*n3.r),foot*(.30+.40*uWr));{float dg=smoothstep(.52-.30*uWr,.74,n4.b*.40+foot*.62*uWr+n3.g*.25);d=mix(d,vec3(.20,.105,.045)*(.7+.6*n4.r),dg*min(1.,foot*2.4)*uWr*.95);d=mix(d,vec3(.52,.36,.20)*(.85+.3*n3.r),uWr*.34*smoothstep(.30,.75,n2.r+.25*n3.b));for(int i=0;i<12;i++)if(uBm[i].z>0.){vec2 b=(p-uBm[i].xy)*vec2(13.,5.5);b+=.7*(n4.rg-.5);float e2=dot(b,b);d=mix(d,vec3(.17,.075,.035),exp(-e2*1.4)*.80);d=mix(d,vec3(.56,.38,.20),exp(-pow(sqrt(e2)-1.25,2.)*7.)*.30);}}
+  if(uTp>0.){/* a Test match: green and damp on the first day, pale and cracked on the last */float w=clamp((uTp-1.)/4.,0.,1.),in_=smoothstep(1.50,1.05,abs(p.x));
+   d=mix(vec3(.245,.175,.070),vec3(.330,.215,.098),n2.g*.6+n3.r*.4);d=mix(d,mix(vec3(.300,.195,.100),vec3(.390,.265,.145),n2.g*.55+n3.r*.45),smoothstep(0.,.9,w));d*=.90+.20*n3.r;d*=mix(1.,.84+.32*n4.r,det);d*=.93+.14*texture(uNoise,vec2(p.x*1.9,p.y*.045)).r;
+   /* the grass that was left on it, a little less every day */float gs=smoothstep(.62,.30,n3.g*.5+n2.r*.5+.62*w-.22);d=mix(d,vec3(.145,.190,.040)*(.75+.5*n4.g),gs*(.62-.5*w));
+   /* rolled shine down the middle */d=mix(d,d*1.10+vec3(.015),in_*(.5+.5*w)*.6);
+   if(w>.2){float id,c2=smoothstep(.2,1.,w);vec2 q=p*vec2(1.95,1.25)+(n2.rg-.5)*.42+(n3.rg-.5)*.16;float e1=plate(q,id);float wd=mix(.002,.015,c2*c2)*(.4+1.2*n2.b);float f1=fwidth(e1);float cr1=(1.-smoothstep(wd,wd+f1+.008,e1))*smoothstep(1.05-.70*c2,1.3-.70*c2,id+.45*n1.g+.2)*(.35+.65*c2);float lip=(1.-smoothstep(wd,wd+.07,e1))*c2;
+    d*=1.+(id-.5)*.13*c2;d=mix(d,d*1.16,lip*.55*(1.-cr1));d=mix(d,vec3(.125,.070,.032),cr1*(.55+.35*c2));h-=0.;ck=cr1;
+    float id2,e2=plate(q*2.6+3.1,id2);d*=1.-.20*c2*(1.-smoothstep(.004,.02+fwidth(e2),e2))*step(.45,id2)*det;}
+   /* the bowlers' feet: scuffed, pale and dusty, outside off stump at both ends */float ft=exp(-dot((p-vec2(.62,1.75))*vec2(2.1,.62),(p-vec2(.62,1.75))*vec2(2.1,.62)))+exp(-dot((p-vec2(-.62,1.75))*vec2(2.6,.75),(p-vec2(-.62,1.75))*vec2(2.6,.75)))*.7+exp(-dot((p-vec2(.62,15.9))*vec2(2.1,.62),(p-vec2(.62,15.9))*vec2(2.1,.62)))+exp(-dot((p-vec2(-.62,15.9))*vec2(2.6,.75),(p-vec2(-.62,15.9))*vec2(2.6,.75)))*.7;
+   ft*=w*smoothstep(.20,.62,n3.b*.55+n4.g*.25+ft*.35);d=mix(d,vec3(.50,.37,.22)*(.70+.50*n4.r),ft*.85);d=mix(d,vec3(.19,.115,.055),ft*smoothstep(.48,.66,n4.b)*.70);
+   /* dust */d=mix(d,vec3(.46,.335,.20),w*w*.35*smoothstep(.35,.75,n2.r));}
+  if(uV>0&&uV!=4)d*=vec3(.80,.78,.92);if(uV==4)d*=vec3(1.05,.98,1.12);g=mix(g,d,pit);rough=mix(rough,.78,pit);h=mix(h,n4.r*.006+n3.r*.01-ck*.01,pit);}
  float wear=.86+.14*smoothstep(.3,.55,n3.b);
  float cl=0.;cl=max(cl,ln(p.y,.025)*step(abs(p.x),1.83));cl=max(cl,ln(p.y+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(p.y,.0)*step(-2.44,p.y));
  float q=17.68-p.y;cl=max(cl,ln(q,.025)*step(abs(p.x),1.83));cl=max(cl,ln(q+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(q,0.)*step(-2.44,q));
@@ -361,4 +375,4 @@ class Geo{constructor(){this.v=[];this.i=[]}
     [[0,3,0],[1,3,3],[4,3,6],[5,3,9],[6,2,12]].forEach(([l,s,o])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,56,o*4)});buf(I,gl.ELEMENT_ARRAY_BUFFER);gl.bindVertexArray(null);
     return{a,n:I.length,t:n>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}}}
 const drawG=g=>{gl.bindVertexArray(g.a);gl.drawElements(gl.TRIANGLES,g.n,g.t,0)};
-//@0.46.0
+//@0.47.0
