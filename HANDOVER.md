@@ -1082,3 +1082,7 @@ Diving fielders (0.46.0) are in progress in g_div/t_div, see dive.js.
 - **2 January 04:31:** the website will ask for a code before the game starts; the app needs none. Store only a hash of the code. Invitation links and QR codes must then lead to the store, not to the site. Paid GitHub is not needed (private projects lose the free test machines: one check is about 550 minutes).
 
 - **2 January 04:34:** no code on the website until the app is live in the store. Do not build it before.
+
+## 2 January 2027, 14:51: 0.47.0 "Test match" is live
+Whole suite (292) and all matches passed. Also in it: a friend who comes back into a live match (MP.waits() in mp.js: after sayBack() nothing moves and nobody bowls until their 'back' is heard, at most 8 seconds). Before, a ball sent in that moment counted on one phone only. Test: nobody_bowls_before_the_friend_has_said_where_they_are.
+Next, as ordered by the owner: the game as an app in the Play Store, then 0.48 Office Cup, 0.49 Gali se Mars tak, 0.50 Bhoot League.
