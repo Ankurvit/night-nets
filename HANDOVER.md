@@ -1089,3 +1089,6 @@ Next, as ordered by the owner: the game as an app in the Play Store, then 0.48 O
 
 ## 2 January 2027, 16:34: stories approved, text instead of voices for now
 The owner said yes to Gali se Mars tak and Bhoot League at 16:28, and asked for text until the voices can be recorded. Office Cup gets the same. `tools/mkst.py` makes `storytext.js` from the scripts; a film without a sound file shows the lines (SUBS in storytext.js). 0.47.1 (one Test match button) is in the full check, 0.48.0 (Office Cup with text) is built and waits for it: `unfinished/office-cup-text`, on top of 0.47.1.
+
+## 2 January 2027, 16:55: Gali se Mars tak is built with text (0.49.0)
+On top of 0.48.0: `unfinished/mars-league-text`. Films are in tale.js after `MCUES`. Tools: `mkst.py`, `mkcue.py`, `film.py` (one small picture of every line). Next: Bhoot League, see-through ghosts.

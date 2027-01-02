@@ -1,7 +1,7 @@
 # story lines as text, for films that have no voices yet: from the scripts into storytext.js. python3 mkst.py <game folder> off [mars bhoot]
 import sys,re,json
 D={'off':('office-cup',{'raja':['Raja','राजा'],'chintu':['Chintu','चिंटू'],'mishra':['Mishra ji, Accounts','मिश्रा जी, अकाउंट्स'],'neha':['Neha, HR','नेहा, एच आर'],'rakesh':['Rakesh, IT','राकेश, आई टी'],'sir':['Sir','सर']}),
- 'mars':('mars-league',None),'bhoot':('bhoot-league',None)}
+ 'mars':('mars-league',{'raja':['Raja','राजा'],'gullu':['Gullu','गुल्लू'],'chacha':['Chacha','चाचा'],'aunty':['Kanta Aunty','कांता आंटी'],'pinku':['Pinku','पिंकू']}),'bhoot':('bhoot-league',None)}
 out={};who={}
 for l in sys.argv[2:]:
     ns={};exec(open(f'/home/claude/ho/unfinished/{D[l][0]}/script.py').read(),ns)
