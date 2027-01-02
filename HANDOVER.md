@@ -1092,3 +1092,6 @@ The owner said yes to Gali se Mars tak and Bhoot League at 16:28, and asked for 
 
 ## 2 January 2027, 16:55: Gali se Mars tak is built with text (0.49.0)
 On top of 0.48.0: `unfinished/mars-league-text`. Films are in tale.js after `MCUES`. Tools: `mkst.py`, `mkcue.py`, `film.py` (one small picture of every line). Next: Bhoot League, see-through ghosts.
+
+## 2 Jan 17:0x NEW REQUEST: stadium "Over the Clouds"
+Ankur 16:58: "Have another stadium called over the clouds. Brainstorm with me on it." Brainstorming only; do not build before he picks.
