@@ -1,7 +1,7 @@
 diff -ru t_div/integration.py t_test/integration.py
 --- t_div/integration.py	2027-01-02 05:34:59.581867528 +0530
-+++ t_test/integration.py	2027-01-02 07:26:17.701992879 +0530
-@@ -863,6 +863,38 @@
++++ t_test/integration.py	2027-01-02 07:33:19.285751957 +0530
+@@ -863,6 +863,43 @@
  def on_the_rope_one_saves_and_the_other_throws(t): # 0.46, wished for by the owner: like Australia. The ball is flicked to a second man inside the rope, he throws it in, and it is not a four
      g=t.page(2);g.evaluate(DIVE);r=g.evaluate("""()=>{const o={n:0,dv:0,rp:0,mate:0,got:0,relay:0,four:0,inside:0,thrown:0,same:0,out:0,t:0};for(let i=0;i<1500&&o.relay<8;i++){ball({th:-175+(i*47)%350,hit:1+(i*7)%3,fit:.55+.45*((i*13)%10)/10});o.n++;if(DIV.d)o.dv++;if(DIV.d&&DIV.d.rope){o.rp++;if(DIV.d.mate!=null)o.mate++;if(DIV.d.ok)o.got++;DIV.d.ok=true}let k=0,f=0,m=-1,thr=0,who=-1;const b0=G.balls;while(G.balls==b0&&G.st=='field'&&k++<1500){step(1/60);if(B&&B.fly&&B.fly.to!=null&&!f){f=1;m=B.fly.to;who=DIV.d.i;if(hypot(MEN[m].x,MEN[m].z-CZ)<65.5)o.inside++;if(m==who)o.same++}if(f&&B&&B.fly&&B.fly.to==null)thr=1}if(f){o.relay++;if(G.last==4)o.four++;if(thr||G.last!=4)o.thrown++;o.t=max(o.t,k/60);if(k>=1500)o.out++}}return o}""");print('   ',r)
      check(r['relay']>=5,'nobody passes the ball on the rope');check(r['four']==0 and r['inside']==r['relay'] and r['thrown']==r['relay'] and r['same']==0 and r['out']==0,r)
@@ -37,6 +37,11 @@ diff -ru t_div/integration.py t_test/integration.py
 +@test
 +def white_clothes_and_a_worn_pitch_only_in_a_test(t): # 0.47: and none of it in the gully or in a short match
 +    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const q=()=>[MEN[5].kit[0]>.5&&MEN[5].kit[3]>.5,OURS[0][0]>.5,+TT.look().toFixed(1)],o={};tm(40,'bat');o.bat=q();tm(40,'bowl');o.bowl=q();TT.t.day=5;o.five=TT.look();TT.pickTest(40);G.ov=5;MATCH.begin('bat',true);o.short=[...q(),TT.on()];TT.pickTest(40);VN.use(5);MATCH.begin('bat',true);o.gully=[...q(),TT.on()];return o}""");print('   ',r);check(r['bat']==[True,True,1] and r['bowl']==[True,True,1] and r['five']==5,r);check(r['short']==[False,False,0,False] and r['gully']==[False,False,0,False],r)
++@test
++def the_talk_is_true_in_a_test_match(t): # 0.47: no welcome on the third day, nobody is too slow, and the runs an over are no reason to worry or to be calm
++    g=t.page(2,team=True);g.evaluate(TESTM);r=g.evaluate("""()=>{const o={};const ask=()=>{SPOT.M={n:0,b:0,said:{},at:-9,num:99,fld:null,ph:null};return SPOT.now()};const A=()=>{G.log=[0,0,0,0,0,0];G.br=12;G.bb=30;return ask()};
++      tm(40,'bat');G.balls=30;o.quiet=A();o.slow=SPOT.talks('serious').filter(k=>/^slow/.test(k));MATCH.simulate();MATCH.shut();MATCH.simulate();MATCH.shut();MATCH.simulate();if(G.st!='end'){MATCH.shut();o.inn=TT.t.inn;o.mode=G.mode;G.balls=12;G.target=90;G.runs=20;o.chase=A().filter(k=>/easy|hard|stuck/.test(k))}
++      const old=CM.st.on;let said=0;CM.st.on=true;TT.pickTest(40);G.ov=5;VN.use(0);MATCH.begin('bat',true);G.balls=18;o.short=A();return o}""");print('   ',r);check('stuck' not in r['quiet'] and not r['slow'] and not r.get('chase'),r);check('stuck' in r['short'],'the short match has lost its own talk')
  @test
  def the_talk_does_not_repeat_itself(t): # 0.45.5, reported by the owner: the same lines again and again. Seven to nine exchanges for every kind of ball, and all of them come round before one comes back
      g=spot_page(t);g.evaluate(SPOTTED);g.evaluate(LINES);r=g.evaluate("""()=>{VN.use(0);G.ov=20;TEAM.on=true;TEAM.sync();MATCH.begin('bat',true);const o={};for(const[n,last]of[['four',4],['six',6],['dot',0],['runs',1],['out','W']])for(const s of['argue','romance']){HUMAN.forget();HUMAN.reset();G.mode='set';G.balls=8;G.runs=5;G.br=5;G.last=last;G.log=[1,4,0,2,last];W=null;const a=[];for(let i=0;i<60&&a.length<9;i++){const x=SPOT.talk('hi',s);if(x){const k=x[0].sp;if(k.includes('-'+n+'-'))a.push(k)}}o[s+n]=[a.length,new Set(a).size]}return o}""");print('   ',r);check(all(a>=7 and a==b for a,b in r.values()),f'a line came back too early {r}')
