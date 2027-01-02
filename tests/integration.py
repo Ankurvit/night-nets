@@ -1999,6 +1999,17 @@ def walks_back(t,team,cuts,ven=0,relays=None,on='cc',squads=None,deaf=False,late
 @test
 def a_closed_page_comes_back_against_each_other(t):walks_back(t,False,[(2,'aim','h'),(4,'run','a'),(6,'field','h'),(8,'hold','a'),(10,'field','ah')])
 @test
+def the_test_match_has_one_button_and_then_the_overs(t): # 0.47.1, from a screenshot of the owner: two rows of bare numbers, and nothing said that the second one was the Test
+    g=t.page(2,team=True);g.evaluate("()=>{document.body.dataset.pm=1;menuUI();$('vn').dataset.only='len';$('vn').hidden=false}")
+    S="()=>({b:$('tmb').innerText,on:$('tmb').getAttribute('aria-pressed'),x:!!$('tmt').offsetWidth,l:$('tml').offsetWidth?$('tml').innerText:'',sel:TT.sel,f:[...document.querySelectorAll('#fmt [aria-pressed=true]')].map(b=>+b.dataset.k),d:[...document.querySelectorAll('#tmt [aria-pressed=true]')].map(b=>+b.dataset.k)})"
+    a=g.evaluate(S);check('Test match' in a['b'] and a['on']=='false' and not a['x'] and len(a['f'])==1,a)
+    g.click('#tmb');b=g.evaluate(S);check(b['on']=='true' and b['x'] and 'overs a day' in b['l'] and b['sel']==20 and b['d']==[20] and not b['f'],b)
+    g.click('#tmt [data-k="60"]');g.click('#tmt [data-k="60"]');c=g.evaluate(S);check(c['sel']==60 and c['d']==[60] and '60 overs a day' in c['b'],c)
+    g.click('#fmt [data-k="5"]');d=g.evaluate(S);check(d['sel']==0 and not d['x'] and d['f']==[5] and d['on']=='false',d)
+    g.click('#tmb');e=g.evaluate(S);check(e['sel']==60,('the overs used last time are back',e))
+    w=g.evaluate("()=>[...document.querySelectorAll('#vn .vp[data-p=len] button')].filter(b=>b.offsetWidth&&(b.scrollWidth>b.clientWidth+1||b.offsetHeight<44)).map(b=>b.innerText)");check(not w,w)
+    f=g.evaluate("()=>{const v=S.v;S.v=5;menuUI();const r=[$('tmb').disabled,$('tmh').textContent,$('tmt').offsetWidth];S.v=v;menuUI();return r}");check(f[0] and 'gully' in f[1] and not f[2],f)
+@test
 def nobody_bowls_before_the_friend_has_said_where_they_are(t):walks_back(t,False,[(1,'aim','h'),(2,'aim','a'),(3,'aim','h'),(4,'aim','a'),(6,'aim','h'),(7,'aim','a'),(9,'aim','h')],late=1400) # 0.47.0, found by a match between two computers: a friend came back and the other phone bowled before it had heard where they were. That ball counted on one phone only
 @test
 def a_closed_page_comes_back_on_the_same_team(t):walks_back(t,True,[(2,'aim','a'),(4,'run','h'),(6,'field','a'),(8,'hold','h'),(10,'aim','ah')])

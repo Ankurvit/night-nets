@@ -30,4 +30,4 @@ const DIV=(()=>{let d=null,n=0;const LUNGE=1.75,AIR=.30;
   function pose(q,dt,mars){const g=q.dir||[0,1],a=atan2(g[0],g[1]);turn(q,a,dt,22);if(q.st=='dive'){const u=clamp(q.t/AIR),s=q.jump||0;q.x=q.fx+g[0]*s*u;q.z=q.fz+g[1]*s*u;q.y=.34*sin(PI*min(1,u*.9))+(q.hi>.8?.45*sin(PI*min(1,u*.75)):0);ease(q,pDive,dt,26)}
     else{const k=exp(-q.t*6);q.x+=g[0]*1.5*k*dt;q.z+=g[1]*1.5*k*dt;if(q.t<.3&&random()<.6)dust.push([q.x,.05,q.z,(random()-.5)*1.5,random()*.8,(random()-.5)*1.5,.4,.05,.12,.14,.05]);if(q.t<(G.st=='field'?.75:1.1))ease(q,pLie,dt,20);else ease(q,pReady(.6),dt,7);if(q.t>1.3&&G.st=='field'&&!(B&&B.held==q.i+1)){q.st='idle';q.t=0}}}
   return{plan,step,relay,caught,pose,busy,reset:()=>{reset();n_=0},get d(){return d},get n(){return n}}})();
-//@0.47.0
+//@0.47.1

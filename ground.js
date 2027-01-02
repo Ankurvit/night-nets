@@ -29,4 +29,4 @@ const GS=(()=>{let ix=null,raw=null,at=0,asked=false;const buf={},src={};
   function village(dt){if(S.v!=3||cur!='field'||G.pause)return;aT-=dt;if(aT<=0&&!(G.st=='run'&&D&&D.t>-1.5)){aT=animal()?5+random()*9:2}}
   let heard=null;const tick=(dt=.016)=>{village(dt);if(!asked&&AC)load();if(ix&&AC&&!busy&&!has('hum'))ready();if(G.st=='run'&&D&&D!==heard&&D.b>0&&D.t*240>=D.b){heard=D;pitch()}};
   return{live:()=>!!(cur&&src[cur]&&src[cur].a.context==AC),duck,load,play,has,bat,pitch,stumps,gloves,roar,after,drop,bed,tick,village,ANI,log:[],get cur(){return cur}}})();
-//@0.47.0
+//@0.47.1

@@ -2,6 +2,12 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.47.1 (2027-01-02)
+
+**One button for the Test**
+
+- Match length has one button called Test match. The overs a day only show once you have chosen it.
+
 ## 0.47.0 (2027-01-02)
 
 **Test match**
