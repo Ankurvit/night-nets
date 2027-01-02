@@ -2,6 +2,15 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.46.0 (2027-01-02)
+
+**Flying fielders**
+
+- Fielders dive, full length, to stop a ball that would run past them and to take a catch they cannot reach on their feet. Sometimes it goes past their fingers.
+- On the rope one fielder saves the ball and flicks it to a second one, who throws it in.
+- Not in the gully, where nobody dives on the street, and not on Mars, where they jump.
+- Playing with a friend? Both phones need this version.
+
 ## 0.45.8 (2026-12-30)
 
 **Late cut and leg glance**
