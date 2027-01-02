@@ -490,7 +490,7 @@ def a_woman_is_not_called_he(t): # 0.45.1, reported by the owner: in English the
 @test
 def the_timing_meter_can_be_seen(t): # 0.45.1, reported by the owner: the meter was gone. It was thin, behind the pitch strip and the field map, and it went away with the first step of a run
     for w,h in((440,860),(360,640),(320,568),(844,390)):
-        g=t.page(2,w=w,h=h,team=True);r=g.evaluate("""async()=>{VN.use(0);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;G.diff=5;MATCH.begin('bat',true);let n=0;while(n++<9000&&!W){G.hold=false;if(G.st=='run'&&D&&!G.aim&&D.t>=tz(D,.56)-LEAD)swing(20);step(1/60)}n=0;while(G.st=='run'&&n++<200)step(1/60);RN.on=true;runUI();document.body.dataset.ph='field';await new Promise(r=>setTimeout(r,500));
+        g=t.page(2,w=w,h=h,team=True);r=g.evaluate("""async()=>{VN.use(0);RAIN.sky='sunny';RAIN.pct=0;G.ov=5;G.diff=5;MATCH.begin('bat',true);let n=0;while(n++<9000&&!W){G.hold=false;if(G.st=='run'&&D&&!G.aim&&D.t>=tz(D,.56)-LEAD)swing(20);step(1/60)}n=0;while(G.st=='run'&&n++<200)step(1/60);RN.on=true;runUI();document.body.dataset.ph='field';for(let i=0;i<16;i++){/* a slow computer needs more than half a second to fade it in */await new Promise(r=>setTimeout(r,i?100:500));if(+getComputedStyle($('tm')).opacity>.9)break}
           const q=$('tm').getBoundingClientRect(),o=getComputedStyle($('tm')).opacity,bad=[];for(const e of document.querySelectorAll('.hud,button,canvas,#stp,#rad')){if(e.id=='tm'||e.id=='cv'||$('tm').contains(e)||e.contains($('tm')))continue;const c=getComputedStyle(e),b=e.getBoundingClientRect();if(c.display=='none'||c.visibility=='hidden'||+c.opacity<.2||!b.width||b.width>innerWidth*.9&&b.height>innerHeight*.5||e.id=='msg')continue;if(e.closest('[hidden]'))continue;if(b.left<q.right-1&&b.right>q.left+1&&b.top<q.bottom-1&&b.bottom>q.top+1)bad.push(e.id||e.className||e.tagName)}
           const bar=$('bar').getBoundingClientRect(),text=$('tl').textContent;RN.on=false;await new Promise(r=>setTimeout(r,2300));return{o,bad,bar:[bar.width,bar.height],text,box:[q.left>=0,q.right<=innerWidth,q.top>60,q.bottom<=innerHeight],after:$('tm').className}}""");print('   ',w,h,r);check(float(r['o'])>.9,'it is not there while they run');check(not r['bad'],f'{w}x{h}: it lies on top of {r["bad"]}');check(r['bar'][0]>150 and r['bar'][1]>=12 and r['text'] and all(r['box']),f'{w}x{h} {r}');check(r['after']=='','it never goes away');t.close()
 @test
@@ -649,7 +649,7 @@ def round_shapes_are_lit_from_the_right_side(t):
 def whole(t,ven,rain=0):
     g=t.page(2)
     for first in('bat','bowl'):
-        r=g.evaluate('o=>playMatch(o)',{'ven':ven,'ov':2,'first':first,'rain':rain});check(r['ended'],f'match did not finish {r}');check(not r['bad'],r['bad']);check(r['title'] in('You won','You lost','It is a tie','No result'),r['title'])
+        r=g.evaluate('o=>playMatch(o)',{'ven':ven,'ov':2,'first':first,'rain':rain});check(r['ended'],f'match did not finish {r}');check(not r['bad'],r['bad']);check(r['title'] in('You won','You lost','It is a tie','No result','You won the super over','You lost the super over'),r['title'])
         g.evaluate("()=>{fr=0;render()}");check(g.evaluate('gl.getError()')==0,'WebGL error')
     return g,r
 for _v,_n in enumerate(['arena','beach','himalaya','village','mars','gully']):
@@ -1719,6 +1719,20 @@ def the_office_cup_from_chair_to_chair(t): # 0.46: the third league, in the big 
     check(len({x[3] for x in r[0]})==5 and all(x[0]==2 and x[2]==0 and x[4] and x[7] for x in r[0]),r[0]);check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[2],r[1:3]);check(r[3]==[5,5,0],f'your own settings are gone {r[3]}');check('no squeak' in r[4] and 'Sir' in r[5] and 'Match 2 is next' in r[6] and 'Chair is yours' in r[7],r[4:]);t.close()
     g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('off');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'off-lost' in r[2],r)
 @test
+def from_the_lane_to_mars_on_five_grounds(t): # 0.49: the fourth league goes on tour. Every match has a ground of its own, its film ends on that ground, and your own settings come back
+    g=t.page(2);g.evaluate("()=>{G.diff=5;G.ov=5;VN.use(1);menuUI()}");g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('mar');const o=[],v=[];for(const w of[1,0,1,1,1]){o.push(await cupMatch(w));v.push(CUP.LIST.mar.G[o.length-1].ven)}return[o,CUP.st('mar'),v,[G.ov,G.diff,S.v],$('cpc').textContent,$('cpb-mar').textContent]}");print('   ',r)
+    check(all(x[0]==2 and x[4] and x[7] for x in r[0]) and r[2]==[5,3,1,0,4],r);check([x[2] for x in r[0]]==r[2],f'the wrong ground {[x[2] for x in r[0]]}');check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[3]==[5,5,1] and 'whistle' in r[4],r[1:]);t.close()
+    g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('mar');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'mar-lost' in r[2],r)
+@test
+def everybody_in_the_mars_films_is_in_the_picture(t): # 0.49: (three pictures show the cow, the name in the sand and the line on the ground instead) whoever talks stands in front of the camera, nobody else has Pinku's place, and the final really changes from the lane to Mars
+    g=t.page(2,w=390,h=740);bad=[];n=0;gr={}
+    for k in('mar-open','mar-2','mar-3','mar-semi','mar-final','mar-won','mar-lost'):
+        g.evaluate("k=>{TALE.play(k,()=>{window.OVER=1})}",k);g.wait_for_function("k=>TALE.cur==k&&G.q[0]",arg=k,timeout=60000)
+        r=g.evaluate("""k=>{const M={gullu:['kid',1.0],chacha:['uncle',1.35],aunty:['aunty',1.3]},o=[],v=[];S.slow=0;const A=(q,p)=>{const d=p.map((x,i)=>x-q.e[i]),f=q.c.map((x,i)=>x-q.e[i]),l=v=>Math.hypot(...v);return[Math.round(Math.acos((d[0]*f[0]+d[1]*f[1]+d[2]*f[2])/l(d)/l(f))*180/Math.PI),l(d)]};
+          for(const[n,a,b]of TALE.cues(k)){const w=n.replace(/\d+$/,'');let c=0;while(G.t<(a+b)/2&&c++<9000)step(1/30);const q=G.q[0].f(G.t,0);if(v[v.length-1]!=S.v)v.push(S.v);if(w=='raja')continue;let best=[999,0];if(w=='pinku')best=A(q,[MEN[10].x,1.3,MEN[10].z]);else for(const x of TALE.ev)if(x[0]==M[w][0]){const m=x[1],z=A(q,[m[12],m[13]+M[w][1],m[14]]);if(z[0]<best[0])best=z}o.push([n,best[0],Math.round(best[1]*10)/10])}return[o,v]}""",k)
+        gr[k]=r[1];bad+=[(k,x) for x in r[0] if (x[1]>20 or x[2]>7)and(k,x[0]) not in(('mar-2','gullu1'),('mar-3','gullu0'),('mar-semi','chacha0'))];n+=len(r[0]);g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}")
+    print('    lines looked at:',n,gr,bad);check(n>=45,n);check(not bad,bad);check(gr['mar-final']==[5,4] and gr['mar-won']==[4,5] and gr['mar-3']==[1],gr)
+@test
 def a_film_without_voices_shows_what_they_say(t): # 0.48, asked for by the owner: until the voices are recorded every line stands on the screen, with the name, long enough to read, clear of the Skip button
     for w,h in((390,740),(320,568),(844,390)):
         g=t.page(2,w=w,h=h);n=0
@@ -1729,7 +1743,7 @@ def a_film_without_voices_shows_what_they_say(t): # 0.48, asked for by the owner
                 r=g.evaluate("""([k,l])=>{const bad=[],C=TALE.cues(k),L=STORYTEXT.say[k],b=$('tlsub'),sk=document.querySelector('#tlx button').getBoundingClientRect();S.slow=0;for(let i=0;i<C.length;i++){const[n,a,z]=C[i];let c=0;while(G.t<(a+z)/2&&c++<9000)step(1/30);const x=L[n][l=='en'?0:1],q=b.getBoundingClientRect(),e=(C[i+1]?Math.min(C[i+1][1]-.1,z+.6):z+1.2)-a+.1;
                   if(b.hidden||b.lastElementChild.textContent!=x||!b.firstElementChild.textContent)bad.push([n,'text',b.textContent]);if(q.left<0||q.right>innerWidth||q.top<innerHeight*.3||q.bottom>innerHeight)bad.push([n,'place',q.top,q.bottom]);if(q.right>sk.left&&q.left<sk.right&&q.bottom>sk.top&&q.top<sk.bottom)bad.push([n,'skip']);if(x.length/e>18)bad.push([n,'too fast',x.length,e])}
                   return[C.length,bad]}""",[k,l]);n+=r[0];check(not r[1],(w,l,k,r[1][:4]));g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}");check(g.evaluate("$('tlsub').hidden"),'the text stays after the film')
-        print('    lines:',n);check(n>=140,n);g.evaluate("()=>{CM.st.lang='en';TALE.play('mpl-2',()=>{})}");g.wait_for_function("TALE.cur=='mpl-2'&&G.q[0]",timeout=60000);check(g.evaluate("()=>{for(let i=0;i<60;i++)step(1/30);return $('tlsub').hidden}"),'text under a film that has voices');t.close()
+        print('    lines:',n);check(n>=280,n);g.evaluate("()=>{CM.st.lang='en';TALE.play('mpl-2',()=>{})}");g.wait_for_function("TALE.cur=='mpl-2'&&G.q[0]",timeout=60000);check(g.evaluate("()=>{for(let i=0;i<60;i++)step(1/30);return $('tlsub').hidden}"),'text under a film that has voices');t.close()
 @test
 def everybody_in_the_office_films_is_in_the_picture(t): # 0.46: whoever talks can be seen, the mouth moves with the words, and the team looks the same as before afterwards
     g=t.page(2,w=390,h=740);before=g.evaluate("()=>[9,10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])");bad=[];n=0
@@ -1742,7 +1756,7 @@ def everybody_in_the_office_films_is_in_the_picture(t): # 0.46: whoever talks ca
 def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a menu of its own for this tournament and the ones to come
     for w,h in((390,740),(320,568),(844,390),(667,375)):
         g=t.page(2,w=w,h=h);r=g.evaluate("()=>['qk','tnb'].map(i=>{const e=$(i),r=e.getBoundingClientRect();return[r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1,r.height>=44]})");check(all(all(x) for x in r),f'{w}: {r}');ids=g.evaluate("()=>{const s={};document.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))s[e.id]=(s[e.id]||0)+1});return Object.keys(s).filter(k=>s[k]>1)}");check(not ids,f'two things with one name {ids}')
-        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==2 and all(x==[True,True] for x in r),r)
+        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==1 and all(x==[True,True] for x in r),r)
         g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
 @test
 def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard

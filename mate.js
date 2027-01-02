@@ -26,4 +26,4 @@ const AU=(()=>{const el=i=>document.getElementById(i);let on=false,st='',want=0,
   const one=()=>on?skip():ask(),two=()=>on?stop():no();
   function init(){el('au1').onclick=one;el('au2').onclick=two}
   return{can,fast,off,ask,yes,no,stop,skip,heard,tick,hurry,ui,init,one,two,get on(){return on},get st(){return st}}})();
-//@0.48.0
+//@0.49.0

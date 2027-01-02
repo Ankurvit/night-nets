@@ -47,10 +47,10 @@ const FUN=(()=>{let ev=null,PR={},dark=0,dr=null;const live=()=>G.mt&&G.seed==nu
     // the white hat, two sizes too small
     const H=mm(T(.025,.262,-.055),RZ(-.16));g.lathe([[.150,0],[.152,.008],[.088,.014],[.080,.075],[.055,.092],[.001,.094]],26,H,[.78,.77,.73],[.8,0,0]);g.lathe([[.0895,.016],[.0855,.038]],26,H,[.02,.02,.03],[.7,0,0]);return g.build()}
   function etStalk(c){const g=new Geo();g.tube([[0,0,0],[0,.07,.005],[0,.14,.02],[0,.19,.045]],v=>.0085-.003*v,7,c,[.45,0,0]);K().ball(g,T(0,.20,.05),.022,.022,.022,[1,.85,.20],[1.9,0,3],10);return g.build()}
-  let EG=null;function locals(g){[10,11].forEach((n,k)=>{const q=MEN[n],P=ET[k];if(!P.skin){TEAM.dress(P);P.skin=P.green}if(q.o.pl!==P)q.o.pl=P;if(!q.on||!q.P||!S.men)return;EG=EG||ET.map((p,i)=>({h:etHead(p.green,i),s:etStalk(p.green)}));g(EG[k].h,q.o.head);const up=q.sig?1.9:1;for(const s of[-1,1])g(EG[k].s,mm(q.o.head,T(s*.118,.235,-.05),RZ(-s*(.42+.16*sin(S.t*2.6*up+s+k))),RX(.18*sin(S.t*3.3*up+k*2))))})}
+  let EG=null;function locals(g){if(TALE.cast)return;/* in a story film these two are somebody else */[10,11].forEach((n,k)=>{const q=MEN[n],P=ET[k];if(!P.skin){TEAM.dress(P);P.skin=P.green}if(q.o.pl!==P)q.o.pl=P;if(!q.on||!q.P||!S.men)return;EG=EG||ET.map((p,i)=>({h:etHead(p.green,i),s:etStalk(p.green)}));g(EG[k].h,q.o.head);const up=q.sig?1.9:1;for(const s of[-1,1])g(EG[k].s,mm(q.o.head,T(s*.118,.235,-.05),RZ(-s*(.42+.16*sin(S.t*2.6*up+s+k))),RX(.18*sin(S.t*3.3*up+k*2))))})}
   function umpire(){if(S.v!=1)return null;if(!BU.skin)TEAM.dress(BU);return BU}
   const reset=()=>{ev=null;dr=null;was=0;dark=0;S.dark=0};
   // the crab and the cow have proper models too
   let real_=()=>false;const swap=G_=>G_&&(G_===PR.crab?real_('crab')&&'crab':G_===PR.cow?real_('cow')&&'cow':0),models=(o,real)=>{real_=real;if(ev)for(const[G_,m]of ev){const k=swap(G_);if(k)o.push([k,k=='cow'?mm(m,RY(-PI/2)):m])}};
   return{models,after,interval,tick,torches,launch,field,draw,umpire,EV,reset,out,get dr(){return dr}}})();
-//@0.48.0
+//@0.49.0

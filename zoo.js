@@ -35,4 +35,4 @@ const ZOO=(()=>{const LIST=['duck','hen','rooster','goose','peacock','crow','par
   function tick(t){if(!now)return;const u=(t-.7)/5.2,w=Math.min(150,innerWidth*.34);if(u>=1){stop();return}if(u<0)return;const c=$('wo'),y=c.hidden?innerHeight*.7:c.getBoundingClientRect().top;box.hidden=false;box.style.width=w+'px';box.style.transform=`translate(${(calm?.5:u)*(innerWidth+w)-w}px,${y-w*.735-(FLY.includes(now)?w*.45:0)}px)`;if(!heard&&t>1.3){heard=1;REC.fx('zoo-'+now,'0',0,'take-zoo')}}
   function stop(){now=null;if(box){box.hidden=true;box.innerHTML=''}}
   return{LIST,start,tick,stop,pick,svg,get now(){return now},get heard(){return heard}}})();
-//@0.48.0
+//@0.49.0

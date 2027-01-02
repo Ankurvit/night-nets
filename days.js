@@ -47,4 +47,4 @@ const DAYS=(()=>{const FO={20:45,40:90,60:135,90:200},DAYN=5,other=s=>s=='bat'?'
   const wear=T=>Math.min(1,(T.day-1+T.d/(T.ov*6))/DAYN);
   return{FO,make,cur,total,lead,target,breaks,session,ballsLeft,due,renew,ball,declare,canDeclare,mayFollow,next,dark,badLight,lose,wantsDeclare,wantsFollow,wantsWatchman,shine,wear,other}})();
 if(typeof module!='undefined')module.exports=DAYS;
-//@0.48.0
+//@0.49.0

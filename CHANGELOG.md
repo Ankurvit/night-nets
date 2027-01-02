@@ -2,6 +2,13 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.49.0 (2027-01-02)
+
+**Gali se Mars Tak**
+
+- The fourth tournament goes on tour: the lane, the village, the beach, the big stadium and Mars. Every match on another ground, seven story films, and the whistle of the cooker to win.
+- The voices of these films are not recorded yet. Until then you read what everybody says, in English or Hindi.
+
 ## 0.48.0 (2027-01-02)
 
 **Office Cup**

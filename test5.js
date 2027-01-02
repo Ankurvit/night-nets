@@ -79,4 +79,4 @@ const TT=(()=>{const el=i=>document.getElementById(i),DAYN={20:20,40:50,60:50,90
     el('tmb').onclick=()=>{if(!sel)pickTest([20,40,60,90].includes(store('nn_tlo'))?store('nn_tlo'):20)};const p=el('pdec');if(p)p.onclick=()=>{el('pz').hidden=true;declare()}}
   const pause=()=>{const p=el('pdec');if(!p)return;const t=T();list(el('pz5'),t?t.ov:0);el('pz5').hidden=!t;p.hidden=!(t&&G.side=='bat'&&!t.res&&DAYS.canDeclare(t)&&G.st=='run');if(!p.hidden)p.textContent='Declare at '+G.runs+' for '+G.wk};
   return{rules,list,today,shower,on,want,prep,begin,setup,ball,over,done,declare,closed,title,hud,hunger,odds,swing,turnBy,look,watchman,simStop,acts,ui,off,pickTest,rest,init,pause,white,get t(){return T()},get sel(){return sel}}})();
-//@0.48.0
+//@0.49.0
