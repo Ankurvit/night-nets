@@ -35,4 +35,4 @@ const BRD=(()=>{const W=1024,H=1180,AS=H/W;
   function due(r,q,R=Math.random){if(calm||G.mp||G.mode=='nets'||!G.card||!site()||G.ov<2||G.balls%6==0||G.balls>=G.max||G.wk>=G.wmax||G.mode=='chase'&&G.runs>=G.target)return false;const b=G.balls+(G.mt&&G.mt.inn==2?1e3:0);if(b<last)last=-9;if(r!=='W'&&(q.length>1||r>=4||b-last<5||R()<.55))return false;if(r==='W'&&b-last<2)return false;last=b;return true}
   function after(r,q){if(due(r,q))q.push({d:4.6,brd:1,on:()=>{G.sk=0;$('msg').className='';fresh()},f:t=>{if(G.sk&&t>.4)G.t=99;return shot(t)}})}
   return{get end(){return end_},draw,shot,after,due,fresh,paint,AT,get cv(){return cv},get n(){return n},set last(v){last=v}}})();
-//@0.49.0
+//@0.50.0

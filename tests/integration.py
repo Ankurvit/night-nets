@@ -1724,6 +1724,30 @@ def from_the_lane_to_mars_on_five_grounds(t): # 0.49: the fourth league goes on 
     check(all(x[0]==2 and x[4] and x[7] for x in r[0]) and r[2]==[5,3,1,0,4],r);check([x[2] for x in r[0]]==r[2],f'the wrong ground {[x[2] for x in r[0]]}');check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[3]==[5,5,1] and 'whistle' in r[4],r[1:]);t.close()
     g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('mar');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'mar-lost' in r[2],r)
 @test
+def the_bhoot_league_is_played_at_night(t): # 0.50: five matches after dark in the village. The other side is see-through whoever bats, your own side never is, and when the league is over the village lies in the sun again
+    g=t.page(2);g.evaluate("()=>{G.diff=5;G.ov=5;VN.use(1);menuUI()}");g.evaluate(CUPJ)
+    r=g.evaluate("async()=>{CUP.open('bht');const o=[];for(const w of[1,1,1,1,1])o.push(await cupMatch(w));return[o,CUP.st('bht'),[G.ov,G.diff,S.v],$('cpc').textContent,GHO.on()]}");print('   ',r)
+    check(all(x[0]==2 and x[2]==3 and x[4] and x[7] for x in r[0]),r[0]);check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[2]==[5,5,1] and 'scorebook' in r[3] and not r[4],r[1:]);t.close()
+    g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('bht');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'bht-lost' in r[2],r);t.close()
+    g=t.page(2,team=True);L="""()=>{const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,b=new Uint8Array(w*h*4);render();gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,b);let s=0;for(let i=0;i<b.length;i+=4)s+=b[i]+b[i+1]+b[i+2];return s/(w*h*3)}"""
+    o={}
+    for side in('bat','bowl'):
+        g.evaluate("s=>{CUP.live=null;VN.use(3);RAIN.sky='sunny';G.ov=2;G.mode='match';MATCH.begin(s,true);let c=0;while(G.st!='run'&&c++<2000)step(1/60);S.slow=0}",side);day=g.evaluate(L);a=g.evaluate("()=>[GHO.on(),MEN.filter((q,i)=>GHO.is(i)).length,GHO.bat()]")
+        g.evaluate("()=>{CUP.live={k:'bht',n:0}}");night=g.evaluate(L);b=g.evaluate("()=>[GHO.night(),MEN.filter((q,i)=>q.on&&q.P&&GHO.is(i)).length,MEN.every((q,i)=>!q.on||!q.P||i>11||(GHO.is(i)==(G.side=='bat'?FI(i)&&i!=PT:i==PT))),GHO.bat(),gl.getError()]");o[side]=[day,night,a,b]
+        g.evaluate("GHO.fade=0");gone=g.evaluate(L);g.evaluate("GHO.fade=1;CUP.live=null");o[side].append(gone)
+    print('    light by day, by night:',o)
+    for s in o:check(o[s][1]<o[s][0]*.62 and o[s][1]>12 and not o[s][2][0] and o[s][2][1]==0,f'no night {o}');check(o[s][3][0]==1 and o[s][3][2] and o[s][3][4]==0 and o[s][4]!=o[s][1],o[s])
+    check(o['bat'][3][1]>=9 and not o['bat'][3][3] and o['bowl'][3][1]<=1 and o['bowl'][3][3],o)
+@test
+def everybody_in_the_ghost_films_is_in_the_picture(t): # 0.50: whoever talks stands in front of the camera. The captain's head lies on the table in match three only, and at the end the sun is up and the ghosts are gone
+    g=t.page(2,w=390,h=740);bad=[];n=0;end={}
+    for k in('bht-open','bht-2','bht-3','bht-semi','bht-final','bht-won','bht-lost'):
+        g.evaluate("k=>{TALE.play(k,()=>{window.OVER=1})}",k);g.wait_for_function("k=>TALE.cur==k&&G.q[0]",arg=k,timeout=60000)
+        r=g.evaluate("""k=>{const M={gullu:['kid',1.0],chacha:['uncle',1.35],aunty:['aunty',1.3]},N={sahab:10,tuntun:11,ump:12},o=[];let head=0;S.slow=0;const A=(q,p)=>{const d=p.map((x,i)=>x-q.e[i]),f=q.c.map((x,i)=>x-q.e[i]),l=v=>Math.hypot(...v);return[Math.round(Math.acos((d[0]*f[0]+d[1]*f[1]+d[2]*f[2])/l(d)/l(f))*180/Math.PI),l(d)]};
+          for(const[n,a,b]of TALE.cues(k)){const w=n.replace(/\d+$/,'');let c=0;while(G.t<(a+b)/2&&c++<9000)step(1/30);const q=G.q[0].f(G.t,0);if(TALE.extra)head++;if(w=='raja')continue;let best=[999,0];if(N[w])best=A(q,[MEN[N[w]].x,1.3,MEN[N[w]].z]);else for(const x of TALE.ev)if(x[0]==M[w][0]){const m=x[1],z=A(q,[m[12],m[13]+M[w][1],m[14]]);if(z[0]<best[0])best=z}o.push([n,best[0],Math.round(best[1]*10)/10])}render();return[o,head,[GHO.sun,GHO.fade],gl.getError()]}""",k)
+        end[k]=r[1:];bad+=[(k,x) for x in r[0] if (x[1]>20 or x[2]>7)and(k,x[0]) not in(('bht-final','gullu0'),('bht-3','gullu0'),('bht-3','sahab2'),('bht-won','sahab2'))];n+=len(r[0]);g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}");check(g.evaluate("!TALE.extra&&!TALE.ghosts&&!GHO.on()&&!MEN.some(q=>q.o.nohd)"),f'{k}: something stays behind')
+    print('    lines looked at:',n,end,bad);check(n>=45,n);check(not bad,bad);check(all((end[k][0]>0)==(k=='bht-3') and end[k][2]==0 for k in end),end);check(end['bht-won'][1]==[1,0] and end['bht-open'][1]==[0,1],end)
+@test
 def everybody_in_the_mars_films_is_in_the_picture(t): # 0.49: (three pictures show the cow, the name in the sand and the line on the ground instead) whoever talks stands in front of the camera, nobody else has Pinku's place, and the final really changes from the lane to Mars
     g=t.page(2,w=390,h=740);bad=[];n=0;gr={}
     for k in('mar-open','mar-2','mar-3','mar-semi','mar-final','mar-won','mar-lost'):
@@ -1743,7 +1767,7 @@ def a_film_without_voices_shows_what_they_say(t): # 0.48, asked for by the owner
                 r=g.evaluate("""([k,l])=>{const bad=[],C=TALE.cues(k),L=STORYTEXT.say[k],b=$('tlsub'),sk=document.querySelector('#tlx button').getBoundingClientRect();S.slow=0;for(let i=0;i<C.length;i++){const[n,a,z]=C[i];let c=0;while(G.t<(a+z)/2&&c++<9000)step(1/30);const x=L[n][l=='en'?0:1],q=b.getBoundingClientRect(),e=(C[i+1]?Math.min(C[i+1][1]-.1,z+.6):z+1.2)-a+.1;
                   if(b.hidden||b.lastElementChild.textContent!=x||!b.firstElementChild.textContent)bad.push([n,'text',b.textContent]);if(q.left<0||q.right>innerWidth||q.top<innerHeight*.3||q.bottom>innerHeight)bad.push([n,'place',q.top,q.bottom]);if(q.right>sk.left&&q.left<sk.right&&q.bottom>sk.top&&q.top<sk.bottom)bad.push([n,'skip']);if(x.length/e>18)bad.push([n,'too fast',x.length,e])}
                   return[C.length,bad]}""",[k,l]);n+=r[0];check(not r[1],(w,l,k,r[1][:4]));g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}");check(g.evaluate("$('tlsub').hidden"),'the text stays after the film')
-        print('    lines:',n);check(n>=280,n);g.evaluate("()=>{CM.st.lang='en';TALE.play('mpl-2',()=>{})}");g.wait_for_function("TALE.cur=='mpl-2'&&G.q[0]",timeout=60000);check(g.evaluate("()=>{for(let i=0;i<60;i++)step(1/30);return $('tlsub').hidden}"),'text under a film that has voices');t.close()
+        print('    lines:',n);check(n>=420,n);g.evaluate("()=>{CM.st.lang='en';TALE.play('mpl-2',()=>{})}");g.wait_for_function("TALE.cur=='mpl-2'&&G.q[0]",timeout=60000);check(g.evaluate("()=>{for(let i=0;i<60;i++)step(1/30);return $('tlsub').hidden}"),'text under a film that has voices');t.close()
 @test
 def everybody_in_the_office_films_is_in_the_picture(t): # 0.46: whoever talks can be seen, the mouth moves with the words, and the team looks the same as before afterwards
     g=t.page(2,w=390,h=740);before=g.evaluate("()=>[9,10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])");bad=[];n=0
@@ -1756,7 +1780,7 @@ def everybody_in_the_office_films_is_in_the_picture(t): # 0.46: whoever talks ca
 def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a menu of its own for this tournament and the ones to come
     for w,h in((390,740),(320,568),(844,390),(667,375)):
         g=t.page(2,w=w,h=h);r=g.evaluate("()=>['qk','tnb'].map(i=>{const e=$(i),r=e.getBoundingClientRect();return[r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1,r.height>=44]})");check(all(all(x) for x in r),f'{w}: {r}');ids=g.evaluate("()=>{const s={};document.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))s[e.id]=(s[e.id]||0)+1});return Object.keys(s).filter(k=>s[k]>1)}");check(not ids,f'two things with one name {ids}')
-        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==1 and all(x==[True,True] for x in r),r)
+        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==0,f'still something coming soon {r}')
         g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
 @test
 def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard

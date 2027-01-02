@@ -11,4 +11,4 @@ const QK=(()=>{const el=i=>document.getElementById(i);let st={w:0,best:0},again=
   const leave=()=>{el('rem').hidden=true};
   function init(){const s=store('nn_quick');if(s&&typeof s=='object')st={w:s.w|0,best:s.best|0};el('qk').onclick=()=>GUIDE.before(()=>play());el('rem').onclick=()=>{const f=again;if(!f)return;leave();CLIP.clear();f()};ui()}
   return{init,play,done,next,label,offer,leave,ui,cfg,get st(){return st},set st(v){st=v}}})();
-//@0.49.0
+//@0.50.0

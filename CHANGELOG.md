@@ -2,6 +2,14 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.50.0 (2027-01-02)
+
+**Bhoot League**
+
+- The fifth tournament: the Bhoot League. Five night matches in the village against a team you can see through. They have waited since 1962 for one last ball.
+- Old bulbs on bamboo poles, a moon, stars and mist over the grass. The other side is see-through, floats a little and has no shadow.
+- Seven story films. Until the voices are recorded you read what everybody says, in English or Hindi.
+
 ## 0.49.0 (2027-01-02)
 
 **Gali se Mars Tak**

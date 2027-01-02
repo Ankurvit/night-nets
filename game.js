@@ -175,7 +175,7 @@ const ease=(q,P,dt,k=11)=>{q.P=q.P?blend(q.P,P,1-exp(-dt*k)):P};
 function leap(q,i,dt){let y=0;if(!FI(i)){q.y=0;return}if(i==0&&G.st=='run'){const t=D?D.t:9;y=t>-RUNUP&&t<-.42?VN.hop(q.ph,1)*ss(-.42,-.75,t):0}else if(q.st=='go')y=VN.hop(q.ph,q.v/5);else if(q.st=='up')y=1.0*abs(sin(q.t*2.6+i));
   if(q.air&&(q.ch||0)>1.75&&B&&(q.st=='go'||q.st=='set')){const w=abs(B.tc-B.t),L=q.ch-1.55;if(B.who==i&&!B.held&&w<.6)y=max(y,L*cos(w/.6*PI/2));else if(B.held==i+1)y=max(0,(q.y||0)-1.9*dt)}q.y=VN.bound(q.y,y,dt)}
 function team(dt){const mars=VN.low();const bp=S.ball.on?S.ball.p:[0,1,G.st=='run'?17:0],t=D?D.t:0;
-  MEN.forEach((q,i)=>{if(i==PT)return;q.t+=dt;if(solo!=i)q.lk=bp;if(mars)leap(q,i,dt);else q.y=0;
+  MEN.forEach((q,i)=>{if(i==PT)return;q.t+=dt;if(solo!=i)q.lk=bp;if(mars)leap(q,i,dt);else q.y=GHO.lift(i);
     if(i==0&&G.st=='run'&&t<1.05){q.lk=[0,.5,0];if(t<-RUNUP){q.yw=PI;if(lark(q,dt,.35))return;ease(q,pp({grip:[-.08,1.02,.26],lh:[.10,1.0,.26]}),dt);q.yw=PI;return}
       if(t<-.42){q.z-=6.1*dt;q.ph+=6.1/VN.stride()*dt;q.P=blend(q.P,pRun(q.ph,clamp((t+RUNUP)*2,.3,1)),1-exp(-dt*16))}else{q.z-=mix(6.1,t<.1?3.2:1.2,ss(-.42,.0,t))*dt*(t<.75?1:0);const P=pBowl(t);q.o.tw=ss(-.38,-.16,t)*(1-ss(.06,.4,t));q.P=blend(q.P,P,t<-.25?1-exp(-dt*26):t>.6?1-exp(-dt*10):1-exp(-dt*60))}q.yw=PI;return}
     if(i==U1&&SIR.on){SIR.pose(q,dt);return}
@@ -466,4 +466,4 @@ const hot=window.claude?.hot;try{hot?.snapshot?.(()=>({name:$('fn').value,num:$(
 boot(window.HOTD||(hot&&hot.data));
 // a tap while the bowler waits for the commentators: he comes in now
 addEventListener('pointerdown',()=>{G.sk=1},{passive:true});
-//@0.49.0
+//@0.50.0

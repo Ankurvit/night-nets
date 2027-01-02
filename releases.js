@@ -2,6 +2,7 @@
 // ---------- release notes, newest first. The build turns this list into CHANGELOG.md, so there is one place to write them.
 // Versions are 0.x.y: x goes up for a major update and y goes back to 0, y goes up for a minor one.
 const RELEASES=[
+  {v:'0.50.0',d:'2027-01-02',t:'Bhoot League',n:['The fifth tournament: the Bhoot League. Five night matches in the village against a team you can see through. They have waited since 1962 for one last ball.','Old bulbs on bamboo poles, a moon, stars and mist over the grass. The other side is see-through, floats a little and has no shadow.','Seven story films. Until the voices are recorded you read what everybody says, in English or Hindi.']},
   {v:'0.49.0',d:'2027-01-02',t:'Gali se Mars Tak',n:['The fourth tournament goes on tour: the lane, the village, the beach, the big stadium and Mars. Every match on another ground, seven story films, and the whistle of the cooker to win.','The voices of these films are not recorded yet. Until then you read what everybody says, in English or Hindi.']},
   {v:'0.48.0',d:'2027-01-02',t:'Office Cup',n:['The third tournament: the Office Cup. Accounts against HR, and the winner gets the only chair that does not squeak. Seven story films, five matches of 2 overs.','The voices of these films are not recorded yet. Until then you read what everybody says, in English or Hindi.','A fielder now picks up a ball that is about to stop at once. Before, he sometimes got ready to dive for it first.']},
   {v:'0.47.1',d:'2027-01-02',t:'One button for the Test',n:['Match length has one button called Test match. The overs a day only show once you have chosen it.']},
@@ -85,4 +86,4 @@ const RELEASES=[
 const NEWS={init(){const $=i=>document.getElementById(i),mk=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};$('ver').textContent='v'+window.VER;
   const open=()=>{const b=$('nwb');b.textContent='';for(const r of RELEASES){const u=document.createElement('ul');r.n.forEach(x=>u.append(mk('li',x)));b.append(mk('h3',r.v+(r.v==window.VER?' (this version)':'')),mk('p',r.t+', '+new Date(r.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})),u)}$('nw').hidden=false;b.scrollTop=0;$('nwc').focus({preventScroll:true})},shut=()=>$('nw').hidden=true;
   $('ver').onclick=open;$('nwc').onclick=shut;addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('nw').hidden){e.preventDefault();shut()}})}};
-//@0.49.0
+//@0.50.0
