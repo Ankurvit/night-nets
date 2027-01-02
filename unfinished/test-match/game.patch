@@ -1,4 +1,4 @@
-diff -ru g_div/build_web.py g_test/build_web.py
+diff -ruN g_div/build_web.py g_test/build_web.py
 --- g_div/build_web.py	2027-01-02 04:24:37.911494692 +0530
 +++ g_test/build_web.py	2027-01-02 12:26:54.847123562 +0530
 @@ -5,7 +5,7 @@
@@ -10,7 +10,7 @@ diff -ru g_div/build_web.py g_test/build_web.py
      s=open(f).read()
      if FACE_OK:pass
      elif f=='assets.js':
-diff -ru g_div/commentary.js g_test/commentary.js
+diff -ruN g_div/commentary.js g_test/commentary.js
 --- g_div/commentary.js	2027-01-02 04:21:05.513748986 +0530
 +++ g_test/commentary.js	2027-01-02 12:25:34.824882329 +0530
 @@ -94,7 +94,7 @@
@@ -46,8 +46,60 @@ diff -ru g_div/commentary.js g_test/commentary.js
      use('sample').then(s=>{sample=s;el('frb').hidden=!s})}
 -  return{short:(l,e,who,s)=>{const w=st.style;st.style=s||w;const o=quick(l,e,who);st.style=w;return o},claims,so,walk,begun,restart,get tell(){return tell()},get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
 +  return{short:(l,e,who,s)=>{const w=st.style;st.style=s||w;const o=quick(l,e,who);st.style=w;return o},claims,so,walk,five,begun,restart,get tell(){return tell()},get busy(){return busy()},get mid(){return!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get duo(){return more_>0||!!(now_&&fly&&now_.duo)||Q.some(t=>t.duo)},get gossip(){return gossip},pure:x=>!/\{/.test(x),lines:()=>({LINES,EVERY,LEAD_IN,TEAM_IN,LIVE,LIVE_LONG,FREE_OVER,BC,TOSS_IN,BOWLX,DUEL_IN,CALL,SHOT,LINK}),him,dev,starts,scene,st,cast,get T(){return T},get tale(){return tale},get queue(){return Q},exchange,onward,natural,natTalk,fetch:fetch_,get nat(){return nat()},reacts,init,begin,end,say,pause,open,sync,get state(){return{be,fly,q:Q.length,live,paused,T:!!T}}}})();
-Only in g_test: days.js
-diff -ru g_div/engine.js g_test/engine.js
+diff -ruN g_div/days.js g_test/days.js
+--- g_div/days.js	1970-01-01 05:30:00.000000000 +0530
++++ g_test/days.js	2027-01-02 12:23:45.717717010 +0530
+@@ -0,0 +1,49 @@
++'use strict';
++// ---------- the laws of a Test match: five days, four innings, no screen and no chance in here. Everything is plain numbers, so it can be saved after each ball
++const DAYS=(()=>{const FO={20:45,40:90,60:135,90:200},DAYN=5,other=s=>s=='bat'?'bowl':'bat';
++  // first: who bats first, seen from our side. d: balls gone today. age: balls bowled with this ball
++  const make=(ov,first)=>({ov,first,day:1,d:0,inn:1,age:0,nb:0,fo:0,I:[fresh(first)],ses:{r:0,w:0},won:[0,0,0],res:null});
++  const fresh=side=>({side,runs:0,wk:0,balls:0,end:''});
++  const cur=T=>T.I[T.I.length-1],total=(T,side)=>T.I.reduce((a,i)=>a+(i.side==side?i.runs:0),0);
++  const lead=T=>{const s=cur(T).side;return total(T,s)-total(T,other(s))}; // of the side that bats now
++  const target=T=>T.inn==4?cur(T).runs-lead(T)+1:0;
++  const breaks=ov=>[Math.round(ov/3),Math.round(ov*2/3),ov],session=T=>breaks(T.ov).findIndex(o=>T.d<o*6);
++  const ballsLeft=T=>max0((DAYN-T.day)*T.ov*6+T.ov*6-T.d),max0=x=>x>0?x:0;
++  const due=T=>T.age>=Math.ceil(T.ov*.8)*6,renew=T=>{if(!due(T))return false;T.age=0;T.nb++;return true};
++  // the result, once there is one: who, by what, or a draw or a tie
++  const settle=(T,o)=>{T.res=o;return o};
++  function judge(T){const c=cur(T),L=lead(T);
++    if(T.inn==4&&L>0)return settle(T,{win:c.side,by:10-c.wk,what:'wickets'});
++    if(!c.end)return null;
++    if(T.inn==3&&L<0)return settle(T,{win:other(c.side),by:-L,what:'innings'});
++    if(T.inn==4)return L==0?settle(T,{tie:1}):settle(T,{win:other(c.side),by:-L,what:'runs'});
++    return null}
++  // one ball is over. n: runs off it, w: a wicket, legal: a wide does not count as a ball. Gives back what has happened, in the order to be shown
++  function ball(T,n,w,legal=true){if(T.res)return[];const c=cur(T),ev=[];c.runs+=n;T.ses.r+=n;if(w){c.wk++;T.ses.w++}if(legal){c.balls++;T.d++;T.age++}
++    if(c.wk>=10)c.end='all out';if(judge(T)){ev.push('result');return ev}
++    if(c.end){ev.push('innings');T.d=Math.ceil(T.d/6)*6}
++    if(legal||c.end)ev.push(...clock(T));return ev}
++  function clock(T){if(T.d%6)return[];const o=T.d/6,k=breaks(T.ov).indexOf(o);if(k<0||T.at==T.day*10+k)return[];T.at=T.day*10+k;const ev=[['lunch','tea','stumps'][k]];battle(T);
++    if(k==2){if(T.day>=DAYN){settle(T,{draw:1});return[...ev,'result']}T.day++;T.d=0}return ev}
++  // who had the better of the session: runs count for the batters, a wicket is worth thirty
++  function battle(T){const s=cur(T).side,v=T.ses.r-T.ses.w*30,b=Math.abs(v)<12?0:v>0?s=='bat'?1:2:s=='bat'?2:1;T.won[b]++;T.last={r:T.ses.r,w:T.ses.w,b};T.ses={r:0,w:0}}
++  const canDeclare=T=>!T.res&&T.inn<4&&!cur(T).end&&cur(T).balls%6==0&&cur(T).balls>0;
++  function declare(T){if(!canDeclare(T))return false;cur(T).end='declared';return judge(T)?'result':true}
++  // may the side that bowled first now send the others in again?
++  const mayFollow=T=>T.inn==2&&!!cur(T).end&&-lead(T)>=FO[T.ov];
++  function next(T,follow=false){if(T.res||!cur(T).end||T.inn>3)return null;const s=cur(T).side;if(follow&&mayFollow(T)){T.fo=1;T.I.push(fresh(s))}else T.I.push(fresh(T.inn==3&&T.fo?other(s):T.inn==2?T.first:other(s)));T.inn++;T.age=0;T.nb=0;return cur(T)}
++  // light goes late on a grey day. Only asked at the end of an over, with a number from 0 to 1 from the caller
++  const dark=(T,sky,u)=>sky!='sunny'&&T.d>=T.ov*6*.85&&T.d<T.ov*6&&u<(sky=='rain'?.30:.16);
++  // rain takes overs off this day and nothing else: the target, the follow-on and the days stay as they are. Only between two overs
++  function lose(T,overs){if(T.res)return[];T.d=Math.min(T.ov*6,T.d+overs*6);T.lost=(T.lost||0)+overs;T.wet=T.day;const b=breaks(T.ov);b.forEach((o,k)=>{if(k<2&&T.d/6>o)T.at=T.day*10+k});return clock(T)}
++  function badLight(T){if(T.res)return[];T.d=T.ov*6;return clock(T)}
++  // ---------- how the computer thinks. rate: runs an over it can hope for
++  const wantsDeclare=(T,rate)=>{if(!canDeclare(T))return false;const L=lead(T),b=ballsLeft(T);if(T.inn==3)return b>24&&L>b/6*rate*1.05&&L>FO[T.ov]*.6;return T.inn==1?cur(T).runs>T.ov*rate*1.9&&T.d>=T.ov*6*.75:T.inn==2&&L>FO[T.ov]*2};
++  const wantsFollow=T=>mayFollow(T)&&ballsLeft(T)<T.ov*6*3.4;
++  // a tail-ender goes in when a good batter would otherwise have to survive the last overs of the day
++  const wantsWatchman=T=>{const c=cur(T),l=T.ov*6-T.d;return c.wk>0&&c.wk<6&&l>0&&l<=Math.max(12,T.ov*6*.06)};
++  // new and old ball, from 0 to 1: it swings when new, turns when worn, and reverses when old and dry
++  const shine=T=>{const a=T.age/(T.ov*4.8);return{new:max0(1-a/.25),old:Math.min(1,a),rev:a>.6?Math.min(1,(a-.6)/.4):0}};
++  const wear=T=>Math.min(1,(T.day-1+T.d/(T.ov*6))/DAYN);
++  return{FO,make,cur,total,lead,target,breaks,session,ballsLeft,due,renew,ball,declare,canDeclare,mayFollow,next,dark,badLight,lose,wantsDeclare,wantsFollow,wantsWatchman,shine,wear,other}})();
++if(typeof module!='undefined')module.exports=DAYS;
+diff -ruN g_div/engine.js g_test/engine.js
 --- g_div/engine.js	2027-01-02 04:21:05.532585379 +0530
 +++ g_test/engine.js	2027-01-02 06:01:55.751684469 +0530
 @@ -234,7 +234,10 @@
@@ -82,7 +134,7 @@ diff -ru g_div/engine.js g_test/engine.js
   float wear=.86+.14*smoothstep(.3,.55,n3.b);
   float cl=0.;cl=max(cl,ln(p.y,.025)*step(abs(p.x),1.83));cl=max(cl,ln(p.y+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(p.y,.0)*step(-2.44,p.y));
   float q=17.68-p.y;cl=max(cl,ln(q,.025)*step(abs(p.x),1.83));cl=max(cl,ln(q+1.22,.025)*step(abs(p.x),1.32));cl=max(cl,ln(abs(p.x)-1.32,.025)*step(q,0.)*step(-2.44,q));
-diff -ru g_div/fields.js g_test/fields.js
+diff -ruN g_div/fields.js g_test/fields.js
 --- g_div/fields.js	2027-01-02 04:21:05.522146521 +0530
 +++ g_test/fields.js	2027-01-02 07:13:25.297997665 +0530
 @@ -19,7 +19,7 @@
@@ -94,7 +146,7 @@ diff -ru g_div/fields.js g_test/fields.js
      if(ov>20&&o>=20){const[a,b]=blocks(o),k=balls<a*6?0:balls<b*6?1:2;return{lim:[2,4,5][k],name:'Powerplay '+(k+1),left:[a*6,b*6,max][k]-balls,tag:'powerplay '+(k+1)}}
      const p=T20[o]||Math.round(o*1.8);return balls<p?{lim:2,name:'Powerplay',left:p-balls,tag:'powerplay'}:{lim:5,name:'After the powerplay',left:0,tag:''}}
    const isOut=p=>ringD(p[0],p[1])>RING,isLeg=p=>p[0]>0,isBack=p=>p[0]>0&&p[1]<.5;
-diff -ru g_div/game.js g_test/game.js
+diff -ruN g_div/game.js g_test/game.js
 --- g_div/game.js	2027-01-02 05:49:15.018141051 +0530
 +++ g_test/game.js	2027-01-02 12:40:32.705932516 +0530
 @@ -40,7 +40,7 @@
@@ -183,7 +235,7 @@ diff -ru g_div/game.js g_test/game.js
  // ---------- boot
  let last=0,acc=[],frozen=0,up=0,calmF=0,tries=0;function loop(n){const r=(n-last)/1000;last=n;const dt=clamp(r,.001,.05);
    if(!frozen){try{if(CLIP.on)CLIP.tick(clamp(r,.001,.25));else if(!document.body.classList.contains('clipping')){if(!G.pause&&!G.hold&&!MP.away){if(MP.on&&G.mp&&document.body.className=='play')MP.steps(min(r,.12));else{const q=clamp(r,.001,.15),k=q>.05?3:1;for(let i=0;i<k&&!G.hold;i++)step(q/k)}}if(RPL.on)RPL.tick(clamp(r,.001,.1));render()}}catch(e){bootFail(e);return}
-diff -ru g_div/ground.js g_test/ground.js
+diff -ruN g_div/ground.js g_test/ground.js
 --- g_div/ground.js	2027-01-02 04:21:05.532618399 +0530
 +++ g_test/ground.js	2027-01-02 12:22:29.419926917 +0530
 @@ -23,5 +23,9 @@
@@ -198,15 +250,15 @@ diff -ru g_div/ground.js g_test/ground.js
 +  function village(dt){if(S.v!=3||cur!='field'||G.pause)return;aT-=dt;if(aT<=0&&!(G.st=='run'&&D&&D.t>-1.5)){aT=animal()?5+random()*9:2}}
 +  let heard=null;const tick=(dt=.016)=>{village(dt);if(!asked&&AC)load();if(ix&&AC&&!busy&&!has('hum'))ready();if(G.st=='run'&&D&&D!==heard&&D.b>0&&D.t*240>=D.b){heard=D;pitch()}};
 +  return{live:()=>!!(cur&&src[cur]&&src[cur].a.context==AC),duck,load,play,has,bat,pitch,stumps,gloves,roar,after,drop,bed,tick,village,ANI,log:[],get cur(){return cur}}})();
-diff -ru g_div/index.html g_test/index.html
+diff -ruN g_div/index.html g_test/index.html
 --- g_div/index.html	2027-01-02 04:24:37.910929708 +0530
-+++ g_test/index.html	2027-01-02 12:26:54.846892010 +0530
++++ g_test/index.html	2027-01-02 13:35:07.504295115 +0530
 @@ -115,7 +115,7 @@
  #pz{position:fixed;inset:0;background:#170a12b8;display:grid;place-content:center;justify-items:stretch;gap:10px;text-align:center}#pz[hidden]{display:none}
  #pz h2{font-size:58px;font-weight:800;line-height:1;margin:0 0 10px}#pz button{width:min(270px,74vw);min-height:56px;font-size:21px;background:#3a2a3a}#pz #res{background:#c8341a}#pz #pzc2{background:#ffc24d;color:var(--ink)}
  </style>
 -<div class="hud" id="pz" hidden role="dialog" aria-label="Game paused"><h2>Paused</h2><button id="res">Resume</button><button id="pzcm">Commentary</button><button id="pzr" hidden>Watch the last ball again</button><button id="pzc2">Batting and bowling controls</button><div id="pzs" class="sheet"></div><div class="two" id="pzau" hidden><button id="psa">Autoplay this over</button><button id="psim">Autoplay whole innings</button></div><button id="gfx"></button><button id="pzt" hidden>Tournament: story or restart</button><button id="pq">Exit to main menu</button></div>
-+<div class="hud" id="pz" hidden role="dialog" aria-label="Game paused"><h2>Paused</h2><button id="res">Resume</button><button id="pzcm">Commentary</button><button id="pzr" hidden>Watch the last ball again</button><button id="pzc2">Batting and bowling controls</button><div id="pzs" class="sheet"></div><div class="two" id="pzau" hidden><button id="psa">Autoplay this over</button><button id="psim">Autoplay whole innings</button></div><button id="pdec" hidden>Declare</button><details id="pzt" class="tr5" hidden></details><button id="gfx"></button><button id="pzt" hidden>Tournament: story or restart</button><button id="pq">Exit to main menu</button></div>
++<div class="hud" id="pz" hidden role="dialog" aria-label="Game paused"><h2>Paused</h2><button id="res">Resume</button><button id="pzcm">Commentary</button><button id="pzr" hidden>Watch the last ball again</button><button id="pzc2">Batting and bowling controls</button><div id="pzs" class="sheet"></div><div class="two" id="pzau" hidden><button id="psa">Autoplay this over</button><button id="psim">Autoplay whole innings</button></div><button id="pdec" hidden>Declare</button><details id="pz5" class="tr5" hidden></details><button id="gfx"></button><button id="pzt" hidden>Tournament: story or restart</button><button id="pq">Exit to main menu</button></div>
  <style>
  #gd{position:fixed;inset:0;z-index:7;background:#1c1020;display:flex;flex-direction:column}#gd[hidden],#gd [hidden]{display:none!important}
  #gdr{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;touch-action:pan-y;overscroll-behavior:contain}#gdr section{padding:12px 10px 10px}#gdr section:first-child{background:#5e1a12}#gdr section:last-child{background:#12384a}
@@ -255,7 +307,7 @@ diff -ru g_div/index.html g_test/index.html
   SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
  // models keep one address until they change, so an update never downloads them again
  const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];
-diff -ru g_div/living.js g_test/living.js
+diff -ruN g_div/living.js g_test/living.js
 --- g_div/living.js	2027-01-02 04:21:05.522112066 +0530
 +++ g_test/living.js	2027-01-02 07:13:25.298387313 +0530
 @@ -29,7 +29,7 @@
@@ -274,9 +326,9 @@ diff -ru g_div/living.js g_test/living.js
 -  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));gl.uniform1f(u.uWr,wear);gl.uniform3fv(u.uBm,MB)}
 +  const MB=new Float32Array(36);function pitch(u){MB.fill(0);if(worn())marks.slice(TIER>1?-5:-12).forEach((m,i)=>MB.set([m[0],m[1],1],i*3));{const d=G.tday||(typeof TT!='undefined'?TT.look():0);gl.uniform1f(u.uWr,d?0:wear);gl.uniform1f(u.uTp,d)}gl.uniform3fv(u.uBm,MB)}
    return{of,bat,blink,day,face,set force(f){force=f;FX.clear()},fresh,ball,after,tick,crowd,pitch,wave,man,st,H:H_,W:W_,HB,PUFF,get wear(){return wear},get n(){return n},set n(v){n=v;wear=worn()},get marks(){return marks},set marks(v){marks=v},get clap(){return clap},set clap(v){clap=v}}})();
-diff -ru g_div/match.js g_test/match.js
+diff -ruN g_div/match.js g_test/match.js
 --- g_div/match.js	2027-01-02 04:21:05.513679397 +0530
-+++ g_test/match.js	2027-01-02 12:23:45.720291776 +0530
++++ g_test/match.js	2027-01-02 13:37:30.852476869 +0530
 @@ -22,7 +22,7 @@
    let gone=null;/* the last batter who got out, for the card on the way back to the pavilion */
    function leaves(txt){const c=G.card,i=G.on[G.pout?1:0],o=row(c,i),b=bowlerName(),h=holder(),by=txt=='CAUGHT'||!/^(RUN OUT|BOWLED|STUMPED|LBW|IN THE HOUSE|BROKEN GLASS)$/.test(txt);
@@ -345,6 +397,15 @@ diff -ru g_div/match.js g_test/match.js
    function ready(){{const L=myBalls();if(L&&!L.includes(kind))kind=L[0]}phase=AU.fast()?'auto':G.co&&G.side=='bowl'&&!MP.myOver()?'watch':'aim';G.aim=true;A=null;path=null;D.t=-RUNUP-.35;S.ball.on=0;ui()}
    function ui(){AU.ui();const b=el('bwl');if(G.side!='bowl'){b.hidden=true;document.body.dataset.aim=0;return}b.hidden=!(phase=='aim'||phase=='meter'||phase=='watch');el('bk1').hidden=el('bs1').hidden=el('bw1').hidden=phase=='watch';document.body.dataset.aim=phase=='aim'||phase=='meter'?1:0;el('bgo').hidden=phase!='aim';el('bmt').hidden=phase!='meter';el('bto').hidden=phase!='aim'&&phase!='watch';el('bhp').hidden=phase!='aim'||G.balls>2;
      {const L=myBalls(),p=bowler();document.querySelectorAll('#bk1 button').forEach(q=>{q.setAttribute('aria-pressed',q.dataset.k==kind);q.hidden=!!L&&!L.includes(q.dataset.k)})}document.querySelectorAll('#bs1 button').forEach(q=>{q.setAttribute('aria-pressed',+q.dataset.k==spd);q.textContent=['Slower ','Normal ','Quicker '][q.dataset.k]+Math.round(kph(q.dataset.k))});document.querySelectorAll('#bw1 button').forEach(q=>q.setAttribute('aria-pressed',+q.dataset.k==around));document.querySelectorAll('#bf1 button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.k==(G.fld||'normal')));const ph=FS.phase();document.querySelector('#bf1 [data-k=custom]').hidden=S.v==5;el('bfr').textContent=S.v==5?'Five a side, and no circle in the gully':ph.lim>4&&!ph.tag?'Up to 5 fielders outside the circle':ph.name+': up to '+ph.lim+' fielders outside the circle';document.querySelector('#bf1 [data-k=custom]').textContent=G.fld=='custom'?'My field: change':'Set my own';if(phase!='aim'&&phase!='watch')FS.close()}
+@@ -82,7 +86,7 @@
+   const SWEEP=()=>(G.mp?.76:LV(1.0,.76,.56,.40))*STARS.sweep(bowler())*CONF.meter();
+   // the computer bowls for two friends: a sensible ball, and mostly a good release
+   function autoBall(){const L=myBalls()||['none','ins','out','off','leg'],s=SWEEP(),e=random()**1.4*.75;kind=L[floor(random()*L.length)];spd=random()<.6?1:random()<.5?0:2;aim={x:-.08+(random()-.5)*.44,z:[2,4.2,5.4,5.8,6.4,7,8.4][floor(random()*7)]};path=null;phase='meter';mt_=(.5+(random()<.5?-1:1)*e/2)*s;release()}
+-  function release(){if(phase!='meter')return;CONF.pre();const s=SWEEP(),u=(mt_/s)%2,p=u<1?u:2-u,e=abs(p-.5)*2,q=e<.13?3:e<.42?2:1;phase='go';ui();
++  function release(){if(phase!='meter'||MP.on&&MP.waits())return;CONF.pre();const s=SWEEP(),u=(mt_/s)%2,p=u<1?u:2-u,e=abs(p-.5)*2,q=e<.13?3:e<.42?2:1;phase='go';ui();
+     msg(q==3?'Perfect':q==2?'Good':'Loose',q==1?'it slipped out':'','',700);const j=()=>random()+random()-1,sx=[0,.34,.13,.03][q]*CONF.wild(),sz=[0,1.9,.75,.14][q]*CONF.wild(),v0=kph(spd)*CONF.pace();
+     const b={i:MP.on?MP.id():0,px:aim.x+j()*sx,pz:clamp(aim.z+j()*sz+(q==1?(p>.5?-.6:.8):0),.7,11),kmh:Math.round(v0*(q==3?1.02:q==1?.94:1)+j()*2),k:kind,q,seed:floor(random()*1e9),bwl:G.mt?.bwl??10,fld:G.fld||'normal',am:arm(),rw:around,bd:+(STARS.bend(bowler())*CONF.bend()).toFixed(2),sk:+STARS.sting(bowler()).toFixed(2),cf:CONF.give()};if(b.fld=='custom')b.fp=FS.now();
+     if(MP.on)MP.send('ball',b);deliver(b)}
 @@ -94,7 +98,7 @@
    // ---------- how the other side bats
    
@@ -395,9 +456,18 @@ diff -ru g_div/match.js g_test/match.js
 -  return{get gone(){return gone},ovs,noBoard,rechase,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,autoBall,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,aiming:()=>G.side=='bowl'&&phase=='aim',get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
 +  return{follow,get gone(){return gone},ovs,noBoard,rechase,get around(){return around},wicket(v){around=v?1:0;if(phase!='aim')return;G.rnd=around;path=null;const st=G.st,t=D.t;home();G.st=st;D.t=t;ui()},init,autoplay,autoNow,autoBall,carry,shape,arm,gloveman,canBowl,squad,bat,toss,flip,spin,choices,begin,enter,setup,title,ready,deliver,tick,cam,view,drag,go,release,key,note,board,shut,sheet,wide,isWide,simulate,done,rota,bowler,dressBowler,bowlerName,theirName,theirs,pitch,get pool(){return pool()},mine,hero,dots,ui,toss1:null,aiming:()=>G.side=='bowl'&&phase=='aim',get phase(){return phase},set phase(v){phase=v},get aim(){return aim},set aim(v){aim=v;path=null},pickBall:(k,s)=>{kind=k;spd=s}}})();
  const DF0=()=>({tgt:LV(.80,1,1.14,1.38)});
-diff -ru g_div/mp.js g_test/mp.js
+diff -ruN g_div/mp.js g_test/mp.js
 --- g_div/mp.js	2027-01-02 04:41:56.575875089 +0530
-+++ g_test/mp.js	2027-01-02 12:26:54.846227006 +0530
++++ g_test/mp.js	2027-01-02 13:37:30.852186475 +0530
+@@ -13,7 +13,7 @@
+   function heard(o){if(!o||typeof o!='object'||o.f===me||typeof o.f!='string')return;
+     if(role=='host'&&o.j){const again=them&&them!=o.f&&!S_.cur&&document.body.className!='play'&&(o.d&&o.d==theirD||performance.now()-seen>6000);if(again)fresh_();if(!them||again){them=o.f;theirD=o.d||'';theirX=+o.x||0;hello()}if(them==o.f){put({w:1});seen=performance.now();return}try{raw.send({f:me,to:o.f,x:myX,full:1})}catch{}return}
+     if(o.to!==me)return;if(role=='host'&&!them&&/^g/.test(o.f)&&!S_.cur){them=o.f;theirX=0}if(o.full&&!them){say('That match already has two players.');close();return}
+-    if(role=='guest'&&o.w&&!them){them=o.f;theirX=+o.x||0;clearInterval(joinT);hello()}if(o.f!==them)return;const x=+o.x||0;if(x<theirX)return;seen=performance.now();if(x>theirX){theirX=x;fresh_();hello(1);sayBack()}if(o.hd!=null)gone=o.hd?1:0;if((o.a||o.s)&&o.y!==myX)return;
++    if(role=='guest'&&o.w&&!them){them=o.f;theirX=+o.x||0;clearInterval(joinT);hello()}if(o.f!==them)return;const x=+o.x||0;if(x<theirX)return;seen=performance.now();if(x>theirX){theirX=x;fresh_();hello(1);sayBack();if(G.mp&&on&&S_.cur&&!S_.end&&!back_)waitT=performance.now()}if(o.hd!=null)gone=o.hd?1:0;if((o.a||o.s)&&o.y!==myX)return;
+     if(o.a){out=out.filter(p=>p.s>o.a);flush()}if(o.s){if(o.s>=seqI&&o.s<seqI+400)early.set(o.s,o);while(early.has(seqI)){const p=early.get(seqI);early.delete(seqI++);part+=String(p.d||'');if(part.length>3e6)part='';if(p.e){const m=part;part='';let z=null;try{z=JSON.parse(m)}catch{}if(z)try{got(z)}catch(e){console.error(e)}}}put({a:seqI-1})}}
+   let gone=0,theirD='';const DEV=()=>{let d=store('nn_dev');if(!d){d=floor(random()*1e12).toString(36);store('nn_dev',d)}return d+(window.NN_ME||'')};
+   // the other phone was closed and opened again: the numbering starts afresh, and both say where they had got to
 @@ -39,7 +39,7 @@
    // strict Wi-Fi, in offices, hotels and colleges, can block the relays. Say so instead of leaving two people waiting
    const BLOCKED='This Wi-Fi seems to be blocking live matches. Turn Wi-Fi off, use mobile data, and try again.',blocked=()=>!!(raw&&raw.weak&&raw.weak()&&!them);
@@ -407,7 +477,43 @@ diff -ru g_div/mp.js g_test/mp.js
    // one set of match settings for both: whoever changes them changes them for the friend too
    function shareSet(){if(on&&G.ov>20){G.ov=20;menuUI()}if(on&&document.body.className!='play'&&raw)send('set',{ov:min(20,G.ov),diff:G.diff,ven:S.v,rp:RAIN.pct,sk:RAIN.SKY.indexOf(RAIN.sky),tp:GLY.tip?1:0})}
    function takeSet(m){if(document.body.className=='play'||!el('ts').hidden)return;G.ov=[2,5,10,20].includes(m.ov)?m.ov:2;G.diff=lvlOf(num(m.diff,1,10,5));const v=num(m.ven,0,5)|0;if(v!=S.v)VN.use(v);RAIN.pct=Math.round(num(m.rp,0,100)/5)*5;RAIN.sky=RAIN.SKY[num(m.sk,0,5,5)|0];GLY.tip=m.tp!==0;menuUI()}
-diff -ru g_div/rain.js g_test/rain.js
+@@ -96,9 +96,11 @@
+   function snap(){if(!G.mp||!G.mt)return;const st={};for(const k of KEEP)st[k]=G[k];for(const k of['ctl','streak','coE','lastOut'])st[k]=G[k];const o=cp(st);if(!S_.cur||S_.cur.n!=myN)S_={...S_,prev:S_.cur||null,cur:{n:myN,st:o,log:null}};else S_.cur.st=o;Object.assign(S_,{pv:PV,ven:S.v,role,me,them,code,co,name,club,share,matchNo,ids,x:myX,dev:theirD,tm:TEAM.on,who:TEAM.who,solo:noTeam,end:0,list:list.map(p=>({...slim(p),own:false})),mine:TEAM.mine().map(slim)});keep()}
+   function jot(k,m){const g=S_.cur&&S_.cur.log;if(!g)return;if(k=='in')g.in.push(m);else g.res=m;keep()}
+   const ended=()=>{if(S_.cur){S_.end=1;keep()}};
++  // a friend is back: until their word is here, nothing moves and nobody bowls. A ball sent in that moment would count on one phone only
++  let waitT=0;const waits=()=>waitT&&(performance.now()-waitT<8000||(waitT=0,false));
+   function sayBack(){const s=S_;send('back',{n:s.cur?s.cur.n:0,end:s.end||0,logs:[s.prev,s.cur].filter(q=>q&&q.log&&q.log.res).map(q=>({n:q.n,...q.log}))})}
+   // both phones go back to the start of the ball they were on. If one of them saw that ball to its end, it is shown again from what was written down; if neither did, it is bowled again
+-  function meet(m){const my=S_.cur,n=num(m.n,0,1e9)|0,logs=(Array.isArray(m.logs)?m.logs:[]).slice(0,2);if(!my||S_.end){back_=null;el('rj').hidden=true;if(my&&S_.end||n)return;return}
++  function meet(m){waitT=0;const my=S_.cur,n=num(m.n,0,1e9)|0,logs=(Array.isArray(m.logs)?m.logs:[]).slice(0,2);if(!my||S_.end){back_=null;el('rj').hidden=true;if(my&&S_.end||n)return;return}
+     if(!n){lobby();return}const his=logs.find(q=>q&&q.n===my.n),mine=my.log&&my.log.res?my.log:null,log=role=='host'?mine||his:his||mine;
+     // the next batter may have been chosen after one of the phones had written the ball down: whoever knows, tells
+     const nb=mine&&mine.nb||his&&his.nb||null;
+@@ -118,14 +120,14 @@
+   const code_=()=>{store(KEY()+'i',null);chip()},chip=()=>{const c=el('mpk');if(!c)return;c.hidden=!(role=='host'&&code&&!on&&!them);c.textContent='Waiting for your friend. Code '+code.toUpperCase()};
+   function begin(first,won){forget();AU.off();store(KEY()+'i',null);if(co)join2();wait_=[];ahead=[];L.on=false;el('mp').hidden=true;if(document.body.className=='play')CM.end();MATCH.begin(first,won)}
+   // ---------- one ball, twice
+-  let peerN=0,myN=0,matchNo=0,owed=false,ahead=[];const myOver=()=>(floor(G.balls/6)%2==0)==(role=='host'),fresh=()=>{myN=matchNo*1e4+(G.mt?G.mt.inn+(G.mt.so?2*G.mt.so.n:0):1)*1e3},due=()=>{myN=resN??myN+1;resN=replay=null;owed=true;snap()},readyUp=()=>{if(owed){owed=false;snap();send('rdy',{n:myN})}},peerReady=()=>peerN>=myN;
++  let peerN=0,myN=0,matchNo=0,owed=false,ahead=[];const myOver=()=>(floor(G.balls/6)%2==0)==(role=='host'),fresh=()=>{myN=matchNo*1e4+(G.mt?G.mt.inn+(G.mt.so?2*G.mt.so.n:0):1)*1e3},due=()=>{myN=resN??myN+1;resN=replay=null;owed=true;snap()},readyUp=()=>{if(owed){owed=false;snap();send('rdy',{n:myN})}},peerReady=()=>peerN>=myN&&!waits();
+   // the joint eleven: the two friends open, then both lists take turns, without repeating a name
+   function join2(){const own=TEAM.mine().map((p,i)=>({p,c:clean(slim(p),i)})),his=list.map(p=>({p:{...p,kit:undefined,tex:null},c:p})),a=role=='host'?own:his,b=role=='host'?his:own,o=[],seen=new Set();for(let i=0;i<11&&o.length<11;i++)for(const q of[a[i],b[i]]){if(!q||o.length>10)continue;if(i&&seen.has(q.c.name))continue;seen.add(q.c.name);o.push(q.p)}joint=o}
+   const pair=()=>(role=='host'?[myName(),name]:[name,myName()]).join(' and '),modes=()=>{el('mpv1').setAttribute('aria-pressed',!co);el('mpv2').setAttribute('aria-pressed',co);el('mpv2').disabled=el('mpg').disabled=old;el('mpv1').disabled=old;el('mpv1').innerHTML='<b></b><span>One bats, the other bowls, then you swap</span>';el('mpv1').firstChild.textContent='Against '+name;el('mpe').hidden=!old;el('mpe').textContent=old?'You two have different versions of the game. Both of you close this page, open it again, and connect once more.':co?'You bat together against the computer. Each of you runs your own batter, and you take turns to bowl the overs.':'One of you bats while the other bowls, then you swap.'};
+   const L={on:false,lead:false,i:0,n:0,last:-1,q:[],res:null,pend:false,over:null,pz:false};let accT=0,rep=false;
+   function live(b){Object.assign(L,{on:true,lead:G.co?(G.side=='bat'?CO.striker():myOver()):G.side=='bat',i:b.i,n:0,last:-1,q:[],res:null,pend:false,over:null});S_.cur&&(S_.cur.log={b,in:[],res:null,nb:null});keep();el('wt').textContent='';if(replay==b.i)L.lead=false;const a=ahead.filter(m=>m.i==b.i);ahead=ahead.filter(m=>m.i!=b.i);a.forEach(got)}
+   function input(a,d={}){if(!G.mp||rep)return true;if(!L.on||!L.lead)return false;send('in',{i:L.i,n:L.n,a,...d});jot('in',{i:L.i,n:L.n,a,...d});return true}
+-  function steps(r){const f=AU.fast()?3:1;accT=min(accT+r*f*(!L.lead&&L.on&&L.last-L.n>40&&L.last<1e8?1.3:1),.12*f);let k=0;while(accT>=1/60&&k++<7*f){if(L.on&&!L.lead&&L.n>=L.last){accT=0;break}
++  function steps(r){if(waits())return;const f=AU.fast()?3:1;accT=min(accT+r*f*(!L.lead&&L.on&&L.last-L.n>40&&L.last<1e8?1.3:1),.12*f);let k=0;while(accT>=1/60&&k++<7*f){if(L.on&&!L.lead&&L.n>=L.last){accT=0;break}
+       if(L.on&&!L.lead)for(const q of L.q)if(q.n==L.n){rep=true;if(q.a=='s'){G.loft=q.loft;swing(q.th,q.tap,q.sp,q.lag)}else if(q.a=='o')stepOut();else if(q.a=='v'||q.a=='x')DRS.act(q.a=='v');else if(q.a=='h')SM.put(q.th/100,q.z/100);else if(q.a=='l')SM.aim(q.th/100,q.z/100);else if(CO.on())CO.act(q.w,q.a);else if(q.a=='r')runCall();else if(q.a=='b')backCall();else if(q.a=='d')diveCall();rep=false}
+       if(L.on&&L.lead&&G.co&&G.side=='bowl')MATCH.bat(); // decided between steps, like a tap, so both phones see it at the same moment
+       AU.hurry();const was=L.on;step(1/60);accT-=1/60;if(was&&L.on){L.n++;if(L.lead&&L.n%5==0)send('t',{i:L.i,n:L.n});if(!L.lead&&L.res&&!L.pend&&L.n>L.res.n+420)force()}}}
+@@ -146,4 +148,4 @@
+     offer();const h=()=>{if(!el('rj').hidden)return;if(location.hash=='#friend'&&G.st=='menu'&&!on)open('a');const m=/^#play-([a-z0-9]{5})$/i.exec(location.hash);if(m&&G.st=='menu'&&!on&&!raw&&code!=m[1].toLowerCase()){open('j');join(m[1])}else if(!m&&!raw&&!on&&!code)reopen()};addEventListener('hashchange',h);h();
+     // back from another app: phones cut the line while the game is hidden
+     let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();if(them)put({h:1,hd:1});return}lastTick=seen=performance.now();linkN=0;if(them)put({h:1,hd:0});if(raw&&code&&!window.NN_TABS){if(Date.now()-hid>1500)relink();else if(raw.wake)raw.wake(false)}if(them)for(const p of out)p.t=0});addEventListener('pageshow',e=>{if(e.persisted&&raw&&code){lastTick=seen=performance.now();relink()}});el('wtc').onclick=()=>{el('wt2').hidden=true;away=0;solo_()};el('wtq').onclick=()=>{el('wt2').hidden=true;$('quit').click()};el('rjg').onclick=mend;el('rjc').onclick=()=>{const s=S_.cur;if(s){on=true;name=S_.name;put_(s.st);solo_()}el('rj').hidden=true};el('rjq').onclick=()=>{if(them)send('bye');const r=raw;setTimeout(()=>{try{r&&r.close()}catch{}},500);raw=null;them='';back_=null;on=false;code='';forget();el('rj').hidden=true;menuUI()}}
+-  return{get n(){return myN},myOver,fresh,due,readyUp,peerReady,pair,get role(){return role},get link(){return LINK+'#play-'+code},get co(){return co},get joint(){return joint},init,open,host,join,toss,send:(k,d)=>send(k,k=='ball'?{...d,k:k,b:d.k}:d),live,input,steps,settleUp,leave,share:shareSet,lost,id:()=>++ids+(role=='host'?0:5e8),get on(){return on},get away(){return away},ended,nbNote:(w,p)=>S_.cur&&S_.cur.log&&(S_.cur.log.nb={w,p},keep()),get re(){return replay},get saved(){return S_},relink,get name(){return name},get solo(){return noTeam},get club(){return club},get team(){return team},get bwl(){return bwl},set bwl(v){bwl=v},get L(){return L},get code(){return code},get key(){let h=7;for(const c of code||'x')h=(h*31+c.charCodeAt(0))%99991;return h+matchNo*13},take:()=>wait_.shift(),pauseSay:p=>on&&send('pz',{on:p?1:0})}})();
++  return{waits,get n(){return myN},myOver,fresh,due,readyUp,peerReady,pair,get role(){return role},get link(){return LINK+'#play-'+code},get co(){return co},get joint(){return joint},init,open,host,join,toss,send:(k,d)=>send(k,k=='ball'?{...d,k:k,b:d.k}:d),live,input,steps,settleUp,leave,share:shareSet,lost,id:()=>++ids+(role=='host'?0:5e8),get on(){return on},get away(){return away},ended,nbNote:(w,p)=>S_.cur&&S_.cur.log&&(S_.cur.log.nb={w,p},keep()),get re(){return replay},get saved(){return S_},relink,get name(){return name},get solo(){return noTeam},get club(){return club},get team(){return team},get bwl(){return bwl},set bwl(v){bwl=v},get L(){return L},get code(){return code},get key(){let h=7;for(const c of code||'x')h=(h*31+c.charCodeAt(0))%99991;return h+matchNo*13},take:()=>wait_.shift(),pauseSay:p=>on&&send('pz',{on:p?1:0})}})();
+diff -ruN g_div/rain.js g_test/rain.js
 --- g_div/rain.js	2027-01-02 04:21:05.513367912 +0530
 +++ g_test/rain.js	2027-01-02 12:23:45.723415936 +0530
 @@ -40,13 +40,16 @@
@@ -446,18 +552,18 @@ diff -ru g_div/rain.js g_test/rain.js
    function init(){const q=store('nn_sky');sky=SKY.includes(q)?q:'random';SKY.forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=NAME[k];b.onclick=()=>{sky=k;store('nn_sky',k);ui();MP.share()};el('wxr').append(b)});pct=clamp(Math.round((store('nn_rain')??20)/5)*5,0,100);el('rnr').oninput=()=>{pct=+el('rnr').value;store('nn_rain',pct);ui();MP.share()};el('rng').onclick=back;ui()}
 -  return{day:'',make,hit,gap,quick,enter,target,apply,off,meter,tick,init,chance,ui,recap,min:floor_,get ready(){return !!el('wxr').firstChild},get kind(){return now()},get sky(){return sky},set sky(v){if(SKY.includes(v)){sky=v;ui()}},eff,label,SKY,get pct(){return pct},set pct(v){pct=v;ui()},set shared(v){shared=v},get live(){return live},news,back}})();
 +  return{day:'',halt,make,hit,gap,quick,enter,target,apply,off,meter,tick,init,chance,ui,recap,min:floor_,get ready(){return !!el('wxr').firstChild},get kind(){return now()},get sky(){return sky},set sky(v){if(SKY.includes(v)){sky=v;ui()}},eff,label,SKY,get pct(){return pct},set pct(v){pct=v;ui()},set shared(v){shared=v},get live(){return live},news,back}})();
-diff -ru g_div/releases.js g_test/releases.js
+diff -ruN g_div/releases.js g_test/releases.js
 --- g_div/releases.js	2027-01-02 04:41:56.575100653 +0530
-+++ g_test/releases.js	2027-01-02 12:40:32.707780049 +0530
++++ g_test/releases.js	2027-01-02 13:48:38.916213578 +0530
 @@ -2,6 +2,7 @@
  // ---------- release notes, newest first. The build turns this list into CHANGELOG.md, so there is one place to write them.
  // Versions are 0.x.y: x goes up for a major update and y goes back to 0, y goes up for a minor one.
  const RELEASES=[
-+  {v:'0.47.0',d:'2027-01-02',t:'Test match',n:['A Test match: five days, two innings each, with 20, 40, 60 or 90 overs a day. Choose it in the match settings. The match is saved after every ball, so you can play it over days.','Everybody plays in white, and the pitch gets older with the match: green on the first morning, cracked on the last day. A new ball swings, a worn pitch turns.','You are the captain: declare, make them follow on, take the new ball. The computer does the same, and sends in a night watchman.','Lunch, tea and stumps, with who won the session. Rain and bad light only cost overs. There is no Duckworth-Lewis in a Test.','The rules stand in the match settings, at the toss and behind the pause button.','240 new lines from the commentators, in all five languages, only for Tests.','Village ground: a goat, a dog, a rooster and hens join the cow.','A little tougher from level 2 up. Level 1 stays as it is, and so does a match between two friends.','Playing with a friend? Both phones need this version.']},
++  {v:'0.47.0',d:'2027-01-02',t:'Test match',n:['A Test match: five days, two innings each, with 20, 40, 60 or 90 overs a day. Choose it in the match settings. The match is saved after every ball, so you can play it over days.','Everybody plays in white, and the pitch gets older with the match: green on the first morning, cracked on the last day. A new ball swings, a worn pitch turns.','You are the captain: declare, make them follow on, take the new ball. The computer does the same, and sends in a night watchman.','Lunch, tea and stumps, with who won the session. Rain and bad light only cost overs. There is no Duckworth-Lewis in a Test.','The rules stand in the match settings, at the toss and behind the pause button.','240 new lines from the commentators, in all five languages, only for Tests.','Village ground: a goat, a dog, a rooster and hens join the cow.','A little tougher from level 2 up. Level 1 stays as it is, and so does a match between two friends.','Two phones: when a friend comes back into the match, nobody can bowl until both phones agree on the ball. Before, one ball could count on one phone only.','Playing with a friend? Both phones need this version.']},
    {v:'0.46.0',d:'2027-01-02',t:'Flying fielders',n:['Fielders dive, full length, to stop a ball that would run past them and to take a catch they cannot reach on their feet. Sometimes it goes past their fingers.','On the rope one fielder saves the ball and flicks it to a second one, who throws it in.','Not in the gully, where nobody dives on the street, and not on Mars, where they jump.','Playing with a friend? Both phones need this version.']},
    {v:'0.45.8',d:'2026-12-30',t:'Late cut and leg glance',n:['On Mars the spaceship brings the ball back after every six again, and a tap no longer sends it away before it has put the ball down.','Android: two fingers no longer zoom the page, a match is played in full screen so that a swipe up does not throw you out, and the back swipe pauses the match instead of leaving it.','Two new shots without a new button. Swipe slanting down to the off side for a late cut, past the slips, and slanting down to the leg side for a leg glance. The faster the ball, the faster it runs away.','The old shots stay: straight down is still the scoop, and straight down with a curve is still the sweep.','Playing with a friend? Both phones need this version.','No more New batter on the way, no pressure at all, when there is plenty of pressure. In Serious and Boring it is never said, and in the other styles only when the match is really calm. In all five languages.','What a finish and So close are only said after a close match, and This is getting good only when it is tight.']},
    {v:'0.45.7',d:'2026-12-30',t:'The right batter on strike',n:['A four or a six no longer changes the strike when the batters had already run. They go back to their own ends, and only the end of the over changes the strike.','Playing with a friend? Both phones need this version.']},
-diff -ru g_div/smart.js g_test/smart.js
+diff -ruN g_div/smart.js g_test/smart.js
 --- g_div/smart.js	2027-01-02 04:21:05.526069156 +0530
 +++ g_test/smart.js	2027-01-02 07:13:38.224102914 +0530
 @@ -4,7 +4,7 @@
@@ -469,7 +575,7 @@ diff -ru g_div/smart.js g_test/smart.js
      if(G.mode=='chase'){const n=max(1,need()),r=n/l;
        if(r>=3)return{a:1,must:1,six:n>4*l?1:0,nb:1,n,l};
        if(n<=l&&n<=3)return{a:.12,must:0,six:0,nb:n==l||l<4?1:0,push:1,n,l}; // nearly there: along the ground and run
-diff -ru g_div/spot.js g_test/spot.js
+diff -ruN g_div/spot.js g_test/spot.js
 --- g_div/spot.js	2027-01-02 04:21:05.513570243 +0530
 +++ g_test/spot.js	2027-01-02 12:24:28.405973065 +0530
 @@ -36,16 +36,16 @@
@@ -517,9 +623,118 @@ diff -ru g_div/spot.js g_test/spot.js
 -  return{tight:()=>tight(),league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
 +  return{tight:()=>tight(),league,arts,jokes,cup,stands,ball,walk,wrong,HE,ALT,fin,five,hot,moment,talk,talks,truth,react,sit,hello,ground,warm,more,facts,moreId,tok,place,four,six,where,keys,shot,now,find,get M(){return M},set M(v){M=v},id}})();
 Binary files g_div/tales/ground.bin and g_test/tales/ground.bin differ
-Only in g_test: test5.js
-Only in g_test: testlines.js
-diff -ru g_div/world.js g_test/world.js
+diff -ruN g_div/test5.js g_test/test5.js
+--- g_div/test5.js	1970-01-01 05:30:00.000000000 +0530
++++ g_test/test5.js	2027-01-02 13:35:07.504955834 +0530
+@@ -0,0 +1,79 @@
++'use strict';
++// ---------- the Test match on the screen: five days joined to the ordinary game. The laws are in days.js
++const TT=(()=>{const el=i=>document.getElementById(i),DAYN={20:20,40:50,60:50,90:50},RATE={20:4.6,40:4.0,60:3.7,90:3.5};let sel=0;
++  const T=()=>G.mt&&G.mt.ts||null,on=()=>!!T()&&G.mode!='nets',can=()=>!MP.on&&!CUP.live&&!G.chal&&S.v!=5,want=()=>sel&&can()?sel:0;
++  const us=s=>s=='bat',nm=s=>us(s)?MATCH.mine():MATCH.theirName(),w=(n,s)=>n+' '+s+(n==1?'':'s'),L=()=>DAYS.lead(T()),ORD=['','first','second','third','fourth'];
++  // ---------- beginning
++  const prep=()=>{if(want()&&!TEAM.on){TEAM.on=true;TEAM.sync()}};
++  function begin(n){const o=want();if(!o)return;n.ts={...DAYS.make(o,n.first),cards:[],ev:[],ov0:G.ov,sky:'sunny',wx:weather(n.rn)};n.ts.sky=n.ts.wx[0].k;n.rn=null;G.ov=DAYN[o]}
++  // every day has its own weather. Rain that was asked for comes on most days, and never on all five; a grey sky follows the chance of rain that was set
++  function weather(m){const k=m?m.k:'sunny',p=m?m.p:0,o=[];for(let i=0;i<5;i++){const wet=m&&m.pick?random()*100<RAIN.eff():k=='rain'?random()<.62:k=='cloudy'?random()*100<p:false,d={k:wet?'rain':m&&m.pick?['sunny','cloudy','sunny','windy'][floor(random()*4)]:k=='rain'?'cloudy':k};if(d.k=='windy'){const a=random()*6.28;d.w=[cos(a)*1.4,sin(a)*1.4]}if(wet){d.at=mix(.08,.85,random());d.L=random()<.12?99:mix(.10,.42,random())}o.push(d)}if(o.every(d=>d.L))delete o[floor(random()*5)].L;return o}
++  const today=()=>{const t=T();return t&&t.wx?t.wx[Math.min(4,t.day-1)]:null};
++  // the rain of this day, if it is due: how many overs it takes
++  function shower(){const t=T(),d=today();if(!d||!d.L||d.off||t.res||t.d<d.at*t.ov*6||t.d>=t.ov*6||t.d%6)return 0;d.off=1;return Math.min(Math.ceil(t.ov-t.d/6),d.L>90?999:Math.max(1,Math.round(d.L*t.ov)))}
++  const room=()=>DAYS.ballsLeft(T())+DAYS.cur(T()).balls;
++  // called while an innings is being set up
++  function setup(from){white(on());if(!on())return;const t=T();G.wmax=10;G.rev=from?G.rev:2;if(!from){G.max=room();G.target=t.inn==4?DAYS.target(t):0;G.sched=null}}
++  // white clothes, and the caps keep the colours of the two teams
++  let wh=false;const W1=[.74,.73,.68],W2=[.70,.69,.64];function white(v){if(v==wh)return;wh=v;KITS(v?[W1,W2]:null)}
++  // ---------- each ball
++  function ball(n,wk,legal){const t=T();if(!t)return;t.ev.push(...DAYS.ball(t,n,wk,legal));G.max=room()}
++  const closed=()=>{const t=T();return!!t&&(!!t.res||!!DAYS.cur(t).end)};
++  const big=()=>{const e=T().ev;return e.find(x=>x=='stumps')||e.find(x=>x=='lunch'||x=='tea')||''};
++  const NAMES={lunch:'Lunch',tea:'Tea',stumps:'Stumps',dark:'Bad light'};
++  const day=t=>t.ev.includes('stumps')&&!t.res?t.day-1:t.day; // at stumps the count is on the next day already
++  const standing=()=>{const t=T(),c=DAYS.cur(t),l=L();return t.inn==4?(us(c.side)?'You need ':'They need ')+w(Math.max(0,DAYS.target(t)-c.runs),'more run'):t.inn==1?nm(c.side)+' '+c.runs+' for '+c.wk:us(c.side)==(l>0)?l?'You lead by '+w(Math.abs(l),'run'):'The scores are level':'You trail by '+w(Math.abs(l),'run')};
++  function battle(){const b=T().last;if(!b)return'';return'This session: '+w(b.r,'run')+', '+w(b.w,'wicket')+'. '+(b.b==1?'You won it.':b.b==2?nm('bowl')+' won it.':'Nobody won it.')}
++  const sessions=()=>{const s=T().won;return'Sessions: you '+s[1]+', they '+s[2]+(s[0]?', level '+s[0]:'')};
++  const aiDeclares=()=>{const t=T();return!us(DAYS.cur(t).side)&&DAYS.wantsDeclare(t,RATE[t.ov]*1.1)&&DAYS.declare(t)};
++  const tell=e=>!!CM.five&&CM.five(e);
++  // an over is done. Gives back true when something else than the usual board has come up
++  function over(){const t=T();let b=big();t.sky=today()?today().k:t.sky;if(!b){const n=shower();if(n){t.ev.push(...DAYS.lose(t,n));if(!t.res)G.max=room();const e=big();RAIN.halt({L:n,day:e=='stumps'||t.res?1:0},()=>{if(t.res){MATCH.done();return}newBall();if(!over2(e)&&G.side=='bowl')MATCH.board('over')});return true}}return over2(b)}
++  function over2(b){const t=T();if(!b&&!t.res&&DAYS.dark(t,t.sky,random())){t.ev.push(...DAYS.badLight(t));b='dark';if(t.res){MATCH.done();return true}G.max=room()}
++    if(aiDeclares()){MATCH.done();return true}
++    const mine=G.side=='bat';if(!mine){}else if(DAYS.renew(t))setTimeout(()=>{if(G.st=='run'){msg('New ball','it swings again','',1700);tell('newball')}},60);
++    if(b){const d=day(t);t.ev=[];save();MATCH.board('ts',{title:NAMES[b]+', day '+d,lines:[standing(),battle(),sessions()].concat(b=='dark'?['The umpires have taken the players off.']:[]),go:b=='lunch'||b=='tea'?'Play on':'Start day '+t.day,acts:acts(),then:/^(stumps|dark)$/.test(b)&&t.day>=4?()=>{if(t.seen!=t.day){t.seen=t.day;tell('worn')}}:null});tell({stumps:'stumps',dark:'dark'}[b]||'pause')||CM.say('over');return true}
++    t.ev=[];if(mine){msg('End of over '+G.balls/6,G.runs+'/'+G.wk+', day '+t.day,'',1700);CM.say('over');return true}return false}
++  // what a captain may decide now
++  function acts(){const t=T(),a=[];if(!t||t.res)return a;if(G.side=='bat'&&DAYS.canDeclare(t))a.push(['Declare at '+G.runs+' for '+G.wk,()=>declare(),1]);if(G.side=='bowl'&&DAYS.due(t))a.push(['Take the new ball',()=>{DAYS.renew(t);save();msg('New ball','it swings again','',1700);tell('newball')}]);return a}
++  function declare(){const t=T();if(!DAYS.canDeclare(t))return;DAYS.declare(t);MATCH.noBoard();G.hold=false;MATCH.done()}
++  // ---------- between two innings
++  function done(){const t=T(),c=DAYS.cur(t);AU.off();CLIP.close();G.q=[];el('bwl').hidden=true;if(!c.end&&!t.res){c.end='all out'}if(t.res){end();return}
++    const b=big(),d=day(t),ours=us(c.side),may=DAYS.mayFollow(t),ask=may&&!ours;t.ev=[];t.cards.push(G.card);G.st='hold';G.t=0;G.q=[wait(9999)];
++    const how=nm(c.side)+(c.end=='declared'?' declared at ':' all out for ')+c.runs+(c.end=='declared'?' for '+c.wk:''),go=f=>{const m=G.mt,n=turn(m,f);G.card=null;MATCH.follow(n)};
++    const f0=may&&ours&&DAYS.wantsFollow(t);/* kept now, as if the board had been closed in the usual way, so that leaving here loses nothing */keep(turn(JSON.parse(JSON.stringify(G.mt)),f0));
++    const nx=DAYS.next(JSON.parse(JSON.stringify(t)),f0),l=-DAYS.lead(t),goal=t.inn==3?DAYS.lead(t)+1:0;
++    MATCH.board('ts',{title:b?NAMES[b]+', day '+d:'End of the '+ORD[t.inn]+' innings',lines:[how+'.',t.inn==3?(us(nx.side)?'You need ':'They need ')+goal+' to win, in '+Math.ceil(DAYS.ballsLeft(t)/6)+' overs.':t.inn==1&&DAYS.cur(t).runs>=DAYS.FO[t.ov]?'To avoid the follow-on '+(us(nx.side)?'you':'they')+' need '+w(DAYS.cur(t).runs-DAYS.FO[t.ov]+1,'run')+'.':t.inn==2?(l==0?'The scores are level.':(l>0==!ours?'You lead by ':'You trail by ')+w(Math.abs(l),'run')+'.'):'',f0?'They ask you to follow on.':ask?'They are '+l+' behind. You can make them follow on.':'',sessions()].filter(Boolean),go:ask?'Bat again':us(nx.side)?'Start batting':'Start bowling',then:()=>go(f0),acts:ask?[['Make them follow on',()=>{tell('follow');go(true)},1]]:[]});roar(.8);tell(f0?'follow':c.end=='declared'?'declare':b=='stumps'?'stumps':'pause')}
++  function turn(m,f){const t=m.ts;DAYS.next(t,f);const s=DAYS.cur(t).side;return{...m,inn:t.inn==4?2:1,first:t.inn==4?DAYS.other(s):s,c1:t.cards[t.cards.length-1],bwl:10,last:null,ts:t}}
++  function keep(m){const t=m.ts,s=DAYS.cur(t).side;store('nn_inn',{mode:t.inn==4?'chase':'set',mt:m,side:s,ov:G.ov,diff:G.diff,team:true,max:DAYS.ballsLeft(t),wmax:10,target:t.inn==4?DAYS.target(t):0,runs:0,wk:0,balls:0,rev:2,frev:2,on:[0,1],nx:2,ven:S.v})}
++  // ---------- the end
++  function end(){const t=T(),r=t.res,win=r.win=='bat',a=s=>t.cards.concat(G.card||[]).filter((c,i)=>t.I[i]&&t.I[i].side==s).map((c,i,A)=>c.runs+(c.wk<10?'/'+c.wk:'')).join(' and '),line=MATCH.mine()+' '+(a('bat')||'did not bat')+', '+MATCH.theirName()+' '+(a('bowl')||'did not bat');
++    store('nn_inn',null);if(r.win)DAILY.match(win);const by=r.what=='innings'?'an innings and '+w(r.by,'run'):r.what=='wickets'?w(r.by,'wicket'):w(r.by||0,'run');
++    G.ov=FMT[t.ov0]?t.ov0:2;G.st='end';G.t=0;document.body.className='menu end';document.body.dataset.side='bat';clearTimeout(msgT);el('msg').className='';el('msg').innerHTML='';
++    el('ttl').textContent=r.draw?'The Test is drawn':r.tie?'The Test is tied':win?'You won the Test':'You lost the Test';el('sub').textContent=(r.draw?'Five days, and nobody won.':r.tie?'Only a few Tests have ever ended like this.':(win?'By ':MATCH.theirName()+' won by ')+by+', on day '+t.day+'.')+' '+line+'. '+sessions()+'.';
++    DAILY.told();el('cpn').hidden=true;el('go').textContent='Play again';el('go').dataset.n=0;el('rs').hidden=true;el('mktop').hidden=CLIP.TOP.length<2;el('mkbest').hidden=!CLIP.HL.best;el('mkworst').hidden=!CLIP.HL.worst;el('snd2').textContent='Challenge a friend';el('scb').hidden=false;
++    const h=MATCH.hero();sides(false);star.pl=h;star.bare=false;G.name=h.name;G.sex=h.sex;G.num=h.num;G.sideW=win;if(win)roar(1);if(r.win)CM.say(win?'mwin':'mlose',true);else if(r.draw)tell('draw');pose=cur=win?PS.cheer:r.win?PS.sad:PS.hero}
++  // ---------- what the rest of the game asks
++  const title=()=>{const t=T(),c=DAYS.cur(t);return['Day '+t.day+', '+ORD[t.inn]+' innings',t.inn==4?(us(c.side)?'get ':'stop them before ')+DAYS.target(t):t.inn==1?(us(c.side)?'bat as long as you can':'take ten wickets'):t.fo&&t.inn==3?(us(c.side)?'you follow on':'they follow on'):standing()]};
++  function hud(){const t=T();if(!t)return;const o=Math.floor(t.d/6)+'.'+t.d%6;el('ov').textContent='Day '+t.day+', '+o+' of '+t.ov+' ov';el('need').textContent=t.inn==4?(G.runs>=G.target?'Target reached':(G.side=='bowl'?'They need ':'Need ')+(G.target-G.runs)):t.inn==1?w(G.balls?Math.floor(G.balls/6):0,'over')+' gone':standing()}
++  // how hungry the batters are: patient in a long match, quicker when a declaration or a win is near, and they shut up shop when only a draw is left
++  function hunger(a){const t=T();if(!t)return a;const c=DAYS.cur(t),left=Math.max(1,DAYS.ballsLeft(t)),b={20:.34,40:.24,60:.19,90:.15}[t.ov];let x=b*(.7+.3*(1-c.wk/10));
++    if(t.inn==4){const need=(DAYS.target(t)-c.runs)/left;x=need>1.35||c.wk>=8&&need>.5?.05:Math.max(b*.8,Math.min(.9,need*.75))}else if(t.inn==3&&DAYS.lead(t)>DAYS.FO[t.ov])x+=.25;return x}
++  const odds=()=>{const t=T();return t?{par:RATE[t.ov]/6*1.02,pw:{20:.062,40:.036,60:.025,90:.0175}[t.ov]*(1+.45*DAYS.wear(t))*(G.side=='bat'?1.12:.90)}:null};
++  // new ball: it swings. Worn pitch: it turns. Old and dry: it reverses, late and for the fast bowlers only
++  const swing=()=>{const t=T();if(!t)return 1;const s=DAYS.shine(t);return .55+.85*s.new+.55*s.rev},turnBy=()=>{const t=T();return t?.62+.95*DAYS.wear(t)+.10*DAYS.shine(t).old:1};
++  const look=()=>{const t=T();return t&&G.st!='menu'?Math.min(5,t.day+.8*t.d/(t.ov*6)):0};
++  // a tail-ender goes in to guard the last overs of the day. Gives back the place in the order
++  function watchman(){const t=T();if(!t||G.side!='bowl'||!DAYS.wantsWatchman(t))return-1;for(let i=8;i>G.nx+1;i--)if(!G.card.bat[i]&&!G.on.includes(i))return i;return-1}
++  // over on the phone's own: the rest of an innings, with the computer's captain and the clock at work
++  const simStop=()=>{const t=T();if(!t)return false;if(G.balls%6==0&&G.balls){t.ev=[];if(G.side=='bat'||DAYS.due(t))DAYS.renew(t);t.sky=today()?today().k:t.sky;const n=shower();if(n){t.ev.push(...DAYS.lose(t,n));G.max=room()}if(!t.res&&!DAYS.cur(t).end&&DAYS.dark(t,t.sky,random())){t.ev.push(...DAYS.badLight(t));G.max=room()}aiDeclares()}return closed()};
++  // ---------- the rules in short. They stand in the match settings, at the toss and behind the pause button
++  const rules=(o=want())=>o?['Five days, '+o+' overs a day. Both sides bat twice.','You win by taking all ten wickets twice, or by passing their total with your last innings. If time runs out first, it is a draw.','Follow-on: lead by '+DAYS.FO[o]+' runs or more after both first innings and you can make them bat again at once.','Declare: after any over you may close your innings, to have time to bowl them out.','New ball: after '+Math.ceil(o*.8)+' overs. It swings again.','Rain and bad light only cost overs. The target never changes.','The match is saved after each ball.']:[];
++  const list=(box,o)=>{const R=rules(o);if(!box)return;box.textContent='';box.hidden=!R.length;if(!R.length)return;const s=document.createElement('summary');s.textContent='Test match rules';const u=document.createElement('ul');R.forEach(x=>{const l=document.createElement('li');l.textContent=x;u.append(l)});box.append(s,u)};
++  // ---------- the menu
++  function ui(){const g=el('tmt');if(!g)return;const ok=can();g.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',want()==+b.dataset.k);b.disabled=!ok});if(want())document.querySelectorAll('#fmt button').forEach(b=>b.setAttribute('aria-pressed',false));list(el('tmr'));el('tmh').textContent=S.v==5?'Not in the gully':MP.on?'Not with a friend yet':want()?'Every ball is played, and the match is saved after each one':''}
++  const pickTest=k=>{sel=sel==k?0:k;store('nn_tov',sel);menuUI()},off=()=>{if(sel){sel=0;store('nn_tov',0)}};
++  const rest=s=>{const t=s.mt&&s.mt.ts;return t?'Test match, day '+t.day+', '+ORD[t.inn]+' innings: '+s.runs+' for '+s.wk:''};
++  function init(){const o=store('nn_tov');sel=[20,40,60,90].includes(o)?o:0;document.querySelectorAll('#tmt button').forEach(b=>b.onclick=()=>pickTest(+b.dataset.k));const p=el('pdec');if(p)p.onclick=()=>{el('pz').hidden=true;declare()}}
++  const pause=()=>{const p=el('pdec');if(!p)return;const t=T();list(el('pz5'),t?t.ov:0);el('pz5').hidden=!t;p.hidden=!(t&&G.side=='bat'&&!t.res&&DAYS.canDeclare(t)&&G.st=='run');if(!p.hidden)p.textContent='Declare at '+G.runs+' for '+G.wk};
++  return{rules,list,today,shower,on,want,prep,begin,setup,ball,over,done,declare,closed,title,hud,hunger,odds,swing,turnBy,look,watchman,simStop,acts,ui,off,pickTest,rest,init,pause,white,get t(){return T()},get sel(){return sel}}})();
+diff -ruN g_div/testlines.js g_test/testlines.js
+--- g_div/testlines.js	1970-01-01 05:30:00.000000000 +0530
++++ g_test/testlines.js	2027-01-02 07:33:01.506651779 +0530
+@@ -0,0 +1,24 @@
++'use strict';
++// ---------- what is only said in a Test match. main: serious, boring and arguing. fun: funny and cussing. love: romance. Two halves each, voice 0 and then voice 1. Said in the breaks only, and only when it has just happened
++const TESTT={
++en:{
++main:{pause:["And that is the break. Time to take stock.","Good. My notes need a rest as well."],stumps:["Stumps! That is the end of the day.","We come back tomorrow, and so does the pitch."],newball:["They have taken the new ball.","Hard, shiny, and it will swing. Watch this."],worn:["Look at those cracks now.","Hit one of those, and nobody can play it."],declare:["They have declared! The captain has seen enough.","Brave. Ask me tomorrow if it was wise."],follow:["They have been told to follow on.","Bat badly, and you must bat again."],dark:["The light has gone, and the umpires take them off.","Nobody can hit what nobody can see."],draw:["Five days, and it is a draw.","And still I did not miss a ball."]},
++fun:{pause:["Break time! Who ate my samosa?","Not me! Ask the third umpire!"],stumps:["Stumps! Everybody go home!","Same seat tomorrow, and bring snacks!"],newball:["New ball! Ooh, so shiny!","Shinier than my uncle's head!"],worn:["That pitch has more cracks than my phone!","And nobody is paying for the repair!"],declare:["They have declared! Just like that!","I also declare. Dinner!"],follow:["Follow on! Go on, bat again!","It is like failing a class and getting the same teacher!"],dark:["Bad light! Nobody paid the bill!","Somebody give the umpire a torch!"],draw:["Five days, and nobody won!","Five days! I have been on shorter honeymoons!"]},
++love:{pause:["A break. Sit with me for a minute?","I thought you would never ask."],stumps:["Stumps. The day is over already.","With you, five days feel too short."],newball:["A new ball. A fresh start.","Everybody deserves one of those."],worn:["Look how the pitch has aged.","Some of us only get prettier."],declare:["They have declared.","Should I declare something as well?"],follow:["They have to follow on.","I would follow you on, and on."],dark:["The light has gone.","Then come and sit a little closer."],draw:["Five days, and no winner.","I won. I had the seat next to you."]}},
++hi:{
++main:{pause:["और यहाँ हुआ ब्रेक। ज़रा हिसाब लगा लें।","अच्छा है। मेरी कॉपी को भी आराम चाहिए।"],stumps:["स्टंप्स! आज का खेल ख़त्म।","कल फिर मिलेंगे, और यही पिच भी मिलेगी।"],newball:["नई गेंद ले ली गई है।","सख़्त, चमकदार, और स्विंग होगी। देखिएगा।"],worn:["ज़रा ये दरारें तो देखिए।","यहाँ पड़ी, तो कोई नहीं खेल सकता।"],declare:["पारी घोषित! कप्तान को इतना काफ़ी लगा।","हिम्मत है। समझदारी थी या नहीं, कल बताऊँगा।"],follow:["फ़ॉलो ऑन मिल गया है।","ख़राब खेलो, तो दोबारा खेलना पड़ता है।"],dark:["रोशनी कम है, अंपायर सबको बाहर ले जा रहे हैं।","जो दिखे ही नहीं, उसे मारे कौन।"],draw:["पाँच दिन, और मैच ड्रॉ।","फिर भी मैंने एक गेंद नहीं छोड़ी।"]},
++fun:{pause:["ब्रेक हो गया! मेरा समोसा किसने खाया?","मैंने नहीं! थर्ड अंपायर से पूछो!"],stumps:["स्टंप्स! चलो, सब घर जाओ!","कल यही सीट, और खाना लेते आना!"],newball:["नई गेंद! क्या चमक रही है!","मेरे चाचा के सिर से भी ज़्यादा!"],worn:["पिच में इतनी दरारें, जितनी मेरे फ़ोन में!","और ठीक कराने के पैसे कोई नहीं दे रहा!"],declare:["पारी घोषित! बस, यूँ ही!","मैं भी घोषित करता हूँ। खाना!"],follow:["फ़ॉलो ऑन! चलो, फिर से खेलो!","फ़ेल भी हुए, और मास्टर भी वही मिला!"],dark:["अँधेरा हो गया! बिजली का बिल किसने नहीं भरा?","अरे, अंपायर को कोई टॉर्च दे दो!"],draw:["पाँच दिन, और जीता कोई नहीं!","पाँच दिन! इतना लंबा तो मेरा हनीमून नहीं था!"]},
++love:{pause:["ब्रेक है। दो मिनट मेरे पास बैठोगे?","मैं तो कब से इसी इंतज़ार में था।"],stumps:["स्टंप्स। दिन इतनी जल्दी बीत गया।","तुम्हारे साथ पाँच दिन भी कम लगते हैं।"],newball:["नई गेंद। एक नई शुरुआत।","एक मौक़ा तो सबको मिलना चाहिए।"],worn:["देखो, पिच की उम्र दिखने लगी है।","और कुछ लोग बस और सुंदर होते जाते हैं।"],declare:["पारी घोषित कर दी।","मैं भी कुछ घोषित कर दूँ क्या?"],follow:["इन्हें फ़ॉलो ऑन मिला है।","मैं तो तुम्हें उम्र भर फ़ॉलो करूँ।"],dark:["रोशनी चली गई।","तो ज़रा और पास आकर बैठो ना।"],draw:["पाँच दिन, और कोई नहीं जीता।","मैं जीता। तुम्हारे बग़ल की सीट मेरी थी।"]}},
++bho:{
++main:{pause:["आ इहाँ भइल ब्रेक। तनी हिसाब लगा लीं।","ठीक बा। हमरो कॉपी के आराम चाहीं।"],stumps:["स्टंप्स! आज के खेल खतम।","काल्ह फेर मिलब, आ इहे पिच भी मिली।"],newball:["नया गेंद ले लिहल गइल बा।","कड़ा, चमकत, आ स्विंग होई। देखब।"],worn:["तनी ई दरार त देखीं।","इहाँ पड़ल, त केहू ना खेल पाई।"],declare:["पारी घोषित! कप्तान के एतने काफी लागल।","हिम्मत बा। ठीक कइलस कि ना, काल्ह बताइब।"],follow:["फॉलो ऑन मिल गइल बा।","खराब खेलब, त फेर से खेले के पड़ी।"],dark:["रोसनी कम बा, अंपायर सबके बहरी ले जात बाड़ें।","जे लउकते नइखे, ओकरा के मारी के।"],draw:["पाँच दिन, आ मैच ड्रॉ।","तबो हम एको गेंद ना छोड़नी।"]},
++fun:{pause:["ब्रेक हो गइल! हमार समोसा के खइलस?","हम ना! थर्ड अंपायर से पूछीं!"],stumps:["स्टंप्स! चलऽ, सब घरे जा!","काल्ह इहे सीट, आ खाना लेले अइहऽ!"],newball:["नया गेंद! का चमकत बा हो!","हमरा चाचा के मूड़ी से भी जादे!"],worn:["पिच में ओतने दरार बा, जेतना हमरा फोन में!","आ बनवावे के पइसा केहू नइखे देत!"],declare:["पारी घोषित! बस, अइसहीं!","हमहूँ घोषित करत बानी। खाना!"],follow:["फॉलो ऑन! चलऽ, फेर से खेलऽ!","फेलो भइलें, आ मास्टरो उहे मिललें!"],dark:["अन्हार हो गइल! बिजली के बिल के ना भरलस?","अरे, अंपायर के केहू टॉर्च दे दऽ!"],draw:["पाँच दिन, आ जीतल केहू ना!","पाँच दिन! एतना लमहर त हमार हनीमूनो ना रहे!"]},
++love:{pause:["ब्रेक बा। दू मिनट हमरा लगे बइठब?","हम त कब से एही इंतजार में रहनी।"],stumps:["स्टंप्स। दिन केतना जल्दी बीत गइल।","रउआ साथे पाँचो दिन कम लागेला।"],newball:["नया गेंद। एगो नया सुरुआत।","एगो मौका त सबके मिले के चाहीं।"],worn:["देखीं, पिच के उमिर लउके लागल।","आ कुछ लोग बस अउरी सुन्नर होत जाला।"],declare:["पारी घोषित कर दिहलें।","हमहूँ कुछ घोषित कर दीं का?"],follow:["इनका के फॉलो ऑन मिलल बा।","हम त रउआ के जिनगी भर फॉलो करब।"],dark:["रोसनी चल गइल।","त तनी अउरी लगे आके बइठीं ना।"],draw:["पाँच दिन, आ केहू ना जीतल।","हम जीतनी। रउआ बगल वाला सीट हमार रहे।"]}},
++pan:{
++main:{pause:["ते एत्थे होया ब्रेक। जरा हिसाब ला लईए।","चंगा ऐ। मेरी कॉपी नूँ वी आराम चाहीदा ऐ।"],stumps:["स्टंप्स! अज्ज दी खेड खतम।","कल फेर मिलाँगे, ते एहो पिच वी मिलेगी।"],newball:["नवीं गेंद लै लई गई ऐ।","सख्त, चमकदार, ते स्विंग होवेगी। वेखेओ।"],worn:["जरा ए दरारां ते वेखो।","एत्थे पई, ते कोई नी खेड सकदा।"],declare:["पारी घोषित! कप्तान नूँ एन्ना ई बहुत लग्गा।","हिम्मत ऐ। ठीक कीता या नी, कल दस्साँगा।"],follow:["फॉलो ऑन मिल गया ऐ।","माड़ा खेडो, ते फेर खेडना पैंदा ऐ।"],dark:["रोशनी घट्ट ऐ, अंपायर सारेयाँ नूँ बाहर लै जा रहे ने।","जेहड़ी दिसदी ई नी, ओहनूँ मारे कौण।"],draw:["पंज दिन, ते मैच ड्रॉ।","फेर वी मैं इक गेंद नी छड्डी।"]},
++fun:{pause:["ब्रेक हो गया! मेरा समोसा किन्ने खाधा?","मैं नी! थर्ड अंपायर नूँ पुच्छो!"],stumps:["स्टंप्स! चलो, सारे घर जाओ!","कल एहो सीट, ते रोटी नाल लै के आयो!"],newball:["नवीं गेंद! की चमकदी ऐ!","मेरे चाचे दे सिर तों वी ज्यादा!"],worn:["पिच च ओन्नियाँ दरारां ने, जिन्नियाँ मेरे फोन च!","ते ठीक करौण दे पैसे कोई नी दिंदा!"],declare:["पारी घोषित! बस, ऐवें ई!","मैं वी घोषित करदा आँ। रोटी!"],follow:["फॉलो ऑन! चलो, फेर खेडो!","फेल वी होए, ते मास्टर वी ओहो मिलेया!"],dark:["हनेरा हो गया! बिजली दा बिल किन्ने नी भरेया?","ओए, अंपायर नूँ कोई टॉर्च दे दो!"],draw:["पंज दिन, ते जित्तेया कोई नी!","पंज दिन! एन्ना लंबा ते मेरा हनीमून नी सी!"]},
++love:{pause:["ब्रेक ऐ। दो मिनट मेरे कोल बैठोगे?","मैं ते कदों दा एसे उडीक च सी।"],stumps:["स्टंप्स। दिन किन्नी छेती लंघ गया।","तुहाडे नाल पंज दिन वी घट्ट लगदे ने।"],newball:["नवीं गेंद। इक नवीं शुरुआत।","इक मौका ते सब नूँ मिलना चाहीदा ऐ।"],worn:["वेखो, पिच दी उमर दिसण लग्ग पई ऐ।","ते कुझ लोक बस होर सोहणे हुंदे जांदे ने।"],declare:["पारी घोषित कर दित्ती।","मैं वी कुझ घोषित कर दियाँ?"],follow:["एहनाँ नूँ फॉलो ऑन मिलेया ऐ।","मैं ते तुहानूँ सारी उमर फॉलो कराँ।"],dark:["रोशनी चली गई।","ते जरा होर कोल आ के बैठो ना।"],draw:["पंज दिन, ते कोई नी जित्तेया।","मैं जित्तेया। तुहाडे नाल दी सीट मेरी सी।"]}},
++har:{
++main:{pause:["अर याड़ै होया ब्रेक। जरा हिसाब ला ल्याँ।","ठीक सै। मेरी कॉपी नै भी आराम चाहिए।"],stumps:["स्टंप्स! आज का खेल खतम।","काल फेर मिलांगे, अर या पिच भी मिलैगी।"],newball:["नई गेंद ले ली सै।","करड़ी, चमकदार, अर स्विंग होवैगी। देखियो।"],worn:["जरा ये दरार तो देखो।","याड़ै पड़ी, तो कोए ना खेल सकदा।"],declare:["पारी घोषित! कप्तान नै इतणा ए घणा लाग्या।","हिम्मत सै। ठीक करया अक ना, काल बताऊँगा।"],follow:["फॉलो ऑन मिलग्या सै।","माड़ा खेलोगे, तो फेर खेलणा पड़ैगा।"],dark:["रोशनी कम सै, अंपायर सारयाँ नै बाहर ले जाण लागरे।","जो दीखै ए ना, उसनै मारै कौण।"],draw:["पाँच दिन, अर मैच ड्रॉ।","फेर भी मन्नै एक गेंद ना छोड्डी।"]},
++fun:{pause:["ब्रेक होग्या! मेरा समोसा किसनै खाया?","मन्नै ना! थर्ड अंपायर तै पूछ ल्यो!"],stumps:["स्टंप्स! चालो, सारे घर नै जाओ!","काल याए सीट, अर रोटी लेते आइयो!"],newball:["नई गेंद! के चमकै सै!","मेरे काका के सिर तै भी घणी!"],worn:["पिच मैं उतणी दरार सैं, जितणी मेरे फोन मैं!","अर ठीक करवाण के पीसे कोए ना देवै!"],declare:["पारी घोषित! बस, न्यूए!","मैं भी घोषित करूँ सूँ। रोटी!"],follow:["फॉलो ऑन! चालो, फेर खेलो!","फेल भी होए, अर मास्टर भी वोए मिल्या!"],dark:["अँधेरा होग्या! बिजली का बिल किसनै ना भरया?","रै, अंपायर नै कोए टॉर्च दे द्यो!"],draw:["पाँच दिन, अर जीत्या कोए ना!","पाँच दिन! इतणा लाम्बा तो मेरा हनीमून ना था!"]},
++love:{pause:["ब्रेक सै। दो मिनट मेरे धोरै बैठोगे?","मैं तो कद का इसे बाट मैं था।"],stumps:["स्टंप्स। दिन कितणी तावळी बीतग्या।","थारे गेल पाँच दिन भी थोड़े लागैं सैं।"],newball:["नई गेंद। एक नई शुरुआत।","एक मौका तो सबनै मिलणा चाहिए।"],worn:["देखो, पिच की उमर दीखण लागगी।","अर कुछ लोग बस और सुथरे होंदे जावैं सैं।"],declare:["पारी घोषित कर दी।","मैं भी कुछ घोषित कर द्यूँ के?"],follow:["इननै फॉलो ऑन मिल्या सै।","मैं तो थारे पाछै सारी उमर चालूँ।"],dark:["रोशनी चली गई।","तो जरा और धोरै आकै बैठो ना।"],draw:["पाँच दिन, अर कोए ना जीत्या।","मैं जीत्या। थारे बराबर आळी सीट मेरी थी।"]}}};
++if(typeof module!='undefined')module.exports=TESTT;
+diff -ruN g_div/world.js g_test/world.js
 --- g_div/world.js	2027-01-02 04:21:05.513529038 +0530
 +++ g_test/world.js	2027-01-02 07:13:25.299016173 +0530
 @@ -206,9 +206,11 @@
