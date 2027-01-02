@@ -2,6 +2,14 @@
 
 Versions are 0.x.y. A major update raises x and sets y back to 0. A minor update raises y.
 
+## 0.48.0 (2027-01-02)
+
+**Office Cup**
+
+- The third tournament: the Office Cup. Accounts against HR, and the winner gets the only chair that does not squeak. Seven story films, five matches of 2 overs.
+- The voices of these films are not recorded yet. Until then you read what everybody says, in English or Hindi.
+- A fielder now picks up a ball that is about to stop at once. Before, he sometimes got ready to dive for it first.
+
 ## 0.47.1 (2027-01-02)
 
 **One button for the Test**

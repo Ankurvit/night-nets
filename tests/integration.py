@@ -1672,7 +1672,7 @@ def story_scenes_play_in_both_languages(t): # 0.39
     # every scene has a timing for Hindi and English that fits its recording, somebody is in the picture at every line, and Skip ends it
     import subprocess
     for l in('hi','en'):
-        g=t.page(1);r=g.evaluate("""async l=>{CM.st.lang=l;const o=[];for(const k in TALE.FILMS){let over=0;await TALE.play(k,()=>{over=1});const C=TALE.cues(k),T=[];let bad=0;for(const[n,a,b]of C){while(G.t<(a+b)/2)step(1/20);if(!TALE.ev||!TALE.ev.length)bad++;const c=S.cam;if([...c.e,...c.c,c.f].some(x=>!isFinite(x)))bad++}fr=0;render();const e=gl.getError(),d=G.q[0].d;const ord=C.every((c,i)=>c[2]>c[1]&&(!i||c[1]>=C[i-1][2]-.01));TALE.skip();for(let i=0;i<10;i++)step(1/20);const h=(await fetch('tales/'+k+'-'+l+'.mp3')).status;o.push([k,C.length,bad,e,ord,d,over,document.body.dataset.tale||'',h])}return o}""",l);print('   ',l,[(x[0],round(x[5])) for x in r]);check(len(r)>=14 and len(r)%7==0 and all(x[1]>=7 and x[2]<=(x[0]=='mpl-open') and x[3]==0 and x[4] and 22<x[5]<95 and x[6]==1 and x[7]=='' and x[8]==200 for x in r),r);t.close()
+        g=t.page(1);r=g.evaluate("""async l=>{CM.st.lang=l;const o=[];for(const k in TALE.FILMS){let over=0;await TALE.play(k,()=>{over=1});const C=TALE.cues(k),T=[];let bad=0;for(const[n,a,b]of C){while(G.t<(a+b)/2)step(1/20);if(!TALE.ev||!TALE.ev.length)bad++;const c=S.cam;if([...c.e,...c.c,c.f].some(x=>!isFinite(x)))bad++}fr=0;render();const e=gl.getError(),d=G.q[0].d;const ord=C.every((c,i)=>c[2]>c[1]&&(!i||c[1]>=C[i-1][2]-.01));TALE.skip();for(let i=0;i<10;i++)step(1/20);const h=(await fetch('tales/'+k+'-'+l+'.mp3')).status;o.push([k,C.length,bad,e,ord,d,over,document.body.dataset.tale||'',h,STORYTEXT.say[k]?404:200])}return o}""",l);print('   ',l,[(x[0],round(x[5])) for x in r]);check(len(r)>=14 and len(r)%7==0 and all(x[1]>=7 and x[2]<=(x[0]=='mpl-open') and x[3]==0 and x[4] and 18<x[5]<95 and x[6]==1 and x[7]=='' and x[8]==x[9] for x in r),r);t.close()
 RPJ="""()=>{window.oneBall=(want,sw)=>{for(let g=0;g<80;g++){let n=0;while((G.st!='run'||!D||D.t<-.2)&&n++<4000){if(CO.picking)$('pkl').children[0].click();G.sk=1;step(1/60);G.wk=0;G.balls=Math.min(G.balls,8)}G.loft=true;const T=tz(D,.3);if(sw=='miss'){while(D.t<T-.02)step(1/60);swing(70)}else{while(D.t<T-.115)step(1/60);swing([20,-35,60,5][g%4])}n=0;while(G.st=='run'&&n++<300)step(1/60);n=0;while(G.st=='field'&&n++<900)step(1/60);if(want())return true}return false}}"""
 @test
 def commentary_button_on_the_match_screen(t): # 0.38, asked for by the owner: it is there while you bat and while you bowl, on small and wide screens, covers nothing and opens the settings
@@ -1714,10 +1714,35 @@ def everybody_in_the_wedding_films_is_in_the_picture(t): # 0.45: whoever talks c
         bad+=[(k,x) for x in r if x[1]>17 or x[2]>6 or not x[3]];n+=len(r);g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}")
     print('    lines looked at:',n);check(n>=34,n);check(not bad,bad);check(g.evaluate("()=>[10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])")==before and g.evaluate("()=>TALE.cast===null&&!document.body.dataset.tale&&/Mohalla/.test($('tlxt').innerHTML)"),'the wedding is still going on')
 @test
+def the_office_cup_from_chair_to_chair(t): # 0.46: the third league, in the big stadium, with its own results next to those of the first
+    g=t.page(2);g.evaluate("()=>{G.diff=5;G.ov=5;VN.use(0);menuUI()}");g.evaluate(CUPJ);r=g.evaluate("async()=>{await cupMatch(1);const m0=JSON.stringify(CUP.st('mpl').res);el=0;CUP.shut();CUP.open('off');const o=[];for(const w of[1,0,1,1,1])o.push(await cupMatch(w));return[o,CUP.st('off'),m0==JSON.stringify(CUP.st('mpl').res),[G.ov,G.diff,S.v],$('cpc').textContent,$('cpm').textContent,$('cpb').textContent,$('cpb-off').textContent]}");print('   ',r[0],r[2:5])
+    check(len({x[3] for x in r[0]})==5 and all(x[0]==2 and x[2]==0 and x[4] and x[7] for x in r[0]),r[0]);check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[2],r[1:3]);check(r[3]==[5,5,0],f'your own settings are gone {r[3]}');check('no squeak' in r[4] and 'Sir' in r[5] and 'Match 2 is next' in r[6] and 'Chair is yours' in r[7],r[4:]);t.close()
+    g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('off');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'off-lost' in r[2],r)
+@test
+def a_film_without_voices_shows_what_they_say(t): # 0.48, asked for by the owner: until the voices are recorded every line stands on the screen, with the name, long enough to read, clear of the Skip button
+    for w,h in((390,740),(320,568),(844,390)):
+        g=t.page(2,w=w,h=h);n=0
+        for l in('en','hi'):
+            for k in g.evaluate("Object.keys(STORYTEXT.say)"):
+                check(not os.path.exists(os.path.join(ROOT,'tales',f'{k}-{l}.mp3')),f'{k} has a voice now: take its text out')
+                g.evaluate("([k,l])=>{CM.st.lang=l;TALE.play(k,()=>{window.OVER=1})}",[k,l]);g.wait_for_function("k=>TALE.cur==k&&G.q[0]",arg=k,timeout=60000)
+                r=g.evaluate("""([k,l])=>{const bad=[],C=TALE.cues(k),L=STORYTEXT.say[k],b=$('tlsub'),sk=document.querySelector('#tlx button').getBoundingClientRect();S.slow=0;for(let i=0;i<C.length;i++){const[n,a,z]=C[i];let c=0;while(G.t<(a+z)/2&&c++<9000)step(1/30);const x=L[n][l=='en'?0:1],q=b.getBoundingClientRect(),e=(C[i+1]?Math.min(C[i+1][1]-.1,z+.6):z+1.2)-a+.1;
+                  if(b.hidden||b.lastElementChild.textContent!=x||!b.firstElementChild.textContent)bad.push([n,'text',b.textContent]);if(q.left<0||q.right>innerWidth||q.top<innerHeight*.3||q.bottom>innerHeight)bad.push([n,'place',q.top,q.bottom]);if(q.right>sk.left&&q.left<sk.right&&q.bottom>sk.top&&q.top<sk.bottom)bad.push([n,'skip']);if(x.length/e>18)bad.push([n,'too fast',x.length,e])}
+                  return[C.length,bad]}""",[k,l]);n+=r[0];check(not r[1],(w,l,k,r[1][:4]));g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}");check(g.evaluate("$('tlsub').hidden"),'the text stays after the film')
+        print('    lines:',n);check(n>=140,n);g.evaluate("()=>{CM.st.lang='en';TALE.play('mpl-2',()=>{})}");g.wait_for_function("TALE.cur=='mpl-2'&&G.q[0]",timeout=60000);check(g.evaluate("()=>{for(let i=0;i<60;i++)step(1/30);return $('tlsub').hidden}"),'text under a film that has voices');t.close()
+@test
+def everybody_in_the_office_films_is_in_the_picture(t): # 0.46: whoever talks can be seen, the mouth moves with the words, and the team looks the same as before afterwards
+    g=t.page(2,w=390,h=740);before=g.evaluate("()=>[9,10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])");bad=[];n=0
+    for k in('off-open','off-2','off-3','off-semi','off-final','off-won','off-lost'):
+        g.evaluate("k=>{TALE.play(k,()=>{window.OVER=1})}",k);g.wait_for_function("TALE.cur&&G.q[0]",timeout=60000)
+        r=g.evaluate("""k=>{const M={rakesh:9,mishra:10,neha:11,chintu:12},o=[];S.slow=0;for(const[n,a,b]of TALE.cues(k)){const w=n.replace(/\\d+$/,''),t=a+(b-a)*.5;let c=0;while(G.t<t&&c++<9000)step(1/30);const q=G.q[0].f(G.t,0),i=M[w];if(i==null)continue;const m=MEN[i],d=[m.x-q.e[0],1.5-q.e[1],m.z-q.e[2]],f=[q.c[0]-q.e[0],q.c[1]-q.e[1],q.c[2]-q.e[2]],l=v=>Math.hypot(...v),an=Math.acos((d[0]*f[0]+d[1]*f[1]+d[2]*f[2])/l(d)/l(f))*180/Math.PI;let mo=0;for(let j=0;j<8;j++){step(1/30);mo=Math.max(mo,LIFE.face(null,i)[1])}o.push([n,Math.round(an),Math.round(l(d)*10)/10,mo>.1,m.o.pl.name])}return o}""",k)
+        bad+=[(k,x) for x in r if (x[1]>17 or x[2]>6 or not x[3])and(k,x[0])!=('off-lost','rakesh0')];n+=len(r);g.evaluate("()=>{TALE.skip();for(let i=0;i<20;i++)step(1/60)}")
+    print('    lines looked at:',n);check(n>=48,n);check(not bad,bad);check(g.evaluate("()=>[9,10,11,12].map(i=>[MEN[i].o.pl&&MEN[i].o.pl.name,!!MEN[i].o.bare])")==before and g.evaluate("()=>TALE.cast===null&&!document.body.dataset.tale&&/Mohalla/.test($('tlxt').innerHTML)"),'the office is still open')
+@test
 def the_tournament_button_on_the_home_page(t): # 0.40, asked for by the owner: a menu of its own for this tournament and the ones to come
     for w,h in((390,740),(320,568),(844,390),(667,375)):
         g=t.page(2,w=w,h=h);r=g.evaluate("()=>['qk','tnb'].map(i=>{const e=$(i),r=e.getBoundingClientRect();return[r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight,e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1,r.height>=44]})");check(all(all(x) for x in r),f'{w}: {r}');ids=g.evaluate("()=>{const s={};document.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))s[e.id]=(s[e.id]||0)+1});return Object.keys(s).filter(k=>s[k]>1)}");check(not ids,f'two things with one name {ids}')
-        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==3 and all(x==[True,True] for x in r),r)
+        g.click('#tnb');check(g.is_visible('#cu0') and 'Mohalla Premier League' in g.text_content('#cpb'),f'{w}: no list');r=g.evaluate("()=>[...document.querySelectorAll('#cu2 button')].map(b=>[b.disabled,/Coming soon/.test(b.textContent)])");check(len(r)==2 and all(x==[True,True] for x in r),r)
         g.evaluate("()=>{CUP.st().seen.push('mpl-open')}");g.click('#cpb');check(g.is_visible('#cup') and not g.is_visible('#cu0'),'it does not open');g.click('#cpx');check(g.is_visible('#cu0') and not g.is_visible('#cup'),'closing it does not go back to the list');g.click('#cu1');check(g.is_visible('#hp') and not g.is_visible('#cu0'),'the list does not close');t.close()
 @test
 def the_league_starts_with_its_film_and_its_sound(t): # 0.40, reported by the owner: straight from the home page, with real taps and nothing played before, the film has to start by itself and be heard
@@ -1740,12 +1765,12 @@ def every_film_of_the_league_is_heard(t): # 0.40.1, reported by the owner: the s
     for broken in(0,1):
         g=t.page(2);broken and g.evaluate("()=>{HTMLMediaElement.prototype.play=()=>Promise.reject(new Error('no'))}");g.evaluate("()=>{document.addEventListener('click',()=>{const k=window.NEXT;if(k){NEXT=null;TALE.play(k,()=>{})}},true)}");o=[]
         for l in('hi','en'):
-            for k in g.evaluate("Object.keys(TALE.FILMS)"):
+            for k in g.evaluate("Object.keys(TALE.FILMS).filter(k=>!STORYTEXT.say[k])"):
                 g.evaluate("([k,l])=>{CM.st.lang=l;window.NEXT=k;return AC?AC.suspend().then(()=>1):0}",[k,l]);g.mouse.click(5,300);g.wait_for_function("k=>TALE.cur==k",arg=k,timeout=60000)
                 try:g.wait_for_function("!!TALE.voice",timeout=8000);a=g.evaluate("TALE.voice");g.wait_for_timeout(350);b=g.evaluate("TALE.voice")
                 except Exception:a=b=None
                 o.append([k,l,a and a['way'],bool(a and b and b['at']>a['at']+.1),a and round(a['len'])]);g.evaluate("()=>{TALE.skip();run(.3)}");check(not g.evaluate("TALE.voice"),f'{k} goes on after the film')
-        print('   ',o);check(len(o)==2*g.evaluate('Object.keys(TALE.FILMS).length')>=28 and all(x[3] and x[4]>20 and x[2]==('mixer' if broken else 'player') for x in o),o);t.close()
+        print('   ',o);check(len(o)==2*g.evaluate('Object.keys(TALE.FILMS).filter(k=>!STORYTEXT.say[k]).length')>=28 and all(x[3] and x[4]>20 and x[2]==('mixer' if broken else 'player') for x in o),o);t.close()
 @test
 def every_man_has_a_neck_and_riya_her_own_body(t): # 0.40, from a screenshot of the owner: shirt red where the neck should be, and Riya with the body of a man
     g=t.page(2);g.evaluate("BD.ready");g.wait_for_function("BD.live('mbat')&&BD.live('mbowl')&&BD.live('fbat')",timeout=60000)

@@ -4,7 +4,7 @@
 const DIV=(()=>{let d=null,n=0;const LUNGE=1.75,AIR=.30;
   const reset=()=>{d=null},busy=i=>!!d&&d.i==i&&d.s!='off'||MEN[i].st=='down'||MEN[i].st=='dive';
   // c: who gets there on his feet, and when. A dive is only tried when it gains something
-  function plan(path,c){if(S.v==5||VN.low()||!B||B.held||n_>1)return;const h=1/60,top=1.9;let b=null;
+  function plan(path,c){if(S.v==5||VN.low()||!B||B.held||n_>1||B.first&&!B.air&&hypot(B.v[0],B.v[2])<3.2/* nobody dives for a ball that is about to stop */)return;const h=1/60,top=1.9;let b=null;
     for(let i=1;i<14;i++){if(!FI(i)||busy(i))continue;const q=MEN[i],re=near(q)?.15:.42;if(i==1&&hypot(q.x-path[0][0],q.z-path[0][2])<4)continue;
       for(let k=8;k<path.length;k++){const a=path[k],tt=(k+1)*h;if(b&&tt>=b.t)break;const R=hypot(a[0],a[2]-CZ);if(R>65.6)break;if(a[1]>top||!a[3]&&a[1]>1.35&&a[1]<1.5)continue;const e=hypot(a[0]-q.x,a[2]-q.z);if(e>1.3&&e<=max(0,tt-re)*5.7*DF().fld+.5+LUNGE+(c.t==99&&R>60.5&&a[3]?5:0)){b={i,t:tt,p:a.slice(),d:e,R};break}}}
     if(!b||c.t<99&&b.t>c.t-.75)return;
@@ -29,5 +29,5 @@ const DIV=(()=>{let d=null,n=0;const LUNGE=1.75,AIR=.30;
   // flat out, a slide, and up again
   function pose(q,dt,mars){const g=q.dir||[0,1],a=atan2(g[0],g[1]);turn(q,a,dt,22);if(q.st=='dive'){const u=clamp(q.t/AIR),s=q.jump||0;q.x=q.fx+g[0]*s*u;q.z=q.fz+g[1]*s*u;q.y=.34*sin(PI*min(1,u*.9))+(q.hi>.8?.45*sin(PI*min(1,u*.75)):0);ease(q,pDive,dt,26)}
     else{const k=exp(-q.t*6);q.x+=g[0]*1.5*k*dt;q.z+=g[1]*1.5*k*dt;if(q.t<.3&&random()<.6)dust.push([q.x,.05,q.z,(random()-.5)*1.5,random()*.8,(random()-.5)*1.5,.4,.05,.12,.14,.05]);if(q.t<(G.st=='field'?.75:1.1))ease(q,pLie,dt,20);else ease(q,pReady(.6),dt,7);if(q.t>1.3&&G.st=='field'&&!(B&&B.held==q.i+1)){q.st='idle';q.t=0}}}
-  return{plan,step,relay,caught,pose,busy,reset:()=>{reset();n_=0},get d(){return d},get n(){return n}}})();
-//@0.47.1
+  return{plan,step,walk:()=>{if(d&&d.s=='run')d=null},relay,caught,pose,busy,reset:()=>{reset();n_=0},get d(){return d},get n(){return n}}})();
+//@0.48.0

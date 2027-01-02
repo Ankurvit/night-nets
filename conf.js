@@ -59,4 +59,4 @@ const CONF=(()=>{const el=i=>document.getElementById(i),r2=v=>Math.round(clamp(v
   let n_=0;const tick=()=>{if(++n_%6==0&&(G.st=='run'||G.st=='hold'||G.st=='scene'))ui()};
   const init=()=>{el('ctk').onclick=e=>{e.stopPropagation();talk()}};
   return{bat,bowl,win,power,edge,bend,wild,pace,meter,cocky,ball,after,dropped,wide,pre,open,talk,can,lift,ask,give,obey,start,carry,ui,tick,init,empty,set:(a,b)=>{const c=cf();c.b[bk()]=r2(a);c.o[ok()]=r2(b);ui()},get scene(){return scene},key:bk}})();
-//@0.47.1
+//@0.48.0

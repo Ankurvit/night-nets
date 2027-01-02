@@ -218,7 +218,7 @@ const fcOf=P=>P.fx?[P.fx.ck||0,P.fx.jw||0,P.fx.nw||0]:[0,0,0];
 // strands on the head: the style, then any beard or moustache
 function drawHair(VP,eye,o){const P=o.pl||NAINY,f=P.fx||{},u=use(P_HR,VP,eye),H=P.hair||'short';gl.uniformMatrix4fv(u.uModel,false,o.head);gl.uniform4f(u.uTip,.22,.095,.026,P.ump==1?1:0);gl.uniform3fv(u.uHC,LOOK.hc(P));gl.uniform3f(u.uFc,0,0,0);const near=TIER<2||o==star;if(!['bald','buzz','cap','patka'].includes(H)&&near){gl.uniform3fv(u.uSway,['curls','long','pony'].includes(H)?S.wind?add(o.sway,[.05*S.wind*sin(S.t*6.1),.012*S.wind*sin(S.t*9),.05*S.wind*cos(S.t*4.7)]):o.sway:[0,0,0]);drawG(LOOK.hairOf(H))}const b=(f.be&&f.be!='stubble'||f.mo)&&near?LOOK.beard(f.be||'',f.mo||''):null;if(b){gl.uniform3f(u.uSway,0,0,0);gl.uniform3fv(u.uFc,fcOf(P));drawG(b);gl.uniform3f(u.uFc,0,0,0)}}
 function drawMen(p,VP,eye,sh,far){const u=use(p,VP,eye);gl.uniform3f(u.uFc,0,0,0);if(!sh){gl.uniform1f(u.uMir,1);gl.uniform1f(u.uHm,1);gl.uniform3f(u.uHC,1,1,1);gl.uniform3fv(u.uMain,S.ubowl?RUST:TEAL);bindT(u.uFace,2,TF);bindT(u.uShirt,3,TS2);bindT(u.uFace2,4,TF2)}const zoom=40/S.cam.f;
-  for(const q of MEN){if(!q.on||!q.P||q.i==12||q.i==0&&S.twin0||(q.i==10||q.i==11)&&dressed(q.i))continue;const c=[q.x,1,q.z];if(sh){if(abs(q.x)>5||q.z<-3||q.z>20.5)continue}else{const w=VP[3]*c[0]+VP[7]*c[1]+VP[11]*c[2]+VP[15];if(w<-1)continue;const sx=(VP[0]*c[0]+VP[4]*c[1]+VP[8]*c[2]+VP[12]);if(abs(sx)>w*1.1+3.5)continue}
+  for(const q of MEN){if(!q.on||!q.P||q.i==12||q.i==0&&S.twin0||(q.i>8&&q.i<12)&&(q.i>9||TALE.cast)&&dressed(q.i))continue;const c=[q.x,1,q.z];if(sh){if(abs(q.x)>5||q.z<-3||q.z>20.5)continue}else{const w=VP[3]*c[0]+VP[7]*c[1]+VP[11]*c[2]+VP[15];if(w<-1)continue;const sx=(VP[0]*c[0]+VP[4]*c[1]+VP[8]*c[2]+VP[12]);if(abs(sx)>w*1.1+3.5)continue}
     const hi=!sh&&!far&&TIER<2&&len(sub(c,eye))<13*zoom,s=(k,m,rig,off)=>{const g=SK[k];if(!sh)gl.uniform1i(u.uMat,m);gl.uniform3fv(u.uMn,g.mn);gl.uniform3fv(u.uSz,g.sz);gl.uniform3fv(u.uOff,off?HO:[0,0,0]);gl.uniform1i(u.uRigid,rig?1:0);if(rig)gl.uniformMatrix4fv(u.uModel,false,rig);drawG(g)};
     const nb=hi&&!window.NOBODY?BD.live(q.pads?'mbat':'mbowl'):null;let B=q.o.B;if(nb&&!q.pads){B=B.slice();B.set(q.o.hb,256)}gl.uniformMatrix4fv(u.uB,false,B);if(!sh){gl.uniform3fv(u.uKit,q.kit);gl.uniform1f(u.uBk,hi&&typeof LIFE!='undefined'?LIFE.blink(q.i):0);gl.uniform2f(u.uMo,0,0);gl.uniform3fv(u.uEx,hi&&typeof LIFE!='undefined'?LIFE.face(q.o,q.i):[0,0,0]);gl.uniform1f(u.uBack,q.back?1:0);gl.uniform1f(u.uBeard,q.beard);gl.uniform1f(u.uUmp,0)}
     if(nb){s('manH',20);SK._b=nb;if(!sh)bindT(u.uBody,9,nb.tex);s('_b',30)}else s(hi?'man':'manL',20);if(q.cap&&!(S.v==5&&q.i==10))s(q.cap,17+10,null,1);if(hi||q.bat){if(q.pads&&!nb)s('pads',4);if(q.gl){s('glove',5,q.o.gl);s('glove',5,q.o.gr)}}}}
@@ -233,7 +233,7 @@ function crowdSheet(ven=0){const cw=HQ?192:[144,128,96][TIER],hh=cw*1.5,W=16*cw,
     q.kit=[...C[c],...(c%3?[.02,.025,.05]:[.10,.08,.06]),...(c%2?RUST:CREAM),...SKN[c*5%4],...(c%2?CREAM:NAVY)];q.cap=c%5==1||c%5==3?'cap':null;q.beard=c%3*.45;q.lk=[(h-.5)*2,1.2,6];placeMan(q);
     const e=[0,3.2,14],V=lookM(e,[0,1.06,0]);gl.viewport(c*cw,(3-r)*hh,cw,hh);const P=ortho(.75,1.125,.1,40);const VP=mm(P,V);if(ven){const v0=S.v;S.v=ven;VN.crowd1(ven,c,r,q,VP,e);S.v=v0}else drawMen(P_SK,VP,e,0,0)}
   MEN.pop();MEN.forEach((q,i)=>{q.on=keep[i][0];q.P=keep[i][1]});S.cam=cm;gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(!ven)TCR={t};gl.clearColor(0,0,0,1);return t}
-const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[]),...(S.men?[10,11].filter(dressed).map(i=>MEN[i].o):[])];
+const twins=()=>[...(S.star?[star]:[]),...(S.twin0&&S.men&&MEN[0].on&&MEN[0].P?[MEN[0].o]:[]),...(S.men&&MEN[12]&&MEN[12].on&&MEN[12].P&&!S.lone?[MEN[12].o]:[]),...(S.men?(TALE.cast?[9,10,11]:[10,11]).filter(dressed).map(i=>MEN[i].o):[])];
 // umpires who are more than a man in a white coat: the gully, the beach and Mars
 const dressed=i=>TALE.cast&&TALE.cast[i]&&MEN[i].on&&MEN[i].P?true:(S.v==5||S.v==1||S.v==6?i==10:S.v==4)&&MEN[i].on&&MEN[i].P&&MEN[i].o.pl&&MEN[i].o.pl.ven==S.v;
 let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
@@ -241,7 +241,7 @@ let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv
   gl.frontFace(gl.CCW);for(const b of S.stumps)g(b.G||(b.k?G_bail:G_stump),b.m);
   if(S.ball.on){const k=S.ball.k||1;g(S.v==5?GLY.ball():G_ball,mm(T(...S.ball.p),RX(-S.ball.r),RY(.35),SC(k,k,k)))};
   if(!sh&&S.cover>0){G_cov=G_cov||new Geo().box(5.2,.5,25,T(0,.27,0),[.10,.22,.42],[.35,0,0]).box(5.6,.12,25.4,T(0,.06,0),[.75,.76,.78],[.5,0,0]).build();g(G_cov,T(mix(-34,0,S.cover),0,CZ))}
-  if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{VN.stand(g);g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}if(!noScr&&typeof BRD!='undefined')BRD.draw(g,u)}}
+  if(!sh){if(S.v){VN.draw(g);VN.masks(g,S.cam.e)}else{if(TALE.cur)TALE.draw(g);VN.stand(g);g(G_tow);g(G_scrF);if(!noScr)g(G_scr);g(G_stad)}if(!noScr&&typeof BRD!='undefined')BRD.draw(g,u)}}
 function scene(VP,eye,noScr){
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
   let u;for(const o of twins()){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
@@ -278,4 +278,4 @@ function draw_(){resize();fr++;if(TIER>1)S.dof=0;gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=NB-1;i>0;i--)pass(P_UP,RT.dn[i],RT.dn[i-1],u=>gl.uniform1f(u.uK,1));gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,DW,DH);{const u=use(P_PO);bindT(u.uA,0,RT.rs.t);bindT(u.uBloom,1,RT.dn[0].t);bindT(u.uBlur,2,blur.t);bindT(u.uDepth,3,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof);gl.uniform1f(u.uFar,FAR);gl.uniform4fv(u.uHz,HZ);gl.uniform1f(u.uTime,S.t%10);gl.uniform1f(u.uFlash,S.flash);gl.uniform1f(u.uPour,CLIP.on?0:S.pour||0);gl.uniform1f(u.uStorm,S.v==4?1:0);gl.uniform3f(u.uAir,CLIP.on?0:S.snow||0,CLIP.on?0:S.wind||0,S.t%600);gl.uniform1f(u.uAsp,DW/DH);gl.uniform1f(u.uAo,TIER<2?1:0);gl.uniform1f(u.uDay,S.v?1:0);gl.uniform2f(u.uTx,1/DW,1/DH);gl.uniform1f(u.uTf,Math.tan(c.f*DG/2));full()}
 }
-//@0.47.1
+//@0.48.0
