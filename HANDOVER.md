@@ -1086,3 +1086,6 @@ Diving fielders (0.46.0) are in progress in g_div/t_div, see dive.js.
 ## 2 January 2027, 14:51: 0.47.0 "Test match" is live
 Whole suite (292) and all matches passed. Also in it: a friend who comes back into a live match (MP.waits() in mp.js: after sayBack() nothing moves and nobody bowls until their 'back' is heard, at most 8 seconds). Before, a ball sent in that moment counted on one phone only. Test: nobody_bowls_before_the_friend_has_said_where_they_are.
 Next, as ordered by the owner: the game as an app in the Play Store, then 0.48 Office Cup, 0.49 Gali se Mars tak, 0.50 Bhoot League.
+
+## 2 January 2027, 16:34: stories approved, text instead of voices for now
+The owner said yes to Gali se Mars tak and Bhoot League at 16:28, and asked for text until the voices can be recorded. Office Cup gets the same. `tools/mkst.py` makes `storytext.js` from the scripts; a film without a sound file shows the lines (SUBS in storytext.js). 0.47.1 (one Test match button) is in the full check, 0.48.0 (Office Cup with text) is built and waits for it: `unfinished/office-cup-text`, on top of 0.47.1.
