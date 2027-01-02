@@ -1108,3 +1108,4 @@ Plan clouds: real cloud pass (height field of inverted Worley noise, traced per 
 19:34 v0.48.0 LIVE. 0.49.0 in full check (see gh run list, branch internet-test). Then 0.50.0, then 0.51.0, all approved 18:52.
 19:32 Ankur: "Yes. Ok" = Badal Cup lines approved as written. Build as 0.52.0 in g_520/t_520 (on 0.51). Later versions move back by one again: run-up 0.53, weight/contact 0.54, real movement 0.55. Pictures first, release only with his yes.
 19:55 0.52.0 Badal Cup built in g_520/t_520: 7 films (bdl-*), league bdl in cup.js, 2 new tests pass locally, pictures out/badal-cup.png sent. Waits for his yes to go live. 0.49.0 full check running: tests 53307454562, matches 53307454626.
+20:59 v0.49.0 LIVE. 0.50.0 Bhoot League in full check on branch internet-test. Two tests made more patient (whole_match may end in a super over; timing meter fade). The duplicate test run on main is cancelled so the match pairs meet (20 computers limit).
