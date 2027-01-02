@@ -1,6 +1,6 @@
 # story lines as text, for films that have no voices yet: from the scripts into storytext.js. python3 mkst.py <game folder> off [mars bhoot]
 import sys,re,json
-D={'off':('office-cup',{'raja':['Raja','राजा'],'chintu':['Chintu','चिंटू'],'mishra':['Mishra ji, Accounts','मिश्रा जी, अकाउंट्स'],'neha':['Neha, HR','नेहा, एच आर'],'rakesh':['Rakesh, IT','राकेश, आई टी'],'sir':['Sir','सर']}),
+D={'badal':('badal-cup',{'raja':['Raja','राजा'],'gullu':['Gullu','गुल्लू'],'chacha':['Chacha','चाचा'],'aunty':['Kanta Aunty','कांता आंटी'],'babu':['Babu ji','बाबू जी'],'pilot':['Captain, Flight 11','कैप्टन, फ़्लाइट 11'],'fog':['Fog XI','कोहरा इलेवन'],'sandhya':['Sandhya, sunset','संध्या, सूर्यास्त'],'garaj':['Garaj, Thunder XI','गरज, गरज इलेवन']}),'off':('office-cup',{'raja':['Raja','राजा'],'chintu':['Chintu','चिंटू'],'mishra':['Mishra ji, Accounts','मिश्रा जी, अकाउंट्स'],'neha':['Neha, HR','नेहा, एच आर'],'rakesh':['Rakesh, IT','राकेश, आई टी'],'sir':['Sir','सर']}),
  'mars':('mars-league',{'raja':['Raja','राजा'],'gullu':['Gullu','गुल्लू'],'chacha':['Chacha','चाचा'],'aunty':['Kanta Aunty','कांता आंटी'],'pinku':['Pinku','पिंकू']}),'bhoot':('bhoot-league',{'raja':['Raja','राजा'],'gullu':['Gullu','गुल्लू'],'chacha':['Chacha','चाचा'],'aunty':['Kanta Aunty','कांता आंटी'],'sahab':['Captain Sahab','कप्तान साहब'],'tuntun':['Tuntun, twelfth man','टुनटुन, बारहवाँ खिलाड़ी'],'ump':['The umpire','अंपायर साहब']})}
 out={};who={}
 for l in sys.argv[2:]:
