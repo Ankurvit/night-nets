@@ -119,7 +119,7 @@ Two more facts about size: GitHub Pages has a limit of about 1 GB for a site, so
 
 ## 4. State today
 
-- **NEW, 2 January 04:04 (ordered 04:11: start on the future versions):** (1) fielders dive to stop the ball or to take the catch. (2) On the boundary one fielder saves the ball and flicks it to a second one, who throws it in, as Australia do. Planned as 0.46, before the Test match.
+- **NEW, 2 January 04:04 (ordered 04:11: start on the future versions):** (1) fielders dive to stop the ball or to take the catch. (2) On the boundary one fielder saves the ball and flicks it to a second one, who throws it in, as Australia do. Planned as 0.46, before the Test match. Built, in the full check since 05:59 on 2 January, waits for his yes. The pitch sample for the Test match (0.47) was shown to him the same morning.
 - **2 January 04:05 and 04:09, in 0.45.8:** Android pinch zoom and swipe up (shell.js: touch handlers, full screen on Android in a match, back swipe pauses); the spaceship on Mars after a six (it came last in the queue and every tap removed a scene; now straight after the replay, `keep` 2.7 s, also with few animations). Every build is tested with real Android gestures from now on: android_gestures_stay_in_the_game.
 - **The owner said Yes to releasing 0.45.8** once the check is clean.
 
