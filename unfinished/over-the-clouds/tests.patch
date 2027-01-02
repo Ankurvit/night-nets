@@ -1,5 +1,5 @@
---- t_500/integration.py	2027-01-02 17:49:21.528862499 +0530
-+++ t_510/integration.py	2027-01-02 18:32:08.216320357 +0530
+--- t_500/integration.py	2027-01-02 19:13:27.189646076 +0530
++++ t_510/integration.py	2027-01-02 19:13:27.201646076 +0530
 @@ -1724,6 +1724,26 @@
      check(all(x[0]==2 and x[4] and x[7] for x in r[0]) and r[2]==[5,3,1,0,4],r);check([x[2] for x in r[0]]==r[2],f'the wrong ground {[x[2] for x in r[0]]}');check(r[1]['won']==1 and len(r[1]['seen'])==6 and r[3]==[5,5,1] and 'whistle' in r[4],r[1:]);t.close()
      g=t.page(2);g.evaluate(CUPJ);r=g.evaluate("async()=>{CUP.open('mar');let o;for(const w of[0,0])o=await cupMatch(w);return[o,CUP.st().out,CUP.st().seen]}");check(r[1]==1 and 'mar-lost' in r[2],r)

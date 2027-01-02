@@ -1,19 +1,19 @@
 diff -ruN -x '*.jpg' g_500/build_web.py g_510/build_web.py
 --- g_500/build_web.py	2027-01-02 17:35:01.472847839 +0530
-+++ g_510/build_web.py	2027-01-02 18:15:05.282835459 +0530
++++ g_510/build_web.py	2027-01-02 18:55:06.004744233 +0530
 @@ -5,7 +5,7 @@
  O='/home/claude/night-nets';shutil.rmtree(O,ignore_errors=True);os.makedirs(O)
  SW=[('RIYA MEHTA','MEERA RAWAT'),('Riya Mehta','Meera Rawat')]
  PX='data:image/gif;base64,R0lGODlhAQABAIAAAMOWegAAACwAAAAAAQABAAACAkQBADs='
 -for f in 'index.html engine.js world.js venues.js models.js gully.js fetch.js funny.js tale.js storytext.js sirlines.js class.js look.js lines.js story.js takes.js takes2.js takes3.js commentary.js hindi.js human.js voice.js spot.js strip.js tv.js drs.js replays.js living.js scorecard.js body.js b_mbat.js b_mbowl.js b_fbat.js b_fbowl.js skill.js dive.js conf.js ground.js clubs.js team.js fields.js rain.js smart.js days.js match.js test5.js squad.js share.js relay.js qr.js connection-test.html mp.js coop.js mate.js daily.js cup.js ghost.js quick.js releases.js guide.js walk.js zoo.js game.js shell.js unpack.js m0.js m1.js m2.js m3.js m4.js m5.js assets.js'.split()+sorted(x for x in os.listdir('.') if re.fullmatch(r'g_[a-z0-9]+\.js',x)):
-+for f in 'index.html engine.js world.js venues.js models.js gully.js fetch.js funny.js tale.js storytext.js sirlines.js class.js look.js lines.js story.js takes.js takes2.js takes3.js commentary.js hindi.js human.js voice.js spot.js strip.js tv.js drs.js replays.js living.js scorecard.js body.js b_mbat.js b_mbowl.js b_fbat.js b_fbowl.js skill.js dive.js conf.js ground.js clubs.js team.js fields.js rain.js smart.js days.js match.js test5.js squad.js share.js relay.js qr.js connection-test.html mp.js coop.js mate.js daily.js cup.js ghost.js cloud.js quick.js releases.js guide.js walk.js zoo.js game.js shell.js unpack.js m0.js m1.js m2.js m3.js m4.js m5.js assets.js'.split()+sorted(x for x in os.listdir('.') if re.fullmatch(r'g_[a-z0-9]+\.js',x)):
++for f in 'index.html engine.js world.js venues.js models.js gully.js fetch.js funny.js tale.js storytext.js sirlines.js class.js look.js lines.js story.js takes.js takes2.js takes3.js commentary.js hindi.js human.js voice.js spot.js strip.js tv.js drs.js replays.js living.js scorecard.js body.js b_mbat.js b_mbowl.js b_fbat.js b_fbowl.js skill.js dive.js conf.js ground.js clubs.js team.js fields.js rain.js smart.js days.js match.js test5.js squad.js share.js relay.js qr.js connection-test.html mp.js coop.js mate.js daily.js cup.js ghost.js cloud.js cumulus.js quick.js releases.js guide.js walk.js zoo.js game.js shell.js unpack.js m0.js m1.js m2.js m3.js m4.js m5.js assets.js'.split()+sorted(x for x in os.listdir('.') if re.fullmatch(r'g_[a-z0-9]+\.js',x)):
      s=open(f).read()
      if FACE_OK:pass
      elif f=='assets.js':
 diff -ruN -x '*.jpg' g_500/cloud.js g_510/cloud.js
 --- g_500/cloud.js	1970-01-01 05:30:00.000000000 +0530
-+++ g_510/cloud.js	2027-01-02 18:36:02.426804699 +0530
-@@ -0,0 +1,81 @@
++++ g_510/cloud.js	2027-01-02 18:55:06.008320520 +0530
+@@ -0,0 +1,73 @@
 +'use strict';
 +// ---------- Over the Clouds: the ground is one big cloud that drifts over the country all through the match. It starts in the evening sun and ends under the stars.
 +// Thin air: the ball carries further and swings less. The cloud is soft: a ball along the ground slows down. The strip in the middle is packed hard, so the bounce is the usual one.
@@ -25,26 +25,18 @@ diff -ruN -x '*.jpg' g_500/cloud.js g_510/cloud.js
 +  const puffs=(g,L)=>{for(const[x,y,z,r,c,h]of L)VN.kit.ball(g,T(x,y,z),r,r*(h||.72),r,c||W,m,r>3?14:10)};
 +  const heap=(r,n,w,d,h,c)=>Array.from({length:n},(_,i)=>{const u=(i+.5)/n*2-1,e=1-u*u*.75;return[u*w+(r()-.5)*w*.25,-.5*h+(r()-.5)*h*.5*e,(r()-.5)*d,(h*.55+r()*h*.45)*(.55+.6*e),c&&r()<.4?c:W]});
 +  function build(k){const{ball,box,rod}=k,g=new Geo(),r=seeded(7,777),at=VN.at,mv=[],cr=[],NS=24,GAP=VN.GAP,A=i=>i/NS*2*PI;
-+    // the rim of the big cloud, and its belly that one sees from the side
-+    for(let i=0;i<190;i++){const a=(i+r()*.9)/190*2*PI,q=R_(a)+.7+r()*1.7,s=.85+r()*r()*2.3;ball(g,T(cos(a)*q,-s*.74+r()*.3,CZ+sin(a)*q),s,s*.8,s,W,m,10);if(i%2){const s2=3+r()*2.4;ball(g,T(cos(a)*(q-.5),-3.6-r()*1.6,CZ+sin(a)*(q-.5)),s2,s2*.75,s2,W2,m,10)}}
-+    for(let i=0;i<46;i++){const a=r()*2*PI,q=sqrt(r())*62,s=7+r()*6;ball(g,T(cos(a)*q,-10-r()*5,CZ+sin(a)*q),s,s*.6,s,W2,m,10)}
-+    g.tube(Array.from({length:161},(_,i)=>[cos(i/80*PI)*66,.06,CZ+sin(i/80*PI)*66]),.10,6,[.92,.30,.05],[.6,0,0],1);
-+    for(const s of[-1,1])for(const z of[CZ-67.4,CZ+67.4])if(z>0||0){box(g,M0,s*0,3.2,z,0.01,.01,.01,W)}
++    g.tube(Array.from({length:161},(_,i)=>[cos(i/80*PI)*66,1.28+.10*sin(i*.9),CZ+sin(i/80*PI)*66]),.075,6,[.92,.30,.05],[.6,0,0],1);
 +    // the sight screen behind the bowler
 +    box(g,M0,0,3.4,CZ+67.6,9,6.4,.25,[.20,.34,.62],[.8,0,0]);for(const s of[-1,1])box(g,M0,s*4.4,1.6,CZ+67.8,.22,3.6,.3,[.5,.5,.52],[.5,.3,0]);
 +    // the stands: clouds of their own, each with its rows
 +    const r0=77,r1=91,y0=.9,y1=7.6,L=hypot(r1-r0,y1-y0);
-+    for(let s=0;s<NS;s++){if(GAP.includes(s))continue;const a0=A(s+.07),a1=A(s+.93),am=A(s+.5);g.grid(8,8,(u,q)=>{const t=mix(a0,a1,u),rr_=mix(r0-1,r1+.6,q);return[[cos(t)*rr_,mix(y0,y1,q)-.10+.22*abs(sin(u*19+q*7)),CZ+sin(t)*rr_],nrm([-cos(t)*(y1-y0),r1-r0,-sin(t)*(y1-y0)]),W,m,[u,q]]});
-+      for(let i=0;i<9;i++){const t=mix(a0,a1,(i+.5)/9),c=cos(t),z=sin(t),f=2.1+r()*.9;ball(g,T(c*(r0-.6),y0-f*.72,CZ+z*(r0-.6)),f,f*.82,f,W,m,10);ball(g,T(c*(r1+.6),y1-1.0+r()*.8,CZ+z*(r1+.6)),f*1.15,f*1.0,f*1.15,W,m,10);ball(g,T(c*84,-.4-r(),CZ+z*84),4.6,3.3,4.6,W2,m,10);ball(g,T(c*(r1-1),2.4-r()*1.4,CZ+z*(r1-1)),3.8,3.6,3.8,W2,m,10)}
-+      for(const t of[a0,a1])for(let i=0;i<5;i++){const q=i/4,f=2.3+r()*.7;ball(g,T(cos(t)*mix(r0,r1,q),mix(y0,y1,q)-1.5,CZ+sin(t)*mix(r0,r1,q)),f,f,f,W,m,10)}
++    for(let s=0;s<NS;s++){if(GAP.includes(s))continue;const a0=A(s+.07),a1=A(s+.93),am=A(s+.5);
 +      // a flag on every second one
 +      if(s%2){const M=at(s+.5,r1+.8,y1+.2);rod(g,M,[0,0,0],[0,4.4,0],.06,[.8,.8,.78]);g.grid(5,1,(u,q)=>[mp(M,[u*1.9,4.3-q*1.1,.16*sin(u*7)]),nrm(md(M,[0,0,1])),[[.92,.34,.05],[.06,.30,.52],[.72,.08,.16]][(s>>1)%3],[.8,0,0],[u,q]])}
 +      const o=[],rows=floor(L/.95);for(let q=0;q<rows;q++){const w=(q+.5)*.95/L,R0=mix(r0,r1,w),y=mix(y0,y1,w)-.12,n=floor(2*PI*R0/.76/NS*.84);for(let i=0;i<n;i++){if(rnd()<[.07,.12,.5][TIER])continue;const a=mix(a0,a1,clamp((i+.5+rr(-.12,.12)+(q%2)*.3)/n,.03,.97));o.push(cos(a)*R0,y,CZ+sin(a)*R0,rr(.88,1.10),rnd(),rnd(),rnd(),rnd())}}
 +      cr.push({o,c:[cos(am)*84,5,CZ+sin(am)*84]})}
-+    // small clouds that go by, some with somebody on them
 +    const mover=(f,mm_)=>{const q=new Geo();f(q);mv.push({G:q.build(),m:mm_})};
-+    for(let i=0;i<16;i++){const k_=1+r()*2.2,R0=105+r()*150,y=-22+r()*46,v=.0035+r()*.004,p=r();mover(q=>puffs(q,heap(r,9,7*k_,4*k_,3*k_,W2)),t=>{const a=(p+t*v*(i%2?1:.8))%1*2*PI;return mm(T(cos(a)*R0,y+.6*sin(t*.3+i),CZ+sin(a)*R0),RY(-a))})}
-+    const isle=(s,R0,y,f)=>{const M=at(s,R0,y);mover(q=>{puffs(q,heap(r,11,5.4,3.4,2.6));q.grid(8,3,(u,v)=>{const a=u*2*PI,l=v*3.4;return[[cos(a)*l*1.35,.52-.05*v,sin(a)*l],[0,1,0],W,m,[u,v]]});f(q)},t=>mm(M,T(0,.35*sin(t*.5+s),0)))};
++    const isle=(s,R0,y,f)=>{const M=at(s,R0,y);mover(f,t=>mm(M,T(0,-.15+.08*sin(t*.5+s),0)))};
 +    // the man with the tea was here before anybody else
 +    isle(6.55,82,.2,q=>{box(q,M0,-1.1,1.0,.2,2.2,.9,.9,[.42,.10,.05]);box(q,M0,-1.1,1.5,.2,2.5,.07,1.15,[.52,.30,.14]);for(const x of[-2.2,0])rod(q,M0,[x,.5,-.3],[x,3.1,-.3],.05,[.30,.18,.09]);q.grid(8,2,(u,v)=>[[-2.5+u*2.8,3.1-.5*v+.05*sin(u*25),-.5+v*1.7],nrm([0,1,.4]),floor(u*7.99)%2?[.80,.76,.68]:[.72,.10,.05],[.8,0,0],[u,v]]);ball(q,T(-1.6,1.72,.2),.26,.20,.26,[.55,.56,.58],[.3,.8,0],14);for(let i=0;i<5;i++)q.lathe([[.001,0],[.05,0],[.07,.15],[.001,.15]],8,T(-1.1+i*.16,1.54,.45),[.52,.26,.10],[.3,0,0])});
 +    isle(2.5,86,1.5,q=>{k.tree(q)});isle(13.5,84,.5,q=>{k.cow(q,mm(T(.4,.55,0),RY(.6)),[.75,.71,.64],1,1)});isle(21.5,88,2,q=>{k.hut(q,T(0,.5,0),3,[.62,.50,.36],[.50,.20,.10])});
@@ -67,20 +59,20 @@ diff -ruN -x '*.jpg' g_500/cloud.js g_510/cloud.js
 +    drop=()=>prop('drop',g=>g.box(.16,2.6,.16,M0,[.55,.66,.85],[.8,0,3]));
 +  let K_=null;
 +  // ---------- scenes
-+  const hidden=()=>{ev=null;S.ball.on=0},people=dt=>{for(const q of MEN)q.t+=dt},R0=()=>{const b=S.ball.p,l=hypot(b[0],b[2]-CZ)||1;return[b[0]/l,0,(b[2]-CZ)/l]},puff=(p,n=1,v=1.2)=>{for(let i=0;i<n;i++)dust.push([p[0]+(random()-.5)*.5,p[1]+random()*.15,p[2]+(random()-.5)*.5,(random()-.5)*v,.5+random()*v*.7,(random()-.5)*v,.55+random()*.3,.16,.85,.80,.86])};
++  const hidden=()=>{ev=null;S.ball.on=0;CUM.rain=null},people=dt=>{for(const q of MEN)q.t+=dt},R0=()=>{const b=S.ball.p,l=hypot(b[0],b[2]-CZ)||1;return[b[0]/l,0,(b[2]-CZ)/l]},puff=(p,n=1,v=1.2)=>{for(let i=0;i<n;i++)dust.push([p[0]+(random()-.5)*.5,p[1]+random()*.15,p[2]+(random()-.5)*.5,(random()-.5)*v,.5+random()*v*.7,(random()-.5)*v,.55+random()*.3,.16,.85,.80,.86])};
 +  const SCN={
 +    // the old one is gone for good. A new one comes down from wherever they come from
 +    chute(){let o=null;return{d:3.9,raw:1,on:()=>{msg('Gone','somebody down there has a new ball','',1900);setTimeout(()=>tone(880,.05,.7,440,'sine'),900)},end:hidden,f:(t,dt)=>{people(dt);solo=U1;S.star=false;const q=MEN[U1],u=clamp(t/2.7),y=mix(9.5,1.35,u),x=.9+.5*sin(t*2.1)*(1-u),z=10.2+.35*cos(t*1.7)*(1-u);q.x=.9;q.z=10.55;q.yw=PI;q.lk=[x,y,z];ease(q,t>2.1?pp({grip:[-.10,1.28,.34],lh:[.10,1.28,.34],lean:2}):pp({grip:[-.30,1.72,.18],lh:[.24,.92,.06],nod:-.3}),dt,7);ev=[[chute(),mm(T(x,y,z),RZ(.16*sin(t*2.1)*(1-u)),RY(t*.6),SC(1,t>2.8?max(.05,1-(t-2.8)*1.6):1,1))]];S.ball.on=0;ev.push([ball_(),mm(T(x,y+.04,z),RX(t),SC(1.25,1.25,1.25))]);return{e:port()?[-1.4,1.25,5.6]:[-2.2,1.25,6.2],c:[.8,mix(4.6,1.5,ss(0,2.3,t)),10.3],f:port()?56:44}}}},
 +    plane(){return{d:4.4,raw:1,on:()=>{msg('Flight 11','everybody on the left side is filming','',2100);hitS(140,.8,3.4,'lowpass');tone(70,.16,3.6,58,'sawtooth')},end:hidden,f:(t,dt)=>{people(dt);solo=99;S.star=false;S.ball.on=0;const z=mix(120,-62,t/4.4),x=-24;ev=[[plane(),mm(T(x,11.5+.3*sin(t*1.4),z),RZ(-.10),SC(1.15,1.15,1.15))]];if(S.spr)for(let i=0;i<4;i++)if(random()<.5){const w=floor(random()*15);FL.push([x+2.5,12.1,z+(-8+w*1.18)*1.15,.5+random()*.6,8,8,9,0])}return{e:port()?[6,4.6,2]:[8,4.2,4],c:[x,10.8,clamp(z,-26,60)],f:port()?50:40}}}},
-+    eagle(){let o=null,b0=null;return{d:4.7,raw:1,on:()=>{o=R0();b0=[o[0]*60,0,CZ+o[2]*60];tone(2100,.10,.5,1500,'sawtooth');setTimeout(()=>tone(2200,.09,.6,1400,'sawtooth'),620)},end:hidden,f:(t,dt)=>{people(dt);solo=4;S.star=false;const sd=[-o[2],0,o[0]],q=MEN[4],u=t-1.7,p=t<1.7?add(add(b0,sd,mix(17,.1,ss(0,1.7,t))),[0,mix(8,.42,ss(0,1.6,t)),0]):add(add(b0,sd,-u*u*1.5-u*2),[0,.42+u*1.25+u*u*.55,0]),yw=atan2(-sd[0],-sd[2]),fl=.75*sin(t*(t<1.5?7:13));if(t>1.7&&t-dt<=1.7){msg('That was the match ball','he wants a fish for it','',2300);puff(b0,12)}const M=mm(T(...p),RY(yw),RX(t<1.7?.22:-.30),SC(2.3,2.3,2.3));ev=[[eagle(),M],[wing(),mm(M,T(.10,.06,.05),RZ(fl))],[wing(),mm(M,T(-.10,.06,.05),RZ(-fl),SC(-1,1,1))]];S.ball.on=0;ev.push([ball_(),t<1.7?mm(T(b0[0],.06,b0[2]),SC(1.5,1.5,1.5)):mm(M,T(0,-.38,.06),SC(1.1,1.1,1.1))]);const k=ss(0,1.8,t);q.x=b0[0]-o[0]*mix(7,1.6,k)+sd[0]*.7;q.z=b0[2]-o[2]*mix(7,1.6,k)+sd[2]*.7;q.lk=p;q.yw=face(q,p);q.ph+=dt*9;if(t<1.7){ease(q,pRun(q.ph,.9),dt);puff([q.x,0,q.z],random()<dt*20?1:0)}else ease(q,pp({grip:[-.34,1.95,.16],lh:[.34,1.95+.1*sin(t*7),.16],lean:-5,nod:-.25}),dt,9);const e=add(add(b0,o,-5.4),sd,2.6);return{e:[e[0],1.5,e[2]],c:mix3([b0[0],.8,b0[2]],p,t<1.7?ss(.9,1.7,t)*.8:.8),f:port()?52:40}}}},
++    eagle(){let o=null,b0=null;return{d:4.7,raw:1,on:()=>{o=R0();b0=[o[0]*60,0,CZ+o[2]*60];tone(2100,.10,.5,1500,'sawtooth');setTimeout(()=>tone(2200,.09,.6,1400,'sawtooth'),620)},end:hidden,f:(t,dt)=>{people(dt);solo=4;S.star=false;const sd=[-o[2],0,o[0]],q=MEN[4],u=t-1.7,p=t<1.7?add(add(b0,sd,mix(17,.1,ss(0,1.7,t))),[0,mix(8,1.25,ss(0,1.6,t)),0]):add(add(b0,sd,-u*u*1.5-u*2),[0,1.25+u*1.25+u*u*.55,0]),yw=atan2(-sd[0],-sd[2]),fl=.75*sin(t*(t<1.5?7:13));if(t>1.7&&t-dt<=1.7){msg('That was the match ball','he wants a fish for it','',2300);puff(b0,12)}const M=mm(T(...p),RY(yw),RX(t<1.7?.22:-.30),SC(2.3,2.3,2.3));ev=[[eagle(),M],[wing(),mm(M,T(.10,.06,.05),RZ(fl))],[wing(),mm(M,T(-.10,.06,.05),RZ(-fl),SC(-1,1,1))]];S.ball.on=0;ev.push([ball_(),t<1.7?mm(T(b0[0],.95,b0[2]),SC(1.5,1.5,1.5)):mm(M,T(0,-.38,.06),SC(1.1,1.1,1.1))]);const k=ss(0,1.8,t);q.x=b0[0]-o[0]*mix(7,1.6,k)+sd[0]*.7;q.z=b0[2]-o[2]*mix(7,1.6,k)+sd[2]*.7;q.lk=p;q.yw=face(q,p);q.ph+=dt*9;if(t<1.7){ease(q,pRun(q.ph,.9),dt);puff([q.x,0,q.z],random()<dt*20?1:0)}else ease(q,pp({grip:[-.34,1.95,.16],lh:[.34,1.95+.1*sin(t*7),.16],lean:-5,nod:-.25}),dt,9);const e=add(add(b0,o,-5.4),sd,2.6);return{e:[e[0],1.5,e[2]],c:mix3([b0[0],.8,b0[2]],p,t<1.7?ss(.9,1.7,t)*.8:.8),f:port()?52:40}}}},
 +    // he runs for it with everything he has, and then he sees where the ground ends
 +    edge(){let o=null;return{d:5.0,raw:1,on:()=>{/* where there is nobody sitting in front of him */const b=R0(),L=VN.GAP.map(s=>{const a=(s+.5)/24*2*PI;return[cos(a),0,sin(a)]});o=L.sort((p,q)=>q[0]*b[0]+q[2]*b[2]-p[0]*b[0]-p[2]*b[2])[0]},end:()=>{hidden();MEN[6].y=0},f:(t,dt)=>{people(dt);solo=6;S.star=false;S.ball.on=0;ev=[];const q=MEN[6],sd=[-o[2],0,o[0]],a=atan2(o[2],o[0]),re=R_(a)-.15,k=ss(0,1.25,t),b=t>3.1?(t-3.1)*.75:0,r_=mix(re-8.5,re,k)-b;q.x=o[0]*r_;q.z=CZ+o[2]*r_;q.yw=atan2(o[0],o[2]);q.lk=t<1.3?[o[0]*90,1,CZ+o[2]*90]:[o[0]*(re+1.6),-14,CZ+o[2]*(re+1.6)];if(t>1.2&&t-dt<=1.2){puff([o[0]*re,0,CZ+o[2]*re],14,2.2);hitS(420,.35,.5,'lowpass')}if(t>1.9&&t-dt<=1.9)msg('Aaram se','it is a long way down','',2100);q.ph+=dt*(t<1.25?10:t>3.1?3.2:0);if(t<1.2){ease(q,pRun(q.ph,1),dt);if(random()<dt*24)puff([q.x,0,q.z])}else if(t<1.9)ease(q,pp({pel:[0,.80,-.06],lean:mix(26,-16,.5+.5*sin(t*17)),grip:[-.72,1.35+.25*sin(t*23),.05],lh:[.72,1.35-.25*sin(t*23),.05],lf:[.14,.16,8,0],rf:[-.14,-.12,-8,0]}),dt,22);else if(t<3.1)ease(q,pp({pel:[0,.84,-.06],lean:25,nod:.55,grip:[-.20,.74,.26],lh:[.20,.74,.26],lf:[.13,.12,8,0],rf:[-.13,-.14,-8,0]}),dt,7);else ease(q,pp({...{lean:4,nod:.35,grip:[-.46,1.02,.10],lh:[.46,1.02,.10]},lf:[.10,.16*sin(q.ph),8,0],rf:[-.10,-.16*sin(q.ph),-8,0]}),dt,9);const c=[o[0]*re,0,CZ+o[2]*re];if(t>1.5&&t<3.1){const w=ss(1.5,2.1,t);return{e:mix3(add(add(c,o,-4.2),sd,2.6).map((v,i)=>i==1?1.9:v),add(add(c,o,-2.0),sd,.95).map((v,i)=>i==1?4.1:v),w),c:mix3(add(c,[0,1.0,0]),add(c,o,7).map((v,i)=>i==1?-6.5:v),w),f:port()?60:48}}return{e:add(add(c,o,t>3?-7:-4.2),sd,t>3?1.4:2.6).map((v,i)=>i==1?1.9:v),c:[q.x,1.05,q.z],f:port()?56:42}}}},
 +    // whoever dives here is gone for a moment. Then there is a hand, and in the hand there is the ball
-+    hand(){let p=null;return{d:3.9,raw:1,on:()=>{const q=MEN[(B&&B.who)||4];p=[q.x,0,q.z];if(hypot(p[0],p[2]-CZ)<16)p=[14,0,24]},end:()=>{hidden();MEN[5].y=0},f:(t,dt)=>{people(dt);solo=5;S.star=false;S.ball.on=0;ev=[];const q=MEN[5],u=clamp((t-1.35)/.45),h=clamp((t-2.75)/.6);q.x=p[0];q.z=p[2];q.yw=atan2(-p[0],-4-p[2]);q.lk=[0,1.5,0];q.y=mix(mix(-2.5,-1.74,u),-.55,h);ease(q,h>0?pp({grip:[-.20,2.02,.10],lh:[.22,1.05,.12],lean:2}):pp({grip:[-.14,2.06,.06],lh:[.20,.86,.05],lean:-2}),dt,20);if(t<1.2&&random()<dt*26)puff([p[0]+(random()-.5)*1.4,.1,p[2]+(random()-.5)*1.4],1,.8);if(t>1.35&&t-dt<=1.35){puff(p,12,1.6);tone(660,.06,.16,990,'triangle')}if(t>1.75&&t-dt<=1.75)msg('He has got it','now find the rest of him','',1900);if(h>0&&h<1&&random()<dt*40)puff(p,2,1.4);ev.push([hill(),T(p[0],-.62,p[2])]);if(t>1.35&&q.o.gr)ev.push([ball_(),mm(T(q.o.gr[12],q.o.gr[13]+.07,q.o.gr[14]),SC(1.35,1.35,1.35))]);const d=nrm([-p[0],0,-4-p[2]]);return{e:[p[0]+d[0]*4.3-d[2]*1.5,1.25,p[2]+d[2]*4.3+d[0]*1.5],c:[p[0],.62+.35*h,p[2]],f:port()?40:31}}}},
++    hand(){let p=null;return{d:3.9,raw:1,on:()=>{const q=MEN[(B&&B.who)||4];p=[q.x,0,q.z];if(hypot(p[0],p[2]-CZ)<16)p=[14,0,24]},end:()=>{hidden();MEN[5].y=0},f:(t,dt)=>{people(dt);solo=5;S.star=false;S.ball.on=0;ev=[];const q=MEN[5],u=clamp((t-1.35)/.45),h=clamp((t-2.75)/.6);q.x=p[0];q.z=p[2];q.yw=atan2(-p[0],-4-p[2]);q.lk=[0,1.5,0];q.y=mix(mix(-2.1,-1.0,u),0,h);ease(q,h>0?pp({grip:[-.20,2.02,.10],lh:[.22,1.05,.12],lean:2}):pp({grip:[-.14,2.06,.06],lh:[.20,.86,.05],lean:-2}),dt,20);if(t<1.2&&random()<dt*26)puff([p[0]+(random()-.5)*1.4,.1,p[2]+(random()-.5)*1.4],1,.8);if(t>1.35&&t-dt<=1.35){puff(p,12,1.6);tone(660,.06,.16,990,'triangle')}if(t>1.75&&t-dt<=1.75)msg('He has got it','now find the rest of him','',1900);if(h>0&&h<1&&random()<dt*40)puff(p,2,1.4);if(t>1.35&&q.o.gr)ev.push([ball_(),mm(T(q.o.gr[12],q.o.gr[13]+.07,q.o.gr[14]),SC(1.35,1.35,1.35))]);const d=nrm([-p[0],0,-4-p[2]]);return{e:[p[0]+d[0]*4.3-d[2]*1.5,1.25,p[2]+d[2]*4.3+d[0]*1.5],c:[p[0],.62+.35*h,p[2]],f:port()?40:31}}}},
 +    // the bowler stamps his foot, and somewhere below it rains
 +    stamp(){return{d:5.2,raw:1,on:()=>{},end:hidden,f:(t,dt)=>{people(dt);solo=0;S.star=false;S.ball.on=0;ev=[];const q=MEN[0],hit_=.95;q.x=.5;q.z=15.5;q.yw=PI;q.lk=[0,1.1,10];if(t<2.0){const up=ss(.25,.72,t)*(1-ss(.84,hit_,t));ease(q,pp({lean:12,nod:.25,grip:[-.34,.98,.10],lh:[.34,.98,.10],lf:[.10,.06,8,0],rf:[-.11,.10*up,-8,0,.42*up],pel:[.03*up,.885,0]}),dt,22);if(t>hit_&&t-dt<=hit_){puff([.4,0,15.3],22,2.4);hitS(90,1,.35,'lowpass');setTimeout(()=>hitS(70,1,1.3,'lowpass'),260);}return{e:[-1.7,1.15,11.6],c:[.5,.85+.03*sin(t*60)*(t>hit_&&t<1.3?1:0),15.5],f:port()?44:34}}
 +        // down there
-+        if(t-dt<2.0){msg('Rain in Rampur','they had asked for it since June','',2600);hitS(1700,.5,2.6,'highpass')}const C=[0,-150,-240],u=t-2;ev.push([town(),T(...C)],[grey(),mm(T(C[0]+.5*sin(t),C[1]+21,C[2]),SC(2.1,1.7,2.1))]);for(let i=0;i<70;i++){const a=i*2.399,r_=sqrt((i+.5)/70)*12,y=18-((i*.37+u*1.9)%1)*18;ev.push([drop(),mm(T(C[0]+cos(a)*r_,C[1]+y,C[2]+sin(a)*r_),RZ(.08))])}if(u>1.1){ev.push([null,0])}return{e:[C[0]+mix(-30,-22,u/3.2),C[1]+mix(17,12,u/3.2),C[2]-46],c:[C[0],C[1]+9,C[2]],f:port()?58:42}}}},
++        if(t-dt<2.0){msg('Rain in Rampur','they had asked for it since June','',2600);hitS(1700,.5,2.6,'highpass')}const C=[0,-150,-240],u=t-2;ev.push([town(),T(...C)],[null,0]);CUM.rain=[C[0]+.5*sin(t),C[1]+23,C[2],15];for(let i=0;i<70;i++){const a=i*2.399,r_=sqrt((i+.5)/70)*12,y=18-((i*.37+u*1.9)%1)*18;ev.push([drop(),mm(T(C[0]+cos(a)*r_,C[1]+y,C[2]+sin(a)*r_),RZ(.08))])}if(u>1.1){ev.push([null,0])}return{e:[C[0]+mix(-30,-22,u/3.2),C[1]+mix(17,12,u/3.2),C[2]-46],c:[C[0],C[1]+9,C[2]],f:port()?58:42}}}},
 +    drinks(){return{d:4.8,raw:1,on:()=>{msg('Drinks','by balloon, like every evening','',2400);hitS(700,.35,1.4,'bandpass')},end:hidden,f:(t,dt)=>{people(dt);solo=-1;S.star=false;S.ball.on=0;const y=mix(15,.05,ss(0,2.7,t)),M=mm(T(1.2+.3*sin(t*.8)*(1-ss(2,2.7,t)),y+.04*sin(t*2),9.4),RY(.3));ev=[[prop('bal',g=>balloon(g,0)),M],[FUN.P.uncle,mm(M,T(0,.20,.05),RY(PI+.2),SC(.80,.80,.80))]];[2,3,4,5,U1].forEach((i,k)=>{const q=MEN[i],a=-1.0+k*.5;q.x=1.2-cos(a)*2.0;q.z=9.4+sin(a)*2.3;q.lk=[1.2,y+1.2,9.4];q.yw=face(q,[1.2,0,9.4]);const up=t>3?ss(.2,.8,.5+.5*sin(t*1.9+k*1.3)):0;ease(q,t<3?pp({grip:[-.30,k%2?1.75:.95,.14],lh:[.26,.94,.08],nod:-.2}):pp({lean:up*-5,grip:[mix(-.16,-.05,up),mix(1.12,1.50,up),mix(.30,.17,up)],lh:[.24,.92,.06]}),dt,8);if(t>3&&q.o.gr)ev.push([FUN.P.cup,mm(T(q.o.gr[12],q.o.gr[13]-.02,q.o.gr[14]),RX(-.7*up))])});return{e:port()?[-5.2,1.5,3.6]:[-5.6,1.5,4.4],c:[.9,mix(5.4,2.1,ss(.3,2.6,t)),9.4],f:port()?60:48}}}},
 +    chai(){const s=FUN.EV.chai(),o=s.on;s.on=()=>{o();msg('Chai!','nobody knows how he got up here','',2200)};return s}};
 +  // which one is next: counted with the numbers both phones share
@@ -89,20 +81,101 @@ diff -ruN -x '*.jpg' g_500/cloud.js g_510/cloud.js
 +    if(more&&G.ov>1&&G.balls==floor(G.ov/2)*6)q.push(SCN.drinks())}
 +  // ---------- while they play
 +  const FL=[];
-+  const lift=i=>{const q=MEN[i];return q&&max(abs(q.x)-1.5,abs(q.z-CZ)-11.5)>0?-.055:0};
++  const lift=()=>0;
 +  function tick(dt){if(!on()||calm||S.slow)return;for(const q of MEN)if(q.on&&q.st=='go'&&random()<dt*9&&max(abs(q.x)-1.5,abs(q.z-CZ)-11.5)>0)puff([q.x,.02,q.z],1,.9);if(S.ball.on&&G.st=='field'&&B&&!B.held&&!B.fly&&B.p[1]<.12&&hypot(B.v[0],B.v[2])>3&&random()<dt*34)puff([B.p[0],.02,B.p[2]],1,.7)}
 +  function lights(L){const k=night();while(FL.length)L.push(FL.pop());if(k>.05&&S.v==7){for(let i=0;i<20;i++){const a=i/20*2*PI+.1;L.push([cos(a)*67.2,1.5+.15*sin(S.t+i),CZ+sin(a)*67.2,.50,15*k,8.5*k,2.6*k,0])}}}
 +  const lamps=()=>prop('lamps',g=>{for(let i=0;i<20;i++){const a=i/20*2*PI+.1,x=cos(a)*67.2,z=CZ+sin(a)*67.2;g.box(.05,1.5,.05,T(x,.75,z),[.25,.14,.07],[.8,0,0]);VN.kit.ball(g,T(x,1.55,z),.15,.19,.15,[1,.62,.25],[3.2,0,3],8)}});
 +  function draw(g){if(!on())return;g(lamps());if(ev)for(const[G_,M]of ev)if(G_)g(G_,M)}
-+  return{on,build:k=>{K_=k;return build(k)},night,lift,tick,after,draw,lights,ball:ball_,SCN,R:R_,reset:()=>{ev=null;used={}},get ev(){return ev}}})();
++  return{on,build:k=>{K_=k;return build(k)},night,lift,tick,after,draw,lights,ball:ball_,SCN,R:R_,reset:()=>{ev=null;used={};CUM.rain=null},get ev(){return ev}}})();
+diff -ruN -x '*.jpg' g_500/cumulus.js g_510/cumulus.js
+--- g_500/cumulus.js	1970-01-01 05:30:00.000000000 +0530
++++ g_510/cumulus.js	2027-01-02 19:17:43.286198378 +0530
+@@ -0,0 +1,77 @@
++"use strict";
++// ---------- clouds like the ones one sees from a plane. A surface of heaped round lumps (inverted Worley noise in four sizes) is traced for every pixel
++// in a small picture, lit by the sun and the sky, and laid over the scene by its depth: whoever stands in it is hidden up to the waist
++const CUM=(()=>{const P=x=>x.toFixed(4);
++  const FS=`in vec2 vU;out vec4 o;uniform sampler2D uZ,uNoise;uniform mediump sampler3D uW;uniform mat4 uIv;uniform vec3 uE;uniform float uT,uDay,uN;uniform vec4 uBl,uRc,uTw;
++const vec3 SUN=vec3(${KEY.map(P)});const vec2 C0=vec2(0.,8.84);
++float gN=0.;
++// round lumps in three dimensions: .r big ones, .g small ones
++float N3(vec3 q,float lod){vec2 w=textureLod(uW,q,lod).rg;return w.r*.66+w.g*.34;}
++float gapD(vec2 c){float s=atan(c.y,c.x)/6.2831853*24.;float g=99.;for(int i=0;i<6;i++){float k=i==0?2.5:i==1?6.5:i==2?9.5:i==3?13.5:i==4?17.5:21.5;float d=s-k;d-=24.*floor(d/24.+.5);g=min(g,abs(d));}return g;}
++// how high the cloud stands at a place. The lumps are looked up in space, so a wall of cloud is as round as its top
++float H(vec3 P,float lod){vec2 p=P.xz,c=p-C0;float R=length(c);vec3 dr=vec3(uT*.35,0.,uT*.9);
++ float sea=-60.;
++ if(R>64.){float far=textureLod(uNoise,(p+dr.xz*2.)*.00105,1.5).g,w1=N3((P+dr)/260.,max(lod-5.,0.)),w2=N3((P+dr).zxy/61.+.3,max(lod-3.,0.)),w3=lod<4.5?N3((P+dr)/14.+.6,max(lod-1.,0.)):.5;
++  float tow=smoothstep(.44,.66,far);sea=-41.+13.*tow+(24.+20.*tow)*w1+11.*w2*(.4+w1)+2.6*(w3-.5)*(.5+w2);sea-=40.*smoothstep(.49,.41,far);gN=.45*w1+.35*w2+.30*w3-.05;if(R>150.)return sea;}
++ float b=N3(P/11.+vec3(uT*.0016,uT*.002,uT*.0027),lod),b3=lod<3.?N3(P.zxy/2.7+.4,lod+1.5):.5,b2=textureLod(uNoise,p*.021+.17,1.).r;
++ float bb=b+.26*(b3-.5);
++ // the one we play on: up to the waist, and nothing over the strip in the middle
++ float st=length(max(vec2(abs(p.x)-1.5,abs(p.y-7.25)-10.45),0.))-(bb-.5)*1.3;float gr=.40+.76*(bb-.10)+.30*(b2-.5);gr=mix(-.35,gr,smoothstep(.0,1.25,st));if(R<66.)gN=.15+.85*bb;
++ // the bowler and the keeper bring their own little cloud with them when they come onto the strip
++ {vec2 a=p-uTw.xy,z=p-uTw.zw;float k=max(exp(-dot(a,a)*1.9),exp(-dot(z,z)*1.9));gr=max(gr,-.30+(1.05+.55*(bb-.3))*smoothstep(.10,.62,k));}
++ if(uBl.w>0.){vec2 e=p-uBl.xz;gr-=.85*uBl.w*exp(-dot(e,e)*1.1);}
++ if(R<64.)return gr;
++ float h=mix(gr,min(sea,-3.5),smoothstep(66.9,71.5,R+5.*(bb-.5)));
++ // the banks the crowd sits in, with towers behind them
++ if(R>71.){float c1=N3(P/27.+.2,max(lod-1.,0.));float gd=gapD(c);float m=smoothstep(.50,.66,gd+.20*(c1-.5))*smoothstep(72.5,77.5,R+4.*(bb-.5));float row=mix(.9,7.6,clamp((R-77.)/14.,0.,1.))+.10+2.0*(bb-.5);float tw=4.2+11.5*c1*smoothstep(89.,98.,R)+4.6*b2+3.*bb;float bk=mix(row,tw,smoothstep(90.2,94.,R));bk=mix(bk,sea,smoothstep(104.,148.,R+26.*(c1-.5)));h=mix(h,max(bk,h),m);if(m>.5)gN=.2+.4*c1+.45*bb;
++  // small ones in the gaps: something stands on each of them
++  float is=-60.;for(int i=0;i<4;i++){vec3 q=i==0?vec3(-11.766,81.151,0.45):i==1?vec3(68.228,52.353,1.75):i==2?vec3(-77.606,-32.145,0.75):vec3(69.815,-53.571,2.25);float d=length(c-q.xy);is=max(is,q.z+2.3*(bb-.5)-pow(max(d-4.2,0.),1.5)*1.3);}h=max(h,is);}
++ return h;}
++vec3 skyA(float y){return mix(vec3(.62,.74,.90),vec3(.25,.45,.78),y);}
++void main(){vec4 q=uIv*vec4(vU*2.-1.,texture(uZ,vU).r*2.-1.,1.);vec3 P=q.xyz/q.w;vec3 d=P-uE;float L=length(d);d/=L;if(L>390.)L=2600.;
++ float jit=fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
++ // a rain cloud of its own, far below
++ vec3 col=vec3(0.);float al=0.;
++ if(uRc.w>0.){vec3 m=uRc.xyz-uE;float tb=dot(m,d),r=uRc.w;vec3 e0=uE+d*tb-uRc.xyz;e0.y*=2.1;if(length(e0)<r*1.5&&tb>0.){float t=tb-r*1.3,a=0.;vec3 cc=vec3(0.);for(int i=0;i<22;i++){t+=r*.12;if(t>L)break;vec3 p=uE+d*(t+jit*r*.12);vec3 k=(p-uRc.xyz)/r;k.y*=k.y<0.?3.4:1.8;float n=N3(p/r*.42,0.)*1.15+N3(p.zxy/r*1.7,0.)*.55;float dn=(1.08-length(k)+ (n-.95)*.95)*3.2;if(dn>0.){float w=(1.-a)*(1.-exp(-dn*1.4));cc+=w*mix(vec3(.10,.115,.16),vec3(.46,.47,.52),smoothstep(-.35,.55,k.y+.5*(n-.9)));a+=w;}}col=cc;al=a;}}
++ float top=21.,bot=-44.,t=.35,tE=L;
++ if(uE.y>top){if(d.y>=-1e-4)tE=0.;else t=(top-uE.y)/d.y;}else if(d.y>1e-4)tE=min(tE,(top-uE.y)/d.y);
++ if(uE.y<bot)tE=0.;if(d.y<-1e-4)tE=min(tE,(bot-uE.y)/d.y);
++ if(t<tE&&al<.98){float pd=-1.,pt=t,hit=0.,near_=1e9,nt=0.;int N=int(uN);float tb_=dot(vec3(uTw.x,.8,uTw.y)-uE,d);if(tb_>60.||length(uE+d*tb_-vec3(uTw.x,.8,uTw.y))>2.4)tb_=-9.;else N+=14;float dt=.1;t+=jit*(.10+.0*t);
++  for(int i=0;i<N;i++){vec3 p=uE+d*t;float lod=clamp(log2(t*.05),0.,6.),h=H(p,lod),e=p.y-h+max(0.,1.5-t*.55);
++   if(e<0.){if(i==0){hit=1.;break;}float a=pt,b=t;for(int j=0;j<4;j++){float m=.5*(a+b);vec3 s=uE+d*m;if(s.y<H(s,lod))b=m;else a=m;}t=b;hit=1.;break;}
++   float nr=e/(.25+t*.012);if(nr<near_){near_=nr;nt=t;}
++   pt=t;dt=max(e*.55,.10+t*.040);/* small steps where the bowler is, or his cloud would be stepped over */if(t<tb_-1.3)dt=min(dt,max(tb_-1.3-t,.2));else if(t<tb_+1.3)dt=min(dt,.20);t+=dt;if(t>tE)break;}
++  float a=0.;if(hit>.5&&t<tE)a=1.;else if(near_<1.){a=(1.-near_)*(1.-near_)*.40;t=nt;}
++  if(a>0.){vec3 p=uE+d*t;float lod=clamp(log2(t*.035),0.,6.),ep=.14+t*.008,e0_=p.y-H(p,lod);float cv=gN;vec3 n=normalize(vec3(-H(p+vec3(ep,0.,0.),lod),ep-H(p+vec3(0.,ep,0.),lod),-H(p+vec3(0.,0.,ep),lod))+vec3(p.y-e0_));
++   // what stands between this place and the sun, near and further off
++   float oc=0.,sc=1.+t*.03;for(int i=1;i<5;i++){float s=sc*float(i*i)*.42;vec3 k=p+SUN*s;oc+=clamp((H(k,lod+float(i)*.5)-k.y)/(s*.55),0.,1.)*(i<3?.34:.26);}
++   float cav=smoothstep(.22,.78,cv);
++   float nl=clamp(dot(n,SUN)*.72+.34,0.,1.)*exp(-oc*1.5);
++   float dk=smoothstep(.0,.75,uDay);float nt=smoothstep(.5,.9,uDay);vec3 sc_=mix(mix(vec3(1.42,1.30,1.14),vec3(1.75,.92,.48),dk),vec3(.50,.55,.66),nt),am=mix(mix(vec3(.30,.40,.56),vec3(.44,.36,.54),dk),vec3(.25,.28,.36),nt);
++   vec3 k=sc_*nl*.92+am*(.38+.80*cav)*(.72+.28*n.y);
++   // light goes through the thin rims towards the sun
++   k+=sc_*.22*pow(max(dot(d,SUN),0.),5.)*(1.-oc*.4);k*=.94+.12*cav;
++   float rd=length(vec2(p.x,p.z-clamp(p.z,-1.22,18.9)))-27.43,R=length(p.xz-C0);if(R<66.8){float f=.07+t*.0022;k=mix(k,vec3(1.15,.36,.07),.50*smoothstep(f,f*.3,abs(rd)));}
++   // how much of it lies in front of whatever is there
++   float th=tE>=L?max(L-t,0.):60.;if(a>.99)a=1.-exp(-th*(R<69.?3.4:1.6));a*=smoothstep(.25,1.3,t);
++   vec3 far_=mix(vec3(.74,.84,.94),vec3(1.05,.66,.44),dk);far_=mix(far_,vec3(.30,.36,.52),nt);k=mix(k,far_,1.-exp(-max(t-60.,0.)*.00125));a*=1.-smoothstep(1500.,2500.,t);
++   col+=(1.-al)*k*a;al+=(1.-al)*a;}}
++ o=vec4(col,al);}`;
++  // the small picture onto the big one. Each pixel listens to those neighbours that are as far away as itself, so nobody gets a pale rim
++  const FC=`in vec2 vU;out vec4 o;uniform sampler2D uA,uZ;uniform vec2 uPx;uniform vec4 uBs;float lz(vec2 u){float z=texture(uZ,u).r*2.-1.;return .2*400./(400.1-z*399.9);}
++void main(){vec2 s=vU/uPx-.5,f=fract(s),b=(floor(s)+.5)*uPx;float z=lz(vU);vec4 c=vec4(0.);float w=0.;for(int j=0;j<2;j++)for(int i=0;i<2;i++){vec2 u=b+vec2(i,j)*uPx;float k=(i==0?1.-f.x:f.x)*(j==0?1.-f.y:f.y)+.02;k*=1./(.03+abs(lz(u)-z)/z);c+=texture(uA,u)*k;w+=k;}c/=w;
++ if(uBs.z>0.){vec2 e=(vU-uBs.xy)*vec2(uBs.w,1.)/uBs.z;float k=exp(-dot(e,e)*1.2)*.80;c*=1.-k;c.rgb+=vec3(2.6,.62,.06)*exp(-dot(e,e)*7.)*.55;}
++ o=c;}`;
++  let P1=null,P2=null,TW=null,T_=null,F_=null,rc=null;
++  // round lumps in space, 64 x 64 x 64, without a seam
++  const worley=()=>{const n=64,d=new Uint8Array(n*n*n*2),r=seeded(62,4711);[[4,1.55],[9,1.55]].forEach(([c,f],ch)=>{const X=Float32Array.from({length:c*c*c*3},()=>r()),q=c/n;for(let z=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=x*q,v=y*q,w=z*q,i=floor(u),j=floor(v),k=floor(w);let m=9;for(let g=-1;g<2;g++)for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const o=(((k+g+c)%c*c+(j+b+c)%c)*c+(i+a+c)%c)*3,p=i+a+X[o]-u,s=j+b+X[o+1]-v,t=k+g+X[o+2]-w,e=p*p+s*s+t*t;if(e<m)m=e}d[((z*n+y)*n+x)*2+ch]=255*sqrt(max(0,1-min(1,m*f)))}});
++    const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+2);gl.bindTexture(gl.TEXTURE_3D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage3D(gl.TEXTURE_3D,0,gl.RG8,n,n,n,0,gl.RG,gl.UNSIGNED_BYTE,d);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);for(const a of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,a,gl.REPEAT);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_3D);return t};
++  function draw(c,VP){if(S.v!=7)return;if(!P1){P1=prog(VS_FULL,FS);P2=prog(VS_FULL,FC);TW=worley()}
++    /* never more points than this phone can trace */const k=max(2,sqrt(DW*DH/(S.slow?60e3:[300e3,170e3,80e3][TIER]))),w=max(2,Math.ceil(DW/k)),h=max(2,Math.ceil(DH/k));if(!T_||T_.w!=w||T_.h!=h){if(T_){gl.deleteFramebuffer(T_.f);gl.deleteTexture(T_.t)}T_=fbo(tex(w,h,null,{f:CF,ty:CT}),w,h)}
++    gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,T_.f);gl.viewport(0,0,w,h);let u=use(P1);bindT(u.uZ,0,RT.dt);bindT(u.uNoise,1,TN);gl.activeTexture(gl.TEXTURE0+2);gl.bindTexture(gl.TEXTURE_3D,TW);gl.uniform1i(u.uW,2);gl.uniformMatrix4fv(u.uIv,false,inv(VP));gl.uniform3fv(u.uE,c.e);gl.uniform1f(u.uT,S.t%4000);gl.uniform1f(u.uDay,LIFE.day());gl.uniform1f(u.uN,S.slow?30:[64,48,32][TIER]);
++    const b=S.ball.on&&G.st=='field'&&B&&!B.held?S.ball.p:null;gl.uniform4f(u.uBl,b?b[0]:0,0,b?b[2]:0,b?clamp(1.5-b[1]):0);{const a=MEN[0],z=MEN[1],o=q=>S.men&&q.on&&q.P?[q.x,q.z]:[0,-900];gl.uniform4f(u.uTw,...o(a),...o(z))}gl.uniform4fv(u.uRc,rc||[0,0,0,0]);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);
++    /* the same picture without its depth, which is being read here */if(!F_||F_.t!=RT.rs.t){if(F_)gl.deleteFramebuffer(F_.f);F_=fbo(RT.rs.t,DW,DH)}gl.bindFramebuffer(gl.FRAMEBUFFER,F_.f);gl.viewport(0,0,DW,DH);u=use(P2);bindT(u.uA,0,T_.t);bindT(u.uZ,1,RT.dt);gl.uniform2f(u.uPx,1/w,1/h);
++    // one always sees the ball, also in the thick of it
++    let bs=[0,0,0,1];if(b&&b[1]<1.6){const p=[...b,1],o=[0,1,2,3].map(i=>VP[i]*p[0]+VP[i+4]*p[1]+VP[i+8]*p[2]+VP[i+12]);if(o[3]>0){const r=max(.011,.16/(o[3]*Math.tan(c.f*DG/2)));bs=[o[0]/o[3]*.5+.5,o[1]/o[3]*.5+.5,r,DW/DH]}}gl.uniform4fv(u.uBs,bs);
++    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.colorMask(true,true,true,false);gl.bindVertexArray(V_full);gl.drawArrays(gl.TRIANGLES,0,3);gl.colorMask(true,true,true,true);gl.disable(gl.BLEND)}
++  return{draw,set rain(v){rc=v},get rain(){return rc}}})();
 diff -ruN -x '*.jpg' g_500/engine.js g_510/engine.js
 --- g_500/engine.js	2027-01-02 17:45:11.495680668 +0530
-+++ g_510/engine.js	2027-01-02 18:20:06.107022875 +0530
++++ g_510/engine.js	2027-01-02 19:00:58.464489989 +0530
 @@ -72,12 +72,13 @@
   if(uV==3)return mix(vec3(1.05,.56,.22),vec3(.17,.31,.58),smoothstep(-.02,.42,y));
   if(uV==5)return mix(vec3(.66,.82,.94),vec3(.07,.30,.72),smoothstep(-.02,.55,y));
   if(uV==6){float a6=max(0.,dot(normalize(d.xz+1e-4),vec2(-.86,.51)));vec3 h6=mix(vec3(.74,.56,.50),vec3(1.45,.80,.36),pow(a6,4.));return mix(h6,vec3(.22,.36,.62),smoothstep(-.02,.55,y));}
-+ if(uV==7){float a7=max(0.,dot(normalize(d.xz+1e-4),vec2(-.86,.51)));vec3 h7=mix(vec3(.80,.50,.52),vec3(1.55,.80,.34),pow(a7,3.));return mix(mix(h7,vec3(.52,.36,.56),smoothstep(-.02,.24,y)),vec3(.10,.17,.46),smoothstep(.10,.62,y));}
++ if(uV==7)return mix(mix(vec3(.82,.90,.95),vec3(.36,.62,.90),smoothstep(.0,.20,y)),vec3(.085,.27,.66),smoothstep(.12,.62,y));
   if(uV==4)return mix(vec3(.86,.36,.16),vec3(.10,.035,.050),smoothstep(0.,.50,y));
   float az=max(0.,dot(normalize(d.xz+1e-4),normalize(vec2(.75,.66))));
   vec3 hz=mix(vec3(.30,.27,.38),vec3(1.25,.52,.22),pow(az,3.));
@@ -126,7 +199,7 @@ diff -ruN -x '*.jpg' g_500/engine.js g_510/engine.js
   if(uV==5){vec3 m1=mix(vec3(.255,.225,.185),vec3(.345,.305,.250),n1.r);m1*=.80+.40*n2.g;m1*=mix(1.,.72+.55*n4.g,.35+.65*det);float cr0=texture(uNoise,p*vec2(.33,.21)+n3.rg*.03).b;m1*=1.-.45*smoothstep(.012,.0,abs(cr0-.5));float pt=smoothstep(.62,.66,texture(uNoise,p*.043+.31).g);m1=mix(m1,vec3(.115,.112,.110)*(.8+.5*n4.r),pt*.8);m1*=1.-.35*smoothstep(3.6,5.1,abs(p.x));m1=mix(m1,vec3(.30,.24,.17),smoothstep(.55,.8,n2.r)*.35);{vec2 pq=p*vec2(1.35,1.05);pq.x+=.5*mod(floor(pq.y),2.);vec2 pf=abs(fract(pq)-.5);float jn=max(smoothstep(.455,.49,pf.x),smoothstep(.455,.49,pf.y))*(1.-smoothstep(.05,.35,max(fwidth(pq.x),fwidth(pq.y))));float id=h21(floor(pq));m1=mix(vec3(.23,.185,.150),vec3(.31,.255,.205),id)*(.78+.30*n1.r+.18*n4.g);m1=mix(m1,m1*vec3(1.10,.88,.80),step(.80,fract(id*7.3))*.8);m1*=1.-.50*jn;m1*=1.-.30*smoothstep(3.7,5.1,abs(p.x));m1*=.80;}float st5=smoothstep(.10,-.10,max(abs(p.x)-1.45,abs(p.y-8.84)-11.4)+(n3.g-.5)*.22);m1=mix(m1,vec3(.33,.205,.115)*(.82+.24*n2.g+.12*n4.g),st5*.94);g=m1;}
   if(uV==6){vec3 m1=mix(vec3(.30,.205,.120),vec3(.42,.30,.18),n1.r);m1*=.80+.40*n2.g;m1*=mix(1.,.72+.55*n4.g,.35+.65*det);float gr6=smoothstep(.46,.62,texture(uNoise,p*.033+.2).g*.6+n2.r*.4+.10*smoothstep(4.,16.,abs(p.x)));g=mix(m1,g*vec3(1.35,1.05,.9),gr6*.85);g=mix(g,vec3(.45,.43,.36),smoothstep(.70,.86,n3.r)*gr6*.30);}
   float rough=.9;vec3 N=vec3(0.,1.,0.);float h=(n4.g*.018+n3.r*.03);
-+ if(uV==7){float a7=atan(c.y,c.x);if(R>68.9+1.1*sin(a7*5.+.4)+.7*sin(a7*11.+2.))discard;vec2 q=p+vec2(uT*.05,uT*.03);float b1=texture(uNoise,q*.055).r,b2=texture(uNoise,q*.19+.3).g,b3=texture(uNoise,q*.62).b;float b0=texture(uNoise,q*.017+.5).g,b=b0*.42+b1*.34+b2*.18+b3*.06;g=mix(vec3(.225,.195,.285),vec3(.520,.480,.510),smoothstep(.36,.60,b));h=b*.50;rough=1.;}
++ if(uV==7){float a7=atan(c.y,c.x);if(R>66.4)discard;vec2 q=p+vec2(uT*.05,uT*.03);float b1=texture(uNoise,q*.055).r,b2=texture(uNoise,q*.19+.3).g,b3=texture(uNoise,q*.62).b;float b0=texture(uNoise,q*.017+.5).g,b=b0*.42+b1*.34+b2*.18+b3*.06;g=mix(vec3(.30,.34,.42),vec3(.46,.48,.53),smoothstep(.36,.60,b));h=b*.50;rough=1.;}
   float square=uV==5?0.:smoothstep(.4,-.4,max(abs(p.x)-10.5,abs(p.y-8.84)-13.));g=mix(g,g*vec3(1.16,1.08,1.0),square*.7);
   float e=(n3.g-.5)*.16+(n2.r-.5)*.10;float pit=smoothstep(.07,-.07,max(abs(p.x)-1.56,abs(p.y-8.84)-11.7)+e*.55);if(uV==5)pit=0.;
   if(pit>0.){vec3 d=mix(vec3(.335,.165,.058),vec3(.440,.240,.092),n2.g);d*=.80+.4*n3.r;d*=mix(1.,.72+.56*n4.r,det);
@@ -153,11 +226,21 @@ diff -ruN -x '*.jpg' g_500/engine.js g_510/engine.js
    else{og=mix(vec3(.34,.115,.050),vec3(.50,.19,.085),nn)*(.7+.6*n3.r);float cr2=texture(uNoise,p*.012).b;og*=1.-.5*smoothstep(.02,.0,abs(cr2-.62));fg=.0034;}
    g=mix(g,og,out_);N=normalize(N);}
   if(uV==5&&uWet>.1){float pd=smoothstep(.50,.60,texture(uNoise,p*.061+.17).r+.12*n2.r)*smoothstep(.1,.6,uWet);rough=mix(rough,mix(.42,.06,pd),smoothstep(.1,.6,uWet));g*=mix(1.,.52,smoothstep(.1,.6,uWet));h*=1.-pd;float rp=sin(length(fract(p*1.3+vec2(h21(floor(p*1.3)),0.))-.5)*60.-uT*14.)*.0016*pd*smoothstep(.55,.9,uWet);h+=rp;}
-@@ -325,6 +328,17 @@
+@@ -316,7 +319,8 @@
+ const VS_FULL=`out vec2 vU;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vU=p*.5+.5;gl_Position=vec4(p,.99999,1.);}`;
+ const FS_SKY=`in vec2 vU;out vec4 o;uniform mat4 uInv;`+LIGHT+`void main(){vec4 q=uInv*vec4(vU*2.-1.,1.,1.);vec3 d=normalize(q.xyz/q.w-uEye);vec3 c=sky(d)*(1.-.80*uDark);
+  if(uV>0){float hl=length(d.xz),e=d.y/max(hl,1e-3),az=atan(d.x,d.z)/6.2831853;vec3 hz=sky(vec3(0.,.02,1.));
+-  if(d.y>.02&&uV!=4){vec2 p=d.xz/(d.y+.16);float n=textureLod(uNoise,p*.07+uT*.0008,0.).r*.6+textureLod(uNoise,p*.2+vec2(.3,.1),0.).g*.3+textureLod(uNoise,p*.55,0.).b*.14;c=mix(c,uV==3?vec3(1.35,.95,.66):vec3(1.25),smoothstep(.50,.72,n)*smoothstep(.03,.20,d.y)*.75);}
++  if(uV==7&&d.y>.02){/* thin high streaks */vec2 p=d.xz/(d.y+.10);float n=textureLod(uNoise,vec2(p.x*.045,p.y*.20)+uT*.0004,0.).r*.6+textureLod(uNoise,vec2(p.x*.11,p.y*.55)+.3,0.).g*.4;c=mix(c,mix(vec3(1.05,1.08,1.12),vec3(1.5,.86,.56),smoothstep(0.,.7,uDay)),smoothstep(.46,.74,n)*smoothstep(.03,.16,d.y)*.55);}
++  if(d.y>.02&&uV!=4&&uV!=7){vec2 p=d.xz/(d.y+.16);float n=textureLod(uNoise,p*.07+uT*.0008,0.).r*.6+textureLod(uNoise,p*.2+vec2(.3,.1),0.).g*.3+textureLod(uNoise,p*.55,0.).b*.14;c=mix(c,uV==3?vec3(1.35,.95,.66):vec3(1.25),smoothstep(.50,.72,n)*smoothstep(.03,.20,d.y)*.75);}
+   #define NZ(x,R_) (textureLod(uNoise,vec2((x)*3.,R_),0.).r*.55+textureLod(uNoise,vec2((x)*8.,(R_)+.37),0.).g*.29+textureLod(uNoise,vec2((x)*23.,(R_)+.71),0.).b*.16)
+   if(uV==2){float n=NZ(az,.13),h=.035+.95*max(0.,n-.40);h+=.018*(textureLod(uNoise,vec2(az*42.,.3),0.).r-.5);float a=smoothstep(h+.0015,h-.0015,e);
+    // slopes: creases run down from the summits, one side of each in shadow
+@@ -325,6 +329,17 @@
     float h2=.018+.16*max(0.,NZ(az+.37,.55)-.36)+.007*abs(sin(az*1400.))*(.4+textureLod(uNoise,vec2(az*60.,.2),0.).r);c=mix(c,mix(vec3(.018,.060,.045),hz,.12),smoothstep(h2+.001,h2-.001,e));}
    if(uV==3){float h=.018+.06*max(0.,NZ(az,.4)-.30)+.010*textureLod(uNoise,vec2(az*70.,.2),0.).g;c=mix(c,mix(vec3(.09,.12,.04),hz,.42),smoothstep(h+.001,h-.001,e));vec3 sd=normalize(vec3(-.30,.13,.95));float s=dot(vec3(d.x,d.y,abs(d.z)),sd);c+=vec3(1.5,.85,.35)*pow(max(s,0.),60.)*.5+vec3(6.,4.4,2.6)*smoothstep(.9988,.9992,s);}
    if(uV==6){float h6=.030+.045*NZ(az,.4)+.012*textureLod(uNoise,vec2(az*60.,.2),0.).g;c=mix(c,mix(vec3(.16,.19,.12),hz,.62),smoothstep(h6+.003,h6-.003,e));vec3 s6=normalize(vec3(-.42,.12,.90));float s=dot(d,s6);c+=vec3(1.2,.62,.24)*pow(max(s,0.),40.)*.7+vec3(7.,4.6,2.4)*smoothstep(.9986,.9992,s);}
-+  if(uV==7){vec3 s7=normalize(vec3(-.42,.10,.90));float s=dot(vec3(d.x,d.y,abs(d.z)),s7);float dn=smoothstep(1.,.55,uDay);c+=(vec3(1.2,.62,.26)*pow(max(s,0.),36.)*.7+vec3(8.,5.0,2.5)*smoothstep(.9985,.9991,s))*dn;
++  if(uV==7){vec3 s7=normalize(vec3(-.42,.10,.90));float s=dot(vec3(d.x,d.y,abs(d.z)),s7);float dn=smoothstep(1.,.55,uDay);c+=mix(vec3(.5,.45,.35),vec3(1.2,.62,.26),smoothstep(0.,.5,uDay))*pow(max(s,0.),36.)*.7*dn+vec3(8.,5.0,2.5)*smoothstep(.9985,.9991,s)*dn*smoothstep(.1,.35,uDay);
 +   // what goes by below: fields, rivers, a coast, hills with snow, and villages that put their lights on
 +   if(d.y<.012){float k=max(-d.y,.0025);vec2 dr=vec2(uT*3.,uT*9.),w=uEye.xz+d.xz/k*620.+dr;float far=smoothstep(.16,.012,k);vec3 a=textureLod(uNoise,w*.000105,0.).rgb,b=texture(uNoise,w*.00062).rgb,e3=texture(uNoise,w*.0041).rgb;
 +    vec2 q=w*mat2(.96,.28,-.28,.96)/88.,ce=floor(q);float hh=h21(ce+3.7);vec3 fl=hh<.3?vec3(.44,.35,.07):hh<.6?vec3(.10,.19,.045):hh<.8?vec3(.27,.18,.10):vec3(.16,.24,.06);fl*=.75+.5*b.g;vec2 fr=abs(fract(q)-.5);fl=mix(fl,vec3(.07,.11,.03),smoothstep(.45,.49,max(fr.x,fr.y))*(1.-far));
@@ -250,7 +333,7 @@ diff -ruN -x '*.jpg' g_500/game.js g_510/game.js
      else if(far0){const v=MATCH.view();ce=v.e;cc=v.c;cf=v.f;kC=1}
 diff -ruN -x '*.jpg' g_500/ghost.js g_510/ghost.js
 --- g_500/ghost.js	2027-01-02 17:54:38.851640402 +0530
-+++ g_510/ghost.js	2027-01-02 18:22:10.508809337 +0530
++++ g_510/ghost.js	2027-01-02 18:55:06.006224213 +0530
 @@ -2,7 +2,7 @@
  // ---------- the Bhoot League: night over the village, old bulbs on bamboo poles, and players one can see through.
  // Only the picture. Nothing here touches the ball or the rules, so a match plays exactly like any other
@@ -266,10 +349,9 @@ diff -ruN -x '*.jpg' g_500/ghost.js g_510/ghost.js
    const props=g=>{if(!on())return;const o=now();g(poles(o));if(night()>.1)g(bulbs(o))};
 -  const lights=L=>{const k=night();if(k<.1)return;now().B.forEach((p,i)=>{const f=i==9?(sin(S.t*23)+sin(S.t*7.3)>-.6?1:.15):.92+.08*sin(S.t*9+i*3);L.push([p[0],p[1]-.02,p[2],.34,9*f*k,4.6*f*k,1.3*f*k,0])});/* the ball is easy to find, also out there in the dark */if(live()&&S.ball.on){const q=S.ball.p,d=len(sub(q,S.cam.e));if(d>5)L.push([...q,.045+d*.0042,9*k,8*k,6.5*k,0])}for(const s of STARS_)L.push([s[0]+S.cam.e[0],s[1],s[2]+S.cam.e[2],s[3],11*s[4]*k,12*s[4]*k,16*s[4]*k,0]);L.push([-150+S.cam.e[0],150,255+S.cam.e[2],15,30*k,31*k,34*k,0])};
 -  const STARS_=(()=>{const r=seeded(62,1962);return Array.from({length:170},()=>{const a=r()*2*PI,e=.16+r()*1.1;return[sin(a)*cos(e)*330,sin(e)*330,cos(a)*cos(e)*330,.35+r()*.55,.35+r()*.65]})})();
--  const mist=()=>on()?(1.5+.5*sin(S.t*.11))*(1-.55*sun):0;
 +  const lights=L=>{CLD.lights(L);const k=night();if(k<.1)return;if(on())now().B.forEach((p,i)=>{const f=i==9?(sin(S.t*23)+sin(S.t*7.3)>-.6?1:.15):.92+.08*sin(S.t*9+i*3);L.push([p[0],p[1]-.02,p[2],.34,9*f*k,4.6*f*k,1.3*f*k,0])});/* the ball is easy to find, also out there in the dark */if(live()&&S.ball.on){const q=S.ball.p,d=len(sub(q,S.cam.e));if(d>5)L.push([...q,.045+d*.0042,9*k,8*k,6.5*k,0])}for(const s of STARS_)L.push([s[0]+S.cam.e[0],s[1],s[2]+S.cam.e[2],s[3],(8+14*s[4])*k,(8+15*s[4])*k,(11+18*s[4])*k,0]);L.push([-150+S.cam.e[0],150,255+S.cam.e[2],15,30*k,31*k,34*k,0])};
 +  const STARS_=(()=>{const r=seeded(62,1962);return Array.from({length:170},()=>{const a=r()*2*PI,e=.16+r()*1.1;return[sin(a)*cos(e)*330,sin(e)*330,cos(a)*cos(e)*330,.8+r()*.9,.35+r()*.65]})})();
-+  const mist=()=>S.v==7&&!film()?S.cam.e[1]<-2?0:1.35:on()?(1.5+.5*sin(S.t*.11))*(1-.55*sun):0;
+   const mist=()=>on()?(1.5+.5*sin(S.t*.11))*(1-.55*sun):0;
    return{on,pool:()=>film()?30:8.8,night,mist,is,bat,lift,kit,draw,props,lights,film,live,set sun(v){sun=clamp(v)},get sun(){return sun},set fade(v){fade=clamp(v)},get fade(){return fade},reset(){sun=0;fade=1}}})();
 diff -ruN -x '*.jpg' g_500/ground.js g_510/ground.js
 --- g_500/ground.js	2027-01-02 16:58:42.973874616 +0530
@@ -285,7 +367,7 @@ diff -ruN -x '*.jpg' g_500/ground.js g_510/ground.js
    // the village: five animals near and far, never the same one twice running, and quiet while somebody is bowling
 diff -ruN -x '*.jpg' g_500/index.html g_510/index.html
 --- g_500/index.html	2027-01-02 17:35:01.472216750 +0530
-+++ g_510/index.html	2027-01-02 18:15:05.282076661 +0530
++++ g_510/index.html	2027-01-02 18:55:06.003730427 +0530
 @@ -271,7 +271,7 @@
  <div id="dsend" hidden><div id="dms"></div><label>Your name, as your friend will see it<input id="dme" maxlength="12" autocomplete="off"></label><textarea id="dtx" readonly aria-label="Challenge message"></textarea><a id="dwa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a><button id="dcp">Copy message</button></div>
  <p id="dn" role="status"></p></div></section>
@@ -300,7 +382,7 @@ diff -ruN -x '*.jpg' g_500/index.html g_510/index.html
  addEventListener('error',e=>{if(!ok&&e.message)bootFail(e.error||e.message)});addEventListener('unhandledrejection',e=>{if(!ok&&e.reason instanceof Error)bootFail(e.reason)});
  try{const h=window.claude&&window.claude.hot;h&&h.ready&&h.ready(d=>{window.HOTD=d||null})}catch{}
 -const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','tale.js','storytext.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','spot.js','commentary.js','strip.js','tv.js','drs.js','replays.js','living.js','scorecard.js','body.js','skill.js','dive.js','conf.js','ground.js','clubs.js','team.js','fields.js','rain.js','smart.js','days.js','match.js','test5.js','squad.js','share.js','relay.js','qr.js','mp.js','coop.js','mate.js','daily.js','cup.js','ghost.js','quick.js','releases.js','guide.js','walk.js','zoo.js','game.js','shell.js'],
-+const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','tale.js','storytext.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','spot.js','commentary.js','strip.js','tv.js','drs.js','replays.js','living.js','scorecard.js','body.js','skill.js','dive.js','conf.js','ground.js','clubs.js','team.js','fields.js','rain.js','smart.js','days.js','match.js','test5.js','squad.js','share.js','relay.js','qr.js','mp.js','coop.js','mate.js','daily.js','cup.js','ghost.js','cloud.js','quick.js','releases.js','guide.js','walk.js','zoo.js','game.js','shell.js'],
++const CODE=['engine.js','unpack.js','world.js','venues.js','models.js','gully.js','fetch.js','funny.js','tale.js','storytext.js','sirlines.js','class.js','look.js','lines.js','story.js','takes.js','takes2.js','takes3.js','hindi.js','human.js','voice.js','spot.js','commentary.js','strip.js','tv.js','drs.js','replays.js','living.js','scorecard.js','body.js','skill.js','dive.js','conf.js','ground.js','clubs.js','team.js','fields.js','rain.js','smart.js','days.js','match.js','test5.js','squad.js','share.js','relay.js','qr.js','mp.js','coop.js','mate.js','daily.js','cup.js','ghost.js','cloud.js','cumulus.js','quick.js','releases.js','guide.js','walk.js','zoo.js','game.js','shell.js'],
   SAY={'engine.js':'Rolling the pitch','unpack.js':'Fitting the kit','world.js':'Building the stadium','lines.js':'Waking the commentators','team.js':'Naming the eleven','match.js':'Ruling the scorecard','game.js':'Tossing the coin'};
  // models keep one address until they change, so an update never downloads them again
  const F=[0,1,2,3,4,5].map(i=>['m'+i+'.js',292,1]).concat([['assets.js',79,1]],CODE.map(f=>[f,30,0])),ALL=F.reduce((a,f)=>a+f[1],0),got=F.map(()=>0),text=[];
@@ -458,7 +540,7 @@ diff -ruN -x '*.jpg' g_500/venues.js g_510/venues.js
 +  return{at,models,stand,kit:{ball,box,rod,man,cow},LIST,GAP,use:use_,pick,init,draw,masks,crowd1,ui,open,mars,cloud,air,roll,low,fall,reach,stride,hop,bound,ufo,drinks,get cur(){return got[S.v]},get wide(){return S.v==7?disc:wide}}})();
 diff -ruN -x '*.jpg' g_500/world.js g_510/world.js
 --- g_500/world.js	2027-01-02 17:38:12.792459296 +0530
-+++ g_510/world.js	2027-01-02 18:15:05.290230042 +0530
++++ g_510/world.js	2027-01-02 18:55:06.005506929 +0530
 @@ -240,9 +240,9 @@
  let G_cov=null;function props(u,sh,noScr){const g=(G,M=M0)=>{gl.uniformMatrix4fv(u.uModel,false,M);drawG(G)};
    for(const o of twins()){const P=o.pl||NAINY,w=o.nohd?'none':P.wear||'none';gl.frontFace(o.mir?gl.CW:gl.CCW);if(!o.bare)g(G_bat,o.bat);if(sh)continue;if(w=='shades')g(G_acc,o.head);else if(w=='glasses'||w=='dark')g(LOOK.gear(w),o.head);if(P.hair=='patka')g(LOOK.gear('knot'),o.head)}
@@ -471,9 +553,14 @@ diff -ruN -x '*.jpg' g_500/world.js g_510/world.js
  function scene(VP,eye,noScr){
    gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);
    const gh=o=>!noScr&&GHO.on()&&(o==star?GHO.bat():GHO.is(MEN.findIndex(q=>q.o==o)));let u;for(const o of twins())if(!gh(o)){drawBody(P_SK,VP,eye,0,o);drawHair(VP,eye,o)}
-@@ -275,7 +275,7 @@
-   gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
-   gl.disable(gl.DEPTH_TEST);
+@@ -272,10 +272,10 @@
+   const c=S.cam,V=lookM(c.e,c.c,c.up),VP=mm(persp(c.f*DG,DW/DH,.1,400),V);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,RT.ms);gl.viewport(0,0,DW,DH);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);scene(VP,c.e);
+   const L=TOW.map(t=>{const q=nrm(sub([0,2,CZ],t));const k=1-(S.dark||0);return[...add(t,q,2),17,.30*k,.27*k,.22*k]});const TL_=S.v?[]:L;if(S.dark)FUN.torches(TL_);GHO.lights(TL_);sprites(VP,V,[...TL_,...S.spr]);
+-  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
+-  gl.disable(gl.DEPTH_TEST);
++  gl.bindFramebuffer(gl.READ_FRAMEBUFFER,RT.ms);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,RT.rs.f);gl.blitFramebuffer(0,0,DW,DH,0,0,DW,DH,gl.COLOR_BUFFER_BIT|(S.dof||TIER<2||S.v==7?gl.DEPTH_BUFFER_BIT:0),gl.NEAREST);
++  gl.disable(gl.DEPTH_TEST);CUM.draw(c,VP);
    const pass=(p,s,d,f)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);const u=use(p);bindT(u.uA,0,s.t);gl.uniform2f(u.uPx,.5/s.w*(p==P_UP?1:2),.5/s.h*(p==P_UP?1:2));f&&f(u);full()};
 -  const FAR=HQ&&S.v!=4?.10:0,HZ=TIER>1?[0,0,0,0]:[[.060,.066,.095,.0035],[.50,.66,.82,.0005],[.52,.64,.82,.0006],[.95,.66,.42,.0004],[.55,.24,.12,.0014],[.70,.80,.90,.0012],[.86,.66,.46,.0075]][S.v];let blur=RT.rs;if(S.dof||FAR){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof?1:0);gl.uniform1f(u.uFar,FAR)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
 +  const FAR=HQ&&S.v!=4?.10:0,HZ=TIER>1?[0,0,0,0]:[[.060,.066,.095,.0035],[.50,.66,.82,.0005],[.52,.64,.82,.0006],[.95,.66,.42,.0004],[.55,.24,.12,.0014],[.70,.80,.90,.0012],[.86,.66,.46,.0075],[.95,.70,.62,.0009]][S.v];let blur=RT.rs;if(S.dof||FAR){pass(P_CO,RT.rs,RT.up[0],u=>{bindT(u.uDepth,1,RT.dt);gl.uniform2f(u.uDof,len(sub(S.focus||R.eye,c.e)),S.dof?1:0);gl.uniform1f(u.uFar,FAR)});pass(P_DN,RT.up[0],RT.up[1],u=>gl.uniform1f(u.uTh,0));pass(P_DN,RT.up[1],RT.up[2],u=>gl.uniform1f(u.uTh,0));pass(P_UP,RT.up[2],RT.dn[1],u=>gl.uniform1f(u.uK,1));pass(P_UP,RT.dn[1],RT.dn[0],u=>gl.uniform1f(u.uK,1));
